@@ -100,4 +100,64 @@ Capacity calculations are a stretch task; Day 2 will develop them. No cloud depl
 - How would you know the report is ready and trustworthy at 07:00?
 - What changes if the interviewer asks for five-minute freshness?
 
-Write your attempt before requesting a model answer. During mentoring, we will challenge one decision at a time and record feedback in `../PROGRESS.md`.
+Try answering before reading the explained answers below. During mentoring, we will challenge one decision at a time and record feedback in `../PROGRESS.md`.
+
+## Explained interview and review answers
+
+Architecture answers depend on requirements. The examples below are defensible reasoning patterns, not confirmed business decisions or a single mandatory design.
+
+### Baseline: what are your first three questions for daily sales reporting?
+
+**Interview answer:** "I would clarify what sales/revenue means, when complete results must be available and for which business-day timezone, and what sources provide changes and corrections. These determine the business rules, ingestion approach, and processing window."
+
+**Reasoning:** First define the metric so the output represents the intended business result. Then define the deadline and cutoff so the system can be sized and scheduled. Finally establish source capabilities and completeness so the design can actually obtain the required records. In the exercise, the 07:00 Asia/Kolkata deadline is already given, so refine it rather than asking for the same information again.
+
+**Example:** Ask whether an order cancelled the next day changes yesterday's total, whether 07:00 is a hard publication deadline, and whether the source exposes updates/deletes through change records or only snapshots. A common mistake is starting with "Which cloud should I use?" before knowing whether the data and business rules can satisfy the deadline.
+
+### Follow-up: why ask about corrections?
+
+**Interview answer:** "Corrections determine whether published history is restated, adjusted in a later period, or frozen after a cutoff. I need that policy to choose update logic and communicate revisions."
+
+**Reasoning:** Identify the authoritative record and its version. Determine which reporting period the correction affects. Apply the agreed rule and retain enough traceability to explain the change. Reconcile the new result against the same business definition, not merely against the previous output.
+
+**Example:** An order recorded at 1,000 is corrected to 900 tomorrow. Under a restatement policy, the earlier report may need a new revision; under an adjustment policy, a later period may receive a -100 adjustment. Applying both would double-correct the result. The appropriate treatment must be agreed with the responsible business owner.
+
+### Review 1: why is your chosen processing frequency sufficient?
+
+**Interview answer:** "I choose frequency from the freshness deadline, source arrival pattern, and measured end-to-end completion time. Daily batch is a candidate if it can reliably publish complete results by 07:00 with recovery margin."
+
+**Reasoning:** Establish when the final required input arrives. Budget time for ingestion, transformation, validation, publication, and a realistic retry. Check that the total fits before the deadline under representative peak conditions. Frequency is not the same as completeness: running hourly cannot repair an input contract that delivers required records too late.
+
+**Example:** Assuming complete inputs arrive by 02:00 and measured processing plus checks take two hours, there may be time for a bounded retry before 07:00. These times are illustrative assumptions, not facts from the scenario. If complete inputs arrive at 06:50, the same design is not justified. More frequent processing can reduce backlog, but also increases orchestration and operating cost.
+
+### Review 2: what does correct revenue mean, and who agrees on it?
+
+**Interview answer:** "Correct revenue follows a documented business definition covering order status, discounts, cancellations, refunds, currency, time boundaries, and corrections. The accountable finance or business owner approves that definition, with source owners and engineering agreeing on its implementation."
+
+**Reasoning:** Define the grain: for example, an order, order line, or recognized accounting event. Agree inclusion rules and effective dates. Establish currency and rounding treatment where relevant. Build representative examples with business stakeholders, implement them as checks, and reconcile to the agreed source of truth.
+
+**Example:** An order of 100 with a refund of 20 might contribute 80 to a net-sales metric under an agreed same-period policy. That does not establish recognized accounting revenue or a universal refund rule. A technically successful job can still be wrong if it sums duplicated events or applies a different definition than the report owner expects.
+
+### Review 3: if ingestion retries, what prevents duplicate business results?
+
+**Interview answer:** "I define event identity and update ordering, retain durable replay information, and make publication idempotent for a logical batch or business key. A retry must repeat the intended effect rather than append it again."
+
+**Reasoning:** Determine whether records represent unique changes or complete record states. Deduplicate replayed changes using an agreed event identifier, and distinguish new legitimate updates from duplicates. Resolve state using a source version or other defined order. Publish using a sink mechanism whose commit and concurrency behavior supports the contract, then align durable progress with recovery semantics.
+
+**Example:** Order 42 version 3 is delivered twice after a timeout. Applying the same version again should not count revenue twice. Order 42 version 4 is a real update and must not be discarded merely because its order ID was seen before. A crash after writing but before acknowledging progress can replay data; checkpoints alone do not automatically make every external side effect safe.
+
+### Review 4: how do you know the report is ready and trustworthy at 07:00?
+
+**Interview answer:** "I require verified source completeness, successful business validations and reconciliation, and a completed publication step. I expose the report's business date, revision, and freshness, and alert before the deadline if readiness is at risk."
+
+**Reasoning:** Define which inputs must arrive and how completeness is established. Check schema, duplicate policy, required fields, and agreed business invariants. Reconcile counts and amounts using appropriate tolerances and explainable differences. Publish a consistent result before marking it ready; monitor both deadline compliance and correctness.
+
+**Example:** A dashboard refreshed at 06:45 may still show yesterday's stale partition or a partial load. A readiness record tied to the expected business date and validated output version is stronger evidence than refresh time alone. If validation fails, communicate the stale/missing status and follow the incident policy instead of silently relabeling an older report as current.
+
+### Review 5: what changes with five-minute freshness?
+
+**Interview answer:** "I first clarify what must be fresh within five minutes and whether it must also be final. Then I reassess source capture, processing cadence, state, serving latency, and late corrections. Frequent micro-batches or streaming may fit, depending on measured latency and source capability."
+
+**Reasoning:** Allocate the five-minute budget across source delivery, transport, processing, validation, and serving. A daily-only customer extract cannot support truly fresh customer attributes unless the requirement permits stale attributes or that source changes. Define provisional versus final results and how updates propagate. Reassess recovery, state growth, monitoring, and cost.
+
+**Example:** Fresh orders could join the latest daily customer snapshot if the business accepts that snapshot age. If fresh customer changes are required too, their capture must change. Scheduling a job every five minutes is insufficient when each run takes twenty minutes or source data arrives hourly. Event-driven processing can reduce latency, but adds state and operational responsibilities that must be justified.

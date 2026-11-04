@@ -109,7 +109,75 @@ Hint only if needed: import `pyspark.sql.functions as F`, build comparisons with
 
 Record your attempt, evidence, and remaining questions in `../PROGRESS.md`. We will review your explanation before moving to Day 2.
 
-## Official references
+## Explained interview and review answers
+
+Try answering aloud before reading. The cluster descriptions below refer to conventional Spark execution; a remote client or managed compute can hide infrastructure details. Record your runtime rather than assuming every deployment exposes the same controls.
+
+### Baseline 1: how does a Spark DataFrame differ from a Python list?
+
+**Interview answer:** A Python list is a collection of object references in the local Python process. A Spark DataFrame describes structured data and a query plan whose execution can process partitions across a cluster.
+
+**Reasoning:** A list is directly manipulated by local Python operations. A DataFrame has named, typed columns and supports expressions that Spark plans and executes. Defining a DataFrame variable does not collect all its rows into that variable's Python process. Spark can also run locally, so "DataFrame" does not by itself guarantee multiple machines.
+
+**Example:** A list comprehension over ten million local objects uses the local process. `df.filter(F.col("amount") > 0)` builds an expression over Spark data. Calling `collect()` then retrieves the result into the calling Python process, potentially losing that memory advantage. A common mistake is treating a Spark DataFrame as an already-materialized local table.
+
+### Baseline 2: what do the driver and executors do?
+
+**Interview answer:** The driver coordinates the application and schedules work; executors run tasks and can retain application data such as cached partitions.
+
+**Reasoning:** Spark turns requested work into stages and tasks according to the plan. The driver coordinates their execution and tracks progress. Executors perform the assigned work. A cluster manager supplies resources; it is a different responsibility from application-level scheduling.
+
+**Example:** Filtering a partition is executor work in cluster execution. A large `collect()` result must ultimately fit in the receiving process, so adding executor memory does not automatically fix a receiving-process memory problem. With Spark Connect, distinguish the Python client from the server-side Spark driver. See [Spark's cluster overview](https://spark.apache.org/docs/latest/cluster-overview.html).
+
+### Baseline 3: does assigning a filtered DataFrame process every row immediately?
+
+**Interview answer:** Normally the filter defines a lazy transformation. Assigning its result builds a plan rather than immediately evaluating that filter over every row.
+
+**Reasoning:** Spark can combine and optimize transformations before execution. An action requests a result and initiates the required computation. Analysis, metadata access, schema inference, or earlier setup may still perform work; laziness is not a promise that no operation ever occurs before your final action.
+
+**Example:** `filtered = orders.filter(F.col("amount") > 0)` describes work. `filtered.count()` requests the number of qualifying records. Do not infer fixed job or stage counts from these two source lines; examine the runtime evidence.
+
+### Review 1: which lines define transformations and which request results?
+
+**Interview answer:** `filter` and `select` define transformations. The exercise's `collect()` and `count()` calls request results; `show()` in the worked example requests a display. `explain()` requests plan information rather than the dataset's rows.
+
+**Reasoning:** Calling the implemented `select_valid_orders` should return another DataFrame plan. The checks then execute that plan to inspect actual rows or an aggregate. Defining the function itself only establishes a Python function; its body runs when called.
+
+**Example:** `result = select_valid_orders(orders)` should not contain an internal action. `result.collect()` in the fixture check executes work and returns rows for comparison. Keeping actions outside the transformation function makes composition and testing clearer. Setup such as `createDataFrame` is separate from the lazy transformation chain and should not be used to infer that all setup is free.
+
+### Review 2: why is collect acceptable here but risky for large data?
+
+**Interview answer:** This known fixture contains only eight input rows and three expected output rows. Collecting an unbounded production result can exhaust receiving-process memory and create a large data-transfer bottleneck.
+
+**Reasoning:** Distributed execution does not make the returned Python list distributed. `collect()` brings every output row into one list. Memory use depends on serialized and Python object sizes as well as row count; cluster-wide storage capacity is not the relevant bound.
+
+**Example:** Retrieving three small tuples for a unit-style check is controlled. Retrieving billions of rows for a Python loop is not. Prefer distributed aggregation or writing results to the intended sink. A bounded sample may help inspection, but even finding that sample can require expensive work. See [the collect API and memory warning](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html).
+
+### Review 3: why compare without depending on row order?
+
+**Interview answer:** The transformation contract does not specify sorting, and distributed DataFrame results have no guaranteed row order without an ordering requirement. The check must still preserve duplicate counts.
+
+**Reasoning:** Partitions can be processed and combined in different orders. Comparing a positional list would reject valid results returned in another order. Comparing only sets would miss duplicate errors. A multiset comparison, implemented here with `Counter`, ignores order while tracking multiplicity.
+
+**Example:** The two copies of `(1, "C1", 100)` and the row `(7, None, 20)` can appear in different orders. A set would treat one copy and two copies of the first tuple identically. Sorting can be appropriate when explicitly required, but global ordering adds work and ties need a defined rule if deterministic row-by-row order matters.
+
+### Review 4: what changes with billions of records?
+
+**Interview answer:** Keep processing distributed, use a real source and sink, and measure scans, data movement, partition sizes, task skew, and output layout. A tiny fixture proves neither performance nor capacity.
+
+**Reasoning:** First establish source format, schema, volume, selectivity, and completion window. Next inspect whether supported filters and column pruning reduce data reads. Examine the actual plan and runtime metrics. Finally, size and validate the output write and its recovery behavior. Do not assume filters always push down or that more partitions always help.
+
+**Example:** Reading a columnar table may avoid reading unrelated columns and may benefit from applicable filtering. Building the same billion records as a Python list before `createDataFrame` would already put input construction pressure on the local process. The filter/projection alone does not require a global aggregation, but source and sink behavior can still dominate cost. Benchmark representative data before choosing tuning values.
+
+### Review 5: does a DataFrame variable cache its contents?
+
+**Interview answer:** No. Naming a DataFrame keeps a reference to its plan; it does not automatically persist all computed rows.
+
+**Reasoning:** Repeated actions can recompute lineage unless data or results are reused by an applicable mechanism. Explicit `cache()` or `persist()` requests persistence; subsequent execution populates relevant cached data. Whether caching helps depends on reuse, recomputation cost, storage pressure, and eviction.
+
+**Example:** `reused = expensive_df.cache(); reused.count()` requests persistence and evaluates the count; later work can reuse available cached partitions. Call `reused.unpersist()` when appropriate. Caching a one-use filter can add overhead without benefit. Environment-specific caches are separate from the claim that every variable is cached. See [the cache API](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.cache.html); match documentation to your runtime.
+
+## Official references for further study
 
 - [Apache Spark programming guide: transformations and actions](https://spark.apache.org/docs/latest/rdd-programming-guide.html) - conceptual foundation; examples on this page use RDDs.
 - [PySpark DataFrame API](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/dataframe.html) - look up filter, select, collect, and explain; select documentation matching your runtime.

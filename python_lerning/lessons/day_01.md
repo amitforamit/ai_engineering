@@ -124,3 +124,71 @@ Try without hints first. If stuck, consider how a set can track IDs already enco
 5. What changes if the business asks to keep the latest event per ID? Clarify event time, ties, ordering, and late arrivals before proposing code.
 
 Record what you could explain unaided in `../PROGRESS.md`. Bring your code and answers to the mentoring session; we will review them before Day 2.
+
+## Explained interview and review answers
+
+Attempt the questions aloud first, then compare with these answers. These explanations are available for independent study; you do not need to wait for a mentoring session.
+
+### Baseline: what does the copying example print, and why?
+
+**Interview answer:** It prints `1` and `['raw', 'validated']`. The outer lists are different, but their first element refers to the same dictionary and nested list.
+
+**Reasoning:** First, `original.copy()` creates a second list and copies element references into it. Appending a second dictionary changes only that second list, leaving `len(original)` at one. Next, indexing `copied[0]` reaches the original shared dictionary. Appending to its `tags` list changes the nested object seen through both names.
+
+**Example:** `copied is original` is false, while `copied[0] is original[0]` is true. A common mistake is assuming that a new outer container implies that every nested object is new.
+
+### Baseline: why can a tuple contain an object whose contents can change?
+
+**Interview answer:** Tuple immutability prevents changing its element references; it does not recursively make referenced objects immutable.
+
+**Reasoning:** In `items = ([1],)`, the tuple holds a reference to a list. `items[0].append(2)` mutates that list without replacing the tuple element. By contrast, `items[0] = [3]` attempts to replace the reference and raises `TypeError`.
+
+**Example:** After the append, printing `items` gives `([1, 2],)`. Do not assume a tuple is always hashable either: a tuple containing a list cannot be used as a dictionary key because that list is unhashable.
+
+### Interview reasoning: is a shallow copy enough to isolate pipeline records?
+
+**Interview answer:** It isolates top-level field replacement, but nested mutable values remain shared. The required copy depth depends on what downstream code may change.
+
+**Reasoning:** Identify which objects are shared, identify the planned mutations, then copy the required levels. `record.copy()` is enough for replacing scalar fields under today's contract. If code appends to a nested `tags` list, copy that list too or use another deliberate reconstruction strategy.
+
+**Example:** `new = {**record, "tags": record["tags"].copy()}` separates that particular nested list, but objects inside it could still be shared. Deep copying everything can be expensive and may not suit external resources; define ownership before choosing a strategy.
+
+### Review 1: why is copying only the output list insufficient?
+
+**Interview answer:** The contract requires new record dictionaries as well as a new list. Reusing dictionary objects would let output edits modify the input.
+
+**Reasoning:** Container identity and element identity are separate. A new result list can still contain `records[0]` itself. The caller can then change a field through that shared reference.
+
+**Example:** `output = [records[0]]; output[0]["name"] = "changed"` also changes the original record. Creating a shallow dictionary copy for each retained record is sufficient for today's scalar-valued fields; copying just the list is not.
+
+### Review 2: what are the time and extra-space costs?
+
+**Interview answer:** For a set-based implementation with bounded-width records and ordinary expected hash lookup behavior, time is O(n), and extra space including the output is O(u), where `n` is input count and `u` is distinct ID count.
+
+**Reasoning:** Each of the `n` records needs an ID lookup and membership check. Only the first `u` records for distinct IDs are copied. More precisely, if `C` is the total number of dictionary entries copied into output, expected time is O(n + C) and extra space is O(u + C). With a bounded record width, `C` is O(u), and `u` cannot exceed `n`.
+
+**Example:** One million inputs with ten distinct IDs still require scanning one million records, but retain only ten IDs and ten copied dictionaries. If dictionaries have many fields, copy cost matters. Set membership is expected constant time, not a universal worst-case guarantee, and the bound assumes the set-based approach rather than a repeated linear list search.
+
+### Review 3: what does the copy contract guarantee for nested lists?
+
+**Interview answer:** New top-level dictionaries isolate field reassignment, but shallow copying alone does not isolate changes inside nested lists.
+
+**Reasoning:** Copying a dictionary copies its values' references. Assigning a new list to an output field changes only the copied dictionary; appending to the existing shared list changes the nested object visible through both dictionaries.
+
+**Example:** With `out = source.copy()`, `out["tags"] = ["new"]` leaves the source field intact, whereas `out["tags"].append("new")` affects the shared list. Today's exercise assumes scalar fields; if that changes, explicitly renegotiate the mutation contract rather than silently promise deep independence.
+
+### Review 4: what if the input cannot fit in memory? Is a generator enough?
+
+**Interview answer:** Streaming input and output can avoid retaining every record, but exact deduplication across all previously seen IDs still needs growing state or an external strategy.
+
+**Reasoning:** An iterator reads records incrementally. A generator can emit retained records incrementally. However, to reject an ID seen arbitrarily far back, the process must remember it. An in-memory set therefore grows with the number of distinct IDs even when records are streamed.
+
+**Example:** With a billion unique IDs, yielding records one at a time does not stop the seen-ID set from growing. Alternatives include an indexed external store, external sorting, or hash partitioning with bounded processing per partition. Windowed deduplication bounds history only if the business accepts its time boundary; approximate structures can reject valid records through false positives.
+
+### Review 5: what changes when keeping the latest event per ID?
+
+**Interview answer:** Define "latest" and deterministic tie handling first. Then retain the best event under that ordering rather than retaining the first occurrence.
+
+**Reasoning:** Agree whether latest means event time, ingestion time, or source version. Normalize timestamp interpretation, define how equal values are resolved, and specify output ordering. Maintain the current winner per ID and replace it when a greater agreed ordering key arrives. Do not assume arrival order equals business event order.
+
+**Example:** An event for ID 7 at 10:05 can arrive before one at 10:00. Last-arrival-wins would incorrectly choose 10:00 under an event-time rule. In streaming processing, late events may require updates to already published results; bounded state requires a lateness or retention policy. A dictionary of winners still grows with the number of distinct IDs.

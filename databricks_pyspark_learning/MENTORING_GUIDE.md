@@ -4,6 +4,8 @@ Every lesson must explain concepts fully, with context, examples, and all practi
 
 For this track, also:
 
+- Every interview, baseline, reflection, and review question must have an explained answer in the same lesson Markdown file: concise spoken answer, step-by-step reasoning, example, and common mistake or tradeoff. State runtime assumptions. Answers remain available for self-study even before a mentoring session.
+
 - Explain the business data, schema, null behavior, and expected result before transformations.
 - Distinguish local Python code, Spark column expressions, driver coordination, and distributed execution.
 - Show notebook setup, required imports, cell order, actions, expected output, and how to inspect plans or metrics.

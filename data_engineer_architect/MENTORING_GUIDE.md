@@ -4,6 +4,8 @@ Every lesson must explain concepts fully, with context, examples, and all steps.
 
 For this track, also:
 
+- Every interview, baseline, reflection, and review question must have an explained answer in the same lesson Markdown file: concise spoken answer, reasoning steps, a concrete scenario, and a common mistake or tradeoff. Make conditional design assumptions explicit. Answers remain available for self-study even before a mentoring session.
+
 - Start with a concrete business scenario and explain stakeholders, terminology, requirements, and unknowns.
 - Distinguish facts provided by the scenario, assumptions to validate, and decisions justified by those assumptions.
 - Walk through requirements, estimates with units, component responsibilities, data flow, correctness, failure/recovery, security, observability, cost, and alternatives as relevant to the day's scope.
