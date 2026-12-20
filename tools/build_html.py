@@ -32,6 +32,7 @@ EXCLUDE_DIRS = {".git", ".venv", "venv", "node_modules", "html", "__pycache__",
 NAV = [
     ("Start here", ["README.md", "ROADMAP.md", "PROGRESS.md"]),
     ("Curriculum", ["curriculum/README.md", "curriculum/SYLLABUS.md", "curriculum/interview-question-log.md"]),
+    ("🏗️ Weekly system design", "curriculum/system-design/*.md"),
     ("☁️ Azure labs ($10/month)", "curriculum/azure-labs/*.md"),
     ("__WEEKS__", "curriculum/phase-*/week-*"),
     ("Reference: interview prep", [
@@ -151,6 +152,22 @@ blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);backg
 details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
 details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
 .foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+nav.side details.navsec{border:0;padding:0;margin:2px 0;background:none;border-radius:0}
+nav.side details.navsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+nav.side details.navsec>summary::-webkit-details-marker{display:none}
+nav.side details.navsec>summary::before{content:"";flex-shrink:0;width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor;transition:transform .15s}
+nav.side details.navsec[open]>summary::before{transform:rotate(90deg)}
+nav.side details.navsec>summary:hover{background:var(--accent);color:var(--fg)}
+nav.side details.navsec.has-current>summary{color:var(--link)}
+nav.side details.navsec>summary .count{margin-left:auto;font-weight:400;font-size:11px;opacity:.7}
+nav.side details.navsec ul{padding-left:12px;margin:2px 0 8px}
+nav.side details.navsec ul.scroll{max-height:196px;overflow-y:auto;border-left:2px solid var(--border);padding-right:4px;scrollbar-width:thin}
+nav.side .navtools{display:flex;gap:6px;margin:8px 0 6px}
+nav.side .navtools button{flex:1;font-size:12px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:20;width:34px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--side);color:var(--fg);font-size:18px;cursor:pointer;line-height:1}
+nav.side{padding-top:52px}
+body.navhidden nav.side{display:none}
+body.navhidden main{padding-left:64px}
 @media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
 """
 
@@ -160,14 +177,45 @@ PAGE = """<!DOCTYPE html>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
 <style>{css}</style></head>
-<body><div class="layout">
+<body><button id="navtoggle" title="Show / hide navigation" aria-label="Toggle navigation">&#9776;</button><div class="layout">
 <nav class="side"><a class="brand" href="{home}">AI &amp; Data Engineering</a>
-<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){{a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}}">
+<input id="q" placeholder="Filter pages…">
+<div class="navtools"><button type="button" id="expandall">Expand all</button><button type="button" id="collapseall">Collapse all</button></div>
 {nav}</nav>
 <main><div class="crumb">{crumb}</div>
 {body}
 <div class="foot">Generated from <a href="{src}">{src_name}</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>
+<script>
+(function(){{
+  const KEY='navOpen', HKEY='navHidden';
+  const store={{get(k){{try{{return sessionStorage.getItem(k)}}catch(e){{return null}}}},set(k,v){{try{{sessionStorage.setItem(k,v)}}catch(e){{}}}}}};
+  const lstore={{get(k){{try{{return localStorage.getItem(k)}}catch(e){{return null}}}},set(k,v){{try{{localStorage.setItem(k,v)}}catch(e){{}}}}}};
+  const secs=[...document.querySelectorAll('nav.side details.navsec')];
+  // Collapsed by default; sections you open stay open while you browse in this tab.
+  let open=[]; try{{open=JSON.parse(store.get(KEY)||'[]')}}catch(e){{}}
+  secs.forEach(d=>{{ if(open.includes(d.dataset.sec)) d.open=true;
+    d.addEventListener('toggle',()=>{{ if(q.value) return;
+      store.set(KEY,JSON.stringify(secs.filter(x=>x.open).map(x=>x.dataset.sec))); }}); }});
+  document.getElementById('expandall').onclick=()=>secs.forEach(d=>d.open=true);
+  document.getElementById('collapseall').onclick=()=>secs.forEach(d=>d.open=false);
+  // Filter: show matching pages and open their sections; clearing restores the previous state.
+  const q=document.getElementById('q'); let saved=null;
+  q.addEventListener('input',()=>{{
+    const v=q.value.toLowerCase().trim();
+    if(v && !saved) saved=secs.map(d=>d.open);
+    secs.forEach((d,i)=>{{ let hit=0;
+      d.querySelectorAll('li').forEach(li=>{{const m=!v||li.textContent.toLowerCase().includes(v)||d.dataset.sec.toLowerCase().includes(v); li.style.display=m?'':'none'; if(m)hit++;}});
+      d.style.display=(!v||hit)?'':'none';
+      if(v) d.open=hit>0; else if(saved) d.open=saved[i]; }});
+    if(!v) saved=null; }});
+  document.querySelectorAll('nav.side ul.scroll a.current').forEach(a=>{{const u=a.closest('ul');u.scrollTop=a.offsetTop-u.offsetTop-60;}});
+  // Hide / show the whole panel (remembered across pages).
+  if(lstore.get(HKEY)==='1') document.body.classList.add('navhidden');
+  document.getElementById('navtoggle').onclick=()=>{{
+    const h=document.body.classList.toggle('navhidden'); lstore.set(HKEY,h?'1':'0'); }};
+}})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script>document.querySelectorAll('pre code').forEach(el=>{{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)}});</script>
 <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
@@ -214,7 +262,10 @@ def convert(md: Path, md_set: set[Path], sections) -> tuple[str, list[tuple[str,
         for p in paths:
             cls = ' class="current"' if p == md else ""
             items.append(f'<li><a{cls} href="{rel_url(out_path(p), me)}">{htmllib.escape(title_of(p))}</a></li>')
-        nav_html.append(f"<h4>{htmllib.escape(title)}</h4><ul>{''.join(items)}</ul>")
+        cur = ' has-current' if md in paths else ""
+        scl = ' class="scroll"' if len(paths) > 7 else ""
+        t = htmllib.escape(title)
+        nav_html.append(f'<details class="navsec{cur}" data-sec="{t}"><summary>{t}<span class="count">{len(paths)}</span></summary><ul{scl}>{"".join(items)}</ul></details>')
     rel = md.relative_to(ROOT).as_posix()
     page = PAGE.format(title=htmllib.escape(title_of(md)), css=CSS, home=rel_url(OUT / "index.html", me),
                        nav="".join(nav_html), crumb=htmllib.escape(rel), body=body,

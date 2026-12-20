@@ -231,6 +231,9 @@ Document: sources; each table and its grain; quality rules; how reruns are safe;
 
 ---
 
+## 🏗️ System design (10 min): SD-01 part 6
+Read **Saturday — BUILD A SLICE (~20 min)** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-saturday--build-a-slice-20-min-free-edition). Guess first, then read.
+
 ## 📌 Key takeaways
 1. **Bronze = untouched + metadata**, **Silver = clean, typed, deduped, validated**, **Gold = business answers**.
 2. Bronze as all-STRING means nothing is lost at ingestion; typing happens in Silver with `try_cast`, plus quarantine.

@@ -59,6 +59,7 @@ Every lesson file uses the same structure:
 | 🛠️ **Hands-on** | 25 min | Do the exercise step by step on Databricks Free Edition (or locally). Expected output is given; the full solution is hidden until you've tried |
 | 🎯 **Interview** | 10 min | Answer the questions aloud: 🟢 Easy · 🟡 Medium · 🔴 Hard · 🧩 Tricky scenario. Model answers are hidden; reveal and compare |
 | ✅ **Wrap-up** | — | Tick the checklist and log the day in [progress.csv](progress.csv) |
+| 🏗️ **System design** | +10 min | One part of the week's end-to-end pipeline case study (Mon why → Sun defend). [Weekly system design](system-design/README.md) |
 | ☁️ **Azure lab** (some days) | within the 25 min | On marked days, part of the hands-on runs in your paid Azure workspace. Always finish with the teardown checklist |
 
 **Day 7 of every week** is a review and mock-interview day: a mixed quiz on the week, a tricky scenario, a 10-question mock interview, and space for the real interview questions you've shared that week.

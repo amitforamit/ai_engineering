@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏗️ SD-01 — Retail chain: nightly sales from 400 stores into a lakehouse</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+nav.side details.navsec{border:0;padding:0;margin:2px 0;background:none;border-radius:0}
+nav.side details.navsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+nav.side details.navsec>summary::-webkit-details-marker{display:none}
+nav.side details.navsec>summary::before{content:"";flex-shrink:0;width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor;transition:transform .15s}
+nav.side details.navsec[open]>summary::before{transform:rotate(90deg)}
+nav.side details.navsec>summary:hover{background:var(--accent);color:var(--fg)}
+nav.side details.navsec.has-current>summary{color:var(--link)}
+nav.side details.navsec>summary .count{margin-left:auto;font-weight:400;font-size:11px;opacity:.7}
+nav.side details.navsec ul{padding-left:12px;margin:2px 0 8px}
+nav.side details.navsec ul.scroll{max-height:196px;overflow-y:auto;border-left:2px solid var(--border);padding-right:4px;scrollbar-width:thin}
+nav.side .navtools{display:flex;gap:6px;margin:8px 0 6px}
+nav.side .navtools button{flex:1;font-size:12px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:20;width:34px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--side);color:var(--fg);font-size:18px;cursor:pointer;line-height:1}
+nav.side{padding-top:52px}
+body.navhidden nav.side{display:none}
+body.navhidden main{padding-left:64px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><button id="navtoggle" title="Show / hide navigation" aria-label="Toggle navigation">&#9776;</button><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…">
+<div class="navtools"><button type="button" id="expandall">Expand all</button><button type="button" id="collapseall">Collapse all</button></div>
+<details class="navsec" data-sec="Start here"><summary>Start here<span class="count">3</span></summary><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li></ul></details><details class="navsec" data-sec="Curriculum"><summary>Curriculum<span class="count">3</span></summary><ul><li><a href="../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../interview-question-log.html">Real Interview Question Log</a></li></ul></details><details class="navsec has-current" data-sec="🏗️ Weekly system design"><summary>🏗️ Weekly system design<span class="count">2</span></summary><ul><li><a href="README.html">🏗️ Weekly System Design: end-to-end data pipelines</a></li><li><a class="current" href="SD-01-retail-pos-nightly-batch.html">🏗️ SD-01 — Retail chain: nightly sales from 400 stores into a lakehouse</a></li></ul></details><details class="navsec" data-sec="☁️ Azure labs ($10/month)"><summary>☁️ Azure labs ($10/month)<span class="count">2</span></summary><ul><li><a href="../azure-labs/A0-azure-setup-and-budget-guardrails.html">☁️ Azure Lab A0 — Workspace setup and budget guardrails</a></li><li><a href="../azure-labs/README.html">☁️ Azure Labs ($10 / month)</a></li></ul></details><details class="navsec" data-sec="Week 1 · Foundations"><summary>Week 1 · Foundations<span class="count">7</span></summary><ul><li><a href="../phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul></details><details class="navsec" data-sec="Reference: interview prep"><summary>Reference: interview prep<span class="count">12</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul></details><details class="navsec" data-sec="Reference: question bank answers"><summary>Reference: question bank answers<span class="count">15</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul></details><details class="navsec" data-sec="Reference: Databricks course"><summary>Reference: Databricks course<span class="count">10</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul></details><details class="navsec" data-sec="Reference: other"><summary>Reference: other<span class="count">4</span></summary><ul><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul></details><details class="navsec" data-sec="Reference: original tracks"><summary>Reference: original tracks<span class="count">14</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul></details><details class="navsec" data-sec="Other pages"><summary>Other pages<span class="count">4</span></summary><ul><li><a href="../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></details></nav>
+<main><div class="crumb">curriculum/system-design/SD-01-retail-pos-nightly-batch.md</div>
+<h1 id="-sd-01--retail-chain-nightly-sales-from-400-stores-into-a-lakehouse">🏗️ SD-01 — Retail chain: nightly sales from 400 stores into a lakehouse<a class="anchor" href="#-sd-01--retail-chain-nightly-sales-from-400-stores-into-a-lakehouse" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Week</strong></td>
+<td>1 (matches: lakehouse, Spark, Delta, medallion)</td>
+</tr>
+<tr>
+<td><strong>Industry</strong></td>
+<td>Retail / grocery chain</td>
+</tr>
+<tr>
+<td><strong>Pipeline type</strong></td>
+<td>Batch file ingestion, daily</td>
+</tr>
+<tr>
+<td><strong>The nuance this week teaches</strong></td>
+<td>A file is a <em>version of a store-day</em>, not a pile of rows. Corrected and late files must <strong>replace</strong> data, not add to it.</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>~10 min a day, Mon–Fri · ~20 min build on Saturday · 10 min defence on Sunday</td>
+</tr>
+</tbody>
+</table>
+<p><a href="README.html">← System design home</a> · <a href="../README.html">Curriculum home</a></p>
+<p><strong>How to use this:</strong> read one part per day (they're marked 📅). Before reading each part, spend one minute guessing what it will say; interviewers reward people who reason, not people who recall.</p>
+<hr />
+<h2 id="-monday--why-the-business-problem-10-min">📅 Monday — WHY: the business problem (10 min)<a class="anchor" href="#-monday--why-the-business-problem-10-min" title="Permanent link">#</a></h2>
+<p><strong>The company.</strong> "FreshKart", a grocery chain with <strong>400 stores</strong> across Maharashtra, Karnataka and Gujarat. Each store's point-of-sale (POS) system writes the day's sales to a CSV after the store closes, and uploads it overnight.</p>
+<p><strong>Who needs the data, and for what:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Needs</th>
+<th>By when</th>
+<th>What happens if it's wrong or late</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regional managers</td>
+<td>Yesterday's sales by store and category</td>
+<td><strong>8:00 AM</strong> daily</td>
+<td>They walk into the morning call blind</td>
+</tr>
+<tr>
+<td>Replenishment team</td>
+<td>Units sold per SKU per store</td>
+<td>9:00 AM</td>
+<td>Wrong reorders: empty shelves or rotting stock</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Sales that <strong>match the store's own till totals</strong></td>
+<td>Month-end, but checked daily</td>
+<td>Audit findings; revenue restated</td>
+</tr>
+<tr>
+<td>Category managers</td>
+<td>Trends, promotions</td>
+<td>Weekly</td>
+<td>Bad promo decisions (slower damage)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it's hard (the real-world mess):</strong>
+1. Stores upload between 11 PM and 6 AM, and <strong>some are late</strong>: bad network, a closed manager's laptop. A few arrive the next afternoon.
+2. Stores sometimes <strong>re-send a corrected file</strong> for a past day (a cashier voided a wrong bill; returns posted late).
+3. Uploads can be <strong>interrupted</strong>, leaving a half-written file.
+4. Each store's POS vendor version differs slightly, so columns occasionally change.
+5. Finance trusts the <strong>till total</strong>, not your dashboard. If they disagree, you're wrong until proven otherwise.</p>
+<p><strong>The one sentence to remember:</strong> the goal isn't "load CSVs"; it's "publish a <em>trustworthy</em> picture of yesterday by 8 AM, and <em>fix it correctly</em> when the truth changes."</p>
+<blockquote>
+<p><strong>Interview habit:</strong> always start a design answer with <em>who uses the data, by when, and what a wrong number costs</em>. It decides every later trade-off (freshness vs completeness, cost vs latency).</p>
+</blockquote>
+<hr />
+<h2 id="-tuesday--what-requirements-and-numbers-10-min">📅 Tuesday — WHAT: requirements and numbers (10 min)<a class="anchor" href="#-tuesday--what-requirements-and-numbers-10-min" title="Permanent link">#</a></h2>
+<h3 id="functional-requirements">Functional requirements<a class="anchor" href="#functional-requirements" title="Permanent link">#</a></h3>
+<ul>
+<li>Ingest one sales file per store per business day, plus a small <strong>manifest</strong> (line count and total amount) that the POS writes <strong>after</strong> the sales file.</li>
+<li>Produce: clean line-level sales (Silver), daily store × category sales (Gold), and SKU × store units (Gold).</li>
+<li>Handle <strong>late</strong> files (recompute that day) and <strong>corrected</strong> files (replace that store-day).</li>
+<li>Flag <strong>missing stores</strong> instead of silently showing lower sales.</li>
+</ul>
+<h3 id="non-functional-requirements">Non-functional requirements<a class="anchor" href="#non-functional-requirements" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Freshness</td>
+<td>Gold ready by <strong>8:00 AM</strong> for files that arrived by 6:00 AM</td>
+</tr>
+<tr>
+<td>Correctness</td>
+<td>Silver totals per store-day <strong>equal the manifest totals</strong> exactly (money uses DECIMAL, never DOUBLE)</td>
+</tr>
+<tr>
+<td>Idempotency</td>
+<td>Re-running any day, any number of times, gives the same result</td>
+</tr>
+<tr>
+<td>Completeness visibility</td>
+<td>Dashboard shows "<strong>392 / 400 stores reported</strong>" for each day</td>
+</tr>
+<tr>
+<td>Auditability</td>
+<td>Every row traceable to its source file; past versions recoverable</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Small: a few dollars a day at most</td>
+</tr>
+</tbody>
+</table>
+<h3 id="back-of-the-envelope-sizing-always-do-this-out-loud">Back-of-the-envelope sizing (always do this out loud)<a class="anchor" href="#back-of-the-envelope-sizing-always-do-this-out-loud" title="Permanent link">#</a></h3>
+<ul>
+<li>400 stores × ~5,000 line items per day = <strong>~2 million rows/day</strong>.</li>
+<li>~150 bytes per row as CSV → <strong>~300 MB/day</strong>, ~110 GB/year raw. As Delta/Parquet, roughly 5–10× smaller.</li>
+<li>Gold daily store × category: 400 stores × ~40 categories = <strong>16,000 rows/day</strong>. Tiny.</li>
+</ul>
+<p><strong>What the numbers tell you:</strong> this is <em>small data</em>. One modest cluster (or serverless) handles a day in minutes. The difficulty is <strong>correctness and operations</strong>, not scale. Saying this in an interview shows judgement: you won't propose Kafka and 50 nodes for 300 MB a day.</p>
+<hr />
+<h2 id="-wednesday--how-the-architecture-10-min">📅 Wednesday — HOW: the architecture (10 min)<a class="anchor" href="#-wednesday--how-the-architecture-10-min" title="Permanent link">#</a></h2>
+<pre class="mermaid">flowchart LR
+  subgraph Stores[&quot;400 stores&quot;]
+    POS[&quot;POS writes&lt;br/&gt;sales.csv + manifest.csv&quot;]
+  end
+  POS --&gt;|&quot;SFTP / AzCopy upload&quot;| LAND[&quot;ADLS landing&lt;br/&gt;/pos/business_date=…/store=…/&quot;]
+  LAND --&gt; BRZ[&quot;🥉 Bronze&lt;br/&gt;raw rows as strings&lt;br/&gt;+ file path, arrival time&quot;]
+  BRZ --&gt; SLV[&quot;🥈 Silver&lt;br/&gt;typed, deduped&lt;br/&gt;REPLACE per store-day&quot;]
+  SLV --&gt; REC{&quot;Reconcile vs&lt;br/&gt;manifest&quot;}
+  REC --&gt;|match| GLD[&quot;🥇 Gold&lt;br/&gt;store × category,&lt;br/&gt;SKU × store&quot;]
+  REC --&gt;|mismatch| QUAR[&quot;Quarantine +&lt;br/&gt;alert&quot;]
+  CTRL[(&quot;Control table&lt;br/&gt;expected vs received&lt;br/&gt;per store-day&quot;)] -.-&gt; GLD
+  GLD --&gt; BI[&quot;Power BI / Databricks SQL&lt;br/&gt;8 AM dashboard&quot;]
+  JOB[&quot;Lakeflow Job&lt;br/&gt;06:00 main run&lt;br/&gt;+ 10:00, 14:00 catch-up runs&quot;] -.-&gt; BRZ
+</pre>
+<p><strong>Component by component: what it is and why it's there</strong></p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What</th>
+<th>Why this choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Landing (ADLS)</strong></td>
+<td>Files land in a folder per business date and store. Never modified.</td>
+<td>Immutable raw copy = you can always reprocess. Folder layout encodes the <em>business date</em>, so the data says which day it belongs to, not when it arrived.</td>
+</tr>
+<tr>
+<td><strong>Manifest</strong></td>
+<td>Written <em>after</em> the sales file: <code>store_id, business_date, line_count, total_amount</code></td>
+<td>A <strong>completion marker</strong> (don't read a half-uploaded file) <em>and</em> a <strong>reconciliation target</strong> (prove totals match).</td>
+</tr>
+<tr>
+<td><strong>Bronze</strong></td>
+<td>Append raw rows, all columns as STRING, plus <code>_metadata.file_path</code> and arrival time</td>
+<td>Never lose data to a type error; keep lineage to the exact file version.</td>
+</tr>
+<tr>
+<td><strong>Silver</strong></td>
+<td>Typed (DECIMAL money), deduplicated, <strong>one current version per store-day</strong> via <code>replaceWhere</code></td>
+<td>A corrected file must <em>replace</em> that store-day. Appending would double-count.</td>
+</tr>
+<tr>
+<td><strong>Reconciliation</strong></td>
+<td>Silver sums vs manifest per store-day</td>
+<td>Finance trusts till totals; you prove you match before publishing.</td>
+</tr>
+<tr>
+<td><strong>Control table</strong></td>
+<td>Expected stores × date, with received / reconciled flags</td>
+<td>Turns "missing data" into a visible fact ("8 stores missing") instead of a silent dip.</td>
+</tr>
+<tr>
+<td><strong>Gold</strong></td>
+<td>Aggregates, recomputed <strong>only for affected dates</strong></td>
+<td>Cheap, and late or corrected files automatically fix past days.</td>
+</tr>
+<tr>
+<td><strong>Job</strong></td>
+<td>Main 06:00 run, plus catch-up runs at 10:00 and 14:00</td>
+<td>Meets the 8 AM SLA for most stores; late stores get folded in the same day.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The data flow for one file, in words:</strong> store S123's file for 5 Jan lands → its manifest arrives → the job sees a new manifest → Bronze appends the raw rows → Silver <em>replaces</em> store S123 / 5 Jan with the typed, deduplicated rows → reconciliation compares to the manifest → if it matches, Gold recomputes 5 Jan and the control table marks S123 as reported.</p>
+<hr />
+<h2 id="-thursday--nuances-the-tricky-details-10-min">📅 Thursday — NUANCES: the tricky details (10 min)<a class="anchor" href="#-thursday--nuances-the-tricky-details-10-min" title="Permanent link">#</a></h2>
+<h3 id="nuance-1-a-corrected-file-is-a-new-version-not-more-rows">Nuance 1: a corrected file is a <em>new version</em>, not <em>more rows</em><a class="anchor" href="#nuance-1-a-corrected-file-is-a-new-version-not-more-rows" title="Permanent link">#</a></h3>
+<p>If S123 re-sends 5 Jan with one bill voided, appending gives you the old rows <strong>plus</strong> the new rows: double sales. The unit of truth is the <strong>store-day</strong>.
+- <strong>Fix:</strong> overwrite exactly that slice: <code>replaceWhere "store_id = 'S123' AND business_date = '2026-01-05'"</code>.
+- Delta then guarantees the replace is atomic: readers see the old version or the new one, never half of each.</p>
+<h3 id="nuance-2-three-different-dates">Nuance 2: three different "dates"<a class="anchor" href="#nuance-2-three-different-dates" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Example</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Business date</strong> (when the sale happened)</td>
+<td>5 Jan</td>
+<td>Partitioning, reporting, replace keys</td>
+</tr>
+<tr>
+<td><strong>File arrival date</strong></td>
+<td>6 Jan, 02:14</td>
+<td>Monitoring lateness</td>
+</tr>
+<tr>
+<td><strong>Processing time</strong></td>
+<td>6 Jan, 06:03</td>
+<td>Debugging, lineage</td>
+</tr>
+</tbody>
+</table>
+<p>The classic bug: partitioning or filtering by <strong>arrival date</strong>, so a late file for 5 Jan gets reported under 6 Jan and <em>both</em> days are wrong.</p>
+<h3 id="nuance-3-dont-read-a-file-thats-still-being-written">Nuance 3: don't read a file that's still being written<a class="anchor" href="#nuance-3-dont-read-a-file-thats-still-being-written" title="Permanent link">#</a></h3>
+<p>A 300 KB file read mid-upload looks perfectly valid, just shorter. Solutions, best first:
+1. <strong>Manifest or <code>_SUCCESS</code> marker written last:</strong> process a store-day only when its manifest exists.
+2. Upload to a temp name, then rename (rename is atomic on ADLS with the hierarchical namespace).
+3. "File unchanged for N minutes" heuristics: fragile; avoid.</p>
+<h3 id="nuance-4-wait-for-completeness-or-publish-on-time">Nuance 4: wait for completeness, or publish on time?<a class="anchor" href="#nuance-4-wait-for-completeness-or-publish-on-time" title="Permanent link">#</a></h3>
+<p>At 8 AM, 392 of 400 stores are in. Options:
+- <strong>Wait for all 400:</strong> never on time; one broken store blocks the whole chain.
+- <strong>Publish 392 silently:</strong> looks like an 8-store sales drop. Managers panic, or worse, don't notice.
+- ✅ <strong>Publish with a completeness flag:</strong> "392/400 stores; missing: S017, S088…", then auto-refresh when the late files arrive.</p>
+<p>That's a <em>product</em> decision as much as an engineering one; good engineers surface it to stakeholders.</p>
+<h3 id="nuance-5-returns-voids-and-negative-lines-are-real-data">Nuance 5: returns, voids and negative lines are real data<a class="anchor" href="#nuance-5-returns-voids-and-negative-lines-are-real-data" title="Permanent link">#</a></h3>
+<p>Returns show up as negative quantity and amount. Quality rules like <code>amount &gt; 0</code> would <strong>quarantine legitimate returns</strong> and overstate net sales. The rule must be domain-aware (<code>amount &lt;&gt; 0</code>, and <code>qty &lt; 0</code> only allowed with a return type).</p>
+<h3 id="nuance-6-recompute-gold-incrementally-but-completely-for-that-day">Nuance 6: recompute Gold incrementally, but completely for that day<a class="anchor" href="#nuance-6-recompute-gold-incrementally-but-completely-for-that-day" title="Permanent link">#</a></h3>
+<p>When a late or corrected file touches 5 Jan, recompute <strong>all of 5 Jan</strong> in Gold (<code>replaceWhere business_date = '2026-01-05'</code>), not "add this store's numbers". Re-aggregating one day is cheap (16,000 output rows) and removes a whole class of drift bugs.</p>
+<hr />
+<h2 id="-friday--failure-modes-trade-offs-cost-10-min">📅 Friday — FAILURE MODES, TRADE-OFFS, COST (10 min)<a class="anchor" href="#-friday--failure-modes-trade-offs-cost-10-min" title="Permanent link">#</a></h2>
+<h3 id="what-breaks-and-what-the-design-does-about-it">What breaks, and what the design does about it<a class="anchor" href="#what-breaks-and-what-the-design-does-about-it" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Symptom</th>
+<th>Defence in this design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Half-uploaded file</td>
+<td>Lower sales for one store, no error</td>
+<td>Process only after the manifest; reconciliation catches mismatches</td>
+</tr>
+<tr>
+<td>Corrected file re-sent</td>
+<td>Double sales for that store-day</td>
+<td><code>replaceWhere</code> per store-day</td>
+</tr>
+<tr>
+<td>Same file uploaded twice</td>
+<td>Duplicates</td>
+<td>Replace semantics + dedupe on <code>(store_id, business_date, receipt_id, line_no)</code></td>
+</tr>
+<tr>
+<td>Job re-run after a crash</td>
+<td>Duplicates in naive pipelines</td>
+<td>Every step is a replace of a known slice → idempotent</td>
+</tr>
+<tr>
+<td>Store never uploads</td>
+<td>Silent dip in sales</td>
+<td>Control table: expected vs received; alert after the 10:00 run</td>
+</tr>
+<tr>
+<td>POS vendor adds a column</td>
+<td>Read failures or silently dropped data</td>
+<td>Bronze keeps everything as strings; Silver uses an explicit schema; new columns raise a review, not a crash</td>
+</tr>
+<tr>
+<td>Wrong data published, discovered later</td>
+<td>Bad decisions</td>
+<td>Delta time travel to compare/restore; re-run the day</td>
+</tr>
+<tr>
+<td>Money as DOUBLE</td>
+<td>Totals off by paise; finance mismatch</td>
+<td>DECIMAL(12,2) end to end</td>
+</tr>
+</tbody>
+</table>
+<h3 id="trade-offs-you-should-be-able-to-argue-both-ways">Trade-offs you should be able to argue both ways<a class="anchor" href="#trade-offs-you-should-be-able-to-argue-both-ways" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Option A</th>
+<th>Option B</th>
+<th>This design picks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How to apply a store-day</td>
+<td><code>replaceWhere</code> overwrite</td>
+<td><code>MERGE</code> on line keys</td>
+<td><strong>replaceWhere.</strong> The file <em>is</em> the full truth for that store-day, so rows missing from the new file must disappear. A MERGE wouldn't delete them unless you add <code>WHEN NOT MATCHED BY SOURCE … DELETE</code>, scoped carefully to that store-day.</td>
+</tr>
+<tr>
+<td>Detecting new files</td>
+<td>List folders / control table (batch)</td>
+<td>Auto Loader (incremental)</td>
+<td><strong>Batch now; Auto Loader in Week 6.</strong> At 800 files/day either works. Auto Loader scales better and tracks processed files for you.</td>
+</tr>
+<tr>
+<td>Table layout</td>
+<td>Partition by <code>business_date</code></td>
+<td>Liquid clustering on <code>(business_date, store_id)</code></td>
+<td><strong>Liquid clustering</strong> on new tables (Databricks' current recommendation); date partitioning is still fine at this size.</td>
+</tr>
+<tr>
+<td>Freshness vs completeness</td>
+<td>Wait</td>
+<td>Publish with a flag</td>
+<td><strong>Publish with a flag</strong> + catch-up runs</td>
+</tr>
+<tr>
+<td>Compute</td>
+<td>All-purpose cluster</td>
+<td>Jobs compute / serverless jobs</td>
+<td><strong>Jobs compute or serverless:</strong> cheaper, nothing left running</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cost-roughly">Cost, roughly<a class="anchor" href="#cost-roughly" title="Permanent link">#</a></h3>
+<p>~300 MB/day of input; a full day's run takes a few minutes on a small job cluster or serverless. Three runs a day ≈ <strong>well under $1/day</strong> at list prices. Storage: ~110 GB/year raw, much less as Delta. The expensive mistake here isn't compute; it's a <strong>wrong number in front of finance</strong>.</p>
+<hr />
+<h2 id="-saturday--build-a-slice-20-min-free-edition">📅 Saturday — BUILD A SLICE (~20 min, Free Edition)<a class="anchor" href="#-saturday--build-a-slice-20-min-free-edition" title="Permanent link">#</a></h2>
+<p>You'll prove nuances 1 and 4 for yourself: <strong>append double-counts a corrected file; <code>replaceWhere</code> doesn't</strong>, and a control table exposes a missing store. Use the volume from Day 1 (<code>/Volumes/workspace/default/raw/</code>).</p>
+<h3 id="cell-1-simulate-the-landing-zone-3-stores-2-days-s003-is-late-for-6-jan">Cell 1: simulate the landing zone (3 stores, 2 days; S003 is late for 6 Jan)<a class="anchor" href="#cell-1-simulate-the-landing-zone-3-stores-2-days-s003-is-late-for-6-jan" title="Permanent link">#</a></h3>
+<pre><code class="language-python">base = &quot;/Volumes/workspace/default/raw/pos_landing&quot;
+hdr = &quot;receipt_id,line_no,sku,category,qty,amount\n&quot;
+files = {
+  &quot;2026-01-05/S001.csv&quot;: hdr + &quot;R1,1,MILK1L,dairy,2,120.00\nR1,2,BREAD,bakery,1,45.00\nR2,1,RICE5KG,staples,1,520.00\n&quot;,
+  &quot;2026-01-05/S002.csv&quot;: hdr + &quot;R1,1,OIL1L,grocery,1,180.00\nR2,1,SOAP,personal,3,90.00\n&quot;,
+  &quot;2026-01-05/S003.csv&quot;: hdr + &quot;R1,1,MILK1L,dairy,1,60.00\nR1,2,EGGS12,dairy,1,84.00\n&quot;,
+  &quot;2026-01-06/S001.csv&quot;: hdr + &quot;R1,1,BREAD,bakery,2,90.00\n&quot;,
+  &quot;2026-01-06/S002.csv&quot;: hdr + &quot;R1,1,RICE5KG,staples,1,520.00\nR1,2,MILK1L,dairy,1,60.00\n&quot;,
+}
+for rel, content in files.items():
+    dbutils.fs.put(f&quot;{base}/{rel}&quot;, content, True)
+
+# Manifests: what each store's till says (written after the sales file)
+dbutils.fs.put(f&quot;{base}/manifest.csv&quot;,
+  &quot;store_id,business_date,line_count,total_amount\n&quot;
+  &quot;S001,2026-01-05,3,685.00\nS002,2026-01-05,2,270.00\nS003,2026-01-05,2,144.00\n&quot;
+  &quot;S001,2026-01-06,1,90.00\nS002,2026-01-06,2,580.00\n&quot;, True)
+</code></pre>
+<h3 id="cell-2-a-silver-table-and-two-loaders-naive-vs-correct">Cell 2: a Silver table and two loaders (naive vs correct)<a class="anchor" href="#cell-2-a-silver-table-and-two-loaders-naive-vs-correct" title="Permanent link">#</a></h3>
+<pre><code class="language-python">from pyspark.sql import functions as F
+
+spark.sql(&quot;&quot;&quot;
+  CREATE OR REPLACE TABLE workspace.default.pos_sales_silver (
+    receipt_id STRING, line_no INT, sku STRING, category STRING,
+    qty INT, amount DECIMAL(12,2), store_id STRING, business_date DATE,
+    _source_file STRING, _ingested_at TIMESTAMP)
+&quot;&quot;&quot;)
+schema = &quot;receipt_id STRING, line_no INT, sku STRING, category STRING, qty INT, amount DECIMAL(12,2)&quot;
+
+def read_store_day(d, s):
+    return (spark.read.csv(f&quot;{base}/{d}/{s}.csv&quot;, header=True, schema=schema)
+              .withColumn(&quot;store_id&quot;, F.lit(s))
+              .withColumn(&quot;business_date&quot;, F.lit(d).cast(&quot;date&quot;))
+              .withColumn(&quot;_source_file&quot;, F.col(&quot;_metadata.file_path&quot;))
+              .withColumn(&quot;_ingested_at&quot;, F.current_timestamp()))
+
+def load_naive(d, s):          # ❌ append
+    read_store_day(d, s).write.mode(&quot;append&quot;).saveAsTable(&quot;workspace.default.pos_sales_silver&quot;)
+
+def load_store_day(d, s):      # ✅ replace exactly this store-day, atomically
+    (read_store_day(d, s)
+       .dropDuplicates([&quot;receipt_id&quot;, &quot;line_no&quot;])
+       .write.mode(&quot;overwrite&quot;)
+       .option(&quot;replaceWhere&quot;, f&quot;store_id = '{s}' AND business_date = DATE'{d}'&quot;)
+       .saveAsTable(&quot;workspace.default.pos_sales_silver&quot;))
+
+for d, s in [(&quot;2026-01-05&quot;,&quot;S001&quot;),(&quot;2026-01-05&quot;,&quot;S002&quot;),(&quot;2026-01-05&quot;,&quot;S003&quot;),
+             (&quot;2026-01-06&quot;,&quot;S001&quot;),(&quot;2026-01-06&quot;,&quot;S002&quot;)]:
+    load_store_day(d, s)
+
+spark.sql(&quot;SELECT count(*) AS rows, sum(amount) AS total FROM workspace.default.pos_sales_silver&quot;).show()
+</code></pre>
+<p><strong>Expect:</strong> <code>rows = 10</code>, <code>total = 1769.00</code>.</p>
+<h3 id="cell-3-s002-re-sends-5-jan-soap-qty-was-3-should-be-2">Cell 3: S002 re-sends 5 Jan (soap qty was 3, should be 2)<a class="anchor" href="#cell-3-s002-re-sends-5-jan-soap-qty-was-3-should-be-2" title="Permanent link">#</a></h3>
+<pre><code class="language-python">dbutils.fs.put(f&quot;{base}/2026-01-05/S002.csv&quot;,
+               hdr + &quot;R1,1,OIL1L,grocery,1,180.00\nR2,1,SOAP,personal,2,60.00\n&quot;, True)
+# its new manifest says: 2 lines, 240.00
+
+load_naive(&quot;2026-01-05&quot;, &quot;S002&quot;)       # try the wrong way first
+spark.sql(&quot;&quot;&quot;SELECT count(*) rows, sum(amount) total FROM workspace.default.pos_sales_silver
+             WHERE store_id='S002' AND business_date='2026-01-05'&quot;&quot;&quot;).show()
+</code></pre>
+<p><strong>Expect:</strong> <code>rows = 4</code>, <code>total = 510.00</code>. The old <em>and</em> new rows: the double-count bug.</p>
+<pre><code class="language-python">load_store_day(&quot;2026-01-05&quot;, &quot;S002&quot;)   # the right way
+spark.sql(&quot;&quot;&quot;SELECT count(*) rows, sum(amount) total FROM workspace.default.pos_sales_silver
+             WHERE store_id='S002' AND business_date='2026-01-05'&quot;&quot;&quot;).show()
+</code></pre>
+<p><strong>Expect:</strong> <code>rows = 2</code>, <code>total = 240.00</code>. The replace also cleaned up the naive duplicates, because it rewrites the whole slice. Run the cell again: still 2 and 240.00. That's idempotency.</p>
+<h3 id="cell-4-completeness-the-control-table-idea">Cell 4: completeness, the control table idea<a class="anchor" href="#cell-4-completeness-the-control-table-idea" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">%sql
+WITH expected AS (
+  SELECT s.store_id, d.business_date
+  FROM (VALUES ('S001'),('S002'),('S003')) AS s(store_id)
+  CROSS JOIN (VALUES (DATE'2026-01-05'),(DATE'2026-01-06')) AS d(business_date)
+),
+received AS (
+  SELECT DISTINCT store_id, business_date FROM workspace.default.pos_sales_silver
+)
+SELECT e.business_date,
+       count(r.store_id)                                   AS stores_reported,
+       count(*)                                            AS stores_expected,
+       array_sort(collect_list(CASE WHEN r.store_id IS NULL THEN e.store_id END)) AS missing
+FROM expected e LEFT JOIN received r USING (store_id, business_date)
+GROUP BY e.business_date ORDER BY 1
+</code></pre>
+<p><strong>Expect:</strong> 5 Jan → 3 / 3, missing <code>[]</code>; 6 Jan → 2 / 3, missing <code>[S003]</code>.
+(<code>collect_list</code> skips NULLs, so only missing stores are collected.)</p>
+<h3 id="cell-5-stretch-the-late-file-arrives-then-reconcile">Cell 5 (stretch): the late file arrives, then reconcile<a class="anchor" href="#cell-5-stretch-the-late-file-arrives-then-reconcile" title="Permanent link">#</a></h3>
+<pre><code class="language-python">dbutils.fs.put(f&quot;{base}/2026-01-06/S003.csv&quot;, hdr + &quot;R1,1,EGGS12,dairy,2,168.00\n&quot;, True)
+load_store_day(&quot;2026-01-06&quot;, &quot;S003&quot;)
+</code></pre>
+<p>Re-run Cell 4: 6 Jan is now 3 / 3. Then write the reconciliation yourself: group Silver by <code>store_id, business_date</code> and compare <code>count(*)</code> and <code>sum(amount)</code> with <code>manifest.csv</code> (update the S002 / 5 Jan manifest row to <code>2, 240.00</code>, and add <code>S003,2026-01-06,1,168.00</code>). Every row should match.</p>
+<p><strong>Write down (2 min):</strong> one sentence each on <em>why append failed</em> and <em>why the replace is safe to run twice</em>. That's your answer for Sunday.</p>
+<hr />
+<h2 id="-sunday--defend-it-mock-design-interview-10-min-during-day-7">📅 Sunday — DEFEND IT: mock design interview (10 min, during Day 7)<a class="anchor" href="#-sunday--defend-it-mock-design-interview-10-min-during-day-7" title="Permanent link">#</a></h2>
+<p>Set a timer. Answer out loud, or write bullet points, <strong>without looking above</strong>. Then check against the hints.</p>
+<p><strong>Prompt:</strong> <em>"Design a pipeline that gives regional managers yesterday's sales for 400 stores by 8 AM. Stores upload CSVs overnight."</em></p>
+<p><strong>Spend 2 min</strong> on users / SLA / sizing, <strong>4 min</strong> on architecture, <strong>4 min</strong> on the follow-ups below.</p>
+<table>
+<thead>
+<tr>
+<th>Interviewer follow-up</th>
+<th>What a strong answer includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"A store re-sends yesterday's file. What happens?"</td>
+<td>Store-day is the unit of truth; <code>replaceWhere</code> that slice; atomic; Gold recomputes that day</td>
+</tr>
+<tr>
+<td>"How do you know a file is complete?"</td>
+<td>Manifest / <code>_SUCCESS</code> written last; reconcile line count and total</td>
+</tr>
+<tr>
+<td>"8 stores are missing at 8 AM. Do you wait?"</td>
+<td>Publish with a completeness flag, catch-up runs, alert on stores still missing; this is a stakeholder decision</td>
+</tr>
+<tr>
+<td>"Your job crashed halfway and was re-run. Any duplicates?"</td>
+<td>No: every write replaces a known slice; idempotent by design</td>
+</tr>
+<tr>
+<td>"Why not MERGE?"</td>
+<td>The file is the complete truth for the slice; MERGE won't delete lines removed in the correction unless you add a scoped <code>NOT MATCHED BY SOURCE DELETE</code></td>
+</tr>
+<tr>
+<td>"How would this change at 40,000 stores?"</td>
+<td>~200M rows/day: Auto Loader with file notification, liquid clustering, parallel store-day processing, maybe streaming with <code>availableNow</code> triggers; the replace-per-slice logic stays</td>
+</tr>
+<tr>
+<td>"Finance says your total is ₹12 off."</td>
+<td>Reconciliation per store-day shows which store/day; check DOUBLE vs DECIMAL, returns filtered by a bad quality rule, a half-file read before its manifest</td>
+</tr>
+</tbody>
+</table>
+<h3 id="self-score-02-each-10-max">Self-score (0–2 each, 10 max)<a class="anchor" href="#self-score-02-each-10-max" title="Permanent link">#</a></h3>
+<ol>
+<li>Started from users, SLA and sizing (not tools)</li>
+<li>Identified the store-day as the replace unit</li>
+<li>Handled file completeness (manifest/marker)</li>
+<li>Handled missing/late stores explicitly</li>
+<li>Explained idempotency and reconciliation</li>
+</ol>
+<p><strong>8+</strong> you're interview-ready on this pattern · <strong>5–7</strong> re-read Thursday · <strong>&lt;5</strong> redo Saturday's build.</p>
+<hr />
+<h2 id="-interview-questions-on-this-pattern">🎯 Interview questions on this pattern<a class="anchor" href="#-interview-questions-on-this-pattern" title="Permanent link">#</a></h2>
+<h3 id="-easy">🟢 Easy<a class="anchor" href="#-easy" title="Permanent link">#</a></h3>
+<p><strong>E1. Why keep a raw Bronze copy if Silver is the clean version?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>So you can always reprocess: when a bug in Silver logic is found, or business rules change, you rebuild from Bronze without asking 400 stores to re-send files. Bronze also gives lineage to the exact source file.</p>
+</details>
+<p><strong>E2. Why DECIMAL and not DOUBLE for money?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>DOUBLE is binary floating point and can't represent values like 0.10 exactly, so sums drift by tiny amounts. DECIMAL(p,s) stores exact base-10 values, so totals match the till to the paisa.</p>
+</details>
+<h3 id="-medium">🟡 Medium<a class="anchor" href="#-medium" title="Permanent link">#</a></h3>
+<p><strong>M1. What does "idempotent pipeline" mean, and how do you make a daily file load idempotent?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Running it once or many times for the same input produces the same result. Make each write replace a deterministic slice (here, store-day with <code>replaceWhere</code>, or a MERGE on natural keys), deduplicate within the input, and derive everything from the input itself rather than from "now". Appends are not idempotent.</p>
+</details>
+<p><strong>M2. Business date vs ingestion date: which do you partition or cluster by, and why?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Business (event) date, because that's how data is queried and how corrections are scoped. Ingestion date is kept as a column for monitoring and debugging. Partitioning by ingestion date puts late data under the wrong day and makes replaces span many partitions.</p>
+</details>
+<h3 id="-hard">🔴 Hard<a class="anchor" href="#-hard" title="Permanent link">#</a></h3>
+<p><strong>H1. A corrected file removes 3 lines that existed in the original. Compare <code>replaceWhere</code> and <code>MERGE</code> for applying it.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p><code>replaceWhere</code> overwrites the store-day slice atomically, so removed lines disappear automatically, and Delta checks that every written row matches the predicate. A plain MERGE upserts matching keys but leaves the 3 removed lines behind. You'd need <code>WHEN NOT MATCHED BY SOURCE AND target.store_id = … AND target.business_date = … THEN DELETE</code>, and the scoping must be right or you delete other stores' data. When the file is the complete truth for a slice, replacing is simpler and safer; MERGE fits when the source is a partial change feed.</p>
+</details>
+<h3 id="-tricky-scenario">🧩 Tricky scenario<a class="anchor" href="#-tricky-scenario" title="Permanent link">#</a></h3>
+<p><strong>T1. Monday's dashboard shows Pune region sales down 18%. Nothing failed. Walk through your investigation.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>(1) Check completeness first: how many Pune stores reported for that day? A few missing stores look exactly like a sales drop. (2) Check for half-read files: Silver vs manifest reconciliation per store-day. (3) Check quality rules: did a new rule quarantine rows (e.g. returns, or a new POS column format)? Look at quarantine counts by store. (4) Check dates: did late files land under the wrong business date? (5) Compare with the same weekday last week, and with Delta time travel versions of Gold to see when the number changed. Only after ruling out data issues, tell the business it's a real drop. Prevention: a completeness flag on the dashboard and alerts on reconciliation mismatches.</p>
+</details>
+<hr />
+<p><strong>Patterns you now own:</strong> store-day replace · manifest as completion marker · business vs arrival date · completeness flag · reconcile before publish.
+<strong>Next week:</strong> <a href="README.html#catalog">SD-02, food-delivery clickstream JSON</a>, where the data itself keeps changing shape.</p>
+<div class="foot">Generated from <a href="../../../curriculum/system-design/SD-01-retail-pos-nightly-batch.md">curriculum/system-design/SD-01-retail-pos-nightly-batch.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script>
+(function(){
+  const KEY='navOpen', HKEY='navHidden';
+  const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+  const lstore={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const secs=[...document.querySelectorAll('nav.side details.navsec')];
+  // Collapsed by default; sections you open stay open while you browse in this tab.
+  let open=[]; try{open=JSON.parse(store.get(KEY)||'[]')}catch(e){}
+  secs.forEach(d=>{ if(open.includes(d.dataset.sec)) d.open=true;
+    d.addEventListener('toggle',()=>{ if(q.value) return;
+      store.set(KEY,JSON.stringify(secs.filter(x=>x.open).map(x=>x.dataset.sec))); }); });
+  document.getElementById('expandall').onclick=()=>secs.forEach(d=>d.open=true);
+  document.getElementById('collapseall').onclick=()=>secs.forEach(d=>d.open=false);
+  // Filter: show matching pages and open their sections; clearing restores the previous state.
+  const q=document.getElementById('q'); let saved=null;
+  q.addEventListener('input',()=>{
+    const v=q.value.toLowerCase().trim();
+    if(v && !saved) saved=secs.map(d=>d.open);
+    secs.forEach((d,i)=>{ let hit=0;
+      d.querySelectorAll('li').forEach(li=>{const m=!v||li.textContent.toLowerCase().includes(v)||d.dataset.sec.toLowerCase().includes(v); li.style.display=m?'':'none'; if(m)hit++;});
+      d.style.display=(!v||hit)?'':'none';
+      if(v) d.open=hit>0; else if(saved) d.open=saved[i]; });
+    if(!v) saved=null; });
+  document.querySelectorAll('nav.side ul.scroll a.current').forEach(a=>{const u=a.closest('ul');u.scrollTop=a.offsetTop-u.offsetTop-60;});
+  // Hide / show the whole panel (remembered across pages).
+  if(lstore.get(HKEY)==='1') document.body.classList.add('navhidden');
+  document.getElementById('navtoggle').onclick=()=>{
+    const h=document.body.classList.toggle('navhidden'); lstore.set(HKEY,h?'1':'0'); };
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

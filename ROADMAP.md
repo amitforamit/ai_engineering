@@ -44,6 +44,9 @@ flowchart LR
 - **Day 7:** review quiz + tricky scenarios + a 10-question mock interview + reflection.
 - **Sunday, 10 minutes:** update [PROGRESS.md](PROGRESS.md), and share any real interview questions you've seen.
 
+## Weekly system design
+Every week: one end-to-end data pipeline from a real industry (retail, telecom, banking, ride-hailing, healthcare, fintech, then data pipelines for AI systems), matched to the week's topic. About 10 minutes a day: why → what → how → nuances → failure & trade-offs → build a slice → defend it in a mock. [Catalog of all 26](curriculum/system-design/README.md).
+
 ## Azure labs ($10/month)
 Free Edition is the daily environment. About ten short ☁️ labs in your paid Azure Databricks workspace cover what Free Edition can't: Spark UI (W3), ADLS + Unity Catalog and Event Hubs (W6), ADF + Key Vault and CI/CD (W10), governance and your own cost dashboard (W11), AI Gateway (W22), and a portfolio run (W25). About $8 over 6 months. Setup and guardrails: [Lab A0](curriculum/azure-labs/A0-azure-setup-and-budget-guardrails.md) · [all labs](curriculum/azure-labs/README.md).
 

@@ -327,6 +327,9 @@ display(spark.sql("SELECT country, COUNT(*) AS wines FROM workspace.default.wine
 
 ---
 
+## 🏗️ System design (10 min): SD-01 part 3
+Read **Wednesday — HOW: the architecture** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-wednesday--how-the-architecture-10-min). Guess first, then read.
+
 ## 📌 Key takeaways
 1. **Explicit schemas in production**; inference is for exploration only.
 2. Know the CSV options: **`escape='"'` and `multiLine`** solve most "weird CSV" bugs.

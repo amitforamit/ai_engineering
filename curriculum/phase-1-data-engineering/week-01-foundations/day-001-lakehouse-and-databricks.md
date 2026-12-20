@@ -374,6 +374,9 @@ To catch it on day one: (1) check **inferred types**, since a numeric column inf
 
 ---
 
+## 🏗️ System design (10 min): SD-01 part 1
+Read **Monday — WHY: the business problem** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-monday--why-the-business-problem-10-min). Guess first, then read.
+
 ## 📌 Key takeaways
 1. A lakehouse = **open files in object storage + a transactional table format** (Delta), so BI, ML and AI share one governed copy of the data.
 2. Databricks = **control plane** (UI, jobs, Unity Catalog) + **compute plane** (serverless or classic). Data lives in **cloud object storage**.

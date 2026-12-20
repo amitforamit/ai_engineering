@@ -307,6 +307,9 @@ Note `numFiles`, and the version-related details. Compare `numFiles` before and 
 
 ---
 
+## 🏗️ System design (10 min): SD-01 part 5
+Read **Friday — FAILURE MODES, TRADE-OFFS, COST** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-friday--failure-modes-trade-offs-cost-10-min). Guess first, then read.
+
 ## 📌 Key takeaways
 1. Delta = **Parquet + a transaction log**. The log gives atomic commits, isolation, history and statistics.
 2. Delta **never edits files in place**: updates rewrite whole files (until deletion vectors, Week 5).

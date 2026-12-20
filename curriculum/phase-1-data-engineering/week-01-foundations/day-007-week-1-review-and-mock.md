@@ -173,6 +173,9 @@ Did you see or hear any interview questions this week? Share them in chat. They'
 ### Week 1 log
 Update [progress.csv](../../progress.csv) for days 1–7 (status, minutes, confidence 1–5, notes).
 
+### 🏗️ System design: defend SD-01 (10 min)
+Do the timed mock in [SD-01 → Sunday: defend it](../../system-design/SD-01-retail-pos-nightly-batch.md#-sunday--defend-it-mock-design-interview-10-min-during-day-7) without looking at the notes, then self-score out of 10.
+
 ### ☁️ Azure setup (once this week, ~30 min)
 If you haven't yet, do [Azure Lab A0: workspace setup and budget guardrails](../../azure-labs/A0-azure-setup-and-budget-guardrails.md): a $10 budget with alerts, a cost-safe cluster policy, tags, your spend query, and the teardown checklist. Your first real Azure lab (Spark UI) is on Day 16.
 

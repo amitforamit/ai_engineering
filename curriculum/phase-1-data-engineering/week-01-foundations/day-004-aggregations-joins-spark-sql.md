@@ -304,6 +304,9 @@ Write the "top 5 countries by number of wines" query in SQL against a temp view 
 
 ---
 
+## 🏗️ System design (10 min): SD-01 part 4
+Read **Thursday — NUANCES: the tricky details** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-thursday--nuances-the-tricky-details-10-min). Guess first, then read.
+
 ## 📌 Key takeaways
 1. `groupBy().agg()` does a **two-phase aggregation**; NULL keys form their own group.
 2. **Semi and anti joins** answer "exists / doesn't exist" without multiplying rows.

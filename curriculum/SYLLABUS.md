@@ -4,6 +4,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 **Columns:** *Topic* · *Concepts* you'll learn · *Hands-on* you'll build · *Interview focus*: the kind of questions that day prepares you for.
 
+**🏗️ = weekly system design.** Each week has one end-to-end pipeline case study read in ~10-minute parts (Mon why · Tue what · Wed how · Thu nuances · Fri failure & trade-offs · Sat build a slice · Sun defend). [All case studies](system-design/README.md).
+
 **☁️ = Azure lab day.** About ten short labs use your paid Azure Databricks workspace ($10/month budget) for things Free Edition can't do: Spark UI, ADLS + Unity Catalog, Event Hubs, ADF + Key Vault, CI/CD, governance, cost, AI Gateway. Each one replaces part of that day's hands-on. Schedule, budget and cost log: [azure-labs/README.md](azure-labs/README.md).
 
 **Contents:** [Phase 1: Data engineering](#phase-1--data-engineering-on-databricks-weeks-114) (weeks 1–14) · [Phase 2: AI engineering](#phase-2--ai-engineering-on-databricks-weeks-1524) (weeks 15–24) · [Phase 3: Interview readiness](#phase-3--interview-readiness-weeks-2526) (weeks 25–26)
@@ -14,6 +16,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 ## Week 1 — Foundations: lakehouse, Spark and Delta basics
 **Goal:** understand what Databricks is and how Spark executes code; read, transform and write data; build your first Bronze → Silver → Gold pipeline.
+
+🏗️ **System design SD-01:** [Nightly sales from 400 stores into a lakehouse (retail)](system-design/SD-01-retail-pos-nightly-batch.md) (~10 min/day, Mon–Sun)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -28,6 +32,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 ## Week 2 — Spark SQL, semi-structured data and tricky types
 **Goal:** be fluent in the transformations that appear in every coding round, and the data types that cause production bugs.
 
+🏗️ **System design SD-02:** [Food-delivery clickstream, nested JSON](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 8 | Window functions in Spark | Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE) | Top-N per group, latest record per key, running revenue, in SQL and PySpark | Top-N, dedupe, "second-highest salary" (RQ-001) |
@@ -40,6 +46,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 ## Week 3 — Spark internals: how your code actually runs
 **Goal:** read a query plan and explain where time goes. *Spark UI labs run on a small Azure cluster (☁️ A1); local PySpark is the free fallback.*
+
+🏗️ **System design SD-03:** [Telecom call records, 2B rows/day](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -54,6 +62,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 ## Week 4 — Performance tuning and data layout
 **Goal:** fix slowness at its root, which is usually data layout and skew.
 
+🏗️ **System design SD-04:** [Ad-impressions table for 200 analysts](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 22 | Data skew | Detecting skew; AQE skew join; NULL keys; salting; two-stage aggregation | Create a skewed join; fix it three ways | "What is skew and how did you handle it?" |
@@ -66,6 +76,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 ## Week 5 — Delta Lake deep dive
 **Goal:** master MERGE, SCD and Delta internals, the most-asked Databricks topics.
+
+🏗️ **System design SD-05:** [Bank customer master, SCD2 from CDC](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -80,6 +92,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 ## Week 6 — Incremental ingestion and Structured Streaming basics
 **Goal:** load only what's new, exactly once.
 
+🏗️ **System design SD-06:** [Insurance claims files from 30 partners](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 36 | Ingestion patterns | Full vs incremental vs CDC; watermark tables; COPY INTO; idempotency | Watermark-based incremental load with MERGE | "Full vs incremental load" |
@@ -92,6 +106,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 ## Week 7 — Streaming deep dive
 **Goal:** handle event time, late data and state correctly.
+
+🏗️ **System design SD-07:** [Ride-hailing surge pricing in real time](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -106,6 +122,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 ## Week 8 — Lakeflow Declarative Pipelines (the course labs)
 **Goal:** build pipelines the modern Databricks way. *Labs 1–6 of the Databricks course are done this week.*
 
+🏗️ **System design SD-08:** [E-commerce orders with quality gates](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 50 | Declarative pipelines | Streaming tables vs materialized views vs views; dependency graph; triggered vs continuous; dev vs prod | Course Lab 1 | "Declarative vs imperative pipelines" |
@@ -119,6 +137,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 ## Week 9 — Project 1: Retail lakehouse (Olist)
 **Goal:** a complete, documented, portfolio-grade batch pipeline.
 
+🏗️ **System design SD-09:** [Marketplace seller payouts and reconciliation](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+
 | Day | Topic | Hands-on |
 |---|---|---|
 | 57 | Kickoff | Requirements, data exploration, architecture diagram, data contracts |
@@ -130,6 +150,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 63 | Review + project defence | Explain it in 5 and in 20 minutes; answer probing questions |
 
 ## Week 10 — Orchestration, testing and CI/CD
+
+🏗️ **System design SD-10:** [Month-end finance close across 6 systems](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
@@ -141,6 +163,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 70 | Review + mock | | | DevOps round |
 
 ## Week 11 — Governance and security (Unity Catalog)
+
+🏗️ **System design SD-11:** [Hospital data platform with patient data](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 71 | Unity Catalog deep dive | Securables, privileges and inheritance, ownership, external locations, storage credentials | Design a catalog layout for dev/prod | "How does UC security work?" |
@@ -152,6 +176,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 77 | Review + mock | | | Governance round |
 
 ## Week 12 — Data modelling and serving
+
+🏗️ **System design SD-12:** [Retail BI semantic layer for Power BI](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 78 | Dimensional modelling | Grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
@@ -163,6 +189,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 84 | Review + mock | | | Modelling round |
 
 ## Week 13 — Project 2: Real-time messaging analytics
+
+🏗️ **System design SD-13:** [WhatsApp message delivery analytics](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Hands-on |
 |---|---|---|
 | 85 | Design | WhatsApp-style status events; requirements; estimates; architecture |
@@ -174,6 +202,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 91 | Review + project defence | |
 
 ## Week 14 — Data engineering interview sprint
+
+🏗️ **System design SD-14:** [UPI fraud features, batch + streaming](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Hands-on |
 |---|---|---|
 | 92 | SQL round | 12 patterns timed + NULL / fan-out traps |
@@ -189,6 +219,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 # Phase 2 — AI engineering on Databricks (weeks 15–24)
 
 ## Week 15 — LLM foundations for engineers
+
+🏗️ **System design SD-15:** [Support tickets prepared for an LLM](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 99 | How LLMs work | Tokens; context window; attention (intuition); sampling (temperature, top-p); cost and latency model | Token counting; temperature experiments | "Explain an LLM to an engineer" |
@@ -200,6 +232,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 105 | Review + mock | | | LLM basics round |
 
 ## Week 16 — Embeddings and retrieval
+
+🏗️ **System design SD-16:** [Product-catalog embeddings kept in sync](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 106 | Embeddings | What vectors capture; cosine vs dot product; embedding models; dimensions; normalisation | Similarity experiments | "What is an embedding?" |
@@ -211,6 +245,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 112 | Review + mock | | | Retrieval round |
 
 ## Week 17 — RAG applications
+
+🏗️ **System design SD-17:** [Insurer policy documents for RAG](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 113 | RAG architecture | Prompt assembly; grounding; citations; context budgeting | Diagram + minimal RAG | "Design a RAG system" |
@@ -222,6 +258,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 119 | Review + mock | | | RAG round |
 
 ## Week 18 — Evaluation and quality
+
+🏗️ **System design SD-18:** [From traces to evaluation datasets](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 120 | Why evaluation is hard | Golden datasets; synthetic evaluation data | Build a 50-question eval set | "How do you evaluate an LLM app?" |
@@ -233,6 +271,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 126 | Review + mock | | | Evaluation round |
 
 ## Week 19 — Agents I
+
+🏗️ **System design SD-19:** [Governed data tools for an agent](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 127 | What is an agent? | Tool calling; ReAct loop; workflows vs agents (when *not* to use agents) | Minimal tool-calling loop | "Agent vs workflow" |
@@ -244,6 +284,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 133 | Review + mock | | | Agents round |
 
 ## Week 20 — Agents II
+
+🏗️ **System design SD-20:** [Agent observability pipeline](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 134 | Planning | Plan-and-execute; reflection; multi-step reasoning | Planning agent | "How do agents plan?" |
@@ -255,6 +297,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 140 | Review + mock | | | Agents round |
 
 ## Week 21 — Project 3: Data incident agent
+
+🏗️ **System design SD-21:** [Detecting data incidents across 500 tables](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Hands-on |
 |---|---|---|
 | 141 | Design and tools | Tools over quality results, system tables, lineage, safe queries |
@@ -266,6 +310,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 147 | Review + project defence | |
 
 ## Week 22 — LLMOps and deployment
+
+🏗️ **System design SD-22:** [LLM token-cost chargeback](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 148 | Packaging and registry | Logging agents to UC; versions; aliases | Register an agent | "Versioning AI apps" |
@@ -277,6 +323,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 154 | Review + mock | | | LLMOps round |
 
 ## Week 23 — Advanced topics and AI system design
+
+🏗️ **System design SD-23:** [Real-time personalisation feature store](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 155 | Fine-tune vs RAG vs prompt | Decision framework; LoRA concept; data preparation | Decide for 4 scenarios | "When to fine-tune?" |
@@ -288,6 +336,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 161 | Review + mock | | | AI design round |
 
 ## Week 24 — Project 4: Enterprise knowledge assistant
+
+🏗️ **System design SD-24:** [Data plane for an enterprise knowledge assistant](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Hands-on |
 |---|---|---|
 | 162 | Design | Permission-aware ingestion, hybrid retrieval, agent tools (docs + data), evaluation, serving |
@@ -303,6 +353,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 # Phase 3 — Interview readiness (weeks 25–26)
 
 ## Week 25 — Portfolio and certifications
+
+🏗️ **System design SD-25:** [Migrating Hadoop/Informatica to Azure Databricks](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic | Hands-on |
 |---|---|---|
 | 169 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |
@@ -314,6 +366,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 175 | Review + mock | |
 
 ## Week 26 — Final mock-interview sprint
+
+🏗️ **System design SD-26:** [Global logistics shipment tracking](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 | Day | Topic |
 |---|---|
 | 176 | Mock: SQL + PySpark coding |

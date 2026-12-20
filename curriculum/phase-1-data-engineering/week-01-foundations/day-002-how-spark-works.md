@@ -295,6 +295,9 @@ It fails with an "unresolved column" error naming `nmae` and suggesting `name`. 
 
 ---
 
+## 🏗️ System design (10 min): SD-01 part 2
+Read **Tuesday — WHAT: requirements and numbers** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-tuesday--what-requirements-and-numbers-10-min). Guess first, then read.
+
 ## 📌 Key takeaways
 1. Spark splits data into **partitions**. **One task = one partition = one core.** Partition count controls parallelism.
 2. **Transformations are lazy; actions run the plan**, and every action runs it from the start.
