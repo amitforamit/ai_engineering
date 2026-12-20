@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C. Pipeline design and load patterns ★★★</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../README.html">01 · Data Engineering</a></li><li><a href="../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../README.html">Interview Prep Track</a></li><li><a href="../01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../02-question-bank.html">Question Bank</a></li><li><a href="../03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../08-platform-map.html">Platform Map (explained)</a></li><li><a href="../09-my-resources.html">My Resources Map</a></li><li><a href="../drills/README.html">Drills</a></li><li><a href="../projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="A-sql.html">A. SQL ★★★</a></li><li><a href="B-python.html">B. Python ★★</a></li><li><a class="current" href="C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="D-modelling.html">D. Data modelling ★★★</a></li><li><a href="E-spark.html">E. Spark and performance ★★★</a></li><li><a href="F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="I-data-quality.html">I. Data quality ★★★</a></li><li><a href="J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="K-azure.html">K. Azure ★★</a></li><li><a href="L-governance.html">L. Governance and security ★★</a></li><li><a href="M-system-design.html">M. System design ★★</a></li><li><a href="N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/questions/C-pipeline-design.md</div>
+<h1 id="c-pipeline-design-and-load-patterns-">C. Pipeline design and load patterns ★★★<a class="anchor" href="#c-pipeline-design-and-load-patterns-" title="Permanent link">#</a></h1>
+<p><a href="../02-question-bank.html">← Question bank</a> · Concepts: <a href="../01-concepts-cheatsheet.html">01 §1, §10, §12</a> · Drill: <a href="../../../../01-data-engineering/interview-prep/drills/02_idempotency.py">02_idempotency.py</a></p>
+<hr />
+<h3 id="c1-explain-an-end-to-end-data-pipeline-you-worked-on-from-ingestion-to-reporting-">C1. Explain an end-to-end data pipeline you worked on (from ingestion to reporting). ★★★<a class="anchor" href="#c1-explain-an-end-to-end-data-pipeline-you-worked-on-from-ingestion-to-reporting-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> walk the data's path in order (source → ingestion → storage layers → transformations → quality → serving → orchestration and monitoring), with numbers at each step and one real problem you solved.</p>
+<p><strong>A template, filled in with the Lab 6 / portfolio pipeline (swap in your own details):</strong></p>
+<blockquote>
+<p>"I built a wine pricing and inventory pipeline on Databricks.
+<strong>Sources:</strong> a product catalogue CSV (~10k rows, batch) and daily price-update files (streaming, a few hundred rows a day).
+<strong>Ingestion:</strong> Auto Loader picks up new price files from a Unity Catalog volume, processing each file exactly once using checkpoints.
+<strong>Bronze:</strong> raw data stored as-is in Delta, plus <code>ingestion_time</code> and source file name for traceability.
+<strong>Silver:</strong> cleaned text, deduplicated, typed. Expectations drop rows with null names and <em>fail</em> the pipeline on a bad price, because a wrong price would corrupt everything downstream.
+<strong>Gold:</strong> SCD Type 1 table of current prices and an SCD Type 2 price history using <code>apply_changes</code>, sequenced by effective date, so out-of-order files are handled.
+<strong>Serving:</strong> a dashboard of price movements by region.
+<strong>Operations:</strong> a scheduled Lakeflow job with retries and alerts. Writes are idempotent, so reruns are safe.
+<strong>A problem I solved:</strong> price files sometimes arrived late and out of order; sequencing the CDC by <code>effective_date</code> instead of arrival time fixed the history."</p>
+</blockquote>
+<p><strong>What interviewers are checking:</strong> do you know <em>why</em> each choice was made, can you give numbers (volume, latency, SLA), and do you mention failure handling? Prepare a 2-minute version and a 10-minute deep-dive.</p>
+<hr />
+<h3 id="c2-full-load-vs-incremental-load-when-do-you-use-each-">C2. Full load vs incremental load: when do you use each? ★★★<a class="anchor" href="#c2-full-load-vs-incremental-load-when-do-you-use-each-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> a full load reloads the whole source every run. It's simple and self-correcting, but slow and costly at scale. An incremental load moves only new or changed rows using a watermark column or CDC. It's fast and cheap, but needs care with deletes, late updates and reruns.</p>
+<p><strong>Example:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Size</th>
+<th>Daily change</th>
+<th>Choice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>country_codes</code></td>
+<td>250 rows</td>
+<td>almost none</td>
+<td>Full</td>
+<td>Trivial size; zero risk of drift</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td>50k rows</td>
+<td>~200</td>
+<td>Full (or incremental)</td>
+<td>Still small; full keeps deletes correct</td>
+</tr>
+<tr>
+<td><code>orders</code></td>
+<td>200M rows</td>
+<td>~300k new</td>
+<td>Incremental on <code>created_at</code></td>
+<td>A full reload would take hours</td>
+</tr>
+<tr>
+<td><code>customers</code></td>
+<td>10M rows</td>
+<td>updates + deletes</td>
+<td>CDC</td>
+<td>Needs deletes; <code>updated_at</code> isn't reliable</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Incremental done right:</strong></p>
+<pre><code class="language-sql">-- read the saved watermark, e.g. '2026-01-14 23:59:59'
+SELECT * FROM src.orders
+WHERE updated_at &gt;  :last_watermark
+  AND updated_at &lt;= :this_run_upper_bound;
+-- write with MERGE (idempotent), and only then save :this_run_upper_bound as the new watermark
+</code></pre>
+<p><strong>Follow-ups:</strong>
+- <em>"How does incremental handle deletes?"</em> It doesn't, unless the source uses soft deletes (an <code>is_deleted</code> flag) or you use CDC. A weekly full reconciliation (compare keys) catches drift.
+- <em>"What about rows updated without changing <code>updated_at</code>?"</em> That's a source bug. Detect it with periodic hash comparison, or move to CDC.</p>
+<hr />
+<h3 id="c3-how-does-azure-data-factory-handle-incremental-loads-">C3. How does Azure Data Factory handle incremental loads? ★★<a class="anchor" href="#c3-how-does-azure-data-factory-handle-incremental-loads-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> with the watermark pattern. A Lookup activity reads the old watermark and the new maximum, a Copy activity copies rows between them, and a Stored Procedure (or script) activity saves the new watermark. For SQL Server sources, ADF can also use native CDC.</p>
+<p><strong>Example pipeline:</strong></p>
+<pre class="mermaid">flowchart LR
+    L1[Lookup: old watermark&lt;br/&gt;from control table] --&gt; C
+    L2[Lookup: new max&lt;br/&gt;SELECT MAX updated_at FROM src] --&gt; C
+    C[Copy activity&lt;br/&gt;WHERE updated_at &gt; old AND &lt;= new] --&gt; S[Stored proc:&lt;br/&gt;update watermark = new]
+</pre>
+<p>The Copy activity's source query uses dynamic content:</p>
+<pre><code>SELECT * FROM dbo.orders
+WHERE updated_at &gt; '@{activity('OldWatermark').output.firstRow.value}'
+  AND updated_at &lt;= '@{activity('NewWatermark').output.firstRow.maxval}'
+</code></pre>
+<p><strong>Explanation:</strong> the watermark is updated only if Copy succeeds (ADF's success dependency), so a failed run is simply retried over the same window. Make the sink idempotent too: copy into a staging table and MERGE, so a rerun after a <em>partial</em> copy can't duplicate rows.</p>
+<p><strong>Other options worth naming:</strong> tumbling window triggers (each run gets a fixed time slice as parameters, which is good for backfills), the "Copy new files only by LastModifiedDate" option for file sources, and Change Data Capture resources in ADF.</p>
+<hr />
+<h3 id="c4-explain-idempotency-in-data-pipelines-give-a-real-scenario-where-its-absence-caused-a-failure-">C4. Explain idempotency in data pipelines. Give a real scenario where its absence caused a failure. ★★★<a class="anchor" href="#c4-explain-idempotency-in-data-pipelines-give-a-real-scenario-where-its-absence-caused-a-failure-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> a pipeline step is idempotent if running it twice with the same input gives the same result as running it once. This matters because retries and reruns <em>will</em> happen.</p>
+<p><strong>The failure scenario</strong> (the "revenue jumped 40%" interview question):
+1. The daily job appends one day of orders to <code>fact_orders</code>, row by row, without a transaction.
+2. It crashes after writing 4 of 5 rows (cluster lost).
+3. On-call reruns it. It appends all 5 rows again.
+4. Result: 4 orders exist twice and revenue reads 1,400 instead of 1,000 (+40%).</p>
+<p><a href="../../../../01-data-engineering/interview-prep/drills/02_idempotency.py">Drill 2</a> reproduces this exactly:</p>
+<pre><code>=== 1. Append-only load, crash, then rerun
+   run failed: cluster lost | revenue now 900.0
+   after rerun revenue = 1400.0 (expected 1000)
+   -&gt; +40%: the 4 rows from the failed run are now duplicated
+</code></pre>
+<p><strong>Fixes:</strong>
+- <strong>Replace the slice</strong> you're loading, atomically: Delta <code>replaceWhere "order_date = '2026-01-15'"</code>, or <code>DELETE</code> + <code>INSERT</code> in one transaction.
+- <strong>MERGE on the business key:</strong> <code>ON t.order_id = s.order_id</code>, so existing rows are updated, not duplicated.
+- <strong>Guardrails:</strong> a uniqueness test on <code>order_id</code>, and reconciliation of daily totals against the source.</p>
+<p><strong>Follow-up:</strong> <em>"Is <code>INSERT OVERWRITE</code> of a whole table idempotent?"</em> Yes, but it's expensive and dangerous if the input is incomplete: you'd replace good data with a partial set. Overwrite only the partition you're loading.</p>
+<hr />
+<h3 id="c5-how-do-you-backfill-data-without-affecting-current-production-loads-">C5. How do you backfill data without affecting current production loads? ★★<a class="anchor" href="#c5-how-do-you-backfill-data-without-affecting-current-production-loads-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> run the backfill as a separate, throttled job that processes one partition at a time with idempotent writes, on separate compute, off-peak, and validate each slice before it's visible.</p>
+<p><strong>Example plan for backfilling 2 years of <code>fact_orders</code> after a logic fix:</strong>
+1. <strong>Isolate compute:</strong> a separate job cluster (or serverless job) so production jobs aren't starved.
+2. <strong>Chunk:</strong> loop over months (24 chunks). Each chunk uses <code>replaceWhere "order_month = '2025-03'"</code>, so a rerun of any chunk is safe.
+3. <strong>Control table:</strong> record each chunk's status (pending / running / done / failed), so the backfill can resume where it stopped.
+4. <strong>Avoid collisions:</strong> production writes only the current day; the backfill never touches the last 3 days. Delta's optimistic concurrency handles writes to separate partitions safely.
+5. <strong>Validate:</strong> compare row counts and sums per month, old vs new, before swapping. Or write to <code>fact_orders_v2</code> and swap views once everything checks out.
+6. <strong>Communicate:</strong> dashboards may change. Tell stakeholders which months are being restated.</p>
+<hr />
+<h3 id="c6-how-do-you-design-a-data-lake-vs-a-data-warehouse-and-when-would-you-use-each-">C6. How do you design a data lake vs a data warehouse, and when would you use each? ★★<a class="anchor" href="#c6-how-do-you-design-a-data-lake-vs-a-data-warehouse-and-when-would-you-use-each-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> a <strong>data lake</strong> stores raw files of any type cheaply in object storage, with schema applied when reading. It's good for raw history, ML and unstructured data. A <strong>warehouse</strong> stores structured, modelled tables with schema enforced on write and fast SQL. It's good for BI. A <strong>lakehouse</strong> (Delta / Iceberg) adds warehouse features (ACID, schema enforcement, fast SQL, governance) on top of lake storage, and is the default choice today.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Data lake</th>
+<th>Warehouse</th>
+<th>Lakehouse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage</td>
+<td>Files (S3 / ADLS)</td>
+<td>Proprietary</td>
+<td>Open formats on S3 / ADLS</td>
+</tr>
+<tr>
+<td>Schema</td>
+<td>On read</td>
+<td>On write</td>
+<td>Enforced, evolvable</td>
+</tr>
+<tr>
+<td>Transactions</td>
+<td>None</td>
+<td>Full</td>
+<td>Full (Delta log)</td>
+</tr>
+<tr>
+<td>Data types</td>
+<td>Anything</td>
+<td>Tables</td>
+<td>Tables + files</td>
+</tr>
+<tr>
+<td>Main risk</td>
+<td>"Data swamp"</td>
+<td>Cost, lock-in, poor fit for ML</td>
+<td>Needs layout discipline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example answer for a retail company:</strong> "Raw POS files, clickstream JSON and product images land in the lake (Bronze). Cleaned, conformed tables (Silver) and star-schema marts (Gold) live in Delta on the same storage. BI connects through Databricks SQL, and data scientists read the same Silver tables for ML. One copy of the data, governed by Unity Catalog. I'd add a separate warehouse only if the company had already standardised on one for BI."</p>
+<hr />
+<h3 id="c7-what-are-the-differences-between-batch-and-streaming-pipelines-give-real-examples-">C7. What are the differences between batch and streaming pipelines? Give real examples. ★★<a class="anchor" href="#c7-what-are-the-differences-between-batch-and-streaming-pipelines-give-real-examples-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> batch processes a bounded chunk of data on a schedule (minutes to hours of latency). Streaming processes an unbounded flow continuously (seconds). Choose by <em>the business need for freshness</em>, against cost and complexity.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Batch</th>
+<th>Streaming</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Bounded (yesterday's files)</td>
+<td>Unbounded (events keep coming)</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Minutes to hours</td>
+<td>Seconds</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>Lower</td>
+<td>State, watermarks, late events, exactly-once</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Compute only while running</td>
+<td>Always-on compute (unless micro-batch with <code>availableNow</code>)</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Nightly finance close, daily sales report, monthly billing</td>
+<td>Fraud detection, live delivery tracking, WhatsApp delivery/read receipts</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A middle ground worth naming:</strong> incremental batch with streaming APIs. <code>trigger(availableNow=True)</code> processes everything new and stops, so you get streaming's exactly-once bookkeeping at batch cost. Lab 3's streaming table works this way.</p>
+<p><strong>Follow-up:</strong> <em>"The business wants a 'real-time' dashboard. What do you ask?"</em> "How fresh is fresh enough, and what decision changes because of it?" Often 15 minutes is enough, and a scheduled micro-batch is far cheaper than true streaming.</p>
+<hr />
+<h3 id="c8-what-is-the-difference-between-olap-and-oltp-databases-and-where-does-data-engineering-fit-">C8. What is the difference between OLAP and OLTP databases, and where does data engineering fit? ★★<a class="anchor" href="#c8-what-is-the-difference-between-olap-and-oltp-databases-and-where-does-data-engineering-fit-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> OLTP systems run the business: many small, fast reads and writes of single rows (placing an order). OLAP systems analyse the business: few, large queries scanning millions of rows (revenue by region per month). Data engineering moves data from OLTP to OLAP and reshapes it along the way.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>OLTP</th>
+<th>OLAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Example</td>
+<td>Postgres behind the order app</td>
+<td>Databricks SQL, Snowflake, BigQuery</td>
+</tr>
+<tr>
+<td>Query</td>
+<td><code>UPDATE orders SET status='paid' WHERE id=42</code></td>
+<td><code>SELECT region, SUM(amount) … GROUP BY region</code></td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Row-based, normalised (3NF)</td>
+<td>Columnar, denormalised (star schema)</td>
+</tr>
+<tr>
+<td>Optimised for</td>
+<td>Concurrency, integrity</td>
+<td>Scans, aggregations</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why not just run analytics on the OLTP database?</strong> Heavy scans slow down the live application, history is often overwritten, and data from other systems isn't there. Hence: CDC from OLTP → Bronze → Silver → Gold star schema.</p>
+<hr />
+<h3 id="c9-if-youre-asked-to-ingest-pdf-and-image-files-into-your-pipeline-and-make-them-queryable-how-would-you-design-it-">C9. If you're asked to ingest PDF and image files into your pipeline and make them queryable, how would you design it? ★<a class="anchor" href="#c9-if-youre-asked-to-ingest-pdf-and-image-files-into-your-pipeline-and-make-them-queryable-how-would-you-design-it-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> store the binary files with a metadata table, extract text and structured fields with parsers or AI models, then serve two ways: structured fields through SQL, and full content through vector search.</p>
+<p><strong>Example: supplier invoices (PDFs) and product photos:</strong></p>
+<pre class="mermaid">flowchart LR
+    A[Upload / email / SFTP] --&gt; B[Bronze: files in a volume&lt;br/&gt;+ metadata table: path, hash, source, received_at]
+    B --&gt; C[Parse: OCR / layout parser&lt;br/&gt;e.g. ai_parse_document]
+    C --&gt; D[Silver: invoice_header, invoice_lines&lt;br/&gt;vendor, date, total, line items]
+    C --&gt; E[Chunk + embed text]
+    E --&gt; F[Vector index]
+    D --&gt; G[SQL / BI: spend by vendor]
+    F --&gt; H[Semantic search / RAG:&lt;br/&gt;'invoices mentioning late fees']
+</pre>
+<p><strong>Key design points:</strong>
+- The <strong>hash</strong> column deduplicates re-sent files, and the metadata table makes every file traceable.
+- <strong>Version the extraction</strong> (<code>parser_version</code>): when a better model comes out, reprocess from Bronze and compare.
+- <strong>Quality:</strong> validate extracted totals (line items sum to header total) and send low-confidence extractions to human review.
+- <strong>Images:</strong> generate captions or tags with a vision model and store them as text fields, so they're searchable.
+- <strong>PII:</strong> invoices contain bank details; mask them in Silver.</p>
+<div class="foot">Generated from <a href="../../../../01-data-engineering/interview-prep/questions/C-pipeline-design.md">01-data-engineering/interview-prep/questions/C-pipeline-design.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D. Data modelling ★★★</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../README.html">01 · Data Engineering</a></li><li><a href="../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../README.html">Interview Prep Track</a></li><li><a href="../01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../02-question-bank.html">Question Bank</a></li><li><a href="../03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../08-platform-map.html">Platform Map (explained)</a></li><li><a href="../09-my-resources.html">My Resources Map</a></li><li><a href="../drills/README.html">Drills</a></li><li><a href="../projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="A-sql.html">A. SQL ★★★</a></li><li><a href="B-python.html">B. Python ★★</a></li><li><a href="C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a class="current" href="D-modelling.html">D. Data modelling ★★★</a></li><li><a href="E-spark.html">E. Spark and performance ★★★</a></li><li><a href="F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="I-data-quality.html">I. Data quality ★★★</a></li><li><a href="J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="K-azure.html">K. Azure ★★</a></li><li><a href="L-governance.html">L. Governance and security ★★</a></li><li><a href="M-system-design.html">M. System design ★★</a></li><li><a href="N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/questions/D-modelling.md</div>
+<h1 id="d-data-modelling-">D. Data modelling ★★★<a class="anchor" href="#d-data-modelling-" title="Permanent link">#</a></h1>
+<p><a href="../02-question-bank.html">← Question bank</a> · Concepts: <a href="../01-concepts-cheatsheet.html#3-modelling-shaping-data-for-use">01 §3</a> · Drill: <a href="../../../../01-data-engineering/interview-prep/drills/03_scd2.py">03_scd2.py</a></p>
+<hr />
+<h3 id="d1-explain-scd-type-1-vs-type-2-with-a-business-use-case-">D1. Explain SCD Type 1 vs Type 2 with a business use case. ★★★<a class="anchor" href="#d1-explain-scd-type-1-vs-type-2-with-a-business-use-case-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> Type 1 overwrites the old value, so only the current state is kept. Type 2 keeps history by closing the old row and inserting a new version with validity dates. Use Type 2 when the business needs to report "as it was at the time".</p>
+<p><strong>Example:</strong> customer Amit moves from Pune to Bengaluru on 1 February. Finance wants January's sales attributed to Pune.</p>
+<p>Type 1 (after the move):</p>
+<table>
+<thead>
+<tr>
+<th>customer_id</th>
+<th>city</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Bengaluru</td>
+</tr>
+</tbody>
+</table>
+<p>January's sales now show under Bengaluru, which is wrong for regional reporting.</p>
+<p>Type 2 (after the move):</p>
+<table>
+<thead>
+<tr>
+<th>sk</th>
+<th>customer_id</th>
+<th>city</th>
+<th>valid_from</th>
+<th>valid_to</th>
+<th>is_current</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Pune</td>
+<td>2026-01-01</td>
+<td>2026-01-31</td>
+<td>false</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>Bengaluru</td>
+<td>2026-02-01</td>
+<td>9999-12-31</td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+<p>A sale on 20 Jan joins on <code>sale_date BETWEEN valid_from AND valid_to</code> to the Pune row. A sale on 15 Feb joins to Bengaluru. This is exactly the output of <a href="../../../../01-data-engineering/interview-prep/drills/03_scd2.py">drill 3</a>.</p>
+<p><strong>Choosing per column:</strong> the same table can mix both. Correcting a typo in a name is Type 1 (no one needs the typo's history). City, segment and sales manager are Type 2. Some teams add Type 3 (a <code>previous_city</code> column) when only the last change matters.</p>
+<hr />
+<h3 id="d2-how-would-you-implement-scd-type-2-in-spark-including-at-high-scale-">D2. How would you implement SCD Type 2 in Spark, including at high scale? ★★★<a class="anchor" href="#d2-how-would-you-implement-scd-type-2-in-spark-including-at-high-scale-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> with Delta <code>MERGE</code>. Detect changed records by comparing a hash of the tracked columns, close the current version (set <code>valid_to</code> and <code>is_current = false</code>), and insert the new version, all in one atomic MERGE. In Lakeflow pipelines, <code>apply_changes(..., stored_as_scd_type=2)</code> does this for you, including out-of-order updates via <code>sequence_by</code>.</p>
+<p><strong>Example: the classic one-statement Delta MERGE.</strong> The trick is to feed the MERGE each changed row <em>twice</em>: once to close the old version (it matches) and once with a NULL merge key so it inserts the new version.</p>
+<pre><code class="language-sql">MERGE INTO dim_customer t
+USING (
+  -- updates: the row used to INSERT the new version (merge_key NULL never matches)
+  SELECT NULL AS merge_key, s.* FROM staged_customers s
+  JOIN dim_customer d ON d.customer_id = s.customer_id AND d.is_current
+  WHERE d.row_hash &lt;&gt; s.row_hash
+  UNION ALL
+  -- all incoming rows keyed normally: closes changed rows, inserts brand-new customers
+  SELECT s.customer_id AS merge_key, s.* FROM staged_customers s
+) src
+ON t.customer_id = src.merge_key AND t.is_current
+WHEN MATCHED AND t.row_hash &lt;&gt; src.row_hash THEN
+  UPDATE SET is_current = false, valid_to = src.load_date - INTERVAL 1 DAY
+WHEN NOT MATCHED THEN
+  INSERT (customer_id, name, city, row_hash, valid_from, valid_to, is_current)
+  VALUES (src.customer_id, src.name, src.city, src.row_hash, src.load_date, DATE '9999-12-31', true);
+</code></pre>
+<p><code>row_hash</code> is computed in staging, e.g. <code>sha2(concat_ws('|', name, city), 256)</code>.</p>
+<p><strong>The Lakeflow way</strong> (what Lab 6 uses):</p>
+<pre><code class="language-python">import dlt
+dlt.create_streaming_table(&quot;gold_price_history&quot;)
+dlt.apply_changes(
+    target=&quot;gold_price_history&quot;,
+    source=&quot;silver_price_updates&quot;,
+    keys=[&quot;name&quot;],
+    sequence_by=&quot;effective_date&quot;,      # orders the changes even when files arrive out of order
+    stored_as_scd_type=2)
+</code></pre>
+<p><strong>At high scale (billions of rows):</strong>
+- Only MERGE <strong>changed</strong> keys. Compute the changes upstream (CDC, or a hash comparison against current rows) instead of merging full snapshots.
+- <strong>Cluster</strong> the dimension on the key (liquid clustering), so MERGE rewrites few files. Enable deletion vectors so updates don't rewrite whole files.
+- <strong>Deduplicate the source first:</strong> MERGE fails if two source rows match the same target row.
+- Handle <strong>late or out-of-order</strong> changes by sequencing on the source timestamp. A late change may need to be inserted <em>between</em> existing versions, which <code>apply_changes</code> handles; hand-written MERGE often doesn't.</p>
+<hr />
+<h3 id="d3-explain-star-schema-vs-snowflake-schema-with-a-real-example-">D3. Explain star schema vs snowflake schema with a real example. ★★<a class="anchor" href="#d3-explain-star-schema-vs-snowflake-schema-with-a-real-example-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> in a star schema, the fact table links directly to denormalised dimension tables (one join per dimension). In a snowflake schema, the dimensions are normalised into sub-dimensions (more joins, less redundancy). For analytics, star is usually preferred because it's simpler and faster to query.</p>
+<p><strong>Example: retail sales.</strong>
+Star:</p>
+<pre><code>fact_sales ── dim_product (product_name, brand, category, department)
+           ── dim_store   (store_name, city, region, country)
+           ── dim_date    (date, month, quarter, year)
+</code></pre>
+<p>Snowflake:</p>
+<pre><code>fact_sales ── dim_product ── dim_brand
+                          └─ dim_category ── dim_department
+           ── dim_store   ── dim_city ── dim_region
+</code></pre>
+<p>"Revenue by department and region" needs 3 joins in the star schema and 6 in the snowflake.</p>
+<p><strong>When snowflake makes sense:</strong> very large dimensions with heavily repeated hierarchies, or when sub-dimensions are maintained by different teams and shared. Modern columnar storage compresses the repetition in star dimensions well, which weakens the storage argument for snowflaking.</p>
+<hr />
+<h3 id="d4-explain-dimensional-modelling-and-design-a-sales-fact-table-with-product-and-customer-dimensions-">D4. Explain dimensional modelling and design a sales fact table with product and customer dimensions. ★★<a class="anchor" href="#d4-explain-dimensional-modelling-and-design-a-sales-fact-table-with-product-and-customer-dimensions-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> dimensional modelling organises data into facts (measurable events) and dimensions (descriptive context), with the grain decided first. For sales: grain = one row per order line; foreign keys to date, product and customer; additive measures quantity, unit price, discount and net amount.</p>
+<p><strong>Example design (Kimball's four steps):</strong>
+1. <strong>Business process:</strong> order fulfilment.
+2. <strong>Grain:</strong> one row per order line.
+3. <strong>Dimensions:</strong> <code>dim_date</code>, <code>dim_product</code> (SCD1), <code>dim_customer</code> (SCD2: city and segment change), and optionally <code>dim_store</code> / <code>dim_channel</code>.
+4. <strong>Facts:</strong> <code>quantity</code>, <code>unit_price</code>, <code>discount_amount</code>, <code>net_amount</code> (all additive).</p>
+<pre><code class="language-sql">CREATE TABLE fact_sales (
+  order_id        STRING,      -- degenerate dimension (no table of its own)
+  order_line_no   INT,
+  date_key        INT,         -- 20260115
+  customer_key    BIGINT,      -- surrogate key: the SCD2 version current on the order date
+  product_key     BIGINT,
+  quantity        INT,
+  unit_price      DECIMAL(12,2),
+  discount_amount DECIMAL(12,2),
+  net_amount      DECIMAL(12,2)
+) CLUSTER BY (date_key);
+</code></pre>
+<p><strong>Details interviewers look for:</strong>
+- The fact stores the <strong>surrogate</strong> <code>customer_key</code> of the version valid on the order date. That's what makes history correct.
+- Order-level amounts (shipping fee) must not be repeated on every line. Allocate them across lines, or keep a separate <code>fact_order</code> table.
+- Missing customer → <code>customer_key = -1</code> (unknown member), not a dropped row.
+- Use <code>DECIMAL</code> for money, never <code>FLOAT</code> (0.1 + 0.2 ≠ 0.3 in floating point).</p>
+<hr />
+<h3 id="d5-how-would-you-design-a-data-model-for-storing-large-scale-logs-that-need-fast-writes-and-moderately-fast-reads-">D5. How would you design a data model for storing large-scale logs that need fast writes and moderately fast reads? ★<a class="anchor" href="#d5-how-would-you-design-a-data-model-for-storing-large-scale-logs-that-need-fast-writes-and-moderately-fast-reads-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> an append-only Delta table with a few promoted columns for filtering (time, service, level) plus the raw payload, clustered on time and service, with small files compacted in the background and old data moved to cheaper storage.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-sql">CREATE TABLE logs (
+  event_time  TIMESTAMP,
+  event_date  DATE GENERATED ALWAYS AS (CAST(event_time AS DATE)),
+  service     STRING,
+  level       STRING,           -- INFO / WARN / ERROR
+  trace_id    STRING,
+  message     STRING,
+  payload     STRING            -- raw JSON, parsed only when needed
+) CLUSTER BY (event_date, service);
+</code></pre>
+<p><strong>Why each choice:</strong>
+- <strong>Append-only</strong> (no updates): the fastest write path, with no MERGE conflicts.
+- <strong>Promoted columns:</strong> the filters people actually use (<code>service = 'payments' AND level = 'ERROR' AND last 24h</code>) can skip files using column statistics, without parsing JSON.
+- <strong>Raw payload:</strong> fields can change without breaking the schema. Parse into a Silver table only for fields you query often.
+- <strong>Write path:</strong> micro-batches through a queue. Optimized writes plus auto-compaction prevent millions of tiny files.
+- <strong>Retention:</strong> keep 30 days hot and archive older data (or <code>DELETE</code> + <code>VACUUM</code>) to control cost.
+- For point lookups by <code>trace_id</code>, add a bloom filter index, or keep a separate search tool (e.g. Elasticsearch) for full-text search.</p>
+<div class="foot">Generated from <a href="../../../../01-data-engineering/interview-prep/questions/D-modelling.md">01-data-engineering/interview-prep/questions/D-modelling.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

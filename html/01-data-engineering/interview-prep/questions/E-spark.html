@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E. Spark and performance ★★★</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../README.html">01 · Data Engineering</a></li><li><a href="../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../README.html">Interview Prep Track</a></li><li><a href="../01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../02-question-bank.html">Question Bank</a></li><li><a href="../03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../08-platform-map.html">Platform Map (explained)</a></li><li><a href="../09-my-resources.html">My Resources Map</a></li><li><a href="../drills/README.html">Drills</a></li><li><a href="../projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="A-sql.html">A. SQL ★★★</a></li><li><a href="B-python.html">B. Python ★★</a></li><li><a href="C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="D-modelling.html">D. Data modelling ★★★</a></li><li><a class="current" href="E-spark.html">E. Spark and performance ★★★</a></li><li><a href="F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="I-data-quality.html">I. Data quality ★★★</a></li><li><a href="J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="K-azure.html">K. Azure ★★</a></li><li><a href="L-governance.html">L. Governance and security ★★</a></li><li><a href="M-system-design.html">M. System design ★★</a></li><li><a href="N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/questions/E-spark.md</div>
+<h1 id="e-spark-and-performance-">E. Spark and performance ★★★<a class="anchor" href="#e-spark-and-performance-" title="Permanent link">#</a></h1>
+<p><a href="../02-question-bank.html">← Question bank</a> · Deep dive: <a href="../04-spark-delta-performance.html">04-spark-delta-performance.md</a> · Local practice: <code>I:\Learning\Spark-Programming-In-Python-master</code> folders 15–20</p>
+<hr />
+<h3 id="e1-how-do-you-optimise-a-slow-running-spark-job-">E1. How do you optimise a slow-running Spark job? ★★★<a class="anchor" href="#e1-how-do-you-optimise-a-slow-running-spark-job-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> measure first, then work top-down: data layout → shuffles → skew → code → partitions → caching, and only then cluster size. Prove each change by comparing runtime and cost against a baseline.</p>
+<p><strong>Example walkthrough</strong> (a job that went from 40 to 6 minutes):
+1. <strong>Measure:</strong> in the Spark UI, stage 3 takes 32 of the 40 minutes. Its tasks: median 20 seconds, max 28 minutes → <strong>skew</strong>. Stage 1 also reads 48,000 files for 200 GB → <strong>small files</strong>.
+2. <strong>Layout:</strong> <code>OPTIMIZE</code> the source table: 48,000 files become 220. Stage 1 drops from 5 minutes to 1.
+3. <strong>Skew:</strong> the join key <code>merchant_id</code> has one merchant with 30% of the rows. AQE skew join was off (an old config), so turning it on splits that partition into many tasks. Stage 3 drops from 32 minutes to 4.
+4. <strong>Shuffle:</strong> the job joined a 300 MB <code>dim_merchant</code>. A broadcast hint removes one shuffle entirely.
+5. <strong>Code:</strong> a Python UDF parsed dates; replacing it with <code>to_timestamp</code> gives a further 40 seconds.
+6. <strong>Result:</strong> 6 minutes on the <em>same</em> cluster. Scaling up first would have doubled the cost and left the skewed task just as slow.</p>
+<p><strong>Say this to show maturity:</strong> "I change one thing at a time and keep a before/after table of runtime, shuffle bytes and cost."</p>
+<hr />
+<h3 id="e2-what-is-the-difference-between-narrow-and-wide-transformations-in-spark-give-examples-">E2. What is the difference between narrow and wide transformations in Spark? Give examples. ★★<a class="anchor" href="#e2-what-is-the-difference-between-narrow-and-wide-transformations-in-spark-give-examples-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> with a <strong>narrow</strong> transformation, each output partition depends on a single input partition, so no data moves between executors (<code>filter</code>, <code>select</code>, <code>withColumn</code>, <code>map</code>). With a <strong>wide</strong> transformation, output partitions need data from many input partitions, which causes a <strong>shuffle</strong> across the network and starts a new stage (<code>groupBy</code>, <code>join</code>, <code>distinct</code>, <code>orderBy</code>, <code>repartition</code>).</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-python">orders = spark.read.table(&quot;orders&quot;)                                   # say 8 partitions
+big    = orders.filter(&quot;amount &gt; 1000&quot;)                               # narrow
+taxed  = big.withColumn(&quot;gst&quot;, big.amount * 0.18)                     # narrow
+per_c  = taxed.groupBy(&quot;customer_id&quot;).agg(F.sum(&quot;amount&quot;).alias(&quot;t&quot;)) # WIDE → shuffle
+per_c.write.saveAsTable(&quot;big_spenders&quot;)                               # action triggers execution
+</code></pre>
+<p>In the Spark UI this shows as <strong>two stages</strong>: stage 1 (read → filter → withColumn → write shuffle files) and stage 2 (read shuffle files → aggregate → write table). The <code>groupBy</code> is the boundary, because all rows of a customer must end up in the same partition.</p>
+<p><strong>Why it matters:</strong> shuffles write to disk and send data over the network, which is usually the most expensive part of a job. Optimisation means fewer or smaller shuffles: filter before joining, broadcast small tables, pre-aggregate.</p>
+<hr />
+<h3 id="e3-what-are-the-join-strategies-in-spark-and-when-do-you-use-each-">E3. What are the join strategies in Spark, and when do you use each? ★★<a class="anchor" href="#e3-what-are-the-join-strategies-in-spark-and-when-do-you-use-each-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong>
+- <strong>Broadcast hash join:</strong> the small table is copied to every executor, so the big table isn't shuffled. Use when one side fits in memory (Spark auto-broadcasts below <code>spark.sql.autoBroadcastJoinThreshold</code>, 10 MB by default).
+- <strong>Sort-merge join:</strong> both sides are shuffled and sorted by key, then merged. It's the default for two large tables and scales to any size.
+- <strong>Shuffle hash join:</strong> both sides are shuffled, and a hash table is built from the smaller side per partition. Useful when one side is medium-sized and sorting would be expensive.
+- (<strong>Broadcast nested loop / cartesian:</strong> for non-equi joins. Avoid on large data.)</p>
+<p><strong>Example: checking which strategy Spark chose:</strong></p>
+<pre><code class="language-python">orders.join(F.broadcast(stores), &quot;store_id&quot;).explain()
+# == Physical Plan ==
+# ... BroadcastHashJoin [store_id], [store_id], Inner, BuildRight ...
+</code></pre>
+<p>Without the hint, and with <code>stores</code> above the threshold, you'd see <code>SortMergeJoin</code> with an <code>Exchange hashpartitioning(store_id)</code> on both sides. That <code>Exchange</code> is the shuffle.</p>
+<p><strong>AQE note:</strong> with Adaptive Query Execution (on by default in Databricks), Spark can switch a sort-merge join to a broadcast join <em>at runtime</em> if a side turns out to be small after filtering.</p>
+<hr />
+<h3 id="e4-you-need-to-join-a-2-tb-table-with-a-200-mb-table-how-do-you-optimise-it-">E4. You need to join a 2 TB table with a 200 MB table. How do you optimise it? ★★<a class="anchor" href="#e4-you-need-to-join-a-2-tb-table-with-a-200-mb-table-how-do-you-optimise-it-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> broadcast the 200 MB table so the 2 TB table never shuffles. Also filter and select only the needed columns on the 2 TB side before the join.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+facts = (spark.read.table(&quot;transactions&quot;)                  # 2 TB
+           .filter(&quot;txn_date &gt;= '2026-01-01'&quot;)             # prune early
+           .select(&quot;txn_id&quot;, &quot;merchant_id&quot;, &quot;amount&quot;))     # only the needed columns
+merchants = spark.read.table(&quot;dim_merchant&quot;).select(&quot;merchant_id&quot;, &quot;category&quot;)  # 200 MB
+
+result = facts.join(F.broadcast(merchants), &quot;merchant_id&quot;)
+</code></pre>
+<p><strong>Explanation:</strong> a sort-merge join would shuffle 2 TB across the network. A broadcast sends 200 MB (much less after column pruning) once to each executor, and every executor joins its local slice of the 2 TB with no shuffle.</p>
+<p><strong>Caveats to mention:</strong>
+- 200 MB on disk can be much larger in memory once decompressed and deserialised. Check executor and driver memory. The broadcast is first collected on the driver.
+- Spark won't auto-broadcast it at the default 10 MB threshold. Use the hint, or raise <code>spark.sql.autoBroadcastJoinThreshold</code> (e.g. to 256 MB).
+- If the small side also has skewed keys, broadcasting still works well. It's the safest fix for skew in this join shape.</p>
+<hr />
+<h3 id="e5-what-is-data-skew-and-how-have-you-handled-it-">E5. What is data skew, and how have you handled it? ★★★<a class="anchor" href="#e5-what-is-data-skew-and-how-have-you-handled-it-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> skew is when a few keys hold a disproportionate share of rows, so a few tasks do most of the work while the rest sit idle. Fixes, in order: enable AQE skew join, deal with NULL or hot keys separately, broadcast the other side if it's small, then salting.</p>
+<p><strong>How to spot it:</strong> in the Spark UI stage summary, compare task durations. Median 15 seconds with a maximum of 25 minutes is skew. Input size per task shows the same pattern.</p>
+<p><strong>Example: salting a hot key</strong> (<code>country = 'IN'</code> holds 60% of the rows in a join with a large table):</p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+N = 16  # number of salt buckets
+
+# big side: add a random salt 0..15
+big_salted = big.withColumn(&quot;salt&quot;, (F.rand() * N).cast(&quot;int&quot;))
+
+# other side: replicate each row once per salt value
+salts = spark.range(N).withColumnRenamed(&quot;id&quot;, &quot;salt&quot;)
+other_salted = other.crossJoin(salts)
+
+joined = big_salted.join(other_salted, [&quot;country&quot;, &quot;salt&quot;]).drop(&quot;salt&quot;)
+</code></pre>
+<p>The 'IN' rows are now spread over 16 partitions instead of one. The cost is that the other side becomes 16 times bigger, so salt only the hot keys if you can.</p>
+<p><strong>Other fixes:</strong>
+- <strong>AQE</strong> (<code>spark.sql.adaptive.skewJoin.enabled=true</code>) automatically splits oversized partitions in sort-merge joins. It's usually enough, so try it first.
+- <strong>NULL keys:</strong> often the biggest "hot key" is <code>NULL</code>. Filter those rows out, process them separately, and union them back.
+- <strong>Two-stage aggregation</strong> for skewed <code>groupBy</code>: aggregate by <code>(key, salt)</code>, then by <code>key</code>.</p>
+<hr />
+<h3 id="e6-what-is-the-difference-between-partitioning-and-bucketing-when-would-you-use-each-">E6. What is the difference between partitioning and bucketing? When would you use each? ★★<a class="anchor" href="#e6-what-is-the-difference-between-partitioning-and-bucketing-when-would-you-use-each-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> <strong>partitioning</strong> splits data into directories by column value, so queries filtering on that column skip whole directories. Use it for low-cardinality columns that are always filtered on, like date. <strong>Bucketing</strong> hashes rows into a fixed number of files by a column, so joins and aggregations on that column can avoid shuffles. Use it for high-cardinality join keys. On Delta, <strong>liquid clustering</strong> largely replaces both.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-python"># Partitioning: one folder per date
+df.write.partitionBy(&quot;event_date&quot;).saveAsTable(&quot;events&quot;)
+#   events/event_date=2026-01-15/part-0001.parquet
+# WHERE event_date = '2026-01-15' reads one folder
+
+# Bucketing (Hive-style tables, not Delta): 64 files hashed by customer_id
+df.write.bucketBy(64, &quot;customer_id&quot;).sortBy(&quot;customer_id&quot;).saveAsTable(&quot;orders_b&quot;)
+# Joining two tables bucketed the same way on customer_id needs no shuffle
+</code></pre>
+<p><strong>Pitfalls:</strong>
+- Partitioning by a high-cardinality column (<code>customer_id</code>) creates millions of tiny files and slow queries. Keep partitions to around 1 GB or more each.
+- Bucketing only helps when <em>both</em> tables are bucketed identically, and it isn't supported for Delta tables.
+- <strong>Delta today:</strong> <code>CLUSTER BY (customer_id, event_date)</code> gives file skipping on both columns, and you can change the keys later without rewriting the folder structure.</p>
+<hr />
+<h3 id="e7-what-are-the-different-data-partitioning-strategies-and-how-do-you-avoid-skew-">E7. What are the different data partitioning strategies, and how do you avoid skew? ★★<a class="anchor" href="#e7-what-are-the-different-data-partitioning-strategies-and-how-do-you-avoid-skew-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> <strong>hash</strong> partitioning spreads keys evenly (Spark's default for shuffles). <strong>Range</strong> partitioning keeps ordered ranges together (good for sorting and range queries). On disk, partition by low-cardinality, evenly distributed columns. Avoid skew by choosing columns without dominant values, adding a salt, or using clustering instead.</p>
+<p><strong>Example of a bad choice:</strong> partitioning a global sales table by <code>country</code>. India and the US hold 70% of the rows, while 150 countries have tiny partitions. Every job's tasks for IN and US run 50 times longer.
+<strong>Better:</strong> partition by <code>sale_date</code> (even daily volume) and cluster by <code>country</code> within it.</p>
+<p><strong>In-memory partition count:</strong> aim for tasks processing roughly 100–200 MB each. 2 TB to shuffle / 200 MB ≈ 10,000 partitions. With AQE, set a generous number and let Spark coalesce small partitions. In Databricks, <code>spark.sql.shuffle.partitions=auto</code>.</p>
+<hr />
+<h3 id="e8-a-batch-job-is-taking-3-longer-than-expected-how-do-you-find-the-bottleneck-">E8. A batch job is taking 3× longer than expected. How do you find the bottleneck? ★★<a class="anchor" href="#e8-a-batch-job-is-taking-3-longer-than-expected-how-do-you-find-the-bottleneck-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> compare the slow run with the last good run, <em>diffing</em> inputs, plan and environment, then find the stage that grew in the Spark UI.</p>
+<p><strong>Checklist with what each finding means:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>If it changed…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input volume</td>
+<td>Rows / bytes read vs last run</td>
+<td>Upstream sent 3× data: expected, or a duplicate load upstream</td>
+</tr>
+<tr>
+<td>File count</td>
+<td><code>DESCRIBE DETAIL table</code> → <code>numFiles</code></td>
+<td>A new writer is creating small files → <code>OPTIMIZE</code></td>
+</tr>
+<tr>
+<td>Skew</td>
+<td>Task duration max vs median in the slow stage</td>
+<td>A new hot key (a big new customer) → AQE / salting</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td><code>EXPLAIN</code> now vs before</td>
+<td>Lost a broadcast (table grew past the threshold) → hint</td>
+</tr>
+<tr>
+<td>Spill</td>
+<td>"Spill (disk)" in stage metrics</td>
+<td>Partitions too big → more shuffle partitions or more memory</td>
+</tr>
+<tr>
+<td>Cluster</td>
+<td>Event log: lost executors, spot interruptions</td>
+<td>Infrastructure issue → retry, or on-demand nodes</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td>Other jobs on the same cluster</td>
+<td>Resource contention → separate job clusters</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example answer:</strong> "Last night's run read the same 50 GB, but the plan changed from BroadcastHashJoin to SortMergeJoin, because <code>dim_product</code> grew from 9 MB to 12 MB, past the 10 MB auto-broadcast threshold. I added an explicit broadcast hint and the runtime went back to normal."</p>
+<hr />
+<h3 id="e9-you-need-to-join-two-huge-datasets-that-dont-fit-in-memory-how-do-you-approach-it-">E9. You need to join two huge datasets that don't fit in memory. How do you approach it? ★<a class="anchor" href="#e9-you-need-to-join-two-huge-datasets-that-dont-fit-in-memory-how-do-you-approach-it-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> Spark is built for this. A sort-merge join processes data partition by partition and spills to disk when needed, so neither side has to fit in memory. My job is to make that shuffle as small and even as possible.</p>
+<p><strong>Steps:</strong>
+1. <strong>Reduce before joining:</strong> filter rows (date range) and select only the join and needed columns. This often cuts data by 80% or more.
+2. <strong>Right-size the partitions:</strong> enough shuffle partitions that each is about 200 MB (AQE coalesces any that are too small).
+3. <strong>Check for skew</strong> on the join key (E5).
+4. <strong>Pre-organise when the join repeats daily:</strong> cluster both tables on the join key, so later joins read co-located data. Or join incrementally, with only new data against the big table.
+5. <strong>Consider whether you need the join at all:</strong> sometimes pre-aggregating one side (to one row per key) shrinks it enough to broadcast.</p>
+<div class="foot">Generated from <a href="../../../../01-data-engineering/interview-prep/questions/E-spark.md">01-data-engineering/interview-prep/questions/E-spark.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

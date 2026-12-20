@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H. Streaming and late data ★★★</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../README.html">01 · Data Engineering</a></li><li><a href="../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../README.html">Interview Prep Track</a></li><li><a href="../01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../02-question-bank.html">Question Bank</a></li><li><a href="../03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../08-platform-map.html">Platform Map (explained)</a></li><li><a href="../09-my-resources.html">My Resources Map</a></li><li><a href="../drills/README.html">Drills</a></li><li><a href="../projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="A-sql.html">A. SQL ★★★</a></li><li><a href="B-python.html">B. Python ★★</a></li><li><a href="C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="D-modelling.html">D. Data modelling ★★★</a></li><li><a href="E-spark.html">E. Spark and performance ★★★</a></li><li><a href="F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a class="current" href="H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="I-data-quality.html">I. Data quality ★★★</a></li><li><a href="J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="K-azure.html">K. Azure ★★</a></li><li><a href="L-governance.html">L. Governance and security ★★</a></li><li><a href="M-system-design.html">M. System design ★★</a></li><li><a href="N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/questions/H-streaming.md</div>
+<h1 id="h-streaming-and-late-data-">H. Streaming and late data ★★★<a class="anchor" href="#h-streaming-and-late-data-" title="Permanent link">#</a></h1>
+<p><a href="../02-question-bank.html">← Question bank</a> · Concepts: <a href="../01-concepts-cheatsheet.html#6-streaming">01 §6–7</a> · Drill: <a href="../../../../01-data-engineering/interview-prep/drills/04_late_data.py">04_late_data.py</a> · Kafka practice: <code>I:\Learning\Apache-Kafka-Series-LearnApacheKafkaforBeginnersv3</code></p>
+<hr />
+<h3 id="h1-how-do-you-handle-late-arriving-or-out-of-order-data-in-a-time-series-pipeline-">H1. How do you handle late-arriving or out-of-order data in a time-series pipeline? ★★★<a class="anchor" href="#h1-how-do-you-handle-late-arriving-or-out-of-order-data-in-a-time-series-pipeline-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> there are three tools for three situations. <strong>Watermarks</strong> decide how long a streaming window waits for late events. <strong>Rolling lookback</strong> in batch recomputes the last N days on every run, using idempotent writes. A <strong>bitemporal model</strong> records both when something happened and when we learned about it, for audits.</p>
+<p><strong>Example: one late event, three treatments.</strong> A sale with <code>event_time</code> Monday 23:50 arrives on Tuesday at 09:00.
+- <strong>Streaming with a 12-hour watermark:</strong> Monday's windows stay open until the watermark passes, so the event is counted in Monday's window. With a 1-hour watermark it would be dropped (and should be logged).
+- <strong>Daily batch with a 3-day lookback:</strong> Tuesday's run recomputes Sun–Tue from deduplicated events and <em>replaces</em> those days. Monday's total now includes the sale, counted once. <a href="../../../../01-data-engineering/interview-prep/drills/04_late_data.py">Drill 4</a> shows the naive approach reporting 30 and the lookback reporting the correct 70.
+- <strong>Bitemporal:</strong> the row stores <code>event_time = Mon 23:50</code> and <code>loaded_at = Tue 09:00</code>. "Monday revenue as reported Monday night" filters on <code>loaded_at</code>; "Monday revenue as we know it now" doesn't.</p>
+<p><strong>How to choose N or the watermark:</strong> <em>measure</em> lateness. Compute <code>loaded_at − event_time</code> over a month and use about the 99th percentile. Agree with the business what happens to data later than that (a correction job, or accepting a small loss).</p>
+<hr />
+<h3 id="h2-how-do-you-handle-late-arriving-data-in-databricks-specifically-">H2. How do you handle late-arriving data in Databricks specifically? ★★<a class="anchor" href="#h2-how-do-you-handle-late-arriving-data-in-databricks-specifically-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> in Structured Streaming / Lakeflow, use <code>withWatermark</code> with windowed aggregations or deduplication. For CDC feeds, <code>apply_changes</code> with <code>sequence_by</code> applies changes in event order even when they arrive out of order. In batch, use a lookback <code>MERGE</code> / <code>replaceWhere</code>.</p>
+<p><strong>Example: streaming aggregation:</strong></p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+(spark.readStream.table(&quot;bronze_payments&quot;)
+   .withWatermark(&quot;event_time&quot;, &quot;2 hours&quot;)
+   .groupBy(F.window(&quot;event_time&quot;, &quot;15 minutes&quot;), &quot;merchant_id&quot;)
+   .agg(F.sum(&quot;amount&quot;).alias(&quot;total&quot;))
+ .writeStream.outputMode(&quot;append&quot;)      # each window written once, after the watermark passes
+   .option(&quot;checkpointLocation&quot;, &quot;.../_chk/payments_15m&quot;)
+   .toTable(&quot;silver_payments_15m&quot;))
+</code></pre>
+<p><strong>Example: out-of-order CDC:</strong> a price update for 1 June arrives after the one for 5 June. With <code>apply_changes(..., sequence_by="effective_date")</code>, the SCD2 history is still built in date order, not arrival order.</p>
+<hr />
+<h3 id="h3-how-would-you-build-a-near-real-time-ingestion-system-for-millions-of-events-per-minute-">H3. How would you build a near real-time ingestion system for millions of events per minute? ★★<a class="anchor" href="#h3-how-would-you-build-a-near-real-time-ingestion-system-for-millions-of-events-per-minute-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> a partitioned message bus (Kafka / Event Hubs) to absorb the load, a streaming engine (Structured Streaming / Lakeflow) writing to Delta Bronze with checkpoints, then Silver and Gold layers. Scale by partitions, and monitor consumer lag end to end.</p>
+<p><strong>Capacity sketch:</strong> 3M events/minute = 50,000 events/second. At about 1 KB each, that's ~50 MB/s and ~4.3 TB/day.
+- <strong>Kafka topic:</strong> 64 partitions (≈800 events/s each, leaving headroom), keyed by <code>user_id</code> for per-user ordering, replication factor 3, 7-day retention for replay.
+- <strong>Processing:</strong> a stream reading with <code>maxOffsetsPerTrigger</code> to bound micro-batches, writing to Bronze every ~30 seconds with checkpoints (restarts resume from the exact offsets).
+- <strong>Silver:</strong> dedupe by <code>event_id</code> within the watermark, parse and validate. <strong>Gold:</strong> windowed aggregates for dashboards.
+- <strong>Storage:</strong> Delta with auto-compaction (streaming creates small files), clustered by <code>event_date</code>.
+- <strong>Operations:</strong> alert on consumer lag above 2 minutes, autoscale the streaming cluster, send poison messages to a dead-letter table.</p>
+<p>Full worked design: <a href="../06-system-design.html#design-1-real-time-pipeline-for-millions-of-financial-transactions">06 design 1</a>.</p>
+<hr />
+<h3 id="h4-how-do-you-decide-between-kafka-kinesis-and-pubsub-for-streaming-ingestion-">H4. How do you decide between Kafka, Kinesis and Pub/Sub for streaming ingestion? ★<a class="anchor" href="#h4-how-do-you-decide-between-kafka-kinesis-and-pubsub-for-streaming-ingestion-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> mostly by the cloud you're on and how much you want to manage. Kafka is portable, has the richest ecosystem, and supports long retention and replay. Kinesis is AWS-native and simple, with shard-based scaling. Pub/Sub is GCP-native and fully serverless, with no partitions to manage.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Kafka (incl. Confluent, MSK, Event Hubs Kafka API)</th>
+<th>Kinesis Data Streams</th>
+<th>Pub/Sub</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scaling unit</td>
+<td>Partitions</td>
+<td>Shards (1 MB/s in each)</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td>Per partition</td>
+<td>Per shard</td>
+<td>Per ordering key (opt-in)</td>
+</tr>
+<tr>
+<td>Replay</td>
+<td>Long retention, compacted topics</td>
+<td>Up to 365 days</td>
+<td>Seek to a timestamp or snapshot</td>
+</tr>
+<tr>
+<td>Ecosystem</td>
+<td>Kafka Connect, Schema Registry, ksqlDB</td>
+<td>AWS-native integrations</td>
+<td>GCP-native integrations</td>
+</tr>
+<tr>
+<td>Ops effort</td>
+<td>Higher (unless managed)</td>
+<td>Low</td>
+<td>Lowest</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example answer:</strong> "On Azure with Databricks, I'd use Event Hubs through its Kafka-compatible endpoint, so Spark uses the standard Kafka connector and we could move to Confluent later without changing code."</p>
+<hr />
+<h3 id="h5-youre-getting-delayed-kafka-messages-whats-your-troubleshooting-approach-">H5. You're getting delayed Kafka messages. What's your troubleshooting approach? ★<a class="anchor" href="#h5-youre-getting-delayed-kafka-messages-whats-your-troubleshooting-approach-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> first locate the delay: producer, broker, or consumer. Consumer lag per partition tells you which. Then check processing speed against arrival rate, partition skew, rebalances, and broker health.</p>
+<p><strong>Step by step:</strong>
+1. <strong>Consumer lag per partition</strong> (<code>kafka-consumer-groups --describe</code>, or the streaming query's progress metrics). Lag growing on <strong>all</strong> partitions means the consumer is too slow. Lag on <strong>one</strong> partition means skew or a stuck consumer.
+2. <strong>Processing time vs trigger interval:</strong> if each micro-batch takes 45 seconds with a 30-second trigger, the stream can never catch up. Fix the slow transformation, add executors, or raise the partition count.
+3. <strong>Rebalances:</strong> consumers repeatedly joining and leaving (for example, because processing exceeds <code>max.poll.interval.ms</code>) stop consumption each time.
+4. <strong>Hot partition:</strong> one key (a huge merchant) floods one partition. Re-key, or add a suffix to spread it.
+5. <strong>Broker and producer side:</strong> under-replicated partitions, disk or network saturation, or producers batching with a high <code>linger.ms</code> and retrying.</p>
+<p><strong>Example:</strong> lag rose only on partition 7. Its key was a big merchant's ID whose volume had tripled during a sale. A composite key (<code>merchant_id + hash(order_id) % 8</code>) spread it out, and lag cleared in 20 minutes.</p>
+<hr />
+<h3 id="h6-how-do-you-handle-duplicates-in-a-streaming-pipeline-">H6. How do you handle duplicates in a streaming pipeline? ★★<a class="anchor" href="#h6-how-do-you-handle-duplicates-in-a-streaming-pipeline-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> most sources deliver at least once, so expect duplicates. Deduplicate by a unique event ID, either in the stream within a watermark, or at the sink with an idempotent <code>MERGE</code>.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-python"># In-stream: keep the first copy of each event_id seen within 1 hour
+deduped = (events
+  .withWatermark(&quot;event_time&quot;, &quot;1 hour&quot;)
+  .dropDuplicatesWithinWatermark([&quot;event_id&quot;]))
+
+# At the sink: foreachBatch + MERGE makes replays harmless
+def upsert(batch_df, batch_id):
+    batch_df.createOrReplaceTempView(&quot;b&quot;)
+    batch_df.sparkSession.sql(&quot;&quot;&quot;
+      MERGE INTO silver_events t USING b s ON t.event_id = s.event_id
+      WHEN NOT MATCHED THEN INSERT *&quot;&quot;&quot;)
+
+events.writeStream.foreachBatch(upsert).option(&quot;checkpointLocation&quot;, &quot;.../_chk/events&quot;).start()
+</code></pre>
+<p><strong>Why both:</strong> in-stream deduplication only remembers IDs for the watermark period (to bound memory). The sink MERGE catches anything older, and reprocessing after a failure.</p>
+<div class="foot">Generated from <a href="../../../../01-data-engineering/interview-prep/questions/H-streaming.md">01-data-engineering/interview-prep/questions/H-streaming.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

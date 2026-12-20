@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Question Bank</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../README.html">01 · Data Engineering</a></li><li><a href="../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="README.html">Interview Prep Track</a></li><li><a href="01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a class="current" href="02-question-bank.html">Question Bank</a></li><li><a href="03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="06-system-design.html">Data System Design (worked designs)</a></li><li><a href="07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="08-platform-map.html">Platform Map (explained)</a></li><li><a href="09-my-resources.html">My Resources Map</a></li><li><a href="drills/README.html">Drills</a></li><li><a href="projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="questions/A-sql.html">A. SQL ★★★</a></li><li><a href="questions/B-python.html">B. Python ★★</a></li><li><a href="questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="questions/K-azure.html">K. Azure ★★</a></li><li><a href="questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="questions/M-system-design.html">M. System design ★★</a></li><li><a href="questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/02-question-bank.md</div>
+<h1 id="question-bank">Question Bank<a class="anchor" href="#question-bank" title="Permanent link">#</a></h1>
+<p>These are real questions from recent data engineering interviews (Microsoft, NTT DATA, Azure DE roles and others, 2025–26). Duplicates are merged, and questions are grouped into 15 topics. <strong>Every question has a detailed answer</strong> in its topic file, in this shape:</p>
+<blockquote>
+<p><strong>Short answer:</strong> what you'd say in the first 20 seconds
+<strong>Explanation:</strong> why it works
+<strong>Example:</strong> a concrete query, code snippet, table or scenario
+<strong>Follow-ups / pitfalls:</strong> what the interviewer asks next</p>
+</blockquote>
+<p><strong>Frequency:</strong> ★★★ asked in 4 or more sources · ★★ in 2–3 · ★ in 1</p>
+<p><strong>How to practise:</strong> read only the question, answer aloud for at most 2 minutes, then open the topic file and compare. Mark weak ones in <a href="../../../01-data-engineering/interview-prep/progress-tracker.csv"><code>progress-tracker.csv</code></a>.</p>
+<hr />
+<h2 id="topics">Topics<a class="anchor" href="#topics" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Topic</th>
+<th>Questions</th>
+<th>Freq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><a href="questions/A-sql.html">SQL</a></td>
+<td>9</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>B</td>
+<td><a href="questions/B-python.html">Python</a></td>
+<td>3</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>C</td>
+<td><a href="questions/C-pipeline-design.html">Pipeline design and load patterns</a></td>
+<td>9</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>D</td>
+<td><a href="questions/D-modelling.html">Data modelling</a></td>
+<td>5</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>E</td>
+<td><a href="questions/E-spark.html">Spark and performance</a></td>
+<td>9</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>F</td>
+<td><a href="questions/F-delta.html">Delta Lake / lakehouse</a></td>
+<td>5</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>G</td>
+<td><a href="questions/G-schema-evolution.html">Schema evolution</a></td>
+<td>3</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>H</td>
+<td><a href="questions/H-streaming.html">Streaming and late data</a></td>
+<td>6</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>I</td>
+<td><a href="questions/I-data-quality.html">Data quality</a></td>
+<td>4</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>J</td>
+<td><a href="questions/J-orchestration.html">Orchestration and reliability</a></td>
+<td>3</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>K</td>
+<td><a href="questions/K-azure.html">Azure</a></td>
+<td>3</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>L</td>
+<td><a href="questions/L-governance.html">Governance and security</a></td>
+<td>3</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>M</td>
+<td><a href="questions/M-system-design.html">System design</a></td>
+<td>1 + links</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>N</td>
+<td><a href="questions/N-behavioral.html">Behavioral</a></td>
+<td>7</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>O</td>
+<td><a href="questions/O-rapid-fire.html">Rapid-fire</a></td>
+<td>15</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="all-questions-at-a-glance">All questions at a glance<a class="anchor" href="#all-questions-at-a-glance" title="Permanent link">#</a></h2>
+<h3 id="a-sql--answers">A. SQL ★★★ (<a href="questions/A-sql.html">answers</a>)<a class="anchor" href="#a-sql--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>A1. Top 2 highest salaries per department ★★★</li>
+<li>A2. Second-highest salary ★★★</li>
+<li>A3. Employees earning more than their direct manager ★★</li>
+<li>A4. Detect duplicates; keep only one ★★★</li>
+<li>A5. Users with more than 20 critical orders every week for a month ★</li>
+<li>A6. INNER vs LEFT JOIN, with a project example ★★</li>
+<li>A7. Handling NULLs in SQL and PySpark ★★</li>
+<li>A8. What is an index and how does it help? ★</li>
+<li>A9. Running total, previous row, rank without gaps ★★</li>
+</ul>
+<h3 id="b-python--answers">B. Python ★★ (<a href="questions/B-python.html">answers</a>)<a class="anchor" href="#b-python--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>B1. Reverse a string without built-ins ★</li>
+<li>B2. list vs tuple vs dict, with use cases ★★</li>
+<li>B3. Parse and flatten nested JSON in PySpark ★★</li>
+</ul>
+<h3 id="c-pipeline-design--answers">C. Pipeline design ★★★ (<a href="questions/C-pipeline-design.html">answers</a>)<a class="anchor" href="#c-pipeline-design--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>C1. Walk me through an end-to-end pipeline you built ★★★</li>
+<li>C2. Full vs incremental load ★★★</li>
+<li>C3. How does ADF handle incremental loads? ★★</li>
+<li>C4. Idempotency, and a failure caused by its absence ★★★</li>
+<li>C5. Backfill without affecting production ★★</li>
+<li>C6. Data lake vs data warehouse ★★</li>
+<li>C7. Batch vs streaming, with examples ★★</li>
+<li>C8. OLAP vs OLTP ★★</li>
+<li>C9. Make PDFs and images queryable ★</li>
+</ul>
+<h3 id="d-modelling--answers">D. Modelling ★★★ (<a href="questions/D-modelling.html">answers</a>)<a class="anchor" href="#d-modelling--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>D1. SCD Type 1 vs Type 2, with a business case ★★★</li>
+<li>D2. Implement SCD2 in Spark, at scale ★★★</li>
+<li>D3. Star vs snowflake schema ★★</li>
+<li>D4. Design a sales fact table ★★</li>
+<li>D5. A data model for large-scale logs ★</li>
+</ul>
+<h3 id="e-spark--answers">E. Spark ★★★ (<a href="questions/E-spark.html">answers</a>)<a class="anchor" href="#e-spark--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>E1. Optimise a slow Spark job ★★★</li>
+<li>E2. Narrow vs wide transformations ★★</li>
+<li>E3. Join strategies ★★</li>
+<li>E4. Join a 2 TB table with a 200 MB table ★★</li>
+<li>E5. Data skew ★★★</li>
+<li>E6. Partitioning vs bucketing ★★</li>
+<li>E7. Partitioning strategies and skew ★★</li>
+<li>E8. A batch job takes 3× longer: find the bottleneck ★★</li>
+<li>E9. Join two huge datasets that don't fit in memory ★</li>
+</ul>
+<h3 id="f-delta-lake--answers">F. Delta Lake ★★★ (<a href="questions/F-delta.html">answers</a>)<a class="anchor" href="#f-delta-lake--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>F1. Delta Lake vs Parquet ★★★</li>
+<li>F2. A billion-row table returns 10 rows slowly ★★</li>
+<li>F3. Does Photon fix slow tables? ★</li>
+<li>F4. Managed vs external tables ★★</li>
+<li>F5. Time travel and recovering from a bad write ★</li>
+</ul>
+<h3 id="g-schema-evolution--answers">G. Schema evolution ★★★ (<a href="questions/G-schema-evolution.html">answers</a>)<a class="anchor" href="#g-schema-evolution--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>G1. A producer adds a column unexpectedly ★★★</li>
+<li>G2. Schema evolution with Avro / Parquet / JSON ★★</li>
+<li>G3. A downstream system fails because of schema changes ★</li>
+</ul>
+<h3 id="h-streaming-and-late-data--answers">H. Streaming and late data ★★★ (<a href="questions/H-streaming.html">answers</a>)<a class="anchor" href="#h-streaming-and-late-data--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>H1. Late-arriving / out-of-order data ★★★</li>
+<li>H2. Late data in Databricks specifically ★★</li>
+<li>H3. Near-real-time ingestion for millions of events per minute ★★</li>
+<li>H4. Kafka vs Kinesis vs Pub/Sub ★</li>
+<li>H5. Troubleshooting delayed Kafka messages ★</li>
+<li>H6. Duplicates in streaming ★★</li>
+</ul>
+<h3 id="i-data-quality--answers">I. Data quality ★★★ (<a href="questions/I-data-quality.html">answers</a>)<a class="anchor" href="#i-data-quality--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>I1. How do you ensure data quality? ★★★</li>
+<li>I2. Design a framework for freshness, uniqueness, null rates and drift ★★</li>
+<li>I3. Duplicates found in production: handle and prevent ★★★</li>
+<li>I4. An hourly pipeline shows duplicates: debug it step by step ★★</li>
+</ul>
+<h3 id="j-orchestration-and-reliability--answers">J. Orchestration and reliability ★★ (<a href="questions/J-orchestration.html">answers</a>)<a class="anchor" href="#j-orchestration-and-reliability--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>J1. Design monitoring for data pipelines ★★</li>
+<li>J2. A pipeline fails during peak hours ★★</li>
+<li>J3. Ensure reliability in production ★★</li>
+</ul>
+<h3 id="k-azure--answers">K. Azure ★★ (<a href="questions/K-azure.html">answers</a>)<a class="anchor" href="#k-azure--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>K1. ADLS Gen2 vs Blob Storage ★★</li>
+<li>K2. A cost-efficient ADF + Databricks + ADLS pipeline ★★</li>
+<li>K3. Managed identity in ADF ★</li>
+</ul>
+<h3 id="l-governance--answers">L. Governance ★★ (<a href="questions/L-governance.html">answers</a>)<a class="anchor" href="#l-governance--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>L1. Secure PII and stay compliant ★★</li>
+<li>L2. Row-level access control ★★</li>
+<li>L3. Multi-cloud data access ★</li>
+</ul>
+<h3 id="m-system-design--answers">M. System design ★★ (<a href="questions/M-system-design.html">answers</a>)<a class="anchor" href="#m-system-design--answers" title="Permanent link">#</a></h3>
+<ul>
+<li>M1. Migrate an on-prem warehouse to the cloud ★</li>
+<li>Further designs: <a href="06-system-design.html">06-system-design.md</a></li>
+</ul>
+<h3 id="n-behavioral--questions--example-answers">N. Behavioral ★★★ (<a href="questions/N-behavioral.html">questions</a> · <a href="07-behavioral.html">example answers</a>)<a class="anchor" href="#n-behavioral--questions--example-answers" title="Permanent link">#</a></h3>
+<h3 id="o-rapid-fire-15-questions-with-answers">O. Rapid-fire (<a href="questions/O-rapid-fire.html">15 questions with answers</a>)<a class="anchor" href="#o-rapid-fire-15-questions-with-answers" title="Permanent link">#</a></h3>
+<div class="foot">Generated from <a href="../../../01-data-engineering/interview-prep/02-question-bank.md">01-data-engineering/interview-prep/02-question-bank.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

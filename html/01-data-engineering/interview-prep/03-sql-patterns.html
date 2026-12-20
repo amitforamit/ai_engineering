@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 12 SQL Patterns (with worked examples)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../README.html">01 · Data Engineering</a></li><li><a href="../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="README.html">Interview Prep Track</a></li><li><a href="01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="02-question-bank.html">Question Bank</a></li><li><a class="current" href="03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="06-system-design.html">Data System Design (worked designs)</a></li><li><a href="07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="08-platform-map.html">Platform Map (explained)</a></li><li><a href="09-my-resources.html">My Resources Map</a></li><li><a href="drills/README.html">Drills</a></li><li><a href="projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="questions/A-sql.html">A. SQL ★★★</a></li><li><a href="questions/B-python.html">B. Python ★★</a></li><li><a href="questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="questions/K-azure.html">K. Azure ★★</a></li><li><a href="questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="questions/M-system-design.html">M. System design ★★</a></li><li><a href="questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/03-sql-patterns.md</div>
+<h1 id="the-12-sql-patterns-with-worked-examples">The 12 SQL Patterns (with worked examples)<a class="anchor" href="#the-12-sql-patterns-with-worked-examples" title="Permanent link">#</a></h1>
+<p>Almost every SQL round question is one of these 12 patterns, or two of them combined. For each pattern this guide gives:</p>
+<ul>
+<li><strong>When you'll see it:</strong> the wording in the question that signals the pattern</li>
+<li><strong>The idea:</strong> why the technique works, in plain words</li>
+<li><strong>Worked example:</strong> a query run against the sample tables below, with its <strong>real output</strong> (every query here was executed in DuckDB)</li>
+<li><strong>Step by step:</strong> what the database does, row by row</li>
+<li><strong>Pitfalls and variants:</strong> what interviewers probe next, plus the PySpark equivalent</li>
+</ul>
+<p>Runnable versions are in <a href="../../../01-data-engineering/interview-prep/drills/01_sql_patterns.py"><code>drills/01_sql_patterns.py</code></a>. The syntax works in Databricks SQL, DuckDB and most warehouses (<code>QUALIFY</code> is supported by Databricks, DuckDB, Snowflake and BigQuery; in Postgres or SQL Server, use a CTE instead).</p>
+<hr />
+<h2 id="sample-tables-used-throughout">Sample tables used throughout<a class="anchor" href="#sample-tables-used-throughout" title="Permanent link">#</a></h2>
+<p><strong>employees</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">emp_id</th>
+<th>name</th>
+<th>dept</th>
+<th style="text-align: right;">salary</th>
+<th style="text-align: right;">manager_id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Asha</td>
+<td>Eng</td>
+<td style="text-align: right;">250000</td>
+<td style="text-align: right;">NULL</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Ravi</td>
+<td>Eng</td>
+<td style="text-align: right;">180000</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Meera</td>
+<td>Eng</td>
+<td style="text-align: right;">180000</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>John</td>
+<td>Eng</td>
+<td style="text-align: right;">260000</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Priya</td>
+<td>Sales</td>
+<td style="text-align: right;">150000</td>
+<td style="text-align: right;">NULL</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Karan</td>
+<td>Sales</td>
+<td style="text-align: right;">160000</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Neha</td>
+<td>Sales</td>
+<td style="text-align: right;">120000</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Dev</td>
+<td>HR</td>
+<td style="text-align: right;">90000</td>
+<td style="text-align: right;">NULL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>customers</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">customer_id</th>
+<th>name</th>
+<th>city</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Acme</td>
+<td>Pune</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Globex</td>
+<td>Delhi</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Initech</td>
+<td>Pune</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Umbrella</td>
+<td>Mumbai</td>
+</tr>
+</tbody>
+</table>
+<p><strong>orders</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">order_id</th>
+<th style="text-align: right;">customer_id</th>
+<th>order_date</th>
+<th style="text-align: right;">amount</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">1</td>
+<td>2026-01-05</td>
+<td style="text-align: right;">500</td>
+<td>delivered</td>
+</tr>
+<tr>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">2</td>
+<td>2026-01-05</td>
+<td style="text-align: right;">120</td>
+<td>cancelled</td>
+</tr>
+<tr>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">1</td>
+<td>2026-01-07</td>
+<td style="text-align: right;">300</td>
+<td>delivered</td>
+</tr>
+<tr>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">3</td>
+<td>2026-01-08</td>
+<td style="text-align: right;">80</td>
+<td>delivered</td>
+</tr>
+<tr>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">1</td>
+<td>2026-01-10</td>
+<td style="text-align: right;">200</td>
+<td>returned</td>
+</tr>
+<tr>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">2</td>
+<td>2026-01-12</td>
+<td style="text-align: right;">450</td>
+<td>delivered</td>
+</tr>
+</tbody>
+</table>
+<p><strong>logins</strong>: (<code>u1</code>: Jan 1, 2, 3, 5) and (<code>u2</code>: Jan 1, 3, 4)</p>
+<hr />
+<h2 id="before-the-patterns-how-sql-actually-runs">Before the patterns: how SQL actually runs<a class="anchor" href="#before-the-patterns-how-sql-actually-runs" title="Permanent link">#</a></h2>
+<p>SQL is written in one order but executed in another. Knowing the execution order explains most "why doesn't this work?" errors:</p>
+<pre><code>FROM / JOIN → WHERE → GROUP BY → HAVING → window functions → SELECT → DISTINCT → ORDER BY → LIMIT
+</code></pre>
+<p><strong>Example of why this matters:</strong> you can't write <code>WHERE rnk &lt;= 2</code> when <code>rnk</code> is a window function computed in the same <code>SELECT</code>, because <code>WHERE</code> runs <em>before</em> window functions exist. That's why patterns 1, 4 and 11 use a CTE or <code>QUALIFY</code> (a filter that runs <em>after</em> window functions).</p>
+<h3 id="window-functions-in-30-seconds">Window functions in 30 seconds<a class="anchor" href="#window-functions-in-30-seconds" title="Permanent link">#</a></h3>
+<p>A window function computes a value for each row using a "window" of related rows, <strong>without collapsing the rows</strong> (unlike <code>GROUP BY</code>).</p>
+<pre><code class="language-sql">function() OVER (PARTITION BY &lt;group columns&gt; ORDER BY &lt;sort columns&gt; &lt;frame&gt;)
+</code></pre>
+<ul>
+<li><code>PARTITION BY dept</code>: restart the calculation for each department (like GROUP BY, but rows are kept).</li>
+<li><code>ORDER BY salary DESC</code>: the order inside each partition (needed for ranking, running totals, LAG/LEAD).</li>
+<li>Frame (<code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</code>): which rows around the current one to include (needed for moving averages).</li>
+</ul>
+<hr />
+<h2 id="pattern-1-top-n-per-group">Pattern 1: Top-N per group<a class="anchor" href="#pattern-1-top-n-per-group" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "top 2 salaries per department", "latest order per customer", "best-selling product per category".</p>
+<p><strong>The idea:</strong> rank rows <em>within each group</em>, then keep ranks ≤ N. <code>PARTITION BY</code> creates the groups; <code>ORDER BY</code> decides what "top" means.</p>
+<p><strong>Worked example:</strong> top 2 salaries per department.</p>
+<pre><code class="language-sql">WITH ranked AS (
+  SELECT dept, name, salary,
+         DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk
+  FROM employees
+)
+SELECT dept, name, salary, rnk
+FROM ranked
+WHERE rnk &lt;= 2
+ORDER BY dept, rnk;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>dept</th>
+<th>name</th>
+<th style="text-align: right;">salary</th>
+<th style="text-align: right;">rnk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eng</td>
+<td>John</td>
+<td style="text-align: right;">260000</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Eng</td>
+<td>Asha</td>
+<td style="text-align: right;">250000</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>Dev</td>
+<td style="text-align: right;">90000</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Karan</td>
+<td style="text-align: right;">160000</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Priya</td>
+<td style="text-align: right;">150000</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step by step:</strong>
+1. <code>PARTITION BY dept</code> splits the rows into three groups: Eng (4 rows), Sales (3), HR (1).
+2. Inside Eng, rows are sorted by salary descending: John 260k → Asha 250k → Ravi 180k → Meera 180k.
+3. <code>DENSE_RANK</code> assigns 1, 2, 3, 3 (Ravi and Meera tie).
+4. The outer <code>WHERE rnk &lt;= 2</code> keeps John and Asha. HR has only one employee, so it returns just one row.</p>
+<p><strong>Pitfalls and follow-ups:</strong>
+- <em>"What if two people tie for 2nd place?"</em> With <code>DENSE_RANK</code>, both appear (you may get more than N rows). With <code>ROW_NUMBER</code>, exactly N rows come back, but which tied row wins is arbitrary unless you add a tie-breaker (<code>ORDER BY salary DESC, emp_id</code>). <strong>Say which you chose and why.</strong>
+- <em>"Latest order per customer"</em> is the same pattern with <code>ROW_NUMBER() ... ORDER BY order_date DESC</code> and <code>= 1</code> (see pattern 4).
+- Shorter form with <code>QUALIFY</code>: <code>SELECT ... FROM employees QUALIFY DENSE_RANK() OVER (...) &lt;= 2</code>.</p>
+<p><strong>PySpark:</strong></p>
+<pre><code class="language-python">from pyspark.sql import Window, functions as F
+w = Window.partitionBy(&quot;dept&quot;).orderBy(F.col(&quot;salary&quot;).desc())
+top2 = employees.withColumn(&quot;rnk&quot;, F.dense_rank().over(w)).filter(&quot;rnk &lt;= 2&quot;)
+</code></pre>
+<hr />
+<h2 id="pattern-2-nth-highest-value">Pattern 2: Nth highest value<a class="anchor" href="#pattern-2-nth-highest-value" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "second-highest salary", "3rd most expensive product".</p>
+<p><strong>The idea:</strong> either exclude the maximum and take the maximum of what's left (2nd only), or rank distinct values and pick rank N (any N).</p>
+<p><strong>Worked example A:</strong> second-highest salary (classic version).</p>
+<pre><code class="language-sql">SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">second_highest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">250000</td>
+</tr>
+</tbody>
+</table>
+<p>The inner query finds the maximum (260000). The outer query looks only at salaries below it and takes the maximum of those: 250000.</p>
+<p><strong>Worked example B:</strong> any N (here N = 3).</p>
+<pre><code class="language-sql">SELECT DISTINCT salary AS third_highest
+FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk FROM employees)
+WHERE rnk = 3;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">third_highest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">180000</td>
+</tr>
+</tbody>
+</table>
+<p><code>DENSE_RANK</code> gives 260k → 1, 250k → 2, 180k → 3 (twice, for Ravi and Meera), and so on. <code>DISTINCT</code> collapses the two 180k rows into one answer.</p>
+<p><strong>Pitfalls:</strong>
+- If there's no Nth value (e.g. only one distinct salary), version A returns <code>NULL</code> and version B returns no rows. Interviewers often ask you to <em>return NULL explicitly</em>: wrap B as <code>SELECT (SELECT ... ) AS third_highest</code>.
+- Using <code>RANK</code> instead of <code>DENSE_RANK</code> can skip numbers after ties, so "rank 3" might not exist.
+- <code>ORDER BY salary DESC LIMIT 1 OFFSET 1</code> only works if salaries are distinct. Mention this.</p>
+<hr />
+<h2 id="pattern-3-self-join">Pattern 3: Self-join<a class="anchor" href="#pattern-3-self-join" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "employees who earn more than their manager", "pairs of customers in the same city", "compare each row with a related row in the same table".</p>
+<p><strong>The idea:</strong> join the table to itself using two aliases, as if there were two copies: one for the employee, one for the manager.</p>
+<p><strong>Worked example:</strong></p>
+<pre><code class="language-sql">SELECT e.name AS employee, e.salary, m.name AS manager, m.salary AS manager_salary
+FROM employees e
+JOIN employees m ON e.manager_id = m.emp_id
+WHERE e.salary &gt; m.salary;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>employee</th>
+<th style="text-align: right;">salary</th>
+<th>manager</th>
+<th style="text-align: right;">manager_salary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>John</td>
+<td style="text-align: right;">260000</td>
+<td>Asha</td>
+<td style="text-align: right;">250000</td>
+</tr>
+<tr>
+<td>Karan</td>
+<td style="text-align: right;">160000</td>
+<td>Priya</td>
+<td style="text-align: right;">150000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step by step:</strong>
+1. <code>e</code> is "the employee" and <code>m</code> is "the manager". For each employee row, the join finds the row whose <code>emp_id</code> equals the employee's <code>manager_id</code>.
+2. Asha, Priya and Dev have <code>manager_id = NULL</code>, so the inner join drops them (they have no manager to compare against).
+3. The <code>WHERE</code> keeps pairs where the employee earns more.</p>
+<p><strong>Follow-ups:</strong>
+- <em>"Include employees without a manager"</em>: use <code>LEFT JOIN</code> and move the comparison into a <code>CASE</code> expression, or the <code>WHERE</code> will remove the NULL rows again.
+- <em>"Customer pairs in the same city"</em>: <code>FROM customers a JOIN customers b ON a.city = b.city AND a.customer_id &lt; b.customer_id</code>. The <code>&lt;</code> avoids pairing a row with itself and avoids duplicates such as (Acme, Initech) and (Initech, Acme).</p>
+<hr />
+<h2 id="pattern-4-find-and-remove-duplicates">Pattern 4: Find and remove duplicates<a class="anchor" href="#pattern-4-find-and-remove-duplicates" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "find duplicate records", "keep only the latest version of each record", "dedupe the staging table".</p>
+<p><strong>The idea:</strong>
+- <em>Find:</em> group by the column(s) that should be unique and keep groups with <code>COUNT(*) &gt; 1</code>.
+- <em>Remove:</em> number the rows inside each key with <code>ROW_NUMBER</code>, ordered so the row you want to keep gets number 1, then keep only number 1.</p>
+<p><strong>Worked example A:</strong> find duplicate salary values.</p>
+<pre><code class="language-sql">SELECT salary, COUNT(*) AS n
+FROM employees
+GROUP BY salary
+HAVING COUNT(*) &gt; 1;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">salary</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">180000</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example B:</strong> keep only each customer's latest order.</p>
+<pre><code class="language-sql">SELECT customer_id, order_id, order_date, amount
+FROM orders
+QUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) = 1
+ORDER BY customer_id;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">customer_id</th>
+<th style="text-align: right;">order_id</th>
+<th>order_date</th>
+<th style="text-align: right;">amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">105</td>
+<td>2026-01-10</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">106</td>
+<td>2026-01-12</td>
+<td style="text-align: right;">450</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">104</td>
+<td>2026-01-08</td>
+<td style="text-align: right;">80</td>
+</tr>
+</tbody>
+</table>
+<p>Customer 1 has three orders (Jan 5, 7, 10). Ordering by date descending numbers Jan 10 as 1, so it's kept.</p>
+<p><strong>Pitfalls:</strong>
+- Decide what "duplicate" means: <em>exact</em> duplicates (every column equal, so <code>SELECT DISTINCT</code> works) or <em>same business key, different versions</em> (needs <code>ROW_NUMBER</code> with a clear "latest" rule).
+- Always add a tie-breaker if two versions can share the same timestamp: <code>ORDER BY updated_at DESC, ingestion_time DESC</code>.
+- In a pipeline, deduplicating once isn't enough. Prevent duplicates with idempotent writes (<code>MERGE</code>); see <a href="../../../01-data-engineering/interview-prep/drills/02_idempotency.py">drill 2</a>.</p>
+<p><strong>PySpark:</strong> <code>df.dropDuplicates(["order_id"])</code> for exact keys (which row survives is arbitrary), or the <code>ROW_NUMBER</code> window approach for "keep latest".</p>
+<hr />
+<h2 id="pattern-5-anti-join-rows-with-no-match">Pattern 5: Anti join (rows with no match)<a class="anchor" href="#pattern-5-anti-join-rows-with-no-match" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "customers who never ordered", "orders whose customer doesn't exist (orphans)", "products never sold".</p>
+<p><strong>The idea:</strong> a <code>LEFT JOIN</code> keeps every left row. Where no match exists, the right side's columns are <code>NULL</code>. Filtering on that <code>NULL</code> leaves exactly the unmatched rows.</p>
+<p><strong>Worked example:</strong> customers with no orders.</p>
+<pre><code class="language-sql">SELECT c.customer_id, c.name
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">customer_id</th>
+<th>name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Umbrella</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Equivalent with <code>NOT EXISTS</code></strong> (often clearer, and safe with NULLs):</p>
+<pre><code class="language-sql">SELECT * FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id);
+</code></pre>
+<p><strong>The <code>NOT IN</code> trap (interviewers love this one):</strong></p>
+<pre><code class="language-sql">SELECT COUNT(*) AS rows_returned
+FROM customers
+WHERE customer_id NOT IN (SELECT manager_id FROM employees);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">rows_returned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Zero rows, even though customers 2, 3 and 4 aren't managers. Why? <code>manager_id</code> contains <code>NULL</code>. <code>x NOT IN (1, 5, NULL)</code> means <code>x &lt;&gt; 1 AND x &lt;&gt; 5 AND x &lt;&gt; NULL</code>, and <code>x &lt;&gt; NULL</code> is <em>unknown</em>, so the whole condition is never true. <strong>Use <code>NOT EXISTS</code></strong>, or filter NULLs out of the subquery.</p>
+<p><strong>Data engineering use:</strong> orphan detection is a standard data-quality check (referential integrity). See <code>fk_customer</code> in <a href="../../../01-data-engineering/interview-prep/drills/05_data_quality.py">drill 5</a>.</p>
+<hr />
+<h2 id="pattern-6-semi-join-rows-that-have-at-least-one-match">Pattern 6: Semi join (rows that have at least one match)<a class="anchor" href="#pattern-6-semi-join-rows-that-have-at-least-one-match" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "customers who placed at least one order".</p>
+<p><strong>The idea:</strong> <code>EXISTS</code> asks "is there at least one matching row?". It returns each left row <strong>once</strong>, however many matches there are. A regular <code>JOIN</code> returns the left row once <em>per match</em>.</p>
+<p><strong>Worked example:</strong></p>
+<pre><code class="language-sql">SELECT c.customer_id, c.name
+FROM customers c
+WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">customer_id</th>
+<th>name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Acme</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Globex</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Initech</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Compare with a plain JOIN</strong>, which repeats each customer once per order:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">customer_id</th>
+<th>name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Acme</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Acme</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Acme</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Globex</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Globex</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Initech</td>
+</tr>
+</tbody>
+</table>
+<p>Fixing this with <code>SELECT DISTINCT</code> works, but it hides the intent and costs an extra sort. <code>EXISTS</code> (Spark: <code>join(..., how="left_semi")</code>) says what you mean.</p>
+<hr />
+<h2 id="pattern-7-running-totals-and-moving-averages">Pattern 7: Running totals and moving averages<a class="anchor" href="#pattern-7-running-totals-and-moving-averages" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "cumulative revenue", "7-day moving average", "running count".</p>
+<p><strong>The idea:</strong> an aggregate used as a window function, with a <em>frame</em> that says which rows to include: everything up to the current row (running total), or the last N rows (moving average).</p>
+<p><strong>Worked example:</strong></p>
+<pre><code class="language-sql">SELECT order_date, amount,
+       SUM(amount) OVER (ORDER BY order_date ROWS UNBOUNDED PRECEDING) AS running_total,
+       ROUND(AVG(amount) OVER (ORDER BY order_date
+                               ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 1) AS moving_avg_3
+FROM orders
+ORDER BY order_date, order_id;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>order_date</th>
+<th style="text-align: right;">amount</th>
+<th style="text-align: right;">running_total</th>
+<th style="text-align: right;">moving_avg_3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-01-05</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">500.0</td>
+</tr>
+<tr>
+<td>2026-01-05</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">620</td>
+<td style="text-align: right;">310.0</td>
+</tr>
+<tr>
+<td>2026-01-07</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">920</td>
+<td style="text-align: right;">306.7</td>
+</tr>
+<tr>
+<td>2026-01-08</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">166.7</td>
+</tr>
+<tr>
+<td>2026-01-10</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: right;">193.3</td>
+</tr>
+<tr>
+<td>2026-01-12</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">1650</td>
+<td style="text-align: right;">243.3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step by step:</strong> row 3's running total is 500 + 120 + 300 = 920. Its moving average covers itself and the 2 rows before it: (500 + 120 + 300) / 3 = 306.7. Row 1 has no earlier rows, so its average is just 500.</p>
+<p><strong>Pitfalls:</strong>
+- <code>ROWS</code> counts physical rows; <code>RANGE</code> groups rows with equal <code>ORDER BY</code> values. Two orders on Jan 5 get the <em>same</em> running total under the default <code>RANGE</code> frame. Be explicit.
+- "7-day" moving average with missing days: <code>ROWS 6 PRECEDING</code> means 7 <em>rows</em>, not 7 <em>days</em>. For calendar days, use <code>RANGE BETWEEN INTERVAL 6 DAYS PRECEDING AND CURRENT ROW</code>, or join to a calendar table first.
+- Ties in <code>ORDER BY</code> make results non-deterministic. Add a tie-breaker (<code>order_id</code>).</p>
+<hr />
+<h2 id="pattern-8-compare-with-the-previous-or-next-row-lag--lead">Pattern 8: Compare with the previous or next row (LAG / LEAD)<a class="anchor" href="#pattern-8-compare-with-the-previous-or-next-row-lag--lead" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "days between consecutive orders", "change vs yesterday", "detect status changes".</p>
+<p><strong>The idea:</strong> <code>LAG(col)</code> reads the value from the previous row in the window; <code>LEAD(col)</code> reads the next one. No self-join needed.</p>
+<p><strong>Worked example:</strong> days since each customer's previous order.</p>
+<pre><code class="language-sql">SELECT customer_id, order_date,
+       LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date) AS prev_order,
+       order_date - LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date) AS days_since_prev
+FROM orders
+ORDER BY customer_id, order_date;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">customer_id</th>
+<th>order_date</th>
+<th>prev_order</th>
+<th style="text-align: right;">days_since_prev</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>2026-01-05</td>
+<td>NULL</td>
+<td style="text-align: right;">NULL</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>2026-01-07</td>
+<td>2026-01-05</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td>2026-01-10</td>
+<td>2026-01-07</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>2026-01-05</td>
+<td>NULL</td>
+<td style="text-align: right;">NULL</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>2026-01-12</td>
+<td>2026-01-05</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>2026-01-08</td>
+<td>NULL</td>
+<td style="text-align: right;">NULL</td>
+</tr>
+</tbody>
+</table>
+<p>The first order of each customer has no previous row, so it's <code>NULL</code>. Use <code>LAG(col, 1, default)</code> to supply a default instead.</p>
+<p><strong>Data engineering use:</strong> detecting changes for SCD2. A row starts a new version when <code>LAG(city) &lt;&gt; city</code>.</p>
+<hr />
+<h2 id="pattern-9-conditional-aggregation-pivot">Pattern 9: Conditional aggregation (pivot)<a class="anchor" href="#pattern-9-conditional-aggregation-pivot" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "count of each status per day as columns", "revenue by quarter in one row per product".</p>
+<p><strong>The idea:</strong> inside a single <code>GROUP BY</code>, wrap the value in <code>CASE WHEN</code> so each column counts only the rows matching its condition.</p>
+<p><strong>Worked example:</strong></p>
+<pre><code class="language-sql">SELECT order_date,
+       SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END) AS delivered,
+       SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled,
+       SUM(CASE WHEN status = 'returned'  THEN 1 ELSE 0 END) AS returned
+FROM orders
+GROUP BY order_date
+ORDER BY order_date;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>order_date</th>
+<th style="text-align: right;">delivered</th>
+<th style="text-align: right;">cancelled</th>
+<th style="text-align: right;">returned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-01-05</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2026-01-07</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2026-01-08</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2026-01-10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>2026-01-12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Shorter forms: <code>COUNT_IF(status = 'delivered')</code> (Databricks, DuckDB), <code>COUNT(*) FILTER (WHERE status = 'delivered')</code> (Postgres, DuckDB), or the <code>PIVOT</code> clause. Use <code>SUM(CASE WHEN ... THEN amount END)</code> to pivot amounts instead of counts.</p>
+<hr />
+<h2 id="pattern-10-gaps-and-islands-consecutive-streaks">Pattern 10: Gaps and islands (consecutive streaks)<a class="anchor" href="#pattern-10-gaps-and-islands-consecutive-streaks" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "users who logged in 3 consecutive days", "longest streak", "users with more than 20 orders every week for a month".</p>
+<p><strong>The idea:</strong> for consecutive dates, <code>date − row_number</code> gives the <strong>same value</strong> for every row in an unbroken run. Group by that value and each group is one streak ("island").</p>
+<p><strong>Worked example:</strong></p>
+<pre><code class="language-sql">WITH g AS (
+  SELECT user_id, login_date,
+         login_date - INTERVAL (ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date)) DAY AS grp
+  FROM logins
+)
+SELECT user_id, MIN(login_date) AS streak_start, MAX(login_date) AS streak_end, COUNT(*) AS days
+FROM g
+GROUP BY user_id, grp
+ORDER BY user_id, streak_start;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>user_id</th>
+<th>streak_start</th>
+<th>streak_end</th>
+<th style="text-align: right;">days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>u1</td>
+<td>2026-01-01</td>
+<td>2026-01-03</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>u1</td>
+<td>2026-01-05</td>
+<td>2026-01-05</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>u2</td>
+<td>2026-01-01</td>
+<td>2026-01-01</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>u2</td>
+<td>2026-01-03</td>
+<td>2026-01-04</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step by step for u1:</strong></p>
+<table>
+<thead>
+<tr>
+<th>login_date</th>
+<th style="text-align: right;">row_number</th>
+<th>date − row_number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jan 1</td>
+<td style="text-align: right;">1</td>
+<td>Dec 31</td>
+</tr>
+<tr>
+<td>Jan 2</td>
+<td style="text-align: right;">2</td>
+<td>Dec 31</td>
+</tr>
+<tr>
+<td>Jan 3</td>
+<td style="text-align: right;">3</td>
+<td>Dec 31</td>
+</tr>
+<tr>
+<td>Jan 5</td>
+<td style="text-align: right;">4</td>
+<td><strong>Jan 1</strong> (gap, so a new island)</td>
+</tr>
+</tbody>
+</table>
+<p>Then add <code>HAVING COUNT(*) &gt;= 3</code> to answer "users with 3+ consecutive days" (only u1).</p>
+<p><strong>Pitfall:</strong> deduplicate first. Two logins on the same day would break the arithmetic, so start from <code>SELECT DISTINCT user_id, login_date</code>. For weekly streaks, use <code>date_trunc('week', ...)</code> and subtract <code>7 * row_number</code> days (as in drill 1, exercise 9).</p>
+<hr />
+<h2 id="pattern-11-compare-each-row-with-an-aggregate">Pattern 11: Compare each row with an aggregate<a class="anchor" href="#pattern-11-compare-each-row-with-an-aggregate" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "employees earning above their department average", "orders bigger than the customer's average order".</p>
+<p><strong>The idea:</strong> compute the aggregate as a window function, so every row still exists and carries its group's average. Then filter.</p>
+<p><strong>Worked example:</strong></p>
+<pre><code class="language-sql">SELECT name, dept, salary,
+       ROUND(AVG(salary) OVER (PARTITION BY dept)) AS dept_avg
+FROM employees
+QUALIFY salary &gt; AVG(salary) OVER (PARTITION BY dept)
+ORDER BY dept;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th>dept</th>
+<th style="text-align: right;">salary</th>
+<th style="text-align: right;">dept_avg</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asha</td>
+<td>Eng</td>
+<td style="text-align: right;">250000</td>
+<td style="text-align: right;">217500</td>
+</tr>
+<tr>
+<td>John</td>
+<td>Eng</td>
+<td style="text-align: right;">260000</td>
+<td style="text-align: right;">217500</td>
+</tr>
+<tr>
+<td>Priya</td>
+<td>Sales</td>
+<td style="text-align: right;">150000</td>
+<td style="text-align: right;">143333</td>
+</tr>
+<tr>
+<td>Karan</td>
+<td>Sales</td>
+<td style="text-align: right;">160000</td>
+<td style="text-align: right;">143333</td>
+</tr>
+</tbody>
+</table>
+<p>The Eng average is (250 + 180 + 180 + 260) / 4 = 217.5k, so Asha and John qualify. Dev is the only HR employee, and nobody beats their own average.</p>
+<p><strong>Alternative</strong> (works everywhere): compute <code>SELECT dept, AVG(salary) AS avg_sal FROM employees GROUP BY dept</code> in a CTE, join it back, and filter.</p>
+<hr />
+<h2 id="pattern-12-the-fan-out-trap-inflated-totals-after-a-join">Pattern 12: The fan-out trap (inflated totals after a join)<a class="anchor" href="#pattern-12-the-fan-out-trap-inflated-totals-after-a-join" title="Permanent link">#</a></h2>
+<p><strong>When you'll see it:</strong> "the revenue on the dashboard is higher than in the source", or as a hidden bug inside another question.</p>
+<p><strong>The idea:</strong> joining to a table where the join key is <strong>not unique</strong> duplicates rows on the other side. Any <code>SUM</code> over those duplicated rows is inflated.</p>
+<p><strong>Worked example:</strong> a <code>customer_tags</code> table where customer 1 has two tags (<code>vip</code>, <code>b2b</code>) and customer 2 has one.</p>
+<pre><code class="language-sql">SELECT c.name, SUM(o.amount) AS revenue
+FROM customers c
+JOIN orders o        ON o.customer_id = c.customer_id
+JOIN customer_tags t ON t.customer_id = c.customer_id
+GROUP BY c.name ORDER BY c.name;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th style="text-align: right;">revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acme</td>
+<td style="text-align: right;"><strong>2000</strong></td>
+</tr>
+<tr>
+<td>Globex</td>
+<td style="text-align: right;">570</td>
+</tr>
+</tbody>
+</table>
+<p>Acme's real revenue is 500 + 300 + 200 = 1000. Each of its 3 orders was repeated once per tag (2 tags), giving 2000.</p>
+<p><strong>How to detect it:</strong> check the join key is unique <em>before</em> summing:</p>
+<pre><code class="language-sql">SELECT customer_id, COUNT(*) AS n FROM customer_tags GROUP BY customer_id HAVING COUNT(*) &gt; 1;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">customer_id</th>
+<th style="text-align: right;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fix:</strong> use the tags table only as a filter (semi join), or pre-aggregate it to one row per customer before joining:</p>
+<pre><code class="language-sql">SELECT c.name, SUM(o.amount) AS revenue
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id
+WHERE c.customer_id IN (SELECT customer_id FROM customer_tags)
+GROUP BY c.name ORDER BY c.name;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th style="text-align: right;">revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acme</td>
+<td style="text-align: right;">1000</td>
+</tr>
+<tr>
+<td>Globex</td>
+<td style="text-align: right;">570</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interview tip:</strong> whenever you write a join followed by <code>SUM</code>, say aloud: <em>"I'm assuming <code>customer_id</code> is unique in this table; I'd verify that first."</em> It signals production experience.</p>
+<hr />
+<h2 id="ranking-functions-side-by-side">Ranking functions side by side<a class="anchor" href="#ranking-functions-side-by-side" title="Permanent link">#</a></h2>
+<p>Real output for the Eng department:</p>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th style="text-align: right;">salary</th>
+<th style="text-align: right;">ROW_NUMBER</th>
+<th style="text-align: right;">RANK</th>
+<th style="text-align: right;">DENSE_RANK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>John</td>
+<td style="text-align: right;">260000</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Asha</td>
+<td style="text-align: right;">250000</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Ravi</td>
+<td style="text-align: right;">180000</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Meera</td>
+<td style="text-align: right;">180000</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>If a fifth person earned 170000, they'd get <code>ROW_NUMBER</code> 5, <code>RANK</code> <strong>5</strong> (the tie "uses up" rank 4), and <code>DENSE_RANK</code> <strong>4</strong> (no gaps).</p>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactly one row per group (dedupe, latest record)</td>
+<td><code>ROW_NUMBER</code> + a tie-breaker</td>
+</tr>
+<tr>
+<td>Competition-style ranking ("1, 2, 2, 4")</td>
+<td><code>RANK</code></td>
+</tr>
+<tr>
+<td>Nth distinct value, top-N salary <em>levels</em></td>
+<td><code>DENSE_RANK</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="null-rules-that-catch-people-out">NULL rules that catch people out<a class="anchor" href="#null-rules-that-catch-people-out" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Result</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NULL = NULL</code></td>
+<td>unknown (not true)</td>
+<td>NULL means "unknown"; two unknowns aren't known to be equal</td>
+</tr>
+<tr>
+<td><code>col IS NULL</code></td>
+<td>true/false</td>
+<td>The correct way to test for NULL</td>
+</tr>
+<tr>
+<td><code>a IS NOT DISTINCT FROM b</code></td>
+<td>true when both are NULL</td>
+<td>NULL-safe equality (Spark: <code>eqNullSafe</code>, <code>&lt;=&gt;</code>)</td>
+</tr>
+<tr>
+<td><code>COUNT(*)</code> vs <code>COUNT(col)</code></td>
+<td>rows vs non-NULL values</td>
+<td>Quick null-rate check: <code>1 - COUNT(col) / COUNT(*)</code></td>
+</tr>
+<tr>
+<td><code>AVG(col)</code></td>
+<td>ignores NULLs</td>
+<td>Average of 10, NULL, 20 is 15, not 10</td>
+</tr>
+<tr>
+<td><code>x NOT IN (… NULL …)</code></td>
+<td>never true</td>
+<td>See pattern 5; use <code>NOT EXISTS</code></td>
+</tr>
+<tr>
+<td><code>NULL</code> in <code>GROUP BY</code></td>
+<td>forms its own group</td>
+<td>All NULL keys land in one group, a common source of skew in Spark</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="how-to-answer-a-sql-question-in-an-interview">How to answer a SQL question in an interview<a class="anchor" href="#how-to-answer-a-sql-question-in-an-interview" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Restate it with the grain:</strong> "So you want one row per department with its top 2 salaries."</li>
+<li><strong>Ask about edge cases:</strong> ties, NULLs, empty groups, duplicate rows.</li>
+<li><strong>Write it in steps:</strong> one CTE per step, with readable names (<code>ranked</code>, <code>daily_totals</code>).</li>
+<li><strong>Walk through 2–3 rows by hand</strong>, exactly like the step-by-step sections above.</li>
+<li><strong>Mention performance:</strong> filter early, check join-key uniqueness, cluster or index on partition and join keys.</li>
+</ol>
+<h2 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="https://leetcode.com/studyplan/top-sql-50/">LeetCode SQL 50</a>: covers all 12 patterns.</li>
+<li><a href="https://datalemur.com/">DataLemur</a>: real company questions.</li>
+<li>During weeks 5–6, solve 2 a day and time yourself (target: under 10 minutes for medium questions). For each one, write down <em>which pattern</em> it was. That's the skill being trained.</li>
+</ul>
+<div class="foot">Generated from <a href="../../../01-data-engineering/interview-prep/03-sql-patterns.md">01-data-engineering/interview-prep/03-sql-patterns.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

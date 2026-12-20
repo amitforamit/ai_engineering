@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Plan v2: Data Engineering with Databricks + Interview Prep</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../ROADMAP.html">Master Roadmap</a></li><li><a href="../PROGRESS.html">Progress Dashboard</a></li><li><a href="../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="README.html">01 · Data Engineering</a></li><li><a class="current" href="LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="interview-prep/README.html">Interview Prep Track</a></li><li><a href="interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="interview-prep/drills/README.html">Drills</a></li><li><a href="interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/LEARNING-PLAN.md</div>
+<h1 id="learning-plan-v2-data-engineering-with-databricks--interview-prep">Learning Plan v2: Data Engineering with Databricks + Interview Prep<a class="anchor" href="#learning-plan-v2-data-engineering-with-databricks--interview-prep" title="Permanent link">#</a></h1>
+<p>Repo: <code>I:\Learning\ai_engineering</code> (GitHub: amitforamit/ai_engineering). This plan lives in <code>01-data-engineering/</code>.
+Folders used below: <code>databricks-course/</code> (labs, examples, data), <code>interview-prep/</code>, and the 30-session tracks in <code>tracks/</code>. Overall map: <code>../ROADMAP.md</code>.</p>
+<p><strong>Goal:</strong> be able to <em>build</em> production pipelines (weeks 1–4, the course) <strong>and</strong> pass data engineering interviews at the 25–35 LPA level (weeks 5–8: SQL, Spark internals, reliability, design, behavioral, and a portfolio project).
+<strong>Pace:</strong> 45–60 minutes on weekdays, 2–3 hours on weekends. Track everything in <code>interview-prep/progress-tracker.csv</code>.</p>
+<hr />
+<h2 id="before-you-start-the-repo-is-a-bit-out-of-date">Before you start: the repo is a bit out of date<a class="anchor" href="#before-you-start-the-repo-is-a-bit-out-of-date" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Community Edition is retired</strong> (1 Jan 2026). Use <strong>Databricks Free Edition</strong>.</li>
+<li><strong>DLT is now "Lakeflow Spark Declarative Pipelines"</strong>: UI path is Jobs &amp; Pipelines → Create → ETL pipeline. <code>import dlt</code> still works.</li>
+<li><strong><code>wine-ratings.csv</code> is missing.</strong> Use <code>databricks-course/data/wine-prices.csv</code> instead (same columns plus price).</li>
+<li><strong>Paths:</strong> create volumes <code>raw</code> and <code>streaming</code> under <code>workspace.default</code>, and the example paths will work.
+More name changes: <code>interview-prep/08-platform-map.md</code>.</li>
+</ol>
+<h2 id="the-daily-loop-from-week-1">The daily loop (from week 1)<a class="anchor" href="#the-daily-loop-from-week-1" title="Permanent link">#</a></h2>
+<p><strong>Learn</strong> (read) → <strong>Do</strong> (lab or drill) → <strong>Explain</strong> (answer 2 questions from <code>02-question-bank.md</code> out loud) → <strong>Track</strong> (update the CSV).
+Also: one SQL problem a day from week 1 onwards (LeetCode SQL 50 / DataLemur). SQL is the most-tested skill.</p>
+<hr />
+<h2 id="phase-1-build-the-course">Phase 1: Build (the course)<a class="anchor" href="#phase-1-build-the-course" title="Permanent link">#</a></h2>
+<h3 id="week-0-setup">Week 0: Setup<a class="anchor" href="#week-0-setup" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Your material:</strong> full map in <code>interview-prep/09-my-resources.md</code>. The three 30-session tracks in <code>tracks/</code> pair with these weeks (see <code>../ROADMAP.md</code>).</p>
+</blockquote>
+<ul>
+<li>[ ] Free Edition account; volumes <code>raw</code> and <code>streaming</code>; upload <code>databricks-course/data/wine-prices.csv</code></li>
+<li>[ ] <code>pip install "duckdb&gt;=1.4"</code> on your laptop and run <code>interview-prep/drills/01_sql_patterns.py</code> (from <code>01-data-engineering/</code>)</li>
+<li>[ ] Skim <code>interview-prep/README.md</code> (the topic map)</li>
+</ul>
+<h3 id="week-1-pipeline-fundamentals">Week 1: Pipeline fundamentals<a class="anchor" href="#week-1-pipeline-fundamentals" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Your material:</strong> <code>Databricks-Certified-Data-Engineer-Associate\3- Incremental Data Processing\</code> (Auto Loader) and <code>\4- Production Pipelines\</code>; <code>GreatEx\</code> to compare with expectations.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Do</th>
+<th>Then explain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Lab 1: first pipeline from the SQL file, then modify it</td>
+<td>Q: Why declarative pipelines vs plain Spark jobs?</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Lab 2: expectations (warn / drop / fail) + <code>drills/05_data_quality.py</code></td>
+<td>02 §I1, I2</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td>Lab 3: streaming with <code>2024-01-15.csv</code>, then <code>2024-01-16.csv</code></td>
+<td>02 §C7, G1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="week-2-medallion-architecture">Week 2: Medallion architecture<a class="anchor" href="#week-2-medallion-architecture" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Your material:</strong> <code>databricks-masterclass\delta_lake\</code> notebooks 00–09 (03 Schema Evolution, 07 OPTIMIZE VACUUM, 09 Liquid Clustering); cert PDFs 10, 13, 14.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Do</th>
+<th>Then explain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Lab 4: Bronze from <code>wine-prices.csv</code></td>
+<td>Why is Bronze untransformed?</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Lab 5: Silver cleaning</td>
+<td>02 §I3</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td>Lab 5: Gold + <code>OPTIMIZE</code>, liquid clustering (<code>04</code> §6, §10)</td>
+<td>02 §F1, F2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="week-3-end-to-end-with-cdc">Week 3: End-to-end with CDC<a class="anchor" href="#week-3-end-to-end-with-cdc" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Your material:</strong> <code>azure-databricks-spark-core-for-data-engineers\</code> formula1 incremental-load project; <code>complete-dbt-bootcamp-zero-to-hero\airbnb\snapshots\</code> (SCD2 in dbt).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Do</th>
+<th>Then explain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Lab 6 setup + deploy the 3-file pipeline</td>
+<td>02 §C1 (start your "end-to-end" story)</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td><code>apply_changes</code> SCD1 vs SCD2, then <code>drills/03_scd2.py</code></td>
+<td>02 §D1, D2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Break it: bad price file → <code>expect_or_fail</code></td>
+<td>05 §3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="week-4-course-capstone">Week 4: Course capstone<a class="anchor" href="#week-4-course-capstone" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Your material:</strong> <code>databricks-masterclass\projects\databricks-e2e-project\</code> as a template for structure and diagrams.</p>
+</blockquote>
+<p><code>databricks-course/docs/capstone-project.md</code>. Suggested dataset: WhatsApp message/delivery logs (see <code>06</code> design 6).</p>
+<hr />
+<h2 id="phase-2-interview-readiness">Phase 2: Interview readiness<a class="anchor" href="#phase-2-interview-readiness" title="Permanent link">#</a></h2>
+<h3 id="week-5-sql--spark-internals">Week 5: SQL + Spark internals<a class="anchor" href="#week-5-sql--spark-internals" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Your material:</strong> <code>Spark-Programming-In-Python-master\</code> folders 15–20 (windowing, ranking, joins, shuffle join, bucket join), one a day; <code>tracks/pyspark-databricks/</code>; Snowflake masterclass sections 22 and 24 for SQL.</p>
+</blockquote>
+<ul>
+<li>Daily: 2 SQL problems; rework <code>03-sql-patterns.md</code> until you can name the pattern within 30 seconds</li>
+<li>[ ] <code>drills/01_sql_patterns.py</code>, including the YOUR TURN tasks</li>
+<li>[ ] <code>04-spark-delta-performance.md</code> §1–5: stages, joins, skew, AQE, partitions</li>
+<li>[ ] In Databricks: <code>EXPLAIN</code> a join, find the broadcast vs sort-merge choice, check the Spark UI</li>
+<li>[ ] Read <code>01-concepts-cheatsheet.md</code> once a day</li>
+<li><strong>Checkpoint:</strong> answer 02 §A and §E aloud with no notes</li>
+</ul>
+<h3 id="week-6-reliability--modelling--portfolio-v01">Week 6: Reliability + modelling + portfolio v0.1<a class="anchor" href="#week-6-reliability--modelling--portfolio-v01" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Your material:</strong> start the portfolio from <code>complete-dbt-bootcamp-zero-to-hero\dbt_dagster_project\</code> (same dbt + Dagster stack) and copy the <code>airbnb\models</code> layout; streaming in <code>pyspark-josePortila\...\Spark Streaming\</code>.</p>
+</blockquote>
+<ul>
+<li>[ ] <code>drills/02_idempotency.py</code> (the "revenue +40%" question) and <code>drills/04_late_data.py</code></li>
+<li>[ ] 02 §C, §D, §G, §H</li>
+<li>[ ] Portfolio project v0.1 (<code>projects/portfolio-project.md</code>): dlt → DuckDB → dbt, plus a reconciliation script</li>
+<li><strong>Checkpoint:</strong> explain full vs incremental vs idempotent, and watermark vs lookback vs bitemporal, without notes</li>
+</ul>
+<h3 id="week-7-operations-azure-scenarios--portfolio-v02">Week 7: Operations, Azure, scenarios + portfolio v0.2<a class="anchor" href="#week-7-operations-azure-scenarios--portfolio-v02" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Your material:</strong> <code>airflow\airflow-materials\</code> sections 2–9; Kafka CLI and consumer groups in <code>Apache-Kafka-Series-LearnApacheKafkaforBeginnersv3\</code>; <code>Azure\synechron training\adf sep 2024\</code>; cert <code>5- Data Governance\</code>; Snowflake Streams, Tasks and masking for platform comparison.</p>
+</blockquote>
+<ul>
+<li>[ ] 02 §J (orchestration), §K (Azure), §L (governance); <code>08-platform-map.md</code> Azure section</li>
+<li>[ ] <code>05-scenarios.md</code>: one scenario a day, recorded, using Contain → Diagnose → Fix → Prevent → Communicate</li>
+<li>[ ] Portfolio v0.2: daily partitions, rerun proof, injected incidents</li>
+<li>Optional weekend: rebuild Lab 4 with ADF + ADLS on Azure's free tier</li>
+<li><strong>Checkpoint:</strong> do 3 scenarios cold in 3 minutes each</li>
+</ul>
+<h3 id="week-8-design-behavioral-mocks--portfolio-v03">Week 8: Design, behavioral, mocks + portfolio v0.3<a class="anchor" href="#week-8-design-behavioral-mocks--portfolio-v03" title="Permanent link">#</a></h3>
+<blockquote>
+<p><strong>Your material:</strong> <code>tracks/architecture/</code> (INTERVIEW_FRAMEWORK.md and design exercises). After week 8, sit the Associate exam using <code>Databricks-Certified-Data-Engineer-Associate\</code>.</p>
+</blockquote>
+<ul>
+<li>[ ] <code>06-system-design.md</code>: 3 designs on a whiteboard (35 minutes each)</li>
+<li>[ ] <code>07-behavioral.md</code>: write your 6 STAR stories (use Dev Hero client work for the stakeholder and expectation stories)</li>
+<li>[ ] Portfolio v0.3: port to a Lakeflow pipeline on Free Edition; publish the repo and a LinkedIn post</li>
+<li>[ ] 2 full mock interviews: SQL (30 min) + concepts (30 min) + design (40 min) + behavioral (20 min). Use a friend, a peer platform, or ask Claude to run a mock</li>
+<li><strong>Checkpoint:</strong> everything in the tracker at confidence 4 or above</li>
+</ul>
+<hr />
+<h2 id="ready-for-interviews-checklist">Ready-for-interviews checklist<a class="anchor" href="#ready-for-interviews-checklist" title="Permanent link">#</a></h2>
+<ul>
+<li>[ ] Write top-N, dedupe, anti-join and gaps-and-islands SQL from scratch in under 10 minutes</li>
+<li>[ ] Explain shuffles, broadcast joins, skew and AQE using a Spark UI screenshot</li>
+<li>[ ] Explain Delta vs Parquet, liquid clustering, OPTIMIZE and MERGE performance</li>
+<li>[ ] Defend idempotency, late-data and schema-evolution choices with a concrete example</li>
+<li>[ ] Present the portfolio project end to end in 5 minutes, with the reconciliation finding</li>
+<li>[ ] Have 6 STAR stories with numbers</li>
+<li>[ ] Draw one real-time and one batch design in under 40 minutes</li>
+</ul>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next" title="Permanent link">#</a></h2>
+<p>Databricks Certified Data Engineer Associate (it maps closely to weeks 1–6) → Lakeflow Jobs, Unity Catalog, Asset Bundles (CI/CD for pipelines).</p>
+<div class="foot">Generated from <a href="../../01-data-engineering/LEARNING-PLAN.md">01-data-engineering/LEARNING-PLAN.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

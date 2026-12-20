@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30-session architecture and system design roadmap</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../README.html">01 · Data Engineering</a></li><li><a href="../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../../interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../interview-prep/drills/README.html">Drills</a></li><li><a href="../../interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="../../interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="PROGRESS.html">Architecture learning progress</a></li><li><a href="README.html">Data engineering architecture and system design mentorship</a></li><li><a class="current" href="ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../python/PROGRESS.html">Learning progress</a></li><li><a href="../python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../python/ROADMAP.html">30-session roadmap</a></li><li><a href="../python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/tracks/architecture/ROADMAP.md</div>
+<h1 id="30-session-architecture-and-system-design-roadmap">30-session architecture and system design roadmap<a class="anchor" href="#30-session-architecture-and-system-design-roadmap" title="Permanent link">#</a></h1>
+<p>Each row is one 30-minute session with a bounded deliverable. Day 1 is ready now; later lessons will be developed and adjusted as you progress. Repeat checkpoints when needed.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Interview deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Requirements and system boundaries</td>
+<td>Clarifying questions, assumptions, and a first design outline.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Capacity estimation</td>
+<td>Estimate daily volume, average/peak rates, and retained storage with units.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Batch versus streaming</td>
+<td>Choose a processing mode from freshness and business needs.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Layered data platforms</td>
+<td>Assign ownership and contracts to ingestion, storage, processing, and serving.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Data modeling</td>
+<td>Compare normalized, dimensional, and event-oriented models.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Storage and file layout</td>
+<td>Discuss formats, partition choices, file sizes, and access patterns.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Checkpoint: daily reporting platform</td>
+<td>Defend a small end-to-end design and its alternatives.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Incremental extraction and CDC</td>
+<td>Discuss snapshots, change ordering, deletes, and source impact.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Idempotency and duplicate handling</td>
+<td>Define replay behavior and business keys.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Event time and late data</td>
+<td>Define lateness, corrections, and completeness expectations.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Orchestration and dependencies</td>
+<td>Define retries, backfills, scheduling, and parameter boundaries.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Schema evolution and contracts</td>
+<td>Handle incompatible changes without silent corruption.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Data quality and reconciliation</td>
+<td>Define acceptance rules, quarantine, and source-to-target checks.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Checkpoint: incremental customer pipeline</td>
+<td>Handle duplicate events, deletions, and a failed run.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Distributed processing and Python boundaries</td>
+<td>Choose local Python, SQL pushdown, or distributed compute.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Performance diagnosis</td>
+<td>Form a measurable hypothesis about a pipeline bottleneck.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Serving analytics and APIs</td>
+<td>Match warehouse, lakehouse, and serving-store choices to queries.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Security and identity</td>
+<td>Trace access, least privilege, secrets, and sensitive data handling.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Governance and retention</td>
+<td>Define ownership, lineage, discoverability, deletion, and audit needs.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Reliability and disaster recovery</td>
+<td>Agree on RPO/RTO and describe recovery and verification.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Checkpoint: production incident</td>
+<td>Respond to stale or incorrect data and propose prevention.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Observability and service objectives</td>
+<td>Define freshness, correctness, availability, and actionable alerts.</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Cost and capacity planning</td>
+<td>Identify cost drivers and compare alternatives using assumptions.</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Testing, CI/CD, and infrastructure</td>
+<td>Define promotion, compatibility checks, rollback, and infrastructure boundaries.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Platform and multi-team design</td>
+<td>Define tenancy, ownership, reusable interfaces, and isolation.</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Migration architecture</td>
+<td>Plan parallel validation, reconciliation, cutover, and rollback.</td>
+</tr>
+<tr>
+<td>27</td>
+<td>System design: orders and revenue</td>
+<td>Sketch batch reporting with corrections and reconciliation.</td>
+</tr>
+<tr>
+<td>28</td>
+<td>System design: near-real-time events</td>
+<td>Sketch ingestion, state, late-event handling, and serving.</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Mock interview</td>
+<td>Present a design, respond to new constraints, and defend tradeoffs.</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Review and next learning cycle</td>
+<td>Rework weak decisions and create a targeted practice plan.</td>
+</tr>
+</tbody>
+</table>
+<p>For full mock interviews, we can spread the design across sessions or agree on a longer slot. In 30 minutes, prioritize the most consequential decisions rather than attempt every detail.</p>
+<div class="foot">Generated from <a href="../../../../01-data-engineering/tracks/architecture/ROADMAP.md">01-data-engineering/tracks/architecture/ROADMAP.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

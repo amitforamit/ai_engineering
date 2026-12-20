@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B. Python ★★</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../README.html">01 · Data Engineering</a></li><li><a href="../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../README.html">Interview Prep Track</a></li><li><a href="../01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../02-question-bank.html">Question Bank</a></li><li><a href="../03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../08-platform-map.html">Platform Map (explained)</a></li><li><a href="../09-my-resources.html">My Resources Map</a></li><li><a href="../drills/README.html">Drills</a></li><li><a href="../projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="A-sql.html">A. SQL ★★★</a></li><li><a class="current" href="B-python.html">B. Python ★★</a></li><li><a href="C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="D-modelling.html">D. Data modelling ★★★</a></li><li><a href="E-spark.html">E. Spark and performance ★★★</a></li><li><a href="F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="I-data-quality.html">I. Data quality ★★★</a></li><li><a href="J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="K-azure.html">K. Azure ★★</a></li><li><a href="L-governance.html">L. Governance and security ★★</a></li><li><a href="M-system-design.html">M. System design ★★</a></li><li><a href="N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/questions/B-python.md</div>
+<h1 id="b-python-">B. Python ★★<a class="anchor" href="#b-python-" title="Permanent link">#</a></h1>
+<p><a href="../02-question-bank.html">← Question bank</a> · Deeper practice: <a href="../../tracks/python/ROADMAP.html">Python track</a></p>
+<hr />
+<h3 id="b1-reverse-a-string-without-using-built-in-functions-">B1. Reverse a string without using built-in functions. ★<a class="anchor" href="#b1-reverse-a-string-without-using-built-in-functions-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> walk the string from the last index to the first and build a new string (or swap characters in a list with two pointers).</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-python">def reverse(s: str) -&gt; str:
+    out = []
+    i = len(s) - 1
+    while i &gt;= 0:
+        out.append(s[i])
+        i -= 1
+    return &quot;&quot;.join(out)
+
+def reverse_two_pointers(s: str) -&gt; str:
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+    while left &lt; right:
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+    return &quot;&quot;.join(chars)
+
+assert reverse(&quot;pipeline&quot;) == &quot;enilepip&quot;
+assert reverse_two_pointers(&quot;&quot;) == &quot;&quot;
+</code></pre>
+<p><strong>Explanation:</strong> strings are immutable in Python, so <code>out += c</code> inside a loop creates a new string each time (potentially O(n²)). Collecting characters in a list and joining once is O(n). In real code you'd write <code>s[::-1]</code>. Say so, and say that you avoided it only because the question asked you to.</p>
+<p><strong>Follow-up:</strong> <em>"Reverse the words, not the characters."</em> Split on spaces, reverse the list of words, and join: <code>" ".join(reversed(s.split()))</code>. Ask what to do about multiple spaces.</p>
+<hr />
+<h3 id="b2-explain-list-vs-tuple-vs-dictionary-with-use-cases-">B2. Explain list vs tuple vs dictionary, with use cases. ★★<a class="anchor" href="#b2-explain-list-vs-tuple-vs-dictionary-with-use-cases-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> a <strong>list</strong> is an ordered, mutable sequence. A <strong>tuple</strong> is an ordered, immutable sequence, and because it's immutable it's hashable, so it can be a dict key or set member. A <strong>dict</strong> maps keys to values with average O(1) lookup.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>list</th>
+<th>tuple</th>
+<th>dict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutable</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Ordered</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes (insertion order)</td>
+</tr>
+<tr>
+<td>Lookup by</td>
+<td>position, O(1)</td>
+<td>position, O(1)</td>
+<td>key, O(1) average</td>
+</tr>
+<tr>
+<td><code>x in …</code></td>
+<td>O(n) scan</td>
+<td>O(n) scan</td>
+<td>O(1) on keys</td>
+</tr>
+<tr>
+<td>Data engineering use</td>
+<td>a batch of records</td>
+<td>a composite key, a fixed record</td>
+<td>lookup tables, config, grouping</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example in a pipeline:</strong></p>
+<pre><code class="language-python">rows = [(&quot;C1&quot;, &quot;2026-01-05&quot;, 500), (&quot;C1&quot;, &quot;2026-01-05&quot;, 120), (&quot;C2&quot;, &quot;2026-01-06&quot;, 80)]  # list of tuples
+daily = {}                                  # dict keyed by a tuple (customer, date)
+for customer, day, amount in rows:
+    key = (customer, day)                   # tuple: hashable, so it can be a key
+    daily[key] = daily.get(key, 0) + amount
+print(daily)   # {('C1', '2026-01-05'): 620, ('C2', '2026-01-06'): 80}
+</code></pre>
+<p>A list can't be a dict key (<code>TypeError: unhashable type: 'list'</code>), because its contents could change and break the hash.</p>
+<p><strong>Follow-up:</strong> <em>"How do you check whether 1 million IDs exist in another list of 1 million?"</em> Convert one to a <strong>set</strong> first: membership checks become O(1), so the whole job is about 1M operations instead of about 10¹².</p>
+<hr />
+<h3 id="b3-given-a-nested-json-file-how-do-you-parse-and-flatten-it-in-pyspark-">B3. Given a nested JSON file, how do you parse and flatten it in PySpark? ★★<a class="anchor" href="#b3-given-a-nested-json-file-how-do-you-parse-and-flatten-it-in-pyspark-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> read it with <code>spark.read.json</code> (using an explicit schema in production), use dot notation for struct fields, <code>explode</code> arrays into rows, and select nested fields into flat columns.</p>
+<p><strong>Example input</strong> (one order per line):</p>
+<pre><code class="language-json">{&quot;order_id&quot;: 1, &quot;customer&quot;: {&quot;id&quot;: &quot;C1&quot;, &quot;address&quot;: {&quot;city&quot;: &quot;Pune&quot;}},
+ &quot;items&quot;: [{&quot;sku&quot;: &quot;A&quot;, &quot;qty&quot;: 2}, {&quot;sku&quot;: &quot;B&quot;, &quot;qty&quot;: 1}]}
+</code></pre>
+<p><strong>Flattening:</strong></p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+
+df = spark.read.json(&quot;/Volumes/workspace/default/raw/orders.json&quot;)
+
+flat = (df
+  .withColumn(&quot;item&quot;, F.explode(&quot;items&quot;))           # 1 row per array element
+  .select(
+      &quot;order_id&quot;,
+      F.col(&quot;customer.id&quot;).alias(&quot;customer_id&quot;),     # struct → column
+      F.col(&quot;customer.address.city&quot;).alias(&quot;city&quot;),
+      F.col(&quot;item.sku&quot;).alias(&quot;sku&quot;),
+      F.col(&quot;item.qty&quot;).alias(&quot;qty&quot;)))
+</code></pre>
+<p><strong>Output:</strong></p>
+<table>
+<thead>
+<tr>
+<th>order_id</th>
+<th>customer_id</th>
+<th>city</th>
+<th>sku</th>
+<th>qty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>C1</td>
+<td>Pune</td>
+<td>A</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>C1</td>
+<td>Pune</td>
+<td>B</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Explanation and pitfalls:</strong>
+- <code>explode</code> drops rows whose array is empty or NULL. Use <code>explode_outer</code> to keep the order with NULL item fields.
+- Exploding two arrays one after the other creates a cross product (2 items × 3 payments = 6 rows). Explode one, or use <code>arrays_zip</code> when the arrays are aligned.
+- Schema inference reads the whole file and may guess wrong types. In production, pass a <code>StructType</code> schema, or use Auto Loader with schema hints.
+- <strong>Unknown depth:</strong> write a recursive function that walks <code>df.schema</code> and, for every <code>StructType</code> field, selects <code>col("a.b").alias("a_b")</code>, repeating until no structs remain.</p>
+<div class="foot">Generated from <a href="../../../../01-data-engineering/interview-prep/questions/B-python.md">01-data-engineering/interview-prep/questions/B-python.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

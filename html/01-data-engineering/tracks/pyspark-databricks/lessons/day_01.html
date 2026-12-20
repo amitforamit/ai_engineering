@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 1: DataFrames and lazy evaluation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../../README.html">01 · Data Engineering</a></li><li><a href="../../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../../../interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../../interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../../interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../../interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../../interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../../interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../../interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../../interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../../interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../../interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../../interview-prep/drills/README.html">Drills</a></li><li><a href="../../../interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="../../../interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../../interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../../interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../../interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../../interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../../interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../../interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../../interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../../interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../../interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../../interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../../interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../../interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../../interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../../interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../../../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../../architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../ROADMAP.html">30-session learning roadmap</a></li><li><a class="current" href="day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../python/PROGRESS.html">Learning progress</a></li><li><a href="../../python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../../../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/tracks/pyspark-databricks/lessons/day_01.md</div>
+<h1 id="day-1-dataframes-and-lazy-evaluation">Day 1: DataFrames and lazy evaluation<a class="anchor" href="#day-1-dataframes-and-lazy-evaluation" title="Permanent link">#</a></h1>
+<p>Goal: write a small DataFrame transformation and explain its execution without confusing Spark with local Python.</p>
+<h2 id="prerequisites-and-business-context">Prerequisites and business context<a class="anchor" href="#prerequisites-and-business-context" title="Permanent link">#</a></h2>
+<p>You should recognize Python function calls and table rows/columns. A schema specifies column names, data types, and nullability. A null means an absent or unknown value; it is not the number zero or an empty string. Today's fictional reporting step accepts completed orders with positive amounts. It does not calculate revenue or deduplicate business events.</p>
+<p>A distributed dataset can be processed in partitions, which are units of divided data. Tasks process partitions during execution. Do not infer the number of partitions from the number of rows in the sample.</p>
+<h2 id="complete-worked-example-a-different-filter">Complete worked example: a different filter<a class="anchor" href="#complete-worked-example-a-different-filter" title="Permanent link">#</a></h2>
+<p>In a Databricks Python notebook with attached Spark-capable compute, run:</p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+
+customers = spark.createDataFrame(
+    [(&quot;C1&quot;, &quot;active&quot;), (&quot;C2&quot;, &quot;inactive&quot;), (&quot;C3&quot;, None)],
+    &quot;customer_id string, account_status string&quot;,
+)
+active_ids = (
+    customers
+    .filter(F.col(&quot;account_status&quot;) == &quot;active&quot;)
+    .select(&quot;customer_id&quot;)
+)
+active_ids.show()
+active_ids.explain(mode=&quot;formatted&quot;)
+</code></pre>
+<p>Expected data from <code>show()</code> is one column, <code>customer_id</code>, containing <code>C1</code>. Display borders and plan text can differ by runtime.</p>
+<ol>
+<li>Importing <code>F</code> gives a short name for Spark SQL functions.</li>
+<li>The explicit schema declares two string columns. The tiny Python list is teaching input, not a scalable production ingestion method.</li>
+<li><code>F.col("account_status")</code> constructs a column expression; it does not fetch that column into a Python list.</li>
+<li>The comparison describes a condition. A filter retains rows whose condition evaluates to true. For the null status, the comparison is unknown/null, so that row is not retained.</li>
+<li><code>select</code> describes the output columns. These expressions construct a new DataFrame plan without changing the original DataFrame definition.</li>
+<li><code>show</code> requests a display of results. Spark can optimize and execute the work needed for the request; it need not materialize every intermediate dataset.</li>
+<li><code>explain</code> displays planning information. Look for the filter and selected column, allowing for optimizer changes. It does not provide measured runtime performance by itself.</li>
+</ol>
+<h2 id="all-steps-to-run-the-learner-exercise">All steps to run the learner exercise<a class="anchor" href="#all-steps-to-run-the-learner-exercise" title="Permanent link">#</a></h2>
+<ol>
+<li>Confirm you can access a Databricks workspace and permitted Python/Spark compute. Starting compute may incur cost under your workspace's billing arrangement; use your approved environment.</li>
+<li>Record the runtime, Spark version, and compute type in <code>../PROGRESS.md</code>. If no environment is available, do the written prediction and ask for environment-specific setup help.</li>
+<li>In your workspace, use its notebook/file import option to import <code>01-data-engineering/tracks/pyspark-databricks/exercises/day_01.py</code> as a Python notebook. Interface labels can vary. The source contains Databricks cell separators.</li>
+<li>Attach the notebook to your permitted compute. Run the setup cell defining imports, schema, and <code>orders</code>. A notebook Spark session named <code>spark</code> should be available.</li>
+<li>Implement <code>select_valid_orders</code> in the next cell, then execute that cell. Defining the function does not run its body.</li>
+<li>Run the checks cell. Until implementation, its function call raises <code>NotImplementedError</code>. After implementation, expect <code>Day 1 checks passed. Explain the plan and your production tradeoffs.</code></li>
+<li>Run the final <code>explain</code> cell. Identify the relevant operators; do not memorize a plan string from another runtime.</li>
+<li>Record your observations. Stop or detach compute according to your workspace's normal practice when finished.</li>
+</ol>
+<p>Expected output records are <code>(1, "C1", 100)</code> twice and <code>(7, None, 20)</code> once. Duplicate orders remain because the contract requests filtering, not deduplication. The null customer ID remains because only amount and status are filtered. No output order is guaranteed.</p>
+<h2 id="troubleshooting-and-interview-reasoning">Troubleshooting and interview reasoning<a class="anchor" href="#troubleshooting-and-interview-reasoning" title="Permanent link">#</a></h2>
+<ul>
+<li><code>NameError: spark</code>: check that you are running in the intended Spark notebook session rather than ordinary local Python.</li>
+<li><code>ModuleNotFoundError: pyspark</code>: the selected interpreter is not configured for Spark. Use the intended workspace environment; do not install packages blindly into an unrelated interpreter.</li>
+<li>Column boolean errors: use parenthesized comparisons joined with <code>&amp;</code> or <code>|</code>; Python <code>and</code>/<code>or</code> attempt local boolean evaluation.</li>
+<li>Wrong duplicate count: compare row multiplicities, not only a set of distinct rows.</li>
+<li>Unexpected ordering: explicit sorting is a separate requirement and can add work.</li>
+</ul>
+<p>Sample interview answer: "A DataFrame transformation builds a query plan. When I request results, Spark plans and executes the necessary distributed work. I use built-in column expressions so Spark can reason about the computation. I inspect plans and execution metrics before making tuning claims, and I avoid bringing an unbounded dataset into driver memory with collect."</p>
+<p>These snippets are teaching examples. Notebook execution must be verified in your environment; syntax checking alone does not validate Spark behavior or permissions.</p>
+<h2 id="minutes-0-5-baseline">Minutes 0-5: baseline<a class="anchor" href="#minutes-0-5-baseline" title="Permanent link">#</a></h2>
+<p>Answer before running code:</p>
+<ol>
+<li>How does a Spark DataFrame differ from a Python list?</li>
+<li>What responsibilities do the driver and executors have?</li>
+<li>Does assigning <code>filtered = df.filter(...)</code> immediately process every row?</li>
+</ol>
+<p>Do not worry if these are new. Your answers tell us where to begin.</p>
+<h2 id="minutes-5-12-concept">Minutes 5-12: concept<a class="anchor" href="#minutes-5-12-concept" title="Permanent link">#</a></h2>
+<p>A Spark DataFrame represents tabular data with a schema and a query plan. Transformations such as <code>filter</code> and <code>select</code> build a plan. Actions such as <code>count</code>, <code>show</code>, or <code>collect</code> request results and trigger computation as needed. DataFrame variables do not mean all rows are stored in your Python process.</p>
+<p>In conventional cluster execution, the driver coordinates work and executors process distributed tasks. The physical plan and runtime determine execution details. Reading metadata or inferring schemas can perform work before your final action, so "nothing ever runs before an action" is too broad.</p>
+<p><code>explain()</code> displays a plan; it is not the same as retrieving the dataset's rows. Do not assume one action always means exactly one job or that a particular source-code line always creates a fixed number of stages. Inspect evidence.</p>
+<h2 id="minutes-12-25-exercise">Minutes 12-25: exercise<a class="anchor" href="#minutes-12-25-exercise" title="Permanent link">#</a></h2>
+<p>Import <code>../exercises/day_01.py</code> as a Databricks Python notebook. Run the setup cell, implement <code>select_valid_orders</code>, then run the checks.</p>
+<p>Contract:</p>
+<ul>
+<li>Input columns: <code>order_id</code> (integer), <code>customer_id</code> (string), <code>amount</code> (integer), <code>status</code> (string).</li>
+<li>Keep records where <code>status</code> is exactly <code>completed</code> and <code>amount</code> is strictly positive.</li>
+<li>Exclude null amounts and null statuses through the filter condition.</li>
+<li>Return only <code>order_id</code>, <code>customer_id</code>, and <code>amount</code>, in that column order.</li>
+<li>Preserve duplicate records. Do not impose row ordering.</li>
+<li>Use DataFrame expressions; do not collect input or convert it to pandas.</li>
+<li>Do not call an action inside your transformation function.</li>
+</ul>
+<p>After checks pass, run <code>result.explain(mode="formatted")</code>. Identify the filter and projection if they appear as separate operators; optimizations may change how the plan is displayed.</p>
+<p>Hint only if needed: import <code>pyspark.sql.functions as F</code>, build comparisons with <code>F.col</code>, and combine conditions with <code>&amp;</code> using parentheses. Python <code>and</code> is not a substitute for Spark column expressions.</p>
+<h2 id="minutes-25-30-interview-explanation">Minutes 25-30: interview explanation<a class="anchor" href="#minutes-25-30-interview-explanation" title="Permanent link">#</a></h2>
+<ol>
+<li>Which lines define transformations and which request results?</li>
+<li>Why is <code>collect()</code> acceptable in this tiny fixture check but risky for a large dataset?</li>
+<li>Why does the check compare rows without relying on their order?</li>
+<li>What changes if the source contains billions of records? Consider source scans, partitioning, filter pushdown, and the eventual write; do not assume this tiny example proves production performance.</li>
+<li>Does defining a DataFrame variable automatically cache its contents?</li>
+</ol>
+<p>Record your attempt, evidence, and remaining questions in <code>../PROGRESS.md</code>. We will review your explanation before moving to Day 2.</p>
+<h2 id="explained-interview-and-review-answers">Explained interview and review answers<a class="anchor" href="#explained-interview-and-review-answers" title="Permanent link">#</a></h2>
+<p>Try answering aloud before reading. The cluster descriptions below refer to conventional Spark execution; a remote client or managed compute can hide infrastructure details. Record your runtime rather than assuming every deployment exposes the same controls.</p>
+<h3 id="baseline-1-how-does-a-spark-dataframe-differ-from-a-python-list">Baseline 1: how does a Spark DataFrame differ from a Python list?<a class="anchor" href="#baseline-1-how-does-a-spark-dataframe-differ-from-a-python-list" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> A Python list is a collection of object references in the local Python process. A Spark DataFrame describes structured data and a query plan whose execution can process partitions across a cluster.</p>
+<p><strong>Reasoning:</strong> A list is directly manipulated by local Python operations. A DataFrame has named, typed columns and supports expressions that Spark plans and executes. Defining a DataFrame variable does not collect all its rows into that variable's Python process. Spark can also run locally, so "DataFrame" does not by itself guarantee multiple machines.</p>
+<p><strong>Example:</strong> A list comprehension over ten million local objects uses the local process. <code>df.filter(F.col("amount") &gt; 0)</code> builds an expression over Spark data. Calling <code>collect()</code> then retrieves the result into the calling Python process, potentially losing that memory advantage. A common mistake is treating a Spark DataFrame as an already-materialized local table.</p>
+<h3 id="baseline-2-what-do-the-driver-and-executors-do">Baseline 2: what do the driver and executors do?<a class="anchor" href="#baseline-2-what-do-the-driver-and-executors-do" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> The driver coordinates the application and schedules work; executors run tasks and can retain application data such as cached partitions.</p>
+<p><strong>Reasoning:</strong> Spark turns requested work into stages and tasks according to the plan. The driver coordinates their execution and tracks progress. Executors perform the assigned work. A cluster manager supplies resources; it is a different responsibility from application-level scheduling.</p>
+<p><strong>Example:</strong> Filtering a partition is executor work in cluster execution. A large <code>collect()</code> result must ultimately fit in the receiving process, so adding executor memory does not automatically fix a receiving-process memory problem. With Spark Connect, distinguish the Python client from the server-side Spark driver. See <a href="https://spark.apache.org/docs/latest/cluster-overview.html">Spark's cluster overview</a>.</p>
+<h3 id="baseline-3-does-assigning-a-filtered-dataframe-process-every-row-immediately">Baseline 3: does assigning a filtered DataFrame process every row immediately?<a class="anchor" href="#baseline-3-does-assigning-a-filtered-dataframe-process-every-row-immediately" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> Normally the filter defines a lazy transformation. Assigning its result builds a plan rather than immediately evaluating that filter over every row.</p>
+<p><strong>Reasoning:</strong> Spark can combine and optimize transformations before execution. An action requests a result and initiates the required computation. Analysis, metadata access, schema inference, or earlier setup may still perform work; laziness is not a promise that no operation ever occurs before your final action.</p>
+<p><strong>Example:</strong> <code>filtered = orders.filter(F.col("amount") &gt; 0)</code> describes work. <code>filtered.count()</code> requests the number of qualifying records. Do not infer fixed job or stage counts from these two source lines; examine the runtime evidence.</p>
+<h3 id="review-1-which-lines-define-transformations-and-which-request-results">Review 1: which lines define transformations and which request results?<a class="anchor" href="#review-1-which-lines-define-transformations-and-which-request-results" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> <code>filter</code> and <code>select</code> define transformations. The exercise's <code>collect()</code> and <code>count()</code> calls request results; <code>show()</code> in the worked example requests a display. <code>explain()</code> requests plan information rather than the dataset's rows.</p>
+<p><strong>Reasoning:</strong> Calling the implemented <code>select_valid_orders</code> should return another DataFrame plan. The checks then execute that plan to inspect actual rows or an aggregate. Defining the function itself only establishes a Python function; its body runs when called.</p>
+<p><strong>Example:</strong> <code>result = select_valid_orders(orders)</code> should not contain an internal action. <code>result.collect()</code> in the fixture check executes work and returns rows for comparison. Keeping actions outside the transformation function makes composition and testing clearer. Setup such as <code>createDataFrame</code> is separate from the lazy transformation chain and should not be used to infer that all setup is free.</p>
+<h3 id="review-2-why-is-collect-acceptable-here-but-risky-for-large-data">Review 2: why is collect acceptable here but risky for large data?<a class="anchor" href="#review-2-why-is-collect-acceptable-here-but-risky-for-large-data" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> This known fixture contains only eight input rows and three expected output rows. Collecting an unbounded production result can exhaust receiving-process memory and create a large data-transfer bottleneck.</p>
+<p><strong>Reasoning:</strong> Distributed execution does not make the returned Python list distributed. <code>collect()</code> brings every output row into one list. Memory use depends on serialized and Python object sizes as well as row count; cluster-wide storage capacity is not the relevant bound.</p>
+<p><strong>Example:</strong> Retrieving three small tuples for a unit-style check is controlled. Retrieving billions of rows for a Python loop is not. Prefer distributed aggregation or writing results to the intended sink. A bounded sample may help inspection, but even finding that sample can require expensive work. See <a href="https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.collect.html">the collect API and memory warning</a>.</p>
+<h3 id="review-3-why-compare-without-depending-on-row-order">Review 3: why compare without depending on row order?<a class="anchor" href="#review-3-why-compare-without-depending-on-row-order" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> The transformation contract does not specify sorting, and distributed DataFrame results have no guaranteed row order without an ordering requirement. The check must still preserve duplicate counts.</p>
+<p><strong>Reasoning:</strong> Partitions can be processed and combined in different orders. Comparing a positional list would reject valid results returned in another order. Comparing only sets would miss duplicate errors. A multiset comparison, implemented here with <code>Counter</code>, ignores order while tracking multiplicity.</p>
+<p><strong>Example:</strong> The two copies of <code>(1, "C1", 100)</code> and the row <code>(7, None, 20)</code> can appear in different orders. A set would treat one copy and two copies of the first tuple identically. Sorting can be appropriate when explicitly required, but global ordering adds work and ties need a defined rule if deterministic row-by-row order matters.</p>
+<h3 id="review-4-what-changes-with-billions-of-records">Review 4: what changes with billions of records?<a class="anchor" href="#review-4-what-changes-with-billions-of-records" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> Keep processing distributed, use a real source and sink, and measure scans, data movement, partition sizes, task skew, and output layout. A tiny fixture proves neither performance nor capacity.</p>
+<p><strong>Reasoning:</strong> First establish source format, schema, volume, selectivity, and completion window. Next inspect whether supported filters and column pruning reduce data reads. Examine the actual plan and runtime metrics. Finally, size and validate the output write and its recovery behavior. Do not assume filters always push down or that more partitions always help.</p>
+<p><strong>Example:</strong> Reading a columnar table may avoid reading unrelated columns and may benefit from applicable filtering. Building the same billion records as a Python list before <code>createDataFrame</code> would already put input construction pressure on the local process. The filter/projection alone does not require a global aggregation, but source and sink behavior can still dominate cost. Benchmark representative data before choosing tuning values.</p>
+<h3 id="review-5-does-a-dataframe-variable-cache-its-contents">Review 5: does a DataFrame variable cache its contents?<a class="anchor" href="#review-5-does-a-dataframe-variable-cache-its-contents" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> No. Naming a DataFrame keeps a reference to its plan; it does not automatically persist all computed rows.</p>
+<p><strong>Reasoning:</strong> Repeated actions can recompute lineage unless data or results are reused by an applicable mechanism. Explicit <code>cache()</code> or <code>persist()</code> requests persistence; subsequent execution populates relevant cached data. Whether caching helps depends on reuse, recomputation cost, storage pressure, and eviction.</p>
+<p><strong>Example:</strong> <code>reused = expensive_df.cache(); reused.count()</code> requests persistence and evaluates the count; later work can reuse available cached partitions. Call <code>reused.unpersist()</code> when appropriate. Caching a one-use filter can add overhead without benefit. Environment-specific caches are separate from the claim that every variable is cached. See <a href="https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.cache.html">the cache API</a>; match documentation to your runtime.</p>
+<h2 id="official-references-for-further-study">Official references for further study<a class="anchor" href="#official-references-for-further-study" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="https://spark.apache.org/docs/latest/rdd-programming-guide.html">Apache Spark programming guide: transformations and actions</a> - conceptual foundation; examples on this page use RDDs.</li>
+<li><a href="https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/dataframe.html">PySpark DataFrame API</a> - look up filter, select, collect, and explain; select documentation matching your runtime.</li>
+<li><a href="https://docs.databricks.com/aws/en/notebooks/notebook-compute">Databricks notebook compute and predefined variables</a> - includes the notebook <code>spark</code> session; this link is the AWS documentation variant.</li>
+</ul>
+<div class="foot">Generated from <a href="../../../../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.md">01-data-engineering/tracks/pyspark-databricks/lessons/day_01.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Engineering with Databricks</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../README.html">01 · Data Engineering</a></li><li><a href="../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../interview-prep/README.html">Interview Prep Track</a></li><li><a href="../interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../interview-prep/drills/README.html">Drills</a></li><li><a href="../interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="../interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a class="current" href="README.html">Data Engineering with Databricks</a></li><li><a href="docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="CHANGELOG.html">Changelog</a></li><li><a href="CLAUDE.html">databricks-data-engineering</a></li><li><a href="CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/databricks-course/README.md</div>
+<h1 id="data-engineering-with-databricks">Data Engineering with Databricks<a class="anchor" href="#data-engineering-with-databricks" title="Permanent link">#</a></h1>
+<p align="center">
+  <a href="https://ds500.paiml.com" title="Pragmatic AI Labs">
+    <img src="../../../01-data-engineering/databricks-course/assets/banner.svg" alt="Data Engineering with Databricks" width="600">
+  </a>
+</p>
+
+<p><a href="https://github.com/paiml/databricks-data-engineering/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/paiml/databricks-data-engineering/actions/workflows/ci.yml/badge.svg" /></a>
+<a href="https://www.python.org/downloads/"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue.svg" /></a>
+<a href="../../../01-data-engineering/databricks-course/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-green.svg" /></a>
+<a href="https://docs.databricks.com/en/delta-live-tables/index.html"><img alt="Databricks" src="https://img.shields.io/badge/Databricks-Delta%20Live%20Tables-red" /></a></p>
+<p align="center">
+  <strong>Hands-on labs for building data pipelines with Delta Live Tables and the medallion architecture</strong><br>
+  Delta Live Tables | Expectations | Streaming | Medallion Architecture | CDC
+</p>
+
+<blockquote>
+<p><strong>FREE Databricks Edition:</strong> All examples and labs in this course work with the <a href="https://community.cloud.databricks.com/">Databricks Community Edition</a> (free). No paid account required.</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents<a class="anchor" href="#table-of-contents" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#usage">Usage</a></li>
+<li><a href="#capstone-project">Capstone Project</a></li>
+<li><a href="#course-outline">Course Outline</a></li>
+<li><a href="#project-structure">Project Structure</a></li>
+<li><a href="#resources">Resources</a></li>
+<li><a href="#coursera-marketing-assets">Coursera Marketing Assets</a></li>
+<li><a href="#contributing">Contributing</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+<hr />
+<h2 id="overview">Overview<a class="anchor" href="#overview" title="Permanent link">#</a></h2>
+<p>Learn to build production data pipelines using Databricks. This course covers:</p>
+<ul>
+<li><strong>Delta Live Tables</strong> — Declarative ETL pipelines with SQL and Python</li>
+<li><strong>Data Quality</strong> — Expectations for validation, cleaning, and failure handling</li>
+<li><strong>Streaming</strong> — Auto Loader for incremental file processing</li>
+<li><strong>Medallion Architecture</strong> — Bronze, Silver, and Gold layers for organized data</li>
+<li><strong>Change Data Capture</strong> — SCD Type 1 and Type 2 with <code>apply_changes()</code></li>
+</ul>
+<hr />
+<h2 id="quick-start">Quick Start<a class="anchor" href="#quick-start" title="Permanent link">#</a></h2>
+<ol>
+<li>Sign up for the <a href="https://community.cloud.databricks.com/">Databricks Community Edition</a> (free)</li>
+<li>Clone this repository:
+   <code>bash
+   git clone https://github.com/alfredodeza/databricks-data-engineering.git</code></li>
+<li>Upload example files from <code>examples/</code> to your Databricks workspace</li>
+<li>Create a Delta Live Tables pipeline and point it to the uploaded file</li>
+<li>Run the pipeline</li>
+</ol>
+<h3 id="check-the-examples-locally-optional">Check the examples locally (optional)<a class="anchor" href="#check-the-examples-locally-optional" title="Permanent link">#</a></h3>
+<p>The pipelines run inside Databricks. To lint and compile them on your own machine, install Python 3.10 or newer and <code>ruff</code>, then run the same checks CI runs.</p>
+<p><strong>Linux (Ubuntu)</strong></p>
+<pre><code class="language-bash">python3 -m pip install ruff==0.14.1
+ruff check examples/
+python3 -m compileall -q examples
+</code></pre>
+<p><strong>macOS</strong></p>
+<pre><code class="language-bash">python3 -m pip install ruff==0.14.1
+ruff check examples/
+python3 -m compileall -q examples
+</code></pre>
+<blockquote>
+<p><strong>Important:</strong> All example files reference <code>/Volumes/workspace/default/</code> for data paths. You must update these paths to match your own workspace volume configuration.</p>
+</blockquote>
+<hr />
+<h2 id="usage">Usage<a class="anchor" href="#usage" title="Permanent link">#</a></h2>
+<h3 id="run-examples">Run Examples<a class="anchor" href="#run-examples" title="Permanent link">#</a></h3>
+<p>Upload pipeline files to your Databricks workspace and create DLT pipelines:</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Files</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DLT Basics</td>
+<td><code>examples/dlt-basics/my_transformation.sql</code></td>
+<td>SQL Bronze-Silver-Gold pipeline</td>
+</tr>
+<tr>
+<td>Streaming</td>
+<td><code>examples/streaming/streaming_transformation.py</code></td>
+<td>Batch vs streaming with Auto Loader</td>
+</tr>
+<tr>
+<td>Simple Pipeline</td>
+<td><code>examples/simple-pipeline/*.py</code></td>
+<td>Wine ratings with full medallion layers</td>
+</tr>
+<tr>
+<td>Inventory System</td>
+<td><code>examples/wine-pricing-inventory/*.py</code></td>
+<td>End-to-end pipeline with CDC</td>
+</tr>
+</tbody>
+</table>
+<h3 id="complete-the-labs">Complete the Labs<a class="anchor" href="#complete-the-labs" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Topic</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="labs/lab-1.html">Lab 1</a></td>
+<td>DLT Foundations</td>
+<td><code>dlt-basics/</code></td>
+</tr>
+<tr>
+<td><a href="labs/lab-2.html">Lab 2</a></td>
+<td>Data Quality with Expectations</td>
+<td><code>dlt-basics/</code>, <code>simple-pipeline/</code></td>
+</tr>
+<tr>
+<td><a href="labs/lab-3.html">Lab 3</a></td>
+<td>Streaming with DLT</td>
+<td><code>streaming/</code></td>
+</tr>
+<tr>
+<td><a href="labs/lab-4.html">Lab 4</a></td>
+<td>Bronze Layer Fundamentals</td>
+<td><code>simple-pipeline/</code></td>
+</tr>
+<tr>
+<td><a href="labs/lab-5.html">Lab 5</a></td>
+<td>Silver and Gold Layers</td>
+<td><code>simple-pipeline/</code>, <code>wine-pricing-inventory/</code></td>
+</tr>
+<tr>
+<td><a href="labs/lab-6.html">Lab 6</a></td>
+<td>End-to-End Application</td>
+<td><code>wine-pricing-inventory/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="capstone-project">Capstone Project<a class="anchor" href="#capstone-project" title="Permanent link">#</a></h3>
+<p>After completing all labs, build your own production-style pipeline in the <a href="docs/capstone-project.html">Capstone Project</a>. Choose a dataset and implement a complete medallion architecture with expectations, streaming, and CDC.</p>
+<hr />
+<h2 id="course-outline">Course Outline<a class="anchor" href="#course-outline" title="Permanent link">#</a></h2>
+<h3 id="module-1-delta-live-tables-fundamentals">Module 1: Delta Live Tables Fundamentals<a class="anchor" href="#module-1-delta-live-tables-fundamentals" title="Permanent link">#</a></h3>
+<ul>
+<li><a href="../../../01-data-engineering/databricks-course/examples/dlt-basics">DLT Foundations</a> — Creating pipelines with SQL and Python</li>
+<li><a href="../../../01-data-engineering/databricks-course/examples/simple-pipeline">Data Quality with Expectations</a> — Validation and constraint handling</li>
+<li><a href="../../../01-data-engineering/databricks-course/examples/streaming">Streaming with DLT</a> — Auto Loader and incremental processing</li>
+</ul>
+<h3 id="module-2-medallion-architecture">Module 2: Medallion Architecture<a class="anchor" href="#module-2-medallion-architecture" title="Permanent link">#</a></h3>
+<ul>
+<li><a href="../../../01-data-engineering/databricks-course/examples/simple-pipeline/bronze.py">Bronze Layer</a> — Raw data ingestion from volumes</li>
+<li><a href="../../../01-data-engineering/databricks-course/examples/simple-pipeline/bronze.py">Silver Layer</a> — Data cleaning and normalization</li>
+<li><a href="../../../01-data-engineering/databricks-course/examples/simple-pipeline/gold_by_region.py">Gold Layer</a> — Business logic and aggregations</li>
+</ul>
+<h3 id="module-3-end-to-end-application">Module 3: End-to-End Application<a class="anchor" href="#module-3-end-to-end-application" title="Permanent link">#</a></h3>
+<ul>
+<li><a href="../../../01-data-engineering/databricks-course/examples/wine-pricing-inventory">Wine Pricing Inventory</a> — Complete pipeline with CDC</li>
+<li>Capstone Project — Build your own pipeline</li>
+</ul>
+<p>See the full <a href="docs/outline.html">course outline</a> for detailed lesson breakdowns.</p>
+<hr />
+<h2 id="project-structure">Project Structure<a class="anchor" href="#project-structure" title="Permanent link">#</a></h2>
+<pre><code>databricks-data-engineering/
+├── examples/
+│   ├── dlt-basics/              # SQL-based DLT pipeline
+│   ├── streaming/               # Batch vs streaming ingestion
+│   ├── simple-pipeline/         # Wine ratings Bronze-Silver-Gold
+│   └── wine-pricing-inventory/  # End-to-end pipeline with CDC
+├── labs/                        # Hands-on lab instructions
+├── docs/                        # Course outline and capstone
+└── tmp/                         # Original pipeline files (reference)
+</code></pre>
+<hr />
+<h2 id="interview-prep-track-added">Interview Prep Track (added)<a class="anchor" href="#interview-prep-track-added" title="Permanent link">#</a></h2>
+<p>The <a href="../interview-prep/README.html"><code>../interview-prep/</code></a> folder adds interview preparation on top of the labs: a one-page concept guide, 80+ real interview questions with model answers, SQL patterns, Spark/Delta performance, incident scenarios, system design, behavioral prep, runnable DuckDB drills, and a portfolio project spec. Start with <a href="../interview-prep/README.html"><code>interview-prep/README.md</code></a>.</p>
+<blockquote>
+<p><strong>Note (Dec 2026):</strong> Community Edition has been retired, so use <strong>Databricks Free Edition</strong>. Delta Live Tables is now <strong>Lakeflow Spark Declarative Pipelines</strong> (<code>import dlt</code> still works). Labs 4–5 reference <code>wine-ratings.csv</code>, which isn't included; use <code>data/wine-prices.csv</code>.</p>
+</blockquote>
+<hr />
+<h2 id="coursera-marketing-assets">Coursera Marketing Assets<a class="anchor" href="#coursera-marketing-assets" title="Permanent link">#</a></h2>
+<p>This course is published on Coursera as part of the <strong>Enterprise AI and Data Engineering with Databricks</strong>
+specialization. Marketing assets are generated using the
+<a href="https://github.com/noahgift/resolve-pipeline">resolve-pipeline</a> toolkit's Coursera slash commands.</p>
+<h3 id="generated-assets">Generated Assets<a class="anchor" href="#generated-assets" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Landing page</td>
+<td><code>coursera-page.md</code></td>
+<td>Course name, description, FAQs, skill tags</td>
+</tr>
+<tr>
+<td>About</td>
+<td><code>about-this-course.md</code></td>
+<td>Instructor bios, course structure, prerequisites</td>
+</tr>
+<tr>
+<td>Next steps</td>
+<td><code>next-steps.md</code></td>
+<td>Follow-on course recommendations</td>
+</tr>
+<tr>
+<td>Image prompts</td>
+<td><code>image-prompts.md</code></td>
+<td>Text prompts for AI image generators</td>
+</tr>
+<tr>
+<td>Marketing banner</td>
+<td><code>marketing-image.svg</code></td>
+<td>1200×600 course hero banner</td>
+</tr>
+<tr>
+<td>Logo</td>
+<td><code>logo-image.svg</code></td>
+<td>1000×1000 square course logo</td>
+</tr>
+<tr>
+<td>Module banners</td>
+<td><code>module-{1,2,3}-banner.svg</code></td>
+<td>1920×1080 per-module banners</td>
+</tr>
+<tr>
+<td>Key terms</td>
+<td><code>{M.L}.0-key-terms.md</code> + SVG</td>
+<td>5 key terms per lesson with icon banner</td>
+</tr>
+<tr>
+<td>Reflections</td>
+<td><code>{M.L}-reflection.md</code> + SVG</td>
+<td>Key points, scenarios, journal prompt per lesson</td>
+</tr>
+<tr>
+<td>Specialization</td>
+<td><code>specialization/coursera-specialization.md</code></td>
+<td>Specialization landing page</td>
+</tr>
+</tbody>
+</table>
+<h3 id="regenerating-assets">Regenerating Assets<a class="anchor" href="#regenerating-assets" title="Permanent link">#</a></h3>
+<p>From the <code>resolve-pipeline</code> directory:</p>
+<pre><code class="language-bash"># All assets use these common arguments:
+#   config:     config/databricks_de.lua
+#   source-dir: ~/src/databricks-data-engineering/coursera-assets/output
+#   output-dir: /tmp/coursera-out
+
+/coursera-page config/databricks_de.lua ~/src/databricks-data-engineering/coursera-assets/output /tmp/coursera-out
+/coursera-keyterms config/databricks_de.lua ~/src/databricks-data-engineering/coursera-assets/output /tmp/coursera-out
+/coursera-reflection config/databricks_de.lua ~/src/databricks-data-engineering/coursera-assets/output /tmp/coursera-out
+</code></pre>
+<hr />
+<h2 id="resources">Resources<a class="anchor" href="#resources" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="https://docs.databricks.com/">Databricks Documentation</a></li>
+<li><a href="https://docs.databricks.com/en/delta-live-tables/index.html">Delta Live Tables Guide</a></li>
+<li><a href="https://community.cloud.databricks.com/">Databricks Community Edition (Free)</a></li>
+<li><a href="https://docs.delta.io/">Delta Lake Documentation</a></li>
+</ul>
+<p><strong>Related Courses:</strong></p>
+<ul>
+<li><a href="https://www.coursera.org/specializations/mlops-machine-learning-duke">MLOps Specialization</a></li>
+<li><a href="https://www.coursera.org/learn/python-essentials-mlops-duke">Python for MLOps</a></li>
+</ul>
+<hr />
+<h2 id="contributing">Contributing<a class="anchor" href="#contributing" title="Permanent link">#</a></h2>
+<p>See <a href="CONTRIBUTING.html">CONTRIBUTING.md</a> for guidelines.</p>
+<ol>
+<li>Fork the repository</li>
+<li>Create a feature branch</li>
+<li>Submit a pull request</li>
+</ol>
+<hr />
+<h2 id="license">License<a class="anchor" href="#license" title="Permanent link">#</a></h2>
+<p>Apache License 2.0 — see <a href="../../../01-data-engineering/databricks-course/LICENSE">LICENSE</a> for details.</p>
+<hr />
+<p align="center">
+  Made with care by <a href="https://paiml.com">Pragmatic AI Labs</a>
+</p>
+
+<!-- funnel:start -->
+<hr />
+<p><strong>Learn data engineering:</strong> <a href="https://www.coursera.org/learn/databricks-lakehouse-fundamentals?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=funnel_2026q4&amp;utm_content=databricks-data-engineering">Databricks Lakehouse Fundamentals (Coursera)</a> · <a href="https://www.edx.org/certificates/professional-certificate/ai-data-engineering-foundations?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=funnel_2026q4&amp;utm_content=databricks-data-engineering">Data Engineering Foundations program (edX)</a></p>
+<p>More courses from <a href="https://github.com/noahgift">Noah Gift</a> and Pragmatic AI Labs.</p>
+<!-- funnel:end -->
+<div class="foot">Generated from <a href="../../../01-data-engineering/databricks-course/README.md">01-data-engineering/databricks-course/README.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

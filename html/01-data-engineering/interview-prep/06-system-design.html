@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data System Design (worked designs)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../README.html">01 · Data Engineering</a></li><li><a href="../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="README.html">Interview Prep Track</a></li><li><a href="01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="02-question-bank.html">Question Bank</a></li><li><a href="03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a class="current" href="06-system-design.html">Data System Design (worked designs)</a></li><li><a href="07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="08-platform-map.html">Platform Map (explained)</a></li><li><a href="09-my-resources.html">My Resources Map</a></li><li><a href="drills/README.html">Drills</a></li><li><a href="projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="questions/A-sql.html">A. SQL ★★★</a></li><li><a href="questions/B-python.html">B. Python ★★</a></li><li><a href="questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="questions/K-azure.html">K. Azure ★★</a></li><li><a href="questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="questions/M-system-design.html">M. System design ★★</a></li><li><a href="questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/06-system-design.md</div>
+<h1 id="data-system-design-worked-designs">Data System Design (worked designs)<a class="anchor" href="#data-system-design-worked-designs" title="Permanent link">#</a></h1>
+<p>System design rounds are judged less on the "right" architecture and more on <strong>process</strong>: clarifying requirements, estimating, justifying choices with trade-offs, and covering failure modes. This guide gives a 6-step framework, then six designs worked through with it.</p>
+<p>Mentored practice: <a href="../tracks/architecture/ROADMAP.html">architecture track</a> (its <code>INTERVIEW_FRAMEWORK.md</code> goes deeper).</p>
+<hr />
+<h2 id="the-6-step-framework-3540-minutes">The 6-step framework (35–40 minutes)<a class="anchor" href="#the-6-step-framework-3540-minutes" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+<th>What you do</th>
+<th>Example questions to ask or answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Clarify</td>
+<td>5 min</td>
+<td>Sources, volume, latency, consumers, correctness, compliance, budget</td>
+<td>"How many events per second at peak?" "How fresh must the dashboard be?" "Any PII?"</td>
+</tr>
+<tr>
+<td>2. Estimate</td>
+<td>3 min</td>
+<td>Back-of-envelope numbers with units</td>
+<td>"50k events/s × 1 KB = 50 MB/s ≈ 4.3 TB/day"</td>
+</tr>
+<tr>
+<td>3. High-level flow</td>
+<td>7 min</td>
+<td>Ingest → store → process → serve → orchestrate → observe; draw boxes</td>
+<td>Bronze / Silver / Gold, streaming vs batch paths</td>
+</tr>
+<tr>
+<td>4. Choices + trade-offs</td>
+<td>10 min</td>
+<td>Each technology with one reason and one trade-off</td>
+<td>"Kafka for replay and ordering; costs ops effort, so use a managed service"</td>
+</tr>
+<tr>
+<td>5. Reliability</td>
+<td>7 min</td>
+<td>Idempotency, late data, schema evolution, backfills, quality, DR</td>
+<td>"Replays are safe because the sink MERGEs on <code>txn_id</code>"</td>
+</tr>
+<tr>
+<td>6. Operations</td>
+<td>5 min</td>
+<td>Monitoring, security, cost, next steps</td>
+<td>"Alert on consumer lag above 2 minutes"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimation cheat sheet:</strong> 1 day ≈ 86,400 s (use 100k for quick maths) · 1M events/day ≈ 12/s · 1 KB × 1B rows = 1 TB · Parquet/Delta usually compresses JSON 5–10×.</p>
+<hr />
+<h2 id="design-1-real-time-pipeline-for-millions-of-financial-transactions">Design 1: Real-time pipeline for millions of financial transactions<a class="anchor" href="#design-1-real-time-pipeline-for-millions-of-financial-transactions" title="Permanent link">#</a></h2>
+<p><strong>Step 1: Clarify (example answers from the interviewer)</strong>
+- Card transactions from 3 payment processors, about 20M a day, peaking at <strong>50k per second</strong> during sales.
+- Fraud scoring must happen within <strong>2 seconds</strong>; dashboards within 1 minute; finance reports daily, and must <strong>reconcile exactly</strong> with the ledger.
+- Card numbers are PCI data. Retention: 7 years.</p>
+<p><strong>Step 2: Estimate</strong>
+- 50k/s × 1.5 KB ≈ 75 MB/s at peak. Daily: 20M × 1.5 KB ≈ 30 GB raw JSON, ≈ 5 GB as Delta.
+- 7 years ≈ 13 TB in Delta: modest for object storage.</p>
+<p><strong>Step 3: High-level flow</strong></p>
+<pre class="mermaid">flowchart LR
+    P1[Processor A] --&gt; K
+    P2[Processor B] --&gt; K
+    P3[Processor C] --&gt; K
+    K[(Kafka / Event Hubs&lt;br/&gt;topic: transactions&lt;br/&gt;96 partitions, key=account_id)]
+    K --&gt; F[Fraud service&lt;br/&gt;feature lookup + model&lt;br/&gt;&lt; 2 s]
+    F --&gt; A[(alerts topic)]
+    K --&gt; S[Structured Streaming&lt;br/&gt;checkpoints]
+    S --&gt; B[(Bronze: raw, append-only)]
+    B --&gt; SV[(Silver: deduped by txn_id,&lt;br/&gt;validated, card tokenised)]
+    SV --&gt; G1[(Gold: per-minute aggregates)]
+    SV --&gt; G2[(Gold: daily finance marts)]
+    L[(Core ledger)] --&gt; R[Daily reconciliation job]
+    G2 --&gt; R
+    G1 --&gt; D[Live dashboard]
+</pre>
+<p><strong>Step 4: Choices and trade-offs</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Choice</th>
+<th>Why</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bus</td>
+<td>Kafka (managed) / Event Hubs</td>
+<td>Buffers peaks, replay from retention, per-account ordering via key</td>
+<td>Partition count is hard to change, so size for 2× peak</td>
+</tr>
+<tr>
+<td>Stream processing</td>
+<td>Spark Structured Streaming / Lakeflow</td>
+<td>One engine for streaming and batch; exactly-once to Delta with checkpoints</td>
+<td>Micro-batch latency (seconds), too slow for fraud, hence a separate fraud service</td>
+</tr>
+<tr>
+<td>Fraud scoring</td>
+<td>Low-latency service + online feature store</td>
+<td>The 2 s SLA needs a dedicated path</td>
+<td>Two code paths to keep consistent</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Delta, clustered by <code>txn_date</code></td>
+<td>ACID, MERGE, time travel for audits</td>
+<td>Needs OPTIMIZE (streaming creates small files)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 5: Reliability</strong>
+- <strong>Duplicates:</strong> processors retry, so deduplicate by <code>txn_id</code> (<code>dropDuplicatesWithinWatermark</code> in-stream, plus a <code>MERGE</code> into Silver).
+- <strong>Late events:</strong> a 1-hour watermark for real-time aggregates. The nightly finance job recomputes the full day from Silver, so late data is included there.
+- <strong>Exactly-once:</strong> source offsets in checkpoints plus transactional Delta commits. Replays after failure are safe.
+- <strong>Schema:</strong> Avro with a schema registry (backward compatibility enforced); a rescue column in Bronze.
+- <strong>Reconciliation:</strong> a daily count and sum per processor vs the ledger; any difference blocks the finance report.
+- <strong>DR:</strong> Kafka replication factor 3; Delta in geo-redundant storage; reprocess from Bronze.</p>
+<p><strong>Step 6: Operations and security</strong>
+- Card numbers tokenised before Silver; raw PANs only in a restricted vault. Column masks; audit logs.
+- Monitor consumer lag, end-to-end latency (event time → Gold), DLQ size, reconciliation differences, and cost per day.</p>
+<hr />
+<h2 id="design-2-data-lake-vs-data-warehouse-vs-lakehouse">Design 2: Data lake vs data warehouse vs lakehouse<a class="anchor" href="#design-2-data-lake-vs-data-warehouse-vs-lakehouse" title="Permanent link">#</a></h2>
+<p><strong>Typical prompt:</strong> "We're a retail company. Should we build a data lake or a data warehouse?"</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Data lake</th>
+<th>Data warehouse</th>
+<th>Lakehouse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage</td>
+<td>Files in object storage</td>
+<td>Proprietary managed storage</td>
+<td>Open table formats (Delta / Iceberg) on object storage</td>
+</tr>
+<tr>
+<td>Schema</td>
+<td>On read</td>
+<td>On write</td>
+<td>Enforced, with controlled evolution</td>
+</tr>
+<tr>
+<td>Transactions</td>
+<td>None</td>
+<td>Full ACID</td>
+<td>Full ACID (table log)</td>
+</tr>
+<tr>
+<td>Data types</td>
+<td>Anything: logs, images, JSON</td>
+<td>Structured tables</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Raw history, ML, cheap retention</td>
+<td>BI and SQL</td>
+<td>BI, ML and streaming on one copy</td>
+</tr>
+<tr>
+<td>Main risk</td>
+<td>Becomes a "data swamp"</td>
+<td>Cost, lock-in, weak for ML and unstructured data</td>
+<td>Needs layout and governance discipline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example answer:</strong></p>
+<blockquote>
+<p>"I'd recommend a lakehouse. POS transactions, clickstream JSON and product images land in Bronze on ADLS or S3. Silver holds cleaned, conformed Delta tables, and Gold holds star-schema marts for BI. Analysts use Databricks SQL, and data scientists train on the same Silver tables, so there's one governed copy instead of a lake plus a warehouse kept in sync. I'd add a separate warehouse only if the company had already invested heavily in one and the workload was pure BI."</p>
+</blockquote>
+<hr />
+<h2 id="design-3-migrating-an-on-prem-warehouse-to-the-cloud">Design 3: Migrating an on-prem warehouse to the cloud<a class="anchor" href="#design-3-migrating-an-on-prem-warehouse-to-the-cloud" title="Permanent link">#</a></h2>
+<p>The full worked plan is in <a href="questions/M-system-design.html#m1-youre-tasked-with-migrating-a-large-on-prem-data-warehouse-to-the-cloud-how-would-you-plan-it-">M1</a>.</p>
+<pre class="mermaid">flowchart LR
+    A[Assess&lt;br/&gt;inventory, usage, dependencies] --&gt; B[Target design&lt;br/&gt;lakehouse, catalog, layers]
+    B --&gt; C[Pattern per workload&lt;br/&gt;lift-and-shift vs re-architect]
+    C --&gt; D[Waves&lt;br/&gt;low-risk first]
+    D --&gt; E[Parallel run +&lt;br/&gt;automated reconciliation]
+    E --&gt; F[Cut over by&lt;br/&gt;consumer group]
+    F --&gt; G[Decommission]
+</pre>
+<p><strong>Key point interviewers listen for:</strong> an <em>automated</em> reconciliation during a parallel run (row counts, sums per column, sampled row hashes for every table), with explicit sign-off criteria.</p>
+<hr />
+<h2 id="design-4-multi-cloud-aws--azure-data-access">Design 4: Multi-cloud (AWS + Azure) data access<a class="anchor" href="#design-4-multi-cloud-aws--azure-data-access" title="Permanent link">#</a></h2>
+<p><strong>Prompt:</strong> "Our pipeline needs to run across AWS and Azure. Design secure, cost-effective data access."</p>
+<p><strong>Design:</strong>
+- <strong>One primary copy</strong> of each dataset (e.g. on Azure), and <strong>share instead of copy</strong>: Delta Sharing exposes selected tables to AWS consumers, read-only, revocable, and audited.
+- <strong>Central governance:</strong> one catalog decides ownership and access; lineage shows what's shared where.
+- <strong>Identity:</strong> federate Entra ID with AWS IAM Identity Center, so the same groups govern both clouds.
+- <strong>Network:</strong> private endpoints and links; no public storage URLs.
+- <strong>Cost:</strong> egress is billed per GB leaving a cloud. If an AWS job scans the same 2 TB table daily, replicate <em>that table</em> incrementally once a day instead of paying egress on every scan.</p>
+<p><strong>Trade-off to state:</strong> sharing gives a single source of truth with minimal pipelines but cross-cloud read costs. Replication gives cheap local reads but a second copy to keep in sync. Choose per table, based on read frequency.</p>
+<hr />
+<h2 id="design-5-make-pdfs-and-images-queryable">Design 5: Make PDFs and images queryable<a class="anchor" href="#design-5-make-pdfs-and-images-queryable" title="Permanent link">#</a></h2>
+<p><strong>Prompt:</strong> "Ingest supplier invoices (PDF) and product photos, and make them queryable."</p>
+<pre class="mermaid">flowchart LR
+    U[Email / upload / SFTP] --&gt; B[(Bronze: files in volume&lt;br/&gt;+ metadata: path, sha256, source, received_at)]
+    B --&gt; X[Extract&lt;br/&gt;OCR / layout parser / vision model&lt;br/&gt;parser_version recorded]
+    X --&gt; S1[(Silver: invoice_header,&lt;br/&gt;invoice_lines)]
+    X --&gt; S2[(Silver: image_tags,&lt;br/&gt;captions)]
+    X --&gt; C[Chunk + embed text]
+    C --&gt; V[(Vector index)]
+    S1 --&gt; Q1[SQL / BI&lt;br/&gt;spend by vendor]
+    S2 --&gt; Q1
+    V --&gt; Q2[Semantic search / RAG&lt;br/&gt;'invoices mentioning penalty clauses']
+</pre>
+<p><strong>Design points:</strong>
+- <strong>Deduplicate</strong> re-sent files by their SHA-256 hash.
+- <strong>Version the extraction</strong> (<code>parser_version</code>), so you can reprocess from Bronze when models improve, and compare.
+- <strong>Validate</strong> extracted data: line items must sum to the invoice total. Send low-confidence results to human review.
+- <strong>PII:</strong> invoices contain bank details; mask them in Silver.
+- <strong>Cost:</strong> extraction with AI models is the expensive step. Process each file once, and re-extract only on a version change.</p>
+<hr />
+<h2 id="design-6-your-own-domain-whatsapp-business-messaging-analytics">Design 6 (your own domain): WhatsApp Business messaging analytics<a class="anchor" href="#design-6-your-own-domain-whatsapp-business-messaging-analytics" title="Permanent link">#</a></h2>
+<p><strong>Why prepare this one:</strong> a design from your own work (Dev Hero) is more convincing than any textbook design, and you'll know the real edge cases.</p>
+<p><strong>Clarify:</strong> 50 client businesses; 2M messages a day, peaking at 300 webhook events per second during campaigns; clients want delivery and read rates per campaign within 5 minutes, plus a monthly cost report.</p>
+<p><strong>Estimate:</strong> 2M messages × about 4 status events (sent → delivered → read, or failed) ≈ 8M events/day, at ~1 KB each ≈ 8 GB/day raw.</p>
+<pre class="mermaid">flowchart LR
+    M[Meta WhatsApp&lt;br/&gt;Cloud API webhooks] --&gt; W[Webhook receiver&lt;br/&gt;validate signature, ack fast]
+    W --&gt; Q[(Queue / Event Hubs)]
+    Q --&gt; B[(Bronze: raw webhook JSON)]
+    B --&gt; S[(Silver: message_status&lt;br/&gt;deduped by message_id + status)]
+    S --&gt; G1[(Gold: campaign_funnel&lt;br/&gt;sent / delivered / read / failed)]
+    S --&gt; G2[(Gold: cost_per_conversation&lt;br/&gt;by client, category, month)]
+    T[(Templates, campaigns&lt;br/&gt;SCD2)] --&gt; G1
+    G1 --&gt; D[Client dashboard]
+</pre>
+<p><strong>Edge cases that show real experience:</strong>
+- <strong>Out-of-order statuses:</strong> "read" can arrive before "delivered". Use status precedence (read &gt; delivered &gt; sent) and keep each status's own timestamp, instead of overwriting with whichever arrived last.
+- <strong>Duplicate webhooks:</strong> Meta retries if you don't acknowledge quickly. Acknowledge first, process asynchronously, and deduplicate on <code>(message_id, status)</code>.
+- <strong>Failures:</strong> store error codes, and report failure reasons per template (e.g. user opted out, template paused).
+- <strong>Templates change:</strong> keep SCD2 on templates, so a campaign's stats link to the template version actually sent.
+- <strong>Multi-tenancy:</strong> a <code>client_id</code> on every row, with row filters so each client's dashboard sees only its own data.
+- <strong>Cost:</strong> pricing is per conversation and category. Model conversations (24-hour windows) explicitly in Silver.</p>
+<hr />
+<h3 id="practice">Practice<a class="anchor" href="#practice" title="Permanent link">#</a></h3>
+<p>Each week, do one design on paper or a whiteboard in 35 minutes. Then score yourself on: requirements asked · numbers estimated · flow drawn · trade-offs stated · idempotency · late data · quality · security · monitoring. Every miss is the next thing to practise.</p>
+<div class="foot">Generated from <a href="../../../01-data-engineering/interview-prep/06-system-design.md">01-data-engineering/interview-prep/06-system-design.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

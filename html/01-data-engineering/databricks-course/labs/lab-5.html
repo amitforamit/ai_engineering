@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 5: Silver and Gold Layers</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../README.html">01 · Data Engineering</a></li><li><a href="../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../../interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../interview-prep/drills/README.html">Drills</a></li><li><a href="../../interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="../../interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../README.html">Data Engineering with Databricks</a></li><li><a href="../docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a class="current" href="lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../CHANGELOG.html">Changelog</a></li><li><a href="../CLAUDE.html">databricks-data-engineering</a></li><li><a href="../CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/databricks-course/labs/lab-5.md</div>
+<h1 id="lab-5-silver-and-gold-layers">Lab 5: Silver and Gold Layers<a class="anchor" href="#lab-5-silver-and-gold-layers" title="Permanent link">#</a></h1>
+<h2 id="objectives">Objectives<a class="anchor" href="#objectives" title="Permanent link">#</a></h2>
+<ul>
+<li>Build silver layer tables with data cleaning and validation</li>
+<li>Apply expectations to enforce data quality in the silver layer</li>
+<li>Create gold layer tables with business logic and aggregations</li>
+<li>Understand incremental vs full recompute strategies</li>
+<li>Apply Z-order optimization to gold tables</li>
+</ul>
+<h2 id="prerequisites">Prerequisites<a class="anchor" href="#prerequisites" title="Permanent link">#</a></h2>
+<ul>
+<li>Completed <a href="lab-4.html">Lab 4</a> with wine data loaded in a bronze table</li>
+<li>A running Databricks workspace</li>
+</ul>
+<h2 id="background">Background<a class="anchor" href="#background" title="Permanent link">#</a></h2>
+<h3 id="silver-layer">Silver Layer<a class="anchor" href="#silver-layer" title="Permanent link">#</a></h3>
+<p>The silver layer transforms raw bronze data into clean, normalized tables. Common operations include:
+- Removing nulls and duplicates
+- Cleaning string data (removing special characters, trimming whitespace)
+- Dropping unused columns
+- Applying data quality expectations</p>
+<h3 id="gold-layer">Gold Layer<a class="anchor" href="#gold-layer" title="Permanent link">#</a></h3>
+<p>The gold layer applies business logic to create purpose-built tables for specific use cases like reporting, analytics, or downstream applications.</p>
+<h2 id="exercise-1-build-the-silver-layer">Exercise 1: Build the Silver Layer<a class="anchor" href="#exercise-1-build-the-silver-layer" title="Permanent link">#</a></h2>
+<p>Review the silver table in <a href="../../../../01-data-engineering/databricks-course/examples/simple-pipeline/bronze.py"><code>examples/simple-pipeline/bronze.py</code></a> (the <code>wine_silver</code> function).</p>
+<h3 id="data-cleaning-operations">Data Cleaning Operations<a class="anchor" href="#data-cleaning-operations" title="Permanent link">#</a></h3>
+<p>The silver layer performs several cleaning steps:
+1. Removes carriage returns and newlines from text columns
+2. Trims whitespace from string columns
+3. Drops the unused <code>grape</code> column
+4. Removes duplicate records
+5. Drops records with null ratings</p>
+<h3 id="tasks">Tasks<a class="anchor" href="#tasks" title="Permanent link">#</a></h3>
+<ol>
+<li>Run the full pipeline (bronze + silver) in your workspace</li>
+<li>Compare record counts between bronze and silver</li>
+<li>Click on the silver table in the pipeline graph and examine:
+   - How many records were dropped by the <code>valid_rating</code> expectation?
+   - What percentage of data passed quality checks?</li>
+<li>Query the silver table and verify the text columns are cleaned</li>
+</ol>
+<h2 id="exercise-2-build-gold-layer-tables">Exercise 2: Build Gold Layer Tables<a class="anchor" href="#exercise-2-build-gold-layer-tables" title="Permanent link">#</a></h2>
+<p>Review <a href="../../../../01-data-engineering/databricks-course/examples/simple-pipeline/gold_by_region.py"><code>examples/simple-pipeline/gold_by_region.py</code></a>.</p>
+<p>This file creates two gold tables:
+1. <strong><code>wine_gold_top_rated</code></strong> — All wines rated 90 or above
+2. <strong><code>wine_gold_by_region</code></strong> — Aggregate counts and average ratings by region</p>
+<h3 id="tasks_1">Tasks<a class="anchor" href="#tasks_1" title="Permanent link">#</a></h3>
+<ol>
+<li>Add this file to your existing pipeline</li>
+<li>Run the pipeline and observe the full dependency graph (bronze → silver → gold)</li>
+<li>Query <code>wine_gold_top_rated</code> — how many wines have a rating &gt;= 90?</li>
+<li>Query <code>wine_gold_by_region</code> — which region has the highest average rating?</li>
+</ol>
+<h2 id="exercise-3-incremental-processing">Exercise 3: Incremental Processing<a class="anchor" href="#exercise-3-incremental-processing" title="Permanent link">#</a></h2>
+<p>When you re-run a pipeline:
+- <strong>Full recompute</strong>: All tables are recalculated from scratch
+- <strong>Incremental</strong>: Only new data is processed (for streaming tables)</p>
+<h3 id="tasks_2">Tasks<a class="anchor" href="#tasks_2" title="Permanent link">#</a></h3>
+<ol>
+<li>Run your pipeline a second time without changing any data</li>
+<li>Observe the execution time — is it faster than the first run?</li>
+<li>Add a new row to your bronze source data and re-run</li>
+<li>Check if the gold aggregations updated correctly</li>
+</ol>
+<h2 id="exercise-4-optimizations">Exercise 4: Optimizations<a class="anchor" href="#exercise-4-optimizations" title="Permanent link">#</a></h2>
+<p>Databricks supports Z-order optimization for improving query performance on gold tables.</p>
+<h3 id="tasks_3">Tasks<a class="anchor" href="#tasks_3" title="Permanent link">#</a></h3>
+<ol>
+<li>After your pipeline runs, execute in a SQL cell:
+   <code>sql
+   DESCRIBE DETAIL your_catalog.your_schema.wine_gold_by_region</code></li>
+<li>Note the file count and size</li>
+<li>Apply Z-ordering:
+   <code>sql
+   OPTIMIZE your_catalog.your_schema.wine_gold_by_region ZORDER BY (region)</code></li>
+<li>Run <code>DESCRIBE DETAIL</code> again and compare the metrics</li>
+</ol>
+<h2 id="exercise-5-silver-layer-for-pricing-data">Exercise 5: Silver Layer for Pricing Data<a class="anchor" href="#exercise-5-silver-layer-for-pricing-data" title="Permanent link">#</a></h2>
+<p>Review <a href="../../../../01-data-engineering/databricks-course/examples/wine-pricing-inventory/silver.py"><code>examples/wine-pricing-inventory/silver.py</code></a>.</p>
+<h3 id="questions">Questions<a class="anchor" href="#questions" title="Permanent link">#</a></h3>
+<ol>
+<li>Why does <code>silver_wines</code> select only specific columns instead of using <code>SELECT *</code>?</li>
+<li>What is the difference between <code>expect_or_drop</code> and <code>expect_or_fail</code>?</li>
+<li>Why does <code>silver_price_updates</code> rename <code>wine_name</code> to <code>name</code>?</li>
+</ol>
+<h2 id="key-takeaways">Key Takeaways<a class="anchor" href="#key-takeaways" title="Permanent link">#</a></h2>
+<ul>
+<li>The silver layer is where data cleaning and validation happen</li>
+<li>Use <code>expect_or_drop</code> for non-critical quality issues, <code>expect_or_fail</code> for critical ones</li>
+<li>Gold tables apply business logic: filtering, aggregation, and derived metrics</li>
+<li>Streaming tables (<code>read_stream</code>) enable incremental processing</li>
+<li>Z-order optimization improves query performance on frequently filtered columns</li>
+<li>Each layer serves a specific purpose — don't skip layers</li>
+</ul>
+<div class="foot">Generated from <a href="../../../../01-data-engineering/databricks-course/labs/lab-5.md">01-data-engineering/databricks-course/labs/lab-5.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

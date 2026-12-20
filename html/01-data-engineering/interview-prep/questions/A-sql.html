@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A. SQL ★★★</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../README.html">01 · Data Engineering</a></li><li><a href="../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../README.html">Interview Prep Track</a></li><li><a href="../01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../02-question-bank.html">Question Bank</a></li><li><a href="../03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../08-platform-map.html">Platform Map (explained)</a></li><li><a href="../09-my-resources.html">My Resources Map</a></li><li><a href="../drills/README.html">Drills</a></li><li><a href="../projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a class="current" href="A-sql.html">A. SQL ★★★</a></li><li><a href="B-python.html">B. Python ★★</a></li><li><a href="C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="D-modelling.html">D. Data modelling ★★★</a></li><li><a href="E-spark.html">E. Spark and performance ★★★</a></li><li><a href="F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="I-data-quality.html">I. Data quality ★★★</a></li><li><a href="J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="K-azure.html">K. Azure ★★</a></li><li><a href="L-governance.html">L. Governance and security ★★</a></li><li><a href="M-system-design.html">M. System design ★★</a></li><li><a href="N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/questions/A-sql.md</div>
+<h1 id="a-sql-">A. SQL ★★★<a class="anchor" href="#a-sql-" title="Permanent link">#</a></h1>
+<p><a href="../02-question-bank.html">← Question bank</a> · Patterns with real outputs: <a href="../03-sql-patterns.html">03-sql-patterns.md</a> · Drill: <a href="../../../../01-data-engineering/interview-prep/drills/01_sql_patterns.py">01_sql_patterns.py</a></p>
+<p>Each answer has the same shape: <strong>short answer</strong> (what you'd say first), <strong>explanation</strong>, <strong>example</strong>, and <strong>follow-ups</strong> (what the interviewer asks next).</p>
+<hr />
+<h3 id="a1-write-sql-to-find-the-top-2-highest-salaries-per-department-">A1. Write SQL to find the top 2 highest salaries per department. ★★★<a class="anchor" href="#a1-write-sql-to-find-the-top-2-highest-salaries-per-department-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> rank salaries within each department using a window function partitioned by department, then keep ranks 1 and 2. I'd use <code>DENSE_RANK</code> so tied salaries share a rank.</p>
+<p><strong>Explanation:</strong> <code>GROUP BY</code> can't do this, because it collapses each department into one row. A window function keeps every row and adds a rank calculated <em>within</em> its department. The filter has to happen in an outer query (or <code>QUALIFY</code>), because <code>WHERE</code> runs before window functions are computed.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-sql">WITH ranked AS (
+  SELECT dept, name, salary,
+         DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk
+  FROM employees
+)
+SELECT dept, name, salary FROM ranked WHERE rnk &lt;= 2;
+</code></pre>
+<p>With the sample data, Eng returns John (260k) and Asha (250k), Sales returns Karan and Priya, and HR returns only Dev (one employee). Full output and walkthrough: <a href="../03-sql-patterns.html#pattern-1-top-n-per-group">pattern 1</a>.</p>
+<p><strong>Follow-ups:</strong>
+- <em>"Why DENSE_RANK and not ROW_NUMBER?"</em> <code>ROW_NUMBER</code> returns exactly two rows but breaks ties arbitrarily. <code>DENSE_RANK</code> returns all tied rows. Ask the interviewer which the business wants.
+- <em>"Do it without window functions."</em> Use a correlated subquery: <code>WHERE (SELECT COUNT(DISTINCT e2.salary) FROM employees e2 WHERE e2.dept = e.dept AND e2.salary &gt; e.salary) &lt; 2</code>. It's slower (it runs once per row), but it shows you understand the logic.</p>
+<hr />
+<h3 id="a2-find-the-second-highest-salary-">A2. Find the second-highest salary. ★★★<a class="anchor" href="#a2-find-the-second-highest-salary-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> <code>SELECT MAX(salary) FROM employees WHERE salary &lt; (SELECT MAX(salary) FROM employees)</code>. For a general Nth, rank distinct salaries with <code>DENSE_RANK</code> and pick rank N.</p>
+<p><strong>Explanation:</strong> the subquery finds the top salary; the outer query takes the maximum of everything below it. That's the second-highest <em>distinct</em> value, even if several people share the top salary.</p>
+<p><strong>Example:</strong> salaries 260k, 250k, 180k, 180k, … → the inner query gives 260k, and the outer query takes the max below it: <strong>250k</strong>. For the 3rd highest:</p>
+<pre><code class="language-sql">SELECT DISTINCT salary FROM (
+  SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk FROM employees
+) WHERE rnk = 3;      -- 180000
+</code></pre>
+<p><strong>Follow-ups:</strong>
+- <em>"What if there's no second salary?"</em> The <code>MAX</code> version returns <code>NULL</code> (correct, and often what's expected). The <code>DENSE_RANK</code> version returns no rows. Wrap it in a scalar subquery to force a <code>NULL</code>.
+- <em>"Why not <code>ORDER BY salary DESC LIMIT 1 OFFSET 1</code>?"</em> If two people share the top salary, <code>OFFSET 1</code> returns the top salary again. You'd need <code>SELECT DISTINCT salary</code> first.</p>
+<hr />
+<h3 id="a3-find-employees-who-earn-more-than-their-direct-manager-">A3. Find employees who earn more than their direct manager. ★★<a class="anchor" href="#a3-find-employees-who-earn-more-than-their-direct-manager-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> self-join the employees table to itself on <code>employee.manager_id = manager.emp_id</code>, then compare the two salaries.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-sql">SELECT e.name AS employee, e.salary, m.name AS manager, m.salary AS manager_salary
+FROM employees e
+JOIN employees m ON e.manager_id = m.emp_id
+WHERE e.salary &gt; m.salary;
+</code></pre>
+<p>Result: John (260k) &gt; Asha (250k), and Karan (160k) &gt; Priya (150k).</p>
+<p><strong>Explanation:</strong> two aliases make one table act as two: <code>e</code> holds employee rows and <code>m</code> holds manager rows. An inner join automatically excludes people with no manager (<code>manager_id IS NULL</code>), which is correct here, since there's no one to compare them with.</p>
+<p><strong>Follow-up:</strong> <em>"Show each manager's highest-paid report."</em> Join the same way, then apply <a href="../03-sql-patterns.html#pattern-1-top-n-per-group">pattern 1</a> partitioned by <code>m.emp_id</code>.</p>
+<hr />
+<h3 id="a4-how-do-you-detect-duplicate-records-how-do-you-keep-only-one-">A4. How do you detect duplicate records? How do you keep only one? ★★★<a class="anchor" href="#a4-how-do-you-detect-duplicate-records-how-do-you-keep-only-one-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> to find them, <code>GROUP BY</code> the columns that should be unique and keep groups <code>HAVING COUNT(*) &gt; 1</code>. To keep one, number the rows within each key using <code>ROW_NUMBER()</code>, ordered so the row to keep is first, and keep row 1.</p>
+<p><strong>Example: finding them</strong></p>
+<pre><code class="language-sql">SELECT order_id, COUNT(*) AS copies
+FROM bronze_orders
+GROUP BY order_id
+HAVING COUNT(*) &gt; 1;
+</code></pre>
+<p><strong>Example: keeping the latest version of each order</strong></p>
+<pre><code class="language-sql">SELECT *
+FROM bronze_orders
+QUALIFY ROW_NUMBER() OVER (PARTITION BY order_id
+                           ORDER BY updated_at DESC, ingested_at DESC) = 1;
+</code></pre>
+<p><strong>Explanation:</strong> first clarify which kind of duplicate you have:
+1. <strong>Exact duplicates</strong> (every column identical, e.g. the same file loaded twice): <code>SELECT DISTINCT</code> is enough.
+2. <strong>Versions of the same record</strong> (same <code>order_id</code>, different status or amount): you need a rule for which version wins, usually the latest <code>updated_at</code>, with a second column as a tie-breaker.</p>
+<p><strong>Follow-up:</strong> <em>"How do you stop duplicates coming back?"</em> Fix the cause, not the symptom: idempotent loads (<code>MERGE</code> on <code>order_id</code>), deduplicating within each incoming batch before the MERGE, and a uniqueness test that fails the pipeline. See <a href="I-data-quality.html#i3-you-find-duplicates-in-a-production-dataset-how-do-you-handle-and-prevent-them-">I3</a>.</p>
+<hr />
+<h3 id="a5-from-a-transactions-table-find-users-who-placed-more-than-20-critical-orders-every-week-for-at-least-one-month-">A5. From a transactions table, find users who placed more than 20 critical orders every week for at least one month. ★<a class="anchor" href="#a5-from-a-transactions-table-find-users-who-placed-more-than-20-critical-orders-every-week-for-at-least-one-month-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> three steps. (1) Count critical orders per user per week and keep weeks with more than 20. (2) Find runs of consecutive qualifying weeks with the gaps-and-islands trick. (3) Keep runs of 4 or more weeks.</p>
+<p><strong>Example (verified in DuckDB):</strong></p>
+<pre><code class="language-sql">WITH weekly AS (                                   -- 1) qualifying weeks
+  SELECT user_id, date_trunc('week', order_ts) AS wk, COUNT(*) AS n
+  FROM orders
+  WHERE priority = 'critical'
+  GROUP BY user_id, date_trunc('week', order_ts)
+  HAVING COUNT(*) &gt; 20
+),
+islands AS (                                       -- 2) consecutive weeks share the same grp
+  SELECT user_id, wk,
+         wk - INTERVAL (7 * ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY wk)) DAY AS grp
+  FROM weekly
+)
+SELECT user_id, MIN(wk) AS first_week, COUNT(*) AS consecutive_weeks   -- 3) runs of 4+ weeks
+FROM islands
+GROUP BY user_id, grp
+HAVING COUNT(*) &gt;= 4;
+</code></pre>
+<p>Test data: user u1 has 22 critical orders in each of 4 consecutive weeks. u2 has 25 a week but skips a week. u3 has only 10 a week. <strong>Only u1 is returned.</strong></p>
+<p><strong>Explanation of step 2:</strong> if weeks are consecutive, subtracting <code>7 × row_number</code> days from each week gives the same date. Jan 5 − 7, Jan 12 − 14, Jan 19 − 21 and Jan 26 − 28 all equal Dec 29. A missing week breaks the run and changes the value, starting a new island.</p>
+<p><strong>Follow-up:</strong> <em>"What is a month: 4 weeks or a calendar month?"</em> Ask. For calendar months, group the qualifying weeks by <code>date_trunc('month', wk)</code> and require every week of that month to qualify.</p>
+<hr />
+<h3 id="a6-explain-inner-join-vs-left-join-with-a-real-project-example-">A6. Explain INNER JOIN vs LEFT JOIN with a real project example. ★★<a class="anchor" href="#a6-explain-inner-join-vs-left-join-with-a-real-project-example-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> an INNER JOIN keeps only rows with a match on both sides. A LEFT JOIN keeps every row from the left table and fills the right side with <code>NULL</code> where there's no match.</p>
+<p><strong>Example:</strong> daily revenue from <code>orders</code> joined to <code>customers</code> for the customer's city.</p>
+<pre><code class="language-sql">-- INNER: orders whose customer is missing from customers silently disappear
+SELECT o.order_id, o.amount, c.city
+FROM orders o JOIN customers c ON o.customer_id = c.customer_id;
+
+-- LEFT: every order is kept; a missing customer shows city = NULL
+SELECT o.order_id, o.amount, c.city
+FROM orders o LEFT JOIN customers c ON o.customer_id = c.customer_id;
+</code></pre>
+<p>In a real pipeline, a new customer's orders can arrive before the customer record (a <em>late-arriving dimension</em>). With an INNER join, revenue is understated without anyone noticing. With a LEFT join, total revenue stays right, and <code>COUNT(*) WHERE c.customer_id IS NULL</code> becomes a data-quality metric. (In a star schema, map these orders to an "unknown" customer key, −1.)</p>
+<p><strong>Follow-up:</strong> <em>"What's the row count of a LEFT JOIN?"</em> At least the number of left rows, and <strong>more</strong> if the right key isn't unique (fan-out; see <a href="../03-sql-patterns.html#pattern-12-the-fan-out-trap-inflated-totals-after-a-join">pattern 12</a>).</p>
+<hr />
+<h3 id="a7-how-do-you-handle-null-values-in-sql-and-pyspark-">A7. How do you handle NULL values in SQL and PySpark? ★★<a class="anchor" href="#a7-how-do-you-handle-null-values-in-sql-and-pyspark-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> first decide what the NULL <em>means</em> (unknown, not applicable, or missing because of a bug), then handle it explicitly: replace it with a default, filter it out, quarantine the row, or keep it and use NULL-safe comparisons.</p>
+<p><strong>SQL tools:</strong></p>
+<pre><code class="language-sql">COALESCE(discount, 0)                -- default value
+WHERE email IS NOT NULL              -- filter (never &quot;= NULL&quot;)
+a IS NOT DISTINCT FROM b             -- NULL-safe equality: NULL vs NULL is true
+COUNT(col) / COUNT(*)                -- share of non-null values
+NULLIF(quantity, 0)                  -- turns 0 into NULL (avoids divide-by-zero)
+</code></pre>
+<p><strong>PySpark tools:</strong></p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+df.fillna({&quot;discount&quot;: 0, &quot;country&quot;: &quot;UNKNOWN&quot;})       # defaults per column
+df.dropna(subset=[&quot;customer_id&quot;])                      # drop rows missing a key
+df.withColumn(&quot;disc&quot;, F.coalesce(&quot;discount&quot;, F.lit(0)))
+df1.join(df2, df1.k.eqNullSafe(df2.k))                 # NULL-safe join condition
+</code></pre>
+<p><strong>The business rule matters more than the syntax:</strong>
+- NULL <strong>key</strong> (<code>customer_id</code>): don't drop it silently. Quarantine it and alert, because the row can't be joined.
+- NULL <strong>measure</strong> (<code>discount</code>): defaulting to 0 is usually safe. NULL <code>amount</code> is not: dropping or zeroing it changes revenue.
+- NULL <strong>attribute</strong> (<code>middle_name</code>): often fine to keep as is.</p>
+<p><strong>Follow-up:</strong> <em>"Why did my <code>NOT IN</code> return nothing?"</em> The subquery contains a NULL. See <a href="../03-sql-patterns.html#pattern-5-anti-join-rows-with-no-match">pattern 5</a>.</p>
+<hr />
+<h3 id="a8-what-is-indexing-in-sql-and-how-does-it-improve-performance-">A8. What is indexing in SQL and how does it improve performance? ★<a class="anchor" href="#a8-what-is-indexing-in-sql-and-how-does-it-improve-performance-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong> an index is a separate sorted structure (usually a B-tree) that maps column values to row locations, so the database can jump to matching rows instead of scanning the whole table. Reads get faster; writes get slower, because every index must be updated too.</p>
+<p><strong>Example:</strong> <code>SELECT * FROM orders WHERE customer_id = 42</code> on 50 million rows. With no index, all 50M rows are scanned. With an index on <code>customer_id</code>, a B-tree lookup takes about 26 steps (log₂ 50M) and then reads only the matching rows.</p>
+<p><strong>Lakehouse angle (say this; it shows modern knowledge):</strong> Delta, Iceberg and Snowflake don't use classic B-tree indexes. They get the same effect through <strong>data skipping</strong>: min/max statistics per file, plus clustering (liquid clustering, Z-order) so each file holds a narrow range of values. Bloom filters help with point lookups on high-cardinality columns. See <a href="../04-spark-delta-performance.html#6-delta-file-layout-the-10000-files-to-return-10-rows-problem">04 §6</a>.</p>
+<p><strong>Follow-up:</strong> <em>"When would an index not help?"</em> For low-selectivity filters (<code>WHERE status = 'active'</code> matching 90% of rows, where a scan is cheaper), for functions applied to the column (<code>WHERE YEAR(order_date) = 2026</code>), and for small tables.</p>
+<hr />
+<h3 id="a9-running-total-previous-row-rank-without-gaps-">A9. Running total, previous row, rank without gaps. ★★<a class="anchor" href="#a9-running-total-previous-row-rank-without-gaps-" title="Permanent link">#</a></h3>
+<p><strong>Short answer:</strong>
+- Running total: <code>SUM(amount) OVER (ORDER BY order_date ROWS UNBOUNDED PRECEDING)</code>
+- Previous row: <code>LAG(amount) OVER (PARTITION BY customer_id ORDER BY order_date)</code>
+- Rank without gaps: <code>DENSE_RANK() OVER (ORDER BY salary DESC)</code></p>
+<p>Worked examples with real outputs: patterns <a href="../03-sql-patterns.html#pattern-7-running-totals-and-moving-averages">7</a>, <a href="../03-sql-patterns.html#pattern-8-compare-with-the-previous-or-next-row-lag--lead">8</a>, and <a href="../03-sql-patterns.html#ranking-functions-side-by-side">the ranking comparison</a>.</p>
+<p><strong>Follow-up:</strong> <em>"Why are my running totals equal on two rows?"</em> The default frame is <code>RANGE</code>, which treats rows with the same <code>ORDER BY</code> value as one group. Use <code>ROWS</code> and add a tie-breaker column.</p>
+<div class="foot">Generated from <a href="../../../../01-data-engineering/interview-prep/questions/A-sql.md">01-data-engineering/interview-prep/questions/A-sql.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

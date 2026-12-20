@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platform Map (explained)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../README.html">01 · Data Engineering</a></li><li><a href="../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="README.html">Interview Prep Track</a></li><li><a href="01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="02-question-bank.html">Question Bank</a></li><li><a href="03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="06-system-design.html">Data System Design (worked designs)</a></li><li><a href="07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a class="current" href="08-platform-map.html">Platform Map (explained)</a></li><li><a href="09-my-resources.html">My Resources Map</a></li><li><a href="drills/README.html">Drills</a></li><li><a href="projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="questions/A-sql.html">A. SQL ★★★</a></li><li><a href="questions/B-python.html">B. Python ★★</a></li><li><a href="questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="questions/K-azure.html">K. Azure ★★</a></li><li><a href="questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="questions/M-system-design.html">M. System design ★★</a></li><li><a href="questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/08-platform-map.md</div>
+<h1 id="platform-map-explained">Platform Map (explained)<a class="anchor" href="#platform-map-explained" title="Permanent link">#</a></h1>
+<p>The major data platforms have converged on the same architecture: object storage + an open table format + a catalog + SQL and Spark engines + orchestration + AI. Learn each <strong>layer</strong> once, then map the product names. This page explains what each layer does, gives each platform's name for it, and ends with the Azure stack common in Indian service companies.</p>
+<hr />
+<h2 id="the-layers-side-by-side">The layers, side by side<a class="anchor" href="#the-layers-side-by-side" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Databricks</th>
+<th>AWS</th>
+<th>Azure (Fabric)</th>
+<th>GCP</th>
+<th>Snowflake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workspace / UI</td>
+<td>Databricks workspace</td>
+<td>SageMaker Unified Studio</td>
+<td>Fabric UI</td>
+<td>BigQuery Studio</td>
+<td>Snowsight</td>
+</tr>
+<tr>
+<td>Governance / catalog</td>
+<td>Unity Catalog</td>
+<td>SageMaker Catalog / Glue Data Catalog</td>
+<td>Purview</td>
+<td>Dataplex</td>
+<td>Horizon</td>
+</tr>
+<tr>
+<td>Table format</td>
+<td>Delta Lake</td>
+<td>Iceberg</td>
+<td>OneLake (Delta)</td>
+<td>BigLake (Iceberg)</td>
+<td>Native + Iceberg</td>
+</tr>
+<tr>
+<td>SQL engine</td>
+<td>Databricks SQL</td>
+<td>Redshift / Athena</td>
+<td>Fabric Warehouse / Synapse</td>
+<td>BigQuery</td>
+<td>Snowflake SQL</td>
+</tr>
+<tr>
+<td>Spark / Python</td>
+<td>Spark (+ Photon)</td>
+<td>EMR / Glue</td>
+<td>Fabric Spark</td>
+<td>Dataproc</td>
+<td>Snowpark</td>
+</tr>
+<tr>
+<td>Declarative pipelines</td>
+<td>Lakeflow Spark Declarative Pipelines (formerly DLT)</td>
+<td>Glue jobs</td>
+<td>Dataflows / Data Factory</td>
+<td>Dataform</td>
+<td>Dynamic Tables</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>Lakeflow Jobs (formerly Workflows)</td>
+<td>Step Functions / MWAA (Airflow)</td>
+<td>Data Factory</td>
+<td>Cloud Composer (Airflow)</td>
+<td>Tasks</td>
+</tr>
+<tr>
+<td>Streaming ingest</td>
+<td>Auto Loader, Structured Streaming</td>
+<td>Kinesis / MSK</td>
+<td>Event Hubs</td>
+<td>Pub/Sub</td>
+<td>Snowpipe Streaming</td>
+</tr>
+<tr>
+<td>CDC</td>
+<td><code>apply_changes</code> / Auto CDC</td>
+<td>DMS</td>
+<td>ADF CDC</td>
+<td>Datastream</td>
+<td>Streams</td>
+</tr>
+<tr>
+<td>AI / ML</td>
+<td>Mosaic AI</td>
+<td>SageMaker / Bedrock</td>
+<td>Azure AI Foundry</td>
+<td>Vertex AI</td>
+<td>Cortex</td>
+</tr>
+<tr>
+<td>AI assistant</td>
+<td>Genie</td>
+<td>Q Developer</td>
+<td>Copilot</td>
+<td>Gemini</td>
+<td>Cortex Analyst</td>
+</tr>
+<tr>
+<td>Low-code prep</td>
+<td>Lakeflow Designer</td>
+<td>Glue Studio</td>
+<td>Dataflow Gen2</td>
+<td>Dataprep</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="what-each-layer-does-with-examples">What each layer does, with examples<a class="anchor" href="#what-each-layer-does-with-examples" title="Permanent link">#</a></h2>
+<p><strong>Governance / catalog:</strong> one place that knows every table, who owns it, who can access it, and where its data came from (lineage).
+<em>Example:</em> in Unity Catalog, <code>GRANT SELECT ON TABLE main.sales.orders TO analysts</code> works the same whether the query comes from SQL, a notebook or a BI tool, and the lineage view shows which dashboards break if <code>orders</code> changes.</p>
+<p><strong>Table format:</strong> turns files in object storage into reliable tables (ACID, MERGE, time travel). Delta and Iceberg are the two main open formats.
+<em>Example:</em> Snowflake reading an Iceberg table that Spark wrote, on the same storage with no copy. That's the "open format" promise.</p>
+<p><strong>SQL engine:</strong> serves BI and analyst queries. <em>Example:</em> Power BI connects to a Databricks SQL serverless warehouse that starts in seconds and stops when idle.</p>
+<p><strong>Declarative pipelines:</strong> you declare the tables you want and their quality rules; the platform works out dependencies, retries and incremental processing.
+<em>Example:</em> the labs' <code>CREATE OR REFRESH STREAMING TABLE silver AS SELECT … FROM STREAM(bronze)</code>. Snowflake's Dynamic Tables follow the same idea.</p>
+<p><strong>Orchestration:</strong> runs tasks in order on a schedule or trigger, with retries and alerts.
+<em>Example:</em> a Lakeflow Job that runs the pipeline, then a quality notebook, then refreshes a dashboard, with a file-arrival trigger. The Airflow equivalent is a DAG of three operators.</p>
+<p><strong>CDC:</strong> captures inserts, updates and deletes from source databases.
+<em>Example:</em> AWS DMS reads MySQL's binlog and lands change records in S3; Snowflake Streams track changes to a table so a Task can process only the new rows.</p>
+<hr />
+<h2 id="databricks-name-changes-the-course-uses-the-old-names">Databricks name changes (the course uses the old names)<a class="anchor" href="#databricks-name-changes-the-course-uses-the-old-names" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Old name (in the labs)</th>
+<th>Current name</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delta Live Tables (DLT)</td>
+<td>Lakeflow Spark Declarative Pipelines ("Lakeflow pipelines")</td>
+<td>Find it under <strong>Jobs &amp; Pipelines → ETL pipeline</strong></td>
+</tr>
+<tr>
+<td><code>import dlt</code></td>
+<td>still works; new API <code>from pyspark import pipelines as dp</code></td>
+<td>Existing lab code runs unchanged</td>
+</tr>
+<tr>
+<td><code>dlt.apply_changes()</code></td>
+<td><code>create_auto_cdc_flow()</code> (the old name is still supported)</td>
+<td>Both work</td>
+</tr>
+<tr>
+<td>Workflows / Jobs</td>
+<td>Lakeflow Jobs</td>
+<td>Same feature</td>
+</tr>
+<tr>
+<td>Community Edition</td>
+<td><strong>Retired</strong> (1 Jan 2026)</td>
+<td>Use <strong>Free Edition</strong></td>
+</tr>
+<tr>
+<td>Z-ORDER</td>
+<td>Liquid clustering preferred</td>
+<td><code>CLUSTER BY</code> for new tables</td>
+</tr>
+</tbody>
+</table>
+<p>In interviews, use the current name and mention the old one ("Lakeflow declarative pipelines, previously DLT"). It shows you're up to date and know the history.</p>
+<hr />
+<h2 id="the-azure-stack-very-common-in-indian-service-companies">The Azure stack (very common in Indian service companies)<a class="anchor" href="#the-azure-stack-very-common-in-indian-service-companies" title="Permanent link">#</a></h2>
+<pre class="mermaid">flowchart LR
+    S[(Sources:&lt;br/&gt;SQL Server, SAP, APIs, files)] --&gt;|ADF Copy&lt;br/&gt;incremental| L[ADLS Gen2&lt;br/&gt;bronze/]
+    KV[Key Vault] -.secrets.-&gt; ADF
+    ADF[Azure Data Factory&lt;br/&gt;orchestration] --&gt;|triggers| DB[Azure Databricks&lt;br/&gt;Delta: silver/, gold/]
+    L --&gt; DB
+    DB --&gt; P[Power BI / Synapse]
+    UC[Unity Catalog] -.governs.-&gt; DB
+</pre>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+<th>Interview point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ADLS Gen2</strong></td>
+<td>Storage</td>
+<td>Blob storage + hierarchical namespace: real folders, atomic renames, ACLs (<a href="questions/K-azure.html">K1</a>)</td>
+</tr>
+<tr>
+<td><strong>ADF</strong></td>
+<td>Orchestration and copy</td>
+<td>Lookup → Copy → watermark update for incremental loads (<a href="questions/C-pipeline-design.html">C3</a>)</td>
+</tr>
+<tr>
+<td><strong>Databricks on Azure</strong></td>
+<td>Transformation engine</td>
+<td>Reads ADLS through Unity Catalog external locations</td>
+</tr>
+<tr>
+<td><strong>Managed identity</strong></td>
+<td>Authentication</td>
+<td>No keys; grant roles to ADF's identity (<a href="questions/K-azure.html">K3</a>)</td>
+</tr>
+<tr>
+<td><strong>Key Vault</strong></td>
+<td>Secrets</td>
+<td>API keys and passwords, referenced by ADF and Databricks</td>
+</tr>
+<tr>
+<td><strong>Power BI / Synapse</strong></td>
+<td>Serving</td>
+<td>Power BI on Databricks SQL, or Synapse for SQL-centric teams</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A lesson from a real beginner's first ADF pipeline</strong> (from your LinkedIn feed): typing a file-name expression straight into the sink made ADF treat it as plain text, and the "/" in <code>Asia/Kolkata</code> created an unwanted folder. The fix was to build the file name in the <em>pipeline</em>, pass it to the data flow as a <strong>parameter</strong>, and keep the data flow responsible only for transformation. Keeping orchestration logic and transformation logic separate is a good principle to mention.</p>
+<p><strong>Weekend exercise:</strong> rebuild Lab 4 on Azure's free tier. Put <code>wine-prices.csv</code> in ADLS, create an ADF pipeline with a managed identity, and have it trigger a Databricks notebook that writes a Bronze Delta table. Your material: <code>I:\Learning\Azure\synechron training\adf sep 2024</code>.</p>
+<div class="foot">Generated from <a href="../../../01-data-engineering/interview-prep/08-platform-map.md">01-data-engineering/interview-prep/08-platform-map.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

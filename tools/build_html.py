@@ -1,0 +1,242 @@
+"""Build an HTML version of every Markdown file in this repository.
+
+Usage (from the repository root):
+    pip install markdown
+    python tools/build_html.py
+
+Output: html/ (open html/index.html in a browser). Re-run after editing any .md file.
+- Mirrors the folder structure; links between .md files point to their .html pages.
+- Links to other files (.py, .csv, .xlsx, folders) point back to the originals.
+- Renders tables, code (syntax highlighting) and Mermaid diagrams (needs internet for those two).
+- Checks every local link and #anchor, and prints any that are broken.
+"""
+from __future__ import annotations
+
+import html as htmllib
+import os
+import re
+import sys
+from pathlib import Path
+
+try:
+    import markdown
+except ImportError:
+    sys.exit("Missing dependency: run  pip install markdown")
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "html"
+EXCLUDE_DIRS = {".git", ".venv", "venv", "node_modules", "html", "__pycache__",
+                "llm-engineering", "coursera-assets", ".github", ".vscode", "tools"}
+
+# Sidebar order: (section title, [paths relative to ROOT])
+NAV = [
+    ("Start here", ["README.md", "ROADMAP.md", "PROGRESS.md", "MENTORING_GUIDE.md"]),
+    ("01 · Data engineering", ["01-data-engineering/README.md", "01-data-engineering/LEARNING-PLAN.md"]),
+    ("Interview prep", [
+        "01-data-engineering/interview-prep/README.md",
+        "01-data-engineering/interview-prep/01-concepts-cheatsheet.md",
+        "01-data-engineering/interview-prep/02-question-bank.md",
+        "01-data-engineering/interview-prep/03-sql-patterns.md",
+        "01-data-engineering/interview-prep/04-spark-delta-performance.md",
+        "01-data-engineering/interview-prep/05-scenarios.md",
+        "01-data-engineering/interview-prep/06-system-design.md",
+        "01-data-engineering/interview-prep/07-behavioral.md",
+        "01-data-engineering/interview-prep/08-platform-map.md",
+        "01-data-engineering/interview-prep/09-my-resources.md",
+        "01-data-engineering/interview-prep/drills/README.md",
+        "01-data-engineering/interview-prep/projects/portfolio-project.md",
+    ]),
+    ("Question bank: answers", "01-data-engineering/interview-prep/questions/*.md"),
+    ("Databricks course", [
+        "01-data-engineering/databricks-course/README.md",
+        "01-data-engineering/databricks-course/docs/outline.md",
+        "01-data-engineering/databricks-course/labs/lab-1.md",
+        "01-data-engineering/databricks-course/labs/lab-2.md",
+        "01-data-engineering/databricks-course/labs/lab-3.md",
+        "01-data-engineering/databricks-course/labs/lab-4.md",
+        "01-data-engineering/databricks-course/labs/lab-5.md",
+        "01-data-engineering/databricks-course/labs/lab-6.md",
+        "01-data-engineering/databricks-course/docs/capstone-project.md",
+        "01-data-engineering/databricks-course/examples/README.md",
+    ]),
+    ("Tracks", "01-data-engineering/tracks/**/*.md"),
+    ("02 · AI engineering", ["02-ai-engineering/README.md"]),
+]
+
+
+def gh_slug(text: str, sep: str = "-") -> str:
+    """GitHub-style heading anchors, so the same #links work on GitHub and in the HTML."""
+    s = text.strip().lower()
+    s = re.sub(r"[^\w\- ]", "", s, flags=re.UNICODE)
+    return s.replace(" ", sep)
+
+
+def find_md() -> list[Path]:
+    files = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in EXCLUDE_DIRS]
+        for f in filenames:
+            if f.lower().endswith(".md"):
+                files.append(Path(dirpath, f))
+    return sorted(files)
+
+
+def out_path(md: Path) -> Path:
+    rel = md.relative_to(ROOT)
+    if rel.as_posix() == "README.md":
+        return OUT / "index.html"
+    return OUT / rel.with_suffix(".html")
+
+
+def title_of(md: Path) -> str:
+    for line in md.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            return re.sub(r"[*`]", "", line[2:]).strip()
+    return md.stem
+
+
+def rel_url(target: Path, from_file: Path) -> str:
+    return Path(os.path.relpath(target, from_file.parent)).as_posix()
+
+
+def nav_entries(md_set: set[Path]) -> list[tuple[str, list[Path]]]:
+    sections, used = [], set()
+    for title, spec in NAV:
+        paths = sorted(ROOT.glob(spec)) if isinstance(spec, str) else [ROOT / p for p in spec]
+        paths = [p for p in paths if p in md_set]
+        used.update(paths)
+        if paths:
+            sections.append((title, paths))
+    rest = sorted(md_set - used)
+    if rest:
+        sections.append(("Other pages", rest))
+    return sections
+
+
+CSS = """
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+"""
+
+PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>{css}</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="{home}">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){{a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}}">
+{nav}</nav>
+<main><div class="crumb">{crumb}</div>
+{body}
+<div class="foot">Generated from <a href="{src}">{src_name}</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)}});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({{startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'}});</script>
+</body></html>
+"""
+
+HREF_RE = re.compile(r'(href|src)="([^"]+)"')
+
+
+def convert(md: Path, md_set: set[Path], sections) -> tuple[str, list[tuple[str, Path, str]]]:
+    text = md.read_text(encoding="utf-8")
+    conv = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
+                             extension_configs={"toc": {"slugify": gh_slug, "permalink": "#",
+                                                        "permalink_class": "anchor"}})
+    body = conv.convert(text)
+    # Mermaid code blocks → <pre class="mermaid">
+    body = re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>',
+                  lambda m: f'<pre class="mermaid">{m.group(1)}</pre>', body, flags=re.S)
+    me = out_path(md)
+    links: list[tuple[str, Path, str]] = []
+
+    def fix(m):
+        attr, url = m.group(1), htmllib.unescape(m.group(2))
+        if re.match(r"^[a-z]+:", url) or url.startswith("#") or url.startswith("//"):
+            return m.group(0)
+        path, _, frag = url.partition("#")
+        target = (md.parent / path).resolve()
+        if target.is_dir() and (target / "README.md") in md_set:
+            target = target / "README.md"
+        if target.suffix.lower() == ".md" and target in md_set:
+            new = rel_url(out_path(target), me)
+            links.append((url, out_path(target), frag))
+        else:
+            new = rel_url(target, me)          # original file or folder in the repo
+            links.append((url, target, ""))
+        return f'{attr}="{htmllib.escape(new + ("#" + frag if frag else ""))}"'
+
+    body = HREF_RE.sub(fix, body)
+
+    nav_html = []
+    for title, paths in sections:
+        items = []
+        for p in paths:
+            cls = ' class="current"' if p == md else ""
+            items.append(f'<li><a{cls} href="{rel_url(out_path(p), me)}">{htmllib.escape(title_of(p))}</a></li>')
+        nav_html.append(f"<h4>{htmllib.escape(title)}</h4><ul>{''.join(items)}</ul>")
+    rel = md.relative_to(ROOT).as_posix()
+    page = PAGE.format(title=htmllib.escape(title_of(md)), css=CSS, home=rel_url(OUT / "index.html", me),
+                       nav="".join(nav_html), crumb=htmllib.escape(rel), body=body,
+                       src=rel_url(md, me), src_name=htmllib.escape(rel))
+    return page, links
+
+
+def main() -> int:
+    md_files = find_md()
+    md_set = set(md_files)
+    sections = nav_entries(md_set)
+    all_links = []
+    for md in md_files:
+        page, links = convert(md, md_set, sections)
+        dst = out_path(md)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(page, encoding="utf-8")
+        all_links += [(md, *l) for l in links]
+
+    # Link check: targets exist, and #anchors exist in the target page
+    ids_cache: dict[Path, set[str]] = {}
+    broken = 0
+    for md, url, target, frag in all_links:
+        if not target.exists():
+            broken += 1
+            print(f"BROKEN  {md.relative_to(ROOT)} -> {url}")
+            continue
+        if frag and target.suffix == ".html":
+            if target not in ids_cache:
+                ids_cache[target] = set(re.findall(r'id="([^"]+)"', target.read_text(encoding="utf-8")))
+            if frag not in ids_cache[target]:
+                broken += 1
+                print(f"ANCHOR  {md.relative_to(ROOT)} -> {url}")
+    print(f"Built {len(md_files)} pages into {OUT.relative_to(ROOT)}/ | links checked: {len(all_links)} | broken: {broken}")
+    return 1 if broken else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

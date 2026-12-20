@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Engineering Concepts, Explained</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../README.html">01 · Data Engineering</a></li><li><a href="../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="README.html">Interview Prep Track</a></li><li><a class="current" href="01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="02-question-bank.html">Question Bank</a></li><li><a href="03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="06-system-design.html">Data System Design (worked designs)</a></li><li><a href="07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="08-platform-map.html">Platform Map (explained)</a></li><li><a href="09-my-resources.html">My Resources Map</a></li><li><a href="drills/README.html">Drills</a></li><li><a href="projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="questions/A-sql.html">A. SQL ★★★</a></li><li><a href="questions/B-python.html">B. Python ★★</a></li><li><a href="questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="questions/K-azure.html">K. Azure ★★</a></li><li><a href="questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="questions/M-system-design.html">M. System design ★★</a></li><li><a href="questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/interview-prep/01-concepts-cheatsheet.md</div>
+<h1 id="data-engineering-concepts-explained">Data Engineering Concepts, Explained<a class="anchor" href="#data-engineering-concepts-explained" title="Permanent link">#</a></h1>
+<p>There are two ways to use this page:
+- <strong>Quick revision:</strong> read only the <strong>summary table</strong> at the top of each section. Each row is one "problem → fix" pair.
+- <strong>Learning:</strong> read the explanations and examples under each table. Each concept answers <em>what it is</em>, <em>why it exists</em>, and <em>what it looks like in practice</em>.</p>
+<p>For interview questions on each area, see the <a href="02-question-bank.html">question bank</a>. For hands-on practice, see the <a href="drills/README.html">drills</a>.</p>
+<hr />
+<h2 id="1-ingestion-getting-data-in">1. Ingestion: getting data in<a class="anchor" href="#1-ingestion-getting-data-in" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+<th>Why it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row-level changes in a source database</td>
+<td>CDC (change data capture)</td>
+<td>Read the DB's change log instead of re-scanning whole tables</td>
+</tr>
+<tr>
+<td>First load of a new source</td>
+<td>Full snapshot, then switch to incremental</td>
+<td>The snapshot sets a baseline; deltas keep it current</td>
+</tr>
+<tr>
+<td>Daily loads of a growing table</td>
+<td>Track a high-water mark</td>
+<td>Each run starts exactly where the last ended</td>
+</tr>
+<tr>
+<td>Large API responses</td>
+<td>Pagination</td>
+<td>Bounded memory; resumable after failure</td>
+</tr>
+<tr>
+<td>API rate limits</td>
+<td>Throttling + retry with backoff</td>
+<td>Stay under quota; survive temporary 429 errors</td>
+</tr>
+<tr>
+<td>Traffic spikes</td>
+<td>Buffer in a queue (Kafka, Event Hubs)</td>
+<td>Producers and consumers run at their own speed</td>
+</tr>
+<tr>
+<td>Files landing in cloud storage</td>
+<td>Auto Loader / file-arrival triggers</td>
+<td>Processes each new file once and remembers what it has seen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-full-load-vs-incremental-load-vs-cdc">1.1 Full load vs incremental load vs CDC<a class="anchor" href="#11-full-load-vs-incremental-load-vs-cdc" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> a <em>full load</em> copies the whole source table every run. An <em>incremental load</em> copies only rows added or changed since the last run. <em>CDC</em> reads the database's own transaction log to get every insert, update <strong>and delete</strong>.</p>
+<p><strong>Example:</strong> a <code>customers</code> table with 10 million rows, of which about 5,000 change per day.
+- Full load: 10M rows a day. Simple, and it fixes itself (any missed change is picked up tomorrow), but slow and expensive.
+- Incremental with a watermark:
+  <code>sql
+  SELECT * FROM customers
+  WHERE updated_at &gt;  '2026-01-14 23:59:59'   -- last saved watermark
+    AND updated_at &lt;= '2026-01-15 23:59:59';  -- this run's upper bound</code>
+  About 5,000 rows. Fast, but it <strong>misses deletes</strong> (a deleted row has no <code>updated_at</code>) and misses rows whose <code>updated_at</code> wasn't changed by a buggy application.
+- CDC (e.g. Debezium on MySQL/Postgres, or SQL Server CDC): each change arrives as an event <code>{op: "u", before: {...}, after: {...}, ts: ...}</code>, deletes included.</p>
+<p><strong>Rule of thumb:</strong> a full load for small tables (under about 1M rows) or when correctness matters more than cost; incremental for large append-mostly tables; CDC when you need deletes or near-real-time.</p>
+<h3 id="12-high-water-mark-watermark-table">1.2 High-water mark (watermark table)<a class="anchor" href="#12-high-water-mark-watermark-table" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> a small control table that stores "how far did the last successful run get?".</p>
+<p><strong>Example:</strong></p>
+<table>
+<thead>
+<tr>
+<th>source_table</th>
+<th>last_value</th>
+<th>updated_at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sales.orders</td>
+<td>2026-01-15 23:59:59</td>
+<td>2026-01-16 00:12</td>
+</tr>
+</tbody>
+</table>
+<p>Each run: (1) read <code>last_value</code>, (2) compute the new upper bound (e.g. <code>MAX(updated_at)</code> in the source), (3) copy rows between the two, (4) <strong>only after the copy succeeds</strong>, update <code>last_value</code>. If step 3 fails, the watermark doesn't move, so the next run retries the same window. Combine this with an idempotent write (section 10) so a retry can't create duplicates.</p>
+<p><strong>Pitfall:</strong> use <code>&gt;</code> for the lower bound and <code>&lt;=</code> for the upper. Using <code>&gt;=</code> reprocesses the boundary rows every time.</p>
+<h3 id="13-pagination-throttling-and-backoff-apis">1.3 Pagination, throttling and backoff (APIs)<a class="anchor" href="#13-pagination-throttling-and-backoff-apis" title="Permanent link">#</a></h3>
+<p><strong>Example:</strong> a CRM API returns at most 100 records per call and allows 10 calls per second.</p>
+<pre><code class="language-python">import time, requests
+
+def fetch_all(url, token):
+    page, rows = 1, []
+    while True:
+        for attempt in range(5):                       # retry with exponential backoff
+            r = requests.get(url, params={&quot;page&quot;: page, &quot;per_page&quot;: 100},
+                             headers={&quot;Authorization&quot;: f&quot;Bearer {token}&quot;}, timeout=30)
+            if r.status_code == 429 or r.status_code &gt;= 500:
+                time.sleep(2 ** attempt)                # 1s, 2s, 4s, 8s, 16s
+                continue
+            r.raise_for_status()
+            break
+        else:
+            raise RuntimeError(f&quot;page {page} failed after retries&quot;)
+        batch = r.json()[&quot;data&quot;]
+        if not batch:
+            return rows
+        rows.extend(batch)
+        page += 1
+        time.sleep(0.1)                                 # throttle: max ~10 calls/second
+</code></pre>
+<p><strong>Why backoff:</strong> if the API is overloaded, retrying immediately makes it worse. Waiting longer each time gives it room to recover. Only retry <em>retryable</em> errors (429, 5xx, timeouts). A 400 or 401 won't fix itself.</p>
+<h3 id="14-queues-for-traffic-spikes">1.4 Queues for traffic spikes<a class="anchor" href="#14-queues-for-traffic-spikes" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> a durable buffer between the systems that produce events and the systems that process them.</p>
+<p><strong>Example:</strong> a WhatsApp campaign sends 200,000 messages in 10 minutes, and delivery webhooks arrive at 300/second, while your processing job handles 100/second. Without a buffer, webhooks time out and are lost. With Kafka or Event Hubs, the webhook receiver just writes each event to a topic (which takes milliseconds), and the processor catches up over the next 20 minutes. Nothing is lost, and <strong>consumer lag</strong> (how far behind it is) becomes the metric you watch.</p>
+<h3 id="15-auto-loader-incremental-file-ingestion">1.5 Auto Loader (incremental file ingestion)<a class="anchor" href="#15-auto-loader-incremental-file-ingestion" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> Databricks' way to pick up new files from cloud storage exactly once. It keeps a checkpoint of which files it has already processed.</p>
+<pre><code class="language-python">(spark.readStream.format(&quot;cloudFiles&quot;)
+   .option(&quot;cloudFiles.format&quot;, &quot;csv&quot;)
+   .option(&quot;cloudFiles.schemaLocation&quot;, &quot;/Volumes/workspace/default/raw/_schemas/orders&quot;)
+   .load(&quot;/Volumes/workspace/default/raw/orders/&quot;)
+ .writeStream
+   .option(&quot;checkpointLocation&quot;, &quot;/Volumes/workspace/default/raw/_checkpoints/orders&quot;)
+   .trigger(availableNow=True)           # process everything new, then stop (batch-style)
+   .toTable(&quot;workspace.default.bronze_orders&quot;))
+</code></pre>
+<p>Run it today and it loads 10 files. Upload 2 more tomorrow and run again: it loads <strong>only the 2 new files</strong>. This is what Lab 3 demonstrates.</p>
+<hr />
+<h2 id="2-storage-how-data-is-kept">2. Storage: how data is kept<a class="anchor" href="#2-storage-how-data-is-kept" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+<th>Why it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analytic queries read few columns</td>
+<td>Columnar formats (Parquet, Delta)</td>
+<td>Reads only the needed columns; compresses well</td>
+</tr>
+<tr>
+<td>Need to reprocess when logic changes</td>
+<td>Keep raw data immutable (Bronze)</td>
+<td>You can always rebuild from the original</td>
+</tr>
+<tr>
+<td>Thousands of tiny files</td>
+<td>Compact (<code>OPTIMIZE</code>)</td>
+<td>Fewer files means less metadata work per query</td>
+</tr>
+<tr>
+<td>Queries filter on a column</td>
+<td>Cluster (or partition) on it</td>
+<td>The engine skips files that can't match</td>
+</tr>
+<tr>
+<td>Need ACID, MERGE, time travel on a lake</td>
+<td>Delta Lake / Iceberg</td>
+<td>A transaction log on top of Parquet</td>
+</tr>
+<tr>
+<td>Old data rarely read</td>
+<td>Archive to a cheaper tier</td>
+<td>Same data, lower cost</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-row-vs-columnar-storage">2.1 Row vs columnar storage<a class="anchor" href="#21-row-vs-columnar-storage" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> row formats (CSV, a Postgres table) store each record together. Columnar formats (Parquet) store each <em>column</em> together.</p>
+<p><strong>Example:</strong> a 100-column, 1-billion-row <code>events</code> table, and the query <code>SELECT AVG(amount) FROM events WHERE country = 'IN'</code>.
+- CSV: reads all 100 columns of every row, roughly the whole file.
+- Parquet: reads only <code>amount</code> and <code>country</code>, about 2% of the data. Each column also compresses well, because similar values sit together (<code>IN, IN, IN, US...</code>). Parquet also stores min/max values per chunk, so whole chunks with no <code>'IN'</code> are skipped.</p>
+<h3 id="22-parquet-vs-delta-lake">2.2 Parquet vs Delta Lake<a class="anchor" href="#22-parquet-vs-delta-lake" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> Delta = Parquet data files + a <code>_delta_log/</code> folder of JSON commit files describing which files make up the table at each version.</p>
+<pre><code>orders/
+├── _delta_log/
+│   ├── 00000000000000000000.json   ← version 0: add part-000.parquet, part-001.parquet
+│   └── 00000000000000000001.json   ← version 1: remove part-001, add part-002 (an UPDATE)
+├── part-000.parquet
+├── part-001.parquet
+└── part-002.parquet
+</code></pre>
+<p><strong>What the log gives you:</strong>
+- <strong>Atomic writes:</strong> a job that crashes halfway never writes its commit file, so readers never see half-written data.
+- <strong>UPDATE / DELETE / MERGE:</strong> rewrite the affected files and record the swap in one commit.
+- <strong>Time travel:</strong> <code>SELECT * FROM orders VERSION AS OF 0</code> reads the old file list.
+- <strong>Schema enforcement:</strong> a write with an unexpected column fails instead of silently corrupting the table.
+- <strong>Statistics for skipping:</strong> min/max per file for the first 32 columns.</p>
+<p>With plain Parquet, a crashed job leaves partial files that readers <em>will</em> see, and there's no MERGE and no rollback.</p>
+<h3 id="23-small-files-and-optimize">2.3 Small files and OPTIMIZE<a class="anchor" href="#23-small-files-and-optimize" title="Permanent link">#</a></h3>
+<p><strong>Example:</strong> a streaming job writes every minute, which is 1,440 files a day and 525,000 files a year, each about 1 MB. Each query first has to list and open hundreds of thousands of files, and the metadata work outweighs the actual reading.</p>
+<pre><code class="language-sql">OPTIMIZE workspace.default.events;          -- rewrites small files into ~1 GB files
+</code></pre>
+<p>After OPTIMIZE, the same data might live in 500 files. Databricks can do this automatically (auto-compaction, predictive optimisation).</p>
+<h3 id="24-partitioning-vs-liquid-clustering">2.4 Partitioning vs liquid clustering<a class="anchor" href="#24-partitioning-vs-liquid-clustering" title="Permanent link">#</a></h3>
+<p><strong>Partitioning</strong> splits the table into folders by a column value: <code>events/event_date=2026-01-15/part-0.parquet</code>. A query with <code>WHERE event_date = '2026-01-15'</code> reads one folder. It's good for a low-cardinality column that every query filters on. It's <strong>bad</strong> for high-cardinality columns: partitioning by <code>user_id</code> creates millions of tiny folders.</p>
+<p><strong>Liquid clustering</strong> (the modern Delta default) physically groups rows with similar values into the same files, without folders, and you can change the clustering keys later.</p>
+<pre><code class="language-sql">CREATE TABLE events (event_time TIMESTAMP, user_id BIGINT, country STRING, amount DOUBLE)
+CLUSTER BY (event_time, country);
+</code></pre>
+<p><strong>Rule of thumb:</strong> use liquid clustering for new tables. Partition only very large tables with an obvious date filter.</p>
+<h3 id="25-keep-raw-data-immutable">2.5 Keep raw data immutable<a class="anchor" href="#25-keep-raw-data-immutable" title="Permanent link">#</a></h3>
+<p><strong>Example:</strong> you discover the Silver layer converted timestamps with the wrong timezone for 3 months. Because Bronze kept the original data untouched, you fix the code and rebuild Silver and Gold from Bronze. If you had overwritten the raw data during cleaning, the correct values would be gone for good.</p>
+<hr />
+<h2 id="3-modelling-shaping-data-for-use">3. Modelling: shaping data for use<a class="anchor" href="#3-modelling-shaping-data-for-use" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Need history of changes</td>
+<td>SCD Type 2: a new row per change with validity dates</td>
+</tr>
+<tr>
+<td>Only the latest value matters</td>
+<td>SCD Type 1: overwrite in place</td>
+</tr>
+<tr>
+<td>Designing a fact table</td>
+<td>Define the grain first ("one row per …")</td>
+</tr>
+<tr>
+<td>Fact rows reference a dimension that doesn't exist yet</td>
+<td>"Unknown" member row (key −1)</td>
+</tr>
+<tr>
+<td>Many-to-many relationship</td>
+<td>Bridge table</td>
+</tr>
+<tr>
+<td>Same ID used by two source systems</td>
+<td>Include the source in the key, or use a surrogate key</td>
+</tr>
+<tr>
+<td>Reporting performance</td>
+<td>Star schema</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-facts-dimensions-and-grain">3.1 Facts, dimensions and grain<a class="anchor" href="#31-facts-dimensions-and-grain" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> a <strong>fact table</strong> records events with numbers you add up (order lines: quantity, amount). A <strong>dimension table</strong> describes the things involved (customer, product, date). The <strong>grain</strong> is the exact meaning of one fact row.</p>
+<p><strong>Example: star schema for sales</strong></p>
+<pre class="mermaid">erDiagram
+    FACT_SALES }o--|| DIM_DATE : date_key
+    FACT_SALES }o--|| DIM_CUSTOMER : customer_key
+    FACT_SALES }o--|| DIM_PRODUCT : product_key
+    FACT_SALES {
+        int date_key
+        int customer_key
+        int product_key
+        int quantity
+        decimal amount
+    }
+    DIM_CUSTOMER {
+        int customer_key
+        string customer_id
+        string city
+        date valid_from
+        date valid_to
+    }
+</pre>
+<p>Grain: <strong>one row per order line</strong>. Writing that sentence down first prevents the most common modelling bug: mixing order-level values (shipping fee) and line-level values (item price) in the same table, which double-counts the shipping fee.</p>
+<h3 id="32-scd-type-1-vs-type-2">3.2 SCD Type 1 vs Type 2<a class="anchor" href="#32-scd-type-1-vs-type-2" title="Permanent link">#</a></h3>
+<p>Customer Amit moves from Pune to Bengaluru on 1 Feb.</p>
+<p><strong>Type 1 (overwrite):</strong></p>
+<table>
+<thead>
+<tr>
+<th>customer_id</th>
+<th>name</th>
+<th>city</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Amit</td>
+<td>Bengaluru</td>
+</tr>
+</tbody>
+</table>
+<p>History is lost. January's sales now appear under Bengaluru.</p>
+<p><strong>Type 2 (new version):</strong></p>
+<table>
+<thead>
+<tr>
+<th>sk</th>
+<th>customer_id</th>
+<th>city</th>
+<th>valid_from</th>
+<th>valid_to</th>
+<th>is_current</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Pune</td>
+<td>2026-01-01</td>
+<td>2026-01-31</td>
+<td>false</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>Bengaluru</td>
+<td>2026-02-01</td>
+<td>9999-12-31</td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+<p>January's sales join to the Pune version (<code>sale_date BETWEEN valid_from AND valid_to</code>), February's to Bengaluru.</p>
+<p><strong>When to use which:</strong> Type 1 for corrections (a typo in a name) and attributes nobody reports on historically. Type 2 when the business asks "what was it <em>at the time</em>?" (region, segment, price, manager). Runnable: <a href="../../../01-data-engineering/interview-prep/drills/03_scd2.py">drill 3</a>. In Lakeflow: <code>apply_changes(..., stored_as_scd_type=2)</code>.</p>
+<h3 id="33-surrogate-keys-and-the-unknown-member">3.3 Surrogate keys and the unknown member<a class="anchor" href="#33-surrogate-keys-and-the-unknown-member" title="Permanent link">#</a></h3>
+<p><strong>Surrogate key:</strong> a meaningless integer (<code>sk</code>) generated by the warehouse, separate from the source's business key (<code>customer_id</code>). It's needed for SCD2 (one customer has several rows) and when two sources reuse the same IDs (customer 42 in the CRM is not customer 42 in billing).</p>
+<p><strong>Unknown member:</strong> an order arrives for customer 999 before customer 999's record does (a <em>late-arriving dimension</em>). An inner join to <code>dim_customer</code> would silently drop the sale, so revenue is understated. Instead, put a row with <code>customer_key = -1, name = 'Unknown'</code> in the dimension and point unmatched facts at it. Revenue stays correct, and a data-quality check counts how many facts point to −1, then re-points them once the real customer arrives.</p>
+<h3 id="34-star-vs-snowflake">3.4 Star vs snowflake<a class="anchor" href="#34-star-vs-snowflake" title="Permanent link">#</a></h3>
+<p><strong>Star:</strong> dimensions are wide and denormalised (<code>dim_product</code> holds product, category and department in one table), so you need one join per dimension. <strong>Snowflake:</strong> dimensions are normalised into sub-tables (<code>dim_product → dim_category → dim_department</code>), which saves storage but needs more joins. BI tools and columnar engines prefer star, and it's the usual default.</p>
+<h3 id="35-bridge-table-many-to-many">3.5 Bridge table (many-to-many)<a class="anchor" href="#35-bridge-table-many-to-many" title="Permanent link">#</a></h3>
+<p><strong>Example:</strong> a bank account can have several holders, and a person can hold several accounts. Neither table can hold the other's key, so add <code>bridge_account_holder(account_key, customer_key, ownership_pct)</code>. The fact table (transactions) joins to the bridge, then to customers. Use <code>ownership_pct</code> to avoid double-counting balances.</p>
+<hr />
+<h2 id="4-sql">4. SQL<a class="anchor" href="#4-sql" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Next / previous row</td>
+<td><code>LEAD()</code> / <code>LAG()</code></td>
+</tr>
+<tr>
+<td>Rank without gaps / unique numbering</td>
+<td><code>DENSE_RANK()</code> / <code>ROW_NUMBER()</code></td>
+</tr>
+<tr>
+<td>Latest record per ID</td>
+<td><code>ROW_NUMBER() OVER (PARTITION BY id ORDER BY ts DESC) = 1</code></td>
+</tr>
+<tr>
+<td>Rows with no match</td>
+<td>Anti join (<code>LEFT JOIN … IS NULL</code>, <code>NOT EXISTS</code>)</td>
+</tr>
+<tr>
+<td>Totals too high after a join</td>
+<td>Check the join key is unique (fan-out)</td>
+</tr>
+<tr>
+<td>Running totals</td>
+<td><code>SUM() OVER (ORDER BY … ROWS UNBOUNDED PRECEDING)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The full explanations, with real query outputs, are in <a href="03-sql-patterns.html">03-sql-patterns.md</a>.</p>
+<hr />
+<h2 id="5-spark">5. Spark<a class="anchor" href="#5-spark" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joining a big table to a small one</td>
+<td>Broadcast join</td>
+<td>The big table isn't shuffled</td>
+</tr>
+<tr>
+<td>A few keys hold most of the data</td>
+<td>AQE skew handling, then salting</td>
+<td>Splits hot partitions across many tasks</td>
+</tr>
+<tr>
+<td>Large shuffles</td>
+<td>Filter and select columns before joining</td>
+<td>Less data crosses the network</td>
+</tr>
+<tr>
+<td>DataFrame reused several times</td>
+<td><code>cache()</code>, then <code>unpersist()</code></td>
+<td>Avoids recomputing the whole lineage</td>
+</tr>
+<tr>
+<td>Slow Python UDFs</td>
+<td>Built-in functions</td>
+<td>Stay in the optimised JVM engine</td>
+</tr>
+<tr>
+<td>Too many or too few output files</td>
+<td><code>repartition</code> / <code>coalesce</code> before writing</td>
+<td>Controls file count and size</td>
+</tr>
+</tbody>
+</table>
+<p>Each of these has a full explanation and code in <a href="04-spark-delta-performance.html">04-spark-delta-performance.md</a>. The key mental model:</p>
+<h3 id="51-narrow-vs-wide-transformations">5.1 Narrow vs wide transformations<a class="anchor" href="#51-narrow-vs-wide-transformations" title="Permanent link">#</a></h3>
+<p><strong>Narrow:</strong> each output partition needs data from only one input partition, so no data moves between machines. Examples: <code>filter</code>, <code>select</code>, <code>withColumn</code>.
+<strong>Wide:</strong> output partitions need data from many input partitions, so a <strong>shuffle</strong> happens. Examples: <code>groupBy</code>, <code>join</code>, <code>distinct</code>, <code>orderBy</code>.</p>
+<pre><code class="language-python">df = spark.read.table(&quot;orders&quot;)              # 8 partitions
+a = df.filter(&quot;amount &gt; 100&quot;)               # narrow: each of the 8 partitions filtered in place
+b = a.withColumn(&quot;tax&quot;, a.amount * 0.18)     # narrow
+c = b.groupBy(&quot;customer_id&quot;).sum(&quot;amount&quot;)   # WIDE: all rows of a customer must meet → shuffle
+c.write.saveAsTable(&quot;customer_totals&quot;)       # action: only now does anything run
+</code></pre>
+<p>In the Spark UI this job has <strong>2 stages</strong>, with the boundary at the <code>groupBy</code> shuffle. Shuffles are expensive (disk plus network), so most tuning is about avoiding or shrinking them.</p>
+<h3 id="52-why-udfs-are-slow">5.2 Why UDFs are slow<a class="anchor" href="#52-why-udfs-are-slow" title="Permanent link">#</a></h3>
+<pre><code class="language-python"># Slow: every row is serialised to Python and back
+from pyspark.sql.functions import udf
+upper_udf = udf(lambda s: s.upper() if s else None)
+df.withColumn(&quot;city_u&quot;, upper_udf(&quot;city&quot;))
+
+# Fast: built-in function, optimised and run in the JVM
+from pyspark.sql import functions as F
+df.withColumn(&quot;city_u&quot;, F.upper(&quot;city&quot;))
+</code></pre>
+<p>On large data the difference is often 10x or more. If you really need Python logic, use a <code>pandas_udf</code>, which processes columns in batches using Arrow.</p>
+<hr />
+<h2 id="6-streaming">6. Streaming<a class="anchor" href="#6-streaming" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Events arrive late</td>
+<td>Watermark + allowed lateness</td>
+</tr>
+<tr>
+<td>Duplicate events</td>
+<td>Deduplicate by event ID within the watermark</td>
+</tr>
+<tr>
+<td>Fixed, non-overlapping periods</td>
+<td>Tumbling windows</td>
+</tr>
+<tr>
+<td>Rolling metrics</td>
+<td>Sliding windows</td>
+</tr>
+<tr>
+<td>User sessions</td>
+<td>Session windows (inactivity gap)</td>
+</tr>
+<tr>
+<td>Per-user ordering</td>
+<td>Partition the topic by user ID</td>
+</tr>
+<tr>
+<td>Correct results after restarts</td>
+<td>Checkpoints + an idempotent or transactional sink</td>
+</tr>
+</tbody>
+</table>
+<h3 id="61-event-time-vs-processing-time">6.1 Event time vs processing time<a class="anchor" href="#61-event-time-vs-processing-time" title="Permanent link">#</a></h3>
+<p><strong>Event time:</strong> when the thing happened (the phone recorded a tap at 10:00:05). <strong>Processing time:</strong> when your job saw it (10:07:30, because the phone was offline). Business metrics ("taps per minute") must use event time, otherwise an outage moves activity into the wrong minute.</p>
+<h3 id="62-windows">6.2 Windows<a class="anchor" href="#62-windows" title="Permanent link">#</a></h3>
+<p>For a stream of payments, each with an <code>event_time</code>:
+- <strong>Tumbling, 5 minutes:</strong> 10:00–10:05, 10:05–10:10. Each event belongs to exactly one window. Use for "payments per 5 minutes".
+- <strong>Sliding, 10 minutes every 5:</strong> 10:00–10:10, 10:05–10:15. Windows overlap, so each event is counted in two. Use for "rolling 10-minute total, updated every 5 minutes".
+- <strong>Session, 30-minute gap:</strong> a user's events grouped until they're inactive for 30 minutes. Use for "session length".</p>
+<h3 id="63-watermarks">6.3 Watermarks<a class="anchor" href="#63-watermarks" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> a rule that says "I'll wait up to X for late events. After that, the window is final and its state can be dropped."</p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+(events
+  .withWatermark(&quot;event_time&quot;, &quot;10 minutes&quot;)
+  .groupBy(F.window(&quot;event_time&quot;, &quot;5 minutes&quot;), &quot;merchant_id&quot;)
+  .agg(F.sum(&quot;amount&quot;).alias(&quot;total&quot;)))
+</code></pre>
+<p><strong>Example timeline:</strong> the latest event time seen is 10:20, so the watermark is 10:10. Windows ending at or before 10:10 are finalised. An event stamped 10:03 arriving now is <strong>dropped</strong>, being more than 10 minutes late. An event stamped 10:12 is still accepted. Without a watermark, Spark keeps state for every window forever and memory keeps growing.</p>
+<p><strong>The trade-off:</strong> a longer watermark accepts more late data but holds more state and delays final results.</p>
+<h3 id="64-deduplication-in-streams">6.4 Deduplication in streams<a class="anchor" href="#64-deduplication-in-streams" title="Permanent link">#</a></h3>
+<p>Mobile SDKs and webhooks often resend events (at-least-once delivery).</p>
+<pre><code class="language-python">events.withWatermark(&quot;event_time&quot;, &quot;1 hour&quot;).dropDuplicatesWithinWatermark([&quot;event_id&quot;])
+</code></pre>
+<p>This keeps the first copy of each <code>event_id</code>, and only remembers IDs for an hour, so memory stays bounded.</p>
+<hr />
+<h2 id="7-late-arriving-data-three-tools-for-three-problems">7. Late-arriving data: three tools for three problems<a class="anchor" href="#7-late-arriving-data-three-tools-for-three-problems" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Solves</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Watermark + allowed lateness</td>
+<td>When is a <em>streaming</em> window complete?</td>
+<td>Accept events up to 2 hours late, then finalise</td>
+</tr>
+<tr>
+<td>Rolling lookback</td>
+<td>Repairing recent history in <em>batch</em></td>
+<td>Every run recomputes the last 3 days, using an idempotent upsert</td>
+</tr>
+<tr>
+<td>Bitemporal model</td>
+<td>Audit: what did we know, and when?</td>
+<td>Store <code>valid_time</code> <em>and</em> <code>transaction_time</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example:</strong> a Monday sale (event date Monday) arrives on Tuesday after the daily cut-off.
+- <strong>Naive daily batch</strong> ("process only today's date"): Monday's total is never corrected. The sale is lost from reporting.
+- <strong>Rolling 3-day lookback:</strong> Wednesday's run recomputes Monday, Tuesday and Wednesday from deduplicated events and <em>replaces</em> those three days' totals. Monday is now correct, and because the write is a replace, nothing is double-counted. (<a href="../../../01-data-engineering/interview-prep/drills/04_late_data.py">drill 4</a> runs exactly this.)
+- <strong>Bitemporal:</strong> every row stores both <code>event_date = Monday</code> and <code>loaded_at = Tuesday</code>. You can answer "what is Monday's revenue <em>now</em>?" (all rows) <strong>and</strong> "what did we report for Monday on Monday night?" (<code>WHERE loaded_at &lt;= Monday 23:59</code>). Finance and auditors need the second question.</p>
+<p>They complement each other; none replaces the others.</p>
+<hr />
+<h2 id="8-data-quality">8. Data quality<a class="anchor" href="#8-data-quality" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orphan rows</td>
+<td>Foreign-key test (anti join)</td>
+</tr>
+<tr>
+<td>Null keys</td>
+<td>Quarantine the rows (don't silently drop them)</td>
+</tr>
+<tr>
+<td>Missing feeds</td>
+<td>Freshness: <code>MAX(loaded_at)</code> vs now</td>
+</tr>
+<tr>
+<td>Schema drift</td>
+<td>Validate incoming schemas; alert on new columns</td>
+</tr>
+<tr>
+<td>Wrong totals</td>
+<td>Reconcile with the source (counts and sums)</td>
+</tr>
+<tr>
+<td>Sudden volume drops</td>
+<td>Compare with historical row counts</td>
+</tr>
+</tbody>
+</table>
+<h3 id="81-expectations-warn-drop-fail">8.1 Expectations: warn, drop, fail<a class="anchor" href="#81-expectations-warn-drop-fail" title="Permanent link">#</a></h3>
+<p>Lakeflow (DLT) expectations have three actions. Choose based on what bad data <em>costs</em>:</p>
+<pre><code class="language-sql">CREATE OR REFRESH STREAMING TABLE silver_orders (
+  CONSTRAINT amount_positive EXPECT (amount &gt; 0),                                  -- warn: keep row, log metric
+  CONSTRAINT valid_customer  EXPECT (customer_id IS NOT NULL) ON VIOLATION DROP ROW, -- drop: remove row
+  CONSTRAINT valid_currency  EXPECT (currency IN ('INR','USD')) ON VIOLATION FAIL UPDATE -- fail: stop pipeline
+) AS SELECT * FROM STREAM(bronze_orders);
+</code></pre>
+<ul>
+<li><strong>Warn</strong> for issues you want to monitor without losing data (an odd but possible negative amount from a refund).</li>
+<li><strong>Drop</strong> for rows that are unusable <em>and</em> safe to lose. Better still, route them to a quarantine table so someone can fix them.</li>
+<li><strong>Fail</strong> when continuing would corrupt downstream numbers (unknown currency means every revenue total is wrong).</li>
+</ul>
+<h3 id="82-freshness-and-volume-checks">8.2 Freshness and volume checks<a class="anchor" href="#82-freshness-and-volume-checks" title="Permanent link">#</a></h3>
+<p>Row-level tests can't see data that <strong>never arrived</strong>. Add table-level checks:</p>
+<pre><code class="language-sql">-- Freshness: alert if the newest order is more than 2 hours old
+SELECT CASE WHEN MAX(order_ts) &lt; current_timestamp() - INTERVAL 2 HOURS THEN 'STALE' ELSE 'OK' END
+FROM silver_orders;
+
+-- Volume: alert if today's row count is outside ±3 standard deviations of the last 28 days
+</code></pre>
+<h3 id="83-reconciliation-why-tests-passing-isnt-enough">8.3 Reconciliation: why tests passing isn't enough<a class="anchor" href="#83-reconciliation-why-tests-passing-isnt-enough" title="Permanent link">#</a></h3>
+<p>A public project had <strong>all 60 dbt tests passing</strong>, but an independent Python script that recomputed the KPIs straight from the source CSVs found a <strong>timezone bug affecting 3,639 date/state combinations</strong>. Tests check the rules you thought of; reconciliation checks the <em>answer</em>. Recompute 3–5 key numbers (row counts, revenue per day) from the source through a separate code path, and compare them with Gold. (<a href="../../../01-data-engineering/interview-prep/drills/05_data_quality.py">Drill 5</a> includes a reconciliation step.)</p>
+<hr />
+<h2 id="9-orchestration">9. Orchestration<a class="anchor" href="#9-orchestration" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steps depend on each other</td>
+<td>Define a DAG</td>
+</tr>
+<tr>
+<td>A job hangs forever</td>
+<td>Timeouts</td>
+</tr>
+<tr>
+<td>Temporary failures</td>
+<td>Retry with exponential backoff</td>
+</tr>
+<tr>
+<td>Files arrive at unpredictable times</td>
+<td>File-arrival / event triggers</td>
+</tr>
+<tr>
+<td>Two runs overlap and corrupt data</td>
+<td>Limit concurrency to 1</td>
+</tr>
+<tr>
+<td>Long jobs restart from zero</td>
+<td>Checkpoints</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example DAG for a daily sales pipeline:</strong></p>
+<pre class="mermaid">flowchart LR
+    A[ingest_orders] --&gt; C[silver_orders]
+    B[ingest_customers] --&gt; D[silver_customers]
+    C --&gt; E[gold_daily_sales]
+    D --&gt; E
+    E --&gt; F[quality_checks]
+    F --&gt; G[refresh_dashboard]
+</pre>
+<p><code>ingest_orders</code> and <code>ingest_customers</code> run in parallel. <code>gold_daily_sales</code> waits for both. If <code>quality_checks</code> fails, the dashboard isn't refreshed with bad numbers. Each task gets a retry policy (3 attempts, exponential backoff) and a timeout (twice its normal runtime). The whole job has <code>max_concurrent_runs = 1</code>, so a slow run and the next scheduled run can't write at the same time.</p>
+<hr />
+<h2 id="10-failure-recovery">10. Failure recovery<a class="anchor" href="#10-failure-recovery" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reruns double-count</td>
+<td>Idempotent writes (MERGE on a key, or partition overwrite)</td>
+</tr>
+<tr>
+<td>Partial writes</td>
+<td>Atomic commits (Delta transactions)</td>
+</tr>
+<tr>
+<td>Missing dates</td>
+<td>Backfill only the affected partitions</td>
+</tr>
+<tr>
+<td>Bad deployment or bad data write</td>
+<td>Roll back code (Git) and data (Delta <code>RESTORE</code>)</td>
+</tr>
+<tr>
+<td>A message that always fails</td>
+<td>Dead-letter queue</td>
+</tr>
+</tbody>
+</table>
+<h3 id="101-idempotency-the-most-important-reliability-idea">10.1 Idempotency, the most important reliability idea<a class="anchor" href="#101-idempotency-the-most-important-reliability-idea" title="Permanent link">#</a></h3>
+<p><strong>Definition:</strong> running the same job twice with the same input leaves the data in the same state as running it once.</p>
+<p><strong>Not idempotent:</strong></p>
+<pre><code class="language-python">df.write.mode(&quot;append&quot;).saveAsTable(&quot;fact_orders&quot;)   # a rerun appends the same rows again
+</code></pre>
+<p><strong>Idempotent, option 1 (replace the partition you're loading):</strong></p>
+<pre><code class="language-python">(df.write.mode(&quot;overwrite&quot;)
+   .option(&quot;replaceWhere&quot;, &quot;order_date = '2026-01-15'&quot;)
+   .saveAsTable(&quot;fact_orders&quot;))
+</code></pre>
+<p><strong>Idempotent, option 2 (MERGE on the business key):</strong></p>
+<pre><code class="language-sql">MERGE INTO fact_orders t
+USING staged_orders s
+ON t.order_id = s.order_id
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;
+</code></pre>
+<p><a href="../../../01-data-engineering/interview-prep/drills/02_idempotency.py">Drill 2</a> shows the append version turning 1,000 of revenue into 1,400 after a crash and rerun, and both fixes keeping it at 1,000.</p>
+<h3 id="102-rollback-with-delta-time-travel">10.2 Rollback with Delta time travel<a class="anchor" href="#102-rollback-with-delta-time-travel" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">DESCRIBE HISTORY fact_orders;                  -- find the last good version, e.g. 41
+RESTORE TABLE fact_orders TO VERSION AS OF 41; -- undo the bad write in seconds
+</code></pre>
+<h3 id="103-dead-letter-queue-dlq">10.3 Dead-letter queue (DLQ)<a class="anchor" href="#103-dead-letter-queue-dlq" title="Permanent link">#</a></h3>
+<p>A message that fails parsing (corrupt JSON) would block a stream if it kept being retried. Instead, after N failed attempts, write it to a separate <code>dlq</code> topic or table with the error message and carry on. Someone reviews the DLQ daily, and fixed messages are replayed.</p>
+<hr />
+<h2 id="11-monitoring">11. Monitoring<a class="anchor" href="#11-monitoring" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Signal to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slow jobs</td>
+<td>Duration per stage (Spark UI, query profile)</td>
+</tr>
+<tr>
+<td>Stale dashboards</td>
+<td>Data age: <code>now − MAX(event_time)</code></td>
+</tr>
+<tr>
+<td>Stream delays</td>
+<td>Consumer lag</td>
+</tr>
+<tr>
+<td>Broken reports</td>
+<td>Lineage, to see what feeds what</td>
+</tr>
+<tr>
+<td>Cost per pipeline</td>
+<td>Tags on compute resources</td>
+</tr>
+<tr>
+<td>SLA risk</td>
+<td>Alerts <em>before</em> the deadline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong> the finance dashboard must be ready by 8:00. Alert at 7:15 if <code>gold_daily_sales</code> hasn't finished, which gives 45 minutes to react. "Job failed" alerts alone come too late when the job is slow rather than broken.</p>
+<hr />
+<h2 id="12-load-patterns-compared">12. Load patterns compared<a class="anchor" href="#12-load-patterns-compared" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Full load</th>
+<th>Incremental load</th>
+<th>Idempotency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning</td>
+<td>Reload everything</td>
+<td>Load only new or changed rows</td>
+<td>Same input twice gives the same result</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>Simple; self-healing</td>
+<td>Fast; cheap</td>
+<td>Safe retries and reruns</td>
+</tr>
+<tr>
+<td>Con</td>
+<td>Slow and costly at scale</td>
+<td>Needs a watermark or CDC; can miss deletes</td>
+<td>Needs keys / MERGE / partition overwrite</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Incremental <em>and</em> idempotent is the production standard:</strong> load only what changed, written so that rerunning any day is safe.</p>
+<hr />
+<h2 id="13-same-ideas-new-names">13. Same ideas, new names<a class="anchor" href="#13-same-ideas-new-names" title="Permanent link">#</a></h2>
+<p>Raw/Stage/Prod → Bronze/Silver/Gold · Data validation → data observability · Metadata → semantic layer → ontology · ETL jobs → pipelines → orchestration · Data marts → data products · DLT → Lakeflow Spark Declarative Pipelines.</p>
+<p>Knowing the older name shows experience; knowing the new one shows you're current. Underneath, the hard problems are the same as ever: one agreed definition per metric, clear data ownership, and numbers that reconcile with the source.</p>
+<div class="foot">Generated from <a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.md">01-data-engineering/interview-prep/01-concepts-cheatsheet.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

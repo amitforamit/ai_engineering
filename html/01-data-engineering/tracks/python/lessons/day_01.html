@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 1 — references, mutation, and safe deduplication</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../../ROADMAP.html">Master Roadmap</a></li><li><a href="../../../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="../../../README.html">01 · Data Engineering</a></li><li><a href="../../../LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="../../../interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../../interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../../interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../../interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../../interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../../interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../../interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../../interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../../interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../../interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../../interview-prep/drills/README.html">Drills</a></li><li><a href="../../../interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="../../../interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../../interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../../interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../../interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../../interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../../interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../../interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../../interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../../interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../../interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../../interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../../interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../../interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../../interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../../interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="../../../databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../../databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../../databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../../databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../../databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../../databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../../databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../../databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../../databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../../databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="../../architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../PROGRESS.html">Learning progress</a></li><li><a href="../README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../ROADMAP.html">30-session roadmap</a></li><li><a class="current" href="day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="../../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="../../../databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../../databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../../databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../../databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">01-data-engineering/tracks/python/lessons/day_01.md</div>
+<h1 id="day-1--references-mutation-and-safe-deduplication">Day 1 — references, mutation, and safe deduplication<a class="anchor" href="#day-1--references-mutation-and-safe-deduplication" title="Permanent link">#</a></h1>
+<p><strong>Target:</strong> Explain how Python names refer to objects, then transform records without changing the caller's data.</p>
+<h2 id="prerequisites-and-business-context">Prerequisites and business context<a class="anchor" href="#prerequisites-and-business-context" title="Permanent link">#</a></h2>
+<p>You need basic familiarity with variables, lists, dictionaries, loops, and function calls. A dictionary stores key/value pairs; a list stores an ordered sequence. A pipeline might pass the same customer record to validation and auditing. If validation changes that record in place, auditing may see a changed value rather than the original. Today's topic explains that behavior and how to choose a copying contract.</p>
+<p>Read the worked examples first if these ideas are new. Use the timed sections for the live session and revisit the examples afterward.</p>
+<h2 id="worked-example-assignment-versus-copying">Worked example: assignment versus copying<a class="anchor" href="#worked-example-assignment-versus-copying" title="Permanent link">#</a></h2>
+<p>Run these lines in a Python REPL or a separate scratch file:</p>
+<pre><code class="language-python">source = {&quot;id&quot;: 10, &quot;status&quot;: &quot;raw&quot;}
+alias = source
+alias[&quot;status&quot;] = &quot;checked&quot;
+print(source[&quot;status&quot;])  # checked
+
+independent = source.copy()
+independent[&quot;status&quot;] = &quot;published&quot;
+print(source[&quot;status&quot;])       # checked
+print(independent[&quot;status&quot;])  # published
+print(alias is source)        # True
+print(independent is source)  # False
+</code></pre>
+<p>Step 1 creates one dictionary. Step 2 binds a second name to that same dictionary. Step 3 replaces a value in the shared dictionary, so reading through either name sees <code>checked</code>. The copy creates a second dictionary. Replacing a scalar field in that second dictionary does not replace the corresponding field in the first.</p>
+<p>Equality and identity answer different questions:</p>
+<pre><code class="language-python">a = [1, 2]
+b = [1, 2]
+print(a == b)  # True: equal contents
+print(a is b)  # False: different list objects
+</code></pre>
+<h2 id="worked-example-nested-values">Worked example: nested values<a class="anchor" href="#worked-example-nested-values" title="Permanent link">#</a></h2>
+<pre><code class="language-python">import copy
+
+source = {&quot;tags&quot;: [&quot;raw&quot;]}
+shallow = source.copy()
+deep = copy.deepcopy(source)
+shallow[&quot;tags&quot;].append(&quot;checked&quot;)
+print(source[&quot;tags&quot;])  # ['raw', 'checked']
+print(deep[&quot;tags&quot;])    # ['raw']
+</code></pre>
+<p>The shallow copy creates a new dictionary but shares the nested list. <code>append</code> changes that shared list. For this ordinary nested structure, the deep copy creates a separate nested list, so it retains its original contents. Copy only as deeply as the ownership contract requires; copying a large object graph can add substantial work and memory use.</p>
+<p>The baseline example below prints <code>1</code> and <code>['raw', 'validated']</code>: its outer lists differ, but the first dictionary and its nested list remain shared. A tuple similarly fixes its references, rather than freezing the objects they refer to: <code>items = ([1],)</code> permits <code>items[0].append(2)</code>, while replacing <code>items[0]</code> is disallowed.</p>
+<h2 id="step-by-step-exercise-workflow">Step-by-step exercise workflow<a class="anchor" href="#step-by-step-exercise-workflow" title="Permanent link">#</a></h2>
+<ol>
+<li>Open a terminal at <code>I:\Learning\ai_engineering</code>.</li>
+<li>Run <code>python --version</code>. The exercise annotations require Python 3.9 or newer. If <code>python</code> is unavailable, check whether <code>py</code> is your installed launcher and use it consistently.</li>
+<li>Open <code>01-data-engineering/tracks/python/exercises/day_01.py</code> and read the function contract and checks.</li>
+<li>Replace only the function's <code>NotImplementedError</code> with your implementation. Keep the checks available for feedback.</li>
+<li>Run <code>python 01-data-engineering/tracks/python/exercises/day_01.py</code> from the repository root.</li>
+<li>Initially, <code>NotImplementedError</code> is expected. After implementing, an assertion identifies a contract that is not satisfied. Read its message and the corresponding input before changing code.</li>
+<li>Success prints <code>Day 1 checks passed. Now explain complexity and copy behavior.</code> Passing these fixture checks is a starting point; also inspect the implementation for unintended mutation.</li>
+<li>Record your answers and feedback in <code>01-data-engineering/tracks/python/PROGRESS.md</code>.</li>
+</ol>
+<h2 id="interview-reasoning-example">Interview reasoning example<a class="anchor" href="#interview-reasoning-example" title="Permanent link">#</a></h2>
+<p>Question: "Is a shallow copy enough to isolate pipeline records?"</p>
+<p>Answer: "It depends on the ownership contract. A shallow dictionary copy isolates replacement of its top-level fields. Nested mutable objects remain shared, so mutating a nested list can still affect the source. I would identify which fields the downstream step may mutate, then choose explicit reconstruction, selective copying, or deep copying where appropriate."</p>
+<p>For deduplication, reason about <code>n</code> input records, <code>u</code> distinct IDs, and record width. A set-based approach uses expected constant-time membership for ordinary well-behaved keys. Copying dictionaries adds work proportional to copied fields, so do not describe the whole function as simply O(n) without stating a bounded-width assumption. Tracking distinct IDs still grows with <code>u</code>, even if records arrive through a generator.</p>
+<h2 id="minutes-05-baseline">Minutes 0–5: baseline<a class="anchor" href="#minutes-05-baseline" title="Permanent link">#</a></h2>
+<p>Before running anything, predict both outputs and explain why:</p>
+<pre><code class="language-python">original = [{&quot;id&quot;: 1, &quot;tags&quot;: [&quot;raw&quot;]}]
+copied = original.copy()
+copied.append({&quot;id&quot;: 2, &quot;tags&quot;: []})
+copied[0][&quot;tags&quot;].append(&quot;validated&quot;)
+print(len(original))
+print(original[0][&quot;tags&quot;])
+</code></pre>
+<p>Also answer: Why can a tuple contain an object whose contents can change?</p>
+<h2 id="minutes-512-concept">Minutes 5–12: concept<a class="anchor" href="#minutes-512-concept" title="Permanent link">#</a></h2>
+<p>Assignment binds a name to an object; it does not copy that object. A list is mutable. <code>list.copy()</code> creates a new outer list whose elements still refer to the original objects. Appending to the copied outer list does not append to the original list. Mutating a shared nested object is visible through both lists.</p>
+<p><code>==</code> compares values according to the type's equality behavior; <code>is</code> compares object identity. Use <code>is None</code> for the singleton <code>None</code>, and use <code>==</code> for ordinary value comparisons.</p>
+<p>A shallow copy duplicates one container level. <code>copy.deepcopy()</code> recursively copies supported nested objects, but may be expensive and is not a universal strategy for resources such as open connections. Choose copy depth from the ownership contract.</p>
+<p>Production connection: mutating a record shared by multiple pipeline steps can make results depend on execution order. Explicit ownership and small transformations make this easier to reason about.</p>
+<h2 id="minutes-1225-exercise">Minutes 12–25: exercise<a class="anchor" href="#minutes-1225-exercise" title="Permanent link">#</a></h2>
+<p>Implement <code>deduplicate_records</code> in <code>../exercises/day_01.py</code>.</p>
+<p>Contract:</p>
+<ul>
+<li>Input: a list of dictionaries with a required integer <code>id</code>; other fields are scalar values for this exercise.</li>
+<li>Keep the first occurrence of each ID, preserving encounter order.</li>
+<li>Return a new list containing new top-level dictionaries.</li>
+<li>Do not modify the input list or its dictionaries.</li>
+<li>Empty input returns an empty list. Missing <code>id</code> raises <code>KeyError</code>.</li>
+<li>Assume IDs satisfy the integer contract; no coercion or extra validation is required today.</li>
+</ul>
+<p>Example: IDs <code>[3, 1, 3, 2]</code> become <code>[3, 1, 2]</code>, keeping the first record for ID 3.</p>
+<p>Try without hints first. If stuck, consider how a set can track IDs already encountered. Run the exercise checks after implementing it.</p>
+<h2 id="minutes-2530-explain-and-reflect">Minutes 25–30: explain and reflect<a class="anchor" href="#minutes-2530-explain-and-reflect" title="Permanent link">#</a></h2>
+<ol>
+<li>Why is copying only the output list insufficient here?</li>
+<li>What time and extra-space complexity does your solution have? Include output storage and assumptions about hash lookups.</li>
+<li>If records contained nested lists, what would your copy contract guarantee?</li>
+<li>What changes if the input cannot fit in memory? Would a generator alone bound the memory needed to track every distinct ID?</li>
+<li>What changes if the business asks to keep the latest event per ID? Clarify event time, ties, ordering, and late arrivals before proposing code.</li>
+</ol>
+<p>Record what you could explain unaided in <code>../PROGRESS.md</code>. Bring your code and answers to the mentoring session; we will review them before Day 2.</p>
+<h2 id="explained-interview-and-review-answers">Explained interview and review answers<a class="anchor" href="#explained-interview-and-review-answers" title="Permanent link">#</a></h2>
+<p>Attempt the questions aloud first, then compare with these answers. These explanations are available for independent study; you do not need to wait for a mentoring session.</p>
+<h3 id="baseline-what-does-the-copying-example-print-and-why">Baseline: what does the copying example print, and why?<a class="anchor" href="#baseline-what-does-the-copying-example-print-and-why" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> It prints <code>1</code> and <code>['raw', 'validated']</code>. The outer lists are different, but their first element refers to the same dictionary and nested list.</p>
+<p><strong>Reasoning:</strong> First, <code>original.copy()</code> creates a second list and copies element references into it. Appending a second dictionary changes only that second list, leaving <code>len(original)</code> at one. Next, indexing <code>copied[0]</code> reaches the original shared dictionary. Appending to its <code>tags</code> list changes the nested object seen through both names.</p>
+<p><strong>Example:</strong> <code>copied is original</code> is false, while <code>copied[0] is original[0]</code> is true. A common mistake is assuming that a new outer container implies that every nested object is new.</p>
+<h3 id="baseline-why-can-a-tuple-contain-an-object-whose-contents-can-change">Baseline: why can a tuple contain an object whose contents can change?<a class="anchor" href="#baseline-why-can-a-tuple-contain-an-object-whose-contents-can-change" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> Tuple immutability prevents changing its element references; it does not recursively make referenced objects immutable.</p>
+<p><strong>Reasoning:</strong> In <code>items = ([1],)</code>, the tuple holds a reference to a list. <code>items[0].append(2)</code> mutates that list without replacing the tuple element. By contrast, <code>items[0] = [3]</code> attempts to replace the reference and raises <code>TypeError</code>.</p>
+<p><strong>Example:</strong> After the append, printing <code>items</code> gives <code>([1, 2],)</code>. Do not assume a tuple is always hashable either: a tuple containing a list cannot be used as a dictionary key because that list is unhashable.</p>
+<h3 id="interview-reasoning-is-a-shallow-copy-enough-to-isolate-pipeline-records">Interview reasoning: is a shallow copy enough to isolate pipeline records?<a class="anchor" href="#interview-reasoning-is-a-shallow-copy-enough-to-isolate-pipeline-records" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> It isolates top-level field replacement, but nested mutable values remain shared. The required copy depth depends on what downstream code may change.</p>
+<p><strong>Reasoning:</strong> Identify which objects are shared, identify the planned mutations, then copy the required levels. <code>record.copy()</code> is enough for replacing scalar fields under today's contract. If code appends to a nested <code>tags</code> list, copy that list too or use another deliberate reconstruction strategy.</p>
+<p><strong>Example:</strong> <code>new = {**record, "tags": record["tags"].copy()}</code> separates that particular nested list, but objects inside it could still be shared. Deep copying everything can be expensive and may not suit external resources; define ownership before choosing a strategy.</p>
+<h3 id="review-1-why-is-copying-only-the-output-list-insufficient">Review 1: why is copying only the output list insufficient?<a class="anchor" href="#review-1-why-is-copying-only-the-output-list-insufficient" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> The contract requires new record dictionaries as well as a new list. Reusing dictionary objects would let output edits modify the input.</p>
+<p><strong>Reasoning:</strong> Container identity and element identity are separate. A new result list can still contain <code>records[0]</code> itself. The caller can then change a field through that shared reference.</p>
+<p><strong>Example:</strong> <code>output = [records[0]]; output[0]["name"] = "changed"</code> also changes the original record. Creating a shallow dictionary copy for each retained record is sufficient for today's scalar-valued fields; copying just the list is not.</p>
+<h3 id="review-2-what-are-the-time-and-extra-space-costs">Review 2: what are the time and extra-space costs?<a class="anchor" href="#review-2-what-are-the-time-and-extra-space-costs" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> For a set-based implementation with bounded-width records and ordinary expected hash lookup behavior, time is O(n), and extra space including the output is O(u), where <code>n</code> is input count and <code>u</code> is distinct ID count.</p>
+<p><strong>Reasoning:</strong> Each of the <code>n</code> records needs an ID lookup and membership check. Only the first <code>u</code> records for distinct IDs are copied. More precisely, if <code>C</code> is the total number of dictionary entries copied into output, expected time is O(n + C) and extra space is O(u + C). With a bounded record width, <code>C</code> is O(u), and <code>u</code> cannot exceed <code>n</code>.</p>
+<p><strong>Example:</strong> One million inputs with ten distinct IDs still require scanning one million records, but retain only ten IDs and ten copied dictionaries. If dictionaries have many fields, copy cost matters. Set membership is expected constant time, not a universal worst-case guarantee, and the bound assumes the set-based approach rather than a repeated linear list search.</p>
+<h3 id="review-3-what-does-the-copy-contract-guarantee-for-nested-lists">Review 3: what does the copy contract guarantee for nested lists?<a class="anchor" href="#review-3-what-does-the-copy-contract-guarantee-for-nested-lists" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> New top-level dictionaries isolate field reassignment, but shallow copying alone does not isolate changes inside nested lists.</p>
+<p><strong>Reasoning:</strong> Copying a dictionary copies its values' references. Assigning a new list to an output field changes only the copied dictionary; appending to the existing shared list changes the nested object visible through both dictionaries.</p>
+<p><strong>Example:</strong> With <code>out = source.copy()</code>, <code>out["tags"] = ["new"]</code> leaves the source field intact, whereas <code>out["tags"].append("new")</code> affects the shared list. Today's exercise assumes scalar fields; if that changes, explicitly renegotiate the mutation contract rather than silently promise deep independence.</p>
+<h3 id="review-4-what-if-the-input-cannot-fit-in-memory-is-a-generator-enough">Review 4: what if the input cannot fit in memory? Is a generator enough?<a class="anchor" href="#review-4-what-if-the-input-cannot-fit-in-memory-is-a-generator-enough" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> Streaming input and output can avoid retaining every record, but exact deduplication across all previously seen IDs still needs growing state or an external strategy.</p>
+<p><strong>Reasoning:</strong> An iterator reads records incrementally. A generator can emit retained records incrementally. However, to reject an ID seen arbitrarily far back, the process must remember it. An in-memory set therefore grows with the number of distinct IDs even when records are streamed.</p>
+<p><strong>Example:</strong> With a billion unique IDs, yielding records one at a time does not stop the seen-ID set from growing. Alternatives include an indexed external store, external sorting, or hash partitioning with bounded processing per partition. Windowed deduplication bounds history only if the business accepts its time boundary; approximate structures can reject valid records through false positives.</p>
+<h3 id="review-5-what-changes-when-keeping-the-latest-event-per-id">Review 5: what changes when keeping the latest event per ID?<a class="anchor" href="#review-5-what-changes-when-keeping-the-latest-event-per-id" title="Permanent link">#</a></h3>
+<p><strong>Interview answer:</strong> Define "latest" and deterministic tie handling first. Then retain the best event under that ordering rather than retaining the first occurrence.</p>
+<p><strong>Reasoning:</strong> Agree whether latest means event time, ingestion time, or source version. Normalize timestamp interpretation, define how equal values are resolved, and specify output ordering. Maintain the current winner per ID and replace it when a greater agreed ordering key arrives. Do not assume arrival order equals business event order.</p>
+<p><strong>Example:</strong> An event for ID 7 at 10:05 can arrive before one at 10:00. Last-arrival-wins would incorrectly choose 10:00 under an event-time rule. In streaming processing, late events may require updates to already published results; bounded state requires a lateness or retention policy. A dictionary of winners still grows with the number of distinct IDs.</p>
+<div class="foot">Generated from <a href="../../../../../01-data-engineering/tracks/python/lessons/day_01.md">01-data-engineering/tracks/python/lessons/day_01.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

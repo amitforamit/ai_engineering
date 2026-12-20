@@ -3,6 +3,8 @@
 Amit's personal learning repository. It's organised in two phases: **data engineering first** (Databricks, Spark, pipelines, interview readiness), then **AI engineering** (LLMs, RAG, agents), built on top of it.
 
 > **Start here:** [`ROADMAP.md`](ROADMAP.md) shows what to do each week. [`PROGRESS.md`](PROGRESS.md) shows where you are.
+>
+> **Read in a browser:** open `html\index.html`. Every Markdown page has an HTML version with a sidebar, search filter, highlighted code and diagrams. After editing any `.md` file, rebuild with `pip install markdown` then `python tools/build_html.py`.
 
 ## Structure
 
@@ -12,11 +14,13 @@ ai_engineering/
 ├── ROADMAP.md                ← master plan: phases, weeks, which track session goes with which week
 ├── PROGRESS.md               ← one dashboard linking every progress file
 ├── MENTORING_GUIDE.md        ← one teaching standard for all tracks
+├── html/                     ← browsable HTML version of every page (open html/index.html)
+├── tools/build_html.py       ← regenerates html/ from the .md files
 │
 ├── 01-data-engineering/
 │   ├── LEARNING-PLAN.md      ← detailed 8-week plan (course + interview prep)
 │   ├── databricks-course/    ← labs, examples, sample data (Data Engineering with Databricks)
-│   ├── interview-prep/       ← concepts, 80+ questions, SQL, Spark/Delta, scenarios, design, drills
+│   ├── interview-prep/       ← concepts explained, 80+ questions with detailed answers, SQL, Spark/Delta, scenarios, design, drills
 │   └── tracks/               ← 30-session mentored tracks (30 min/day)
 │       ├── python/                  Python for data engineers
 │       ├── pyspark-databricks/      PySpark & Databricks internals
