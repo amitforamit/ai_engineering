@@ -136,6 +136,10 @@ Only for what Free Edition can't do (schedule in `azure-labs/README.md`). Header
 
 ---
 
+## 8b. SQL practice (interactive drills)
+
+Local SQL practice lives in `01-data-engineering/interview-prep/drills/`: exercises in `drill_tasks.py` (task fields: kind `result`/`state`, setup, verify, repeat, ordered, hints, solution, explain, takeaway), graded in notebooks by `drillkit.py` (`%%sql --check ID`, `dk.hint`, `dk.solution`, `dk.progress`). To add exercises for a new week: add tasks (or a new drill id) to `drill_tasks.py`, add its intro/peek/outro in `tools/make_drill_notebooks.py`, run `course notebooks` (new notebooks only; never `--force` over Amit's answers), and verify every solution passes its own check on DuckDB 1.4+ and 2.x (avoid `relation.fetchone()`, removed in 2.0). Lessons can point to specific exercises, e.g. "practise in drill 01, exercise 1.10".
+
 ## 9. Writing style
 
 Plain English, short sentences, active voice. Explain **why** before **how**. Every concept gets a concrete example. Use tables for comparisons, numbered steps for procedures, real numbers instead of "some". Indian context where natural. No filler, no hype. Headings with the emoji conventions above (🔁 📖 🛠️ 🎯 🏗️ ☁️ 📌 ✅ 🔗 📅).

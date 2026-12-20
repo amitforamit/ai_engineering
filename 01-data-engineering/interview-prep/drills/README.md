@@ -1,5 +1,35 @@
 # Drills
 
+## ⭐ Interactive notebooks (recommended)
+
+Open any `0N_*.ipynb` in VS Code (Jupyter extension), choose the kernel **Python (ai_engineering)** at the top right, run the first cell, then work through the exercises:
+
+```sql
+%%sql --check 1.3
+SELECT ...            -- your answer; you get ✅ or ❌ with the rows that differ
+```
+
+| In a cell | What it does |
+|---|---|
+| `%%sql` + any SQL | Runs on the drill's DuckDB tables and shows the result as a table |
+| `%%sql --check 1.3` | Grades your answer against the hidden solution (state exercises: runs your statement on a fresh table, often twice, to test idempotency) |
+| `dk.hint("1.3")` | Next hint (call again for more) |
+| `dk.solution("1.3")` | Model answer, why it works, the interview takeaway |
+| `dk.tasks()` / `dk.progress()` | Status of this drill / all drills (saved in `drill-progress.json`) |
+| `dk.reset()` | Rebuild the tables if you broke them |
+
+| Notebook | Exercises |
+|---|---|
+| `01_sql_patterns.ipynb` | 14: ranking & ties, 2nd highest, self-join, duplicates, dedupe, anti joins, running totals, fan-out, gaps & islands, plus 4 challenges |
+| `02_idempotency.ipynb` | 4: idempotent MERGE, atomic delete+insert (replaceWhere), uniqueness test, reconciliation |
+| `03_scd2.ipynb` | 5: point-in-time join, current snapshot, as-of query, SCD2 close + insert steps |
+| `04_late_data.ipynb` | 4: dedupe by event id, measuring lateness, lookback upsert, bitemporal "as of" |
+| `05_data_quality.ipynb` | 6: uniqueness, quarantine list, accepted values, null rate, volume band, reconciliation |
+
+The exercises live in `drill_tasks.py` (spoilers!) and the engine in `drillkit.py`. `course notebooks` recreates missing notebooks; `course notebooks --force` resets them (erases your answers).
+
+## Script versions
+
 These are small runnable exercises: one concept each, with self-checks. They need no cloud account.
 
 ```bash

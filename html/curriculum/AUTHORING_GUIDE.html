@@ -281,6 +281,8 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <li><strong>Honesty:</strong> when an example story is illustrative (e.g. behavioural STAR answers), say so.</li>
 </ul>
 <hr />
+<h2 id="8b-sql-practice-interactive-drills">8b. SQL practice (interactive drills)<a class="anchor" href="#8b-sql-practice-interactive-drills" title="Permanent link">#</a></h2>
+<p>Local SQL practice lives in <code>01-data-engineering/interview-prep/drills/</code>: exercises in <code>drill_tasks.py</code> (task fields: kind <code>result</code>/<code>state</code>, setup, verify, repeat, ordered, hints, solution, explain, takeaway), graded in notebooks by <code>drillkit.py</code> (<code>%%sql --check ID</code>, <code>dk.hint</code>, <code>dk.solution</code>, <code>dk.progress</code>). To add exercises for a new week: add tasks (or a new drill id) to <code>drill_tasks.py</code>, add its intro/peek/outro in <code>tools/make_drill_notebooks.py</code>, run <code>course notebooks</code> (new notebooks only; never <code>--force</code> over Amit's answers), and verify every solution passes its own check on DuckDB 1.4+ and 2.x (avoid <code>relation.fetchone()</code>, removed in 2.0). Lessons can point to specific exercises, e.g. "practise in drill 01, exercise 1.10".</p>
 <h2 id="9-writing-style">9. Writing style<a class="anchor" href="#9-writing-style" title="Permanent link">#</a></h2>
 <p>Plain English, short sentences, active voice. Explain <strong>why</strong> before <strong>how</strong>. Every concept gets a concrete example. Use tables for comparisons, numbered steps for procedures, real numbers instead of "some". Indian context where natural. No filler, no hype. Headings with the emoji conventions above (🔁 📖 🛠️ 🎯 🏗️ ☁️ 📌 ✅ 🔗 📅).</p>
 <hr />

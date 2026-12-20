@@ -54,7 +54,8 @@ Everything runs from **one project virtual environment** (`.venv` in this folder
 cd I:\Learning\ai_engineering
 setup_env.bat              :: once: creates .venv (Python 3.13) and installs requirements.txt
 course start               :: build the HTML site and open it with progress tracking
-course drills              :: run all SQL drills (no cloud account needed)
+course drills              :: run all SQL drill scripts (no cloud account needed)
+:: interactive version: open 01-data-engineering\interview-prep\drills\01_sql_patterns.ipynb in VS Code
 course help                :: every command
 ```
 Hands-on work uses **Databricks Free Edition** (set up on Day 1). For local PySpark (Week 3 fallback): `setup_env.bat spark` (needs Java 17+).

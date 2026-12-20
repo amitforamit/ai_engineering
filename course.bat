@@ -31,6 +31,7 @@ if /i "%CMD%"=="build"  ( "%VPY%" tools\build_html.py %REST% & goto :end )
 if /i "%CMD%"=="serve"  ( "%VPY%" tools\course_server.py %REST% & goto :end )
 if /i "%CMD%"=="start"  goto :start
 if /i "%CMD%"=="drills" goto :drills
+if /i "%CMD%"=="notebooks" ( "%VPY%" tools\make_drill_notebooks.py %REST% & goto :end )
 if /i "%CMD%"=="lint"   ( "%VPY%" -m ruff check tools 01-data-engineering\interview-prep\drills %REST% & goto :end )
 if /i "%CMD%"=="test"   ( "%VPY%" -m pytest %REST% & goto :end )
 if /i "%CMD%"=="python" ( "%VPY%" %REST% & goto :end )
@@ -65,7 +66,8 @@ echo   course setup [spark^|ai^|all]  create/update .venv (same as setup_env.bat
 echo   course build                 build the HTML site into html\
 echo   course serve [--port N]      open the site with progress tracking (course DB)
 echo   course start                 build, then serve
-echo   course drills                run all interview-prep SQL drills
+echo   course drills                run all interview-prep SQL drills (scripts)
+echo   course notebooks [--force]   (re)create the interactive drill notebooks
 echo   course lint                  ruff on tools and drills
 echo   course test [args]           pytest
 echo   course python [args]         run the project's Python, e.g. course python my_script.py
