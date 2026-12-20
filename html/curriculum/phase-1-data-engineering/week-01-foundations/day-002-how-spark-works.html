@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 2 — How Spark works</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="../../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../../interview-question-log.html">Real Interview Question Log</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a href="day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a class="current" href="day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="../../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="../../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="../../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="../../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="../../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">curriculum/phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.md</div>
+<h1 id="day-2--how-spark-works">Day 2 — How Spark works<a class="anchor" href="#day-2--how-spark-works" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase · Week</strong></td>
+<td>1 · Week 1: Foundations</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>60 min (Learn 20 · Hands-on 25 · Interview 10 · Wrap-up 5)</td>
+</tr>
+<tr>
+<td><strong>You'll need</strong></td>
+<td>Your Free Edition workspace; the <code>wines_raw</code> table from Day 1</td>
+</tr>
+<tr>
+<td><strong>By the end you can</strong></td>
+<td>Explain why Spark is distributed · describe driver, executors, partitions and tasks · tell transformations from actions · read a simple <code>explain()</code> plan · explain what Spark Connect changes on serverless</td>
+</tr>
+</tbody>
+</table>
+<p><a href="day-001-lakehouse-and-databricks.html">← Day 1</a> · <a href="../../SYLLABUS.html">Syllabus</a> · <a href="day-003-dataframes-reading-and-transforming.html">Day 3 →</a></p>
+<hr />
+<h2 id="-warm-up-5-min">🔁 Warm-up (5 min)<a class="anchor" href="#-warm-up-5-min" title="Permanent link">#</a></h2>
+<p><strong>1. Where does a Databricks table's data physically live?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>In cloud object storage (S3 / ADLS / GCS), as Parquet data files plus a <code>_delta_log</code> folder of commit files. Databricks holds the metadata (Unity Catalog) and runs the compute.</p>
+</details>
+<p><strong>2. Why was <code>price</code> a STRING yesterday, and what fixed it?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Notes containing quotes are written with doubled quotes (<code>""</code>), RFC-4180 style. The reader's default escape character is <code>\</code>, so those rows were split wrongly and note text landed in <code>price</code>. <code>escape =&gt; '"'</code> fixed it.</p>
+</details>
+<p><strong>3. Managed or external table by default, and why?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Managed: Unity Catalog controls the location, it can be optimised automatically, and governance is simpler. Use external only when other systems need direct path access, or the data already lives somewhere it shouldn't be moved from.</p>
+</details>
+<hr />
+<h2 id="-learn-20-min">📖 Learn (20 min)<a class="anchor" href="#-learn-20-min" title="Permanent link">#</a></h2>
+<h3 id="1-why-spark-exists-one-machine-isnt-enough">1. Why Spark exists: one machine isn't enough<a class="anchor" href="#1-why-spark-exists-one-machine-isnt-enough" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> Apache Spark is an engine that processes data <strong>in parallel across many machines</strong>, while you write code as if it were one table.</p>
+<p><strong>Why:</strong> suppose you need to scan 2 TB. One machine reading at ~500 MB/s needs over an hour just to read it. Split the data into 2,000 chunks and give them to 100 machines with 8 cores each (800 parallel workers), and each core reads ~2.5 GB: seconds to minutes. Spark handles the splitting, distribution, fault recovery and combining of results.</p>
+<p><strong>How it compares with what you know:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>pandas / plain Python</th>
+<th>Spark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs on</td>
+<td>One machine, one core (mostly)</td>
+<td>Many machines, many cores</td>
+</tr>
+<tr>
+<td>Data must fit in</td>
+<td>One machine's memory</td>
+<td>The cluster (and spills to disk)</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Immediate (eager)</td>
+<td>Lazy: builds a plan, runs on an action</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Small to medium data, exploration</td>
+<td>Large data, production pipelines</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Interview tip:</strong> don't say "Spark is in-memory, so it's always fast". Spark <em>uses</em> memory heavily, but it spills to disk, and for small data its coordination overhead makes it slower than pandas or DuckDB. The honest answer: Spark is for data too big, or pipelines too critical, for one machine.</p>
+</blockquote>
+<hr />
+<h3 id="2-the-cast-driver-executors-partitions-tasks">2. The cast: driver, executors, partitions, tasks<a class="anchor" href="#2-the-cast-driver-executors-partitions-tasks" title="Permanent link">#</a></h3>
+<pre class="mermaid">flowchart TB
+    D[Driver&lt;br/&gt;plans the work, tracks progress,&lt;br/&gt;collects small results] --&gt; E1
+    D --&gt; E2
+    D --&gt; E3
+    subgraph E1[Executor 1]
+      T1[task: partition 1]
+      T2[task: partition 2]
+    end
+    subgraph E2[Executor 2]
+      T3[task: partition 3]
+      T4[task: partition 4]
+    end
+    subgraph E3[Executor 3]
+      T5[task: partition 5]
+      T6[task: partition 6]
+    end
+    E1 --- S[(Object storage)]
+    E2 --- S
+    E3 --- S
+</pre>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it is</th>
+<th>Analogy (a restaurant kitchen)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Driver</strong></td>
+<td>The process that runs your notebook code, builds the plan, splits it into tasks and coordinates</td>
+<td>Head chef reading the order and assigning work</td>
+</tr>
+<tr>
+<td><strong>Executor</strong></td>
+<td>A worker process on a machine that runs tasks and holds data in memory</td>
+<td>A cook at a station</td>
+</tr>
+<tr>
+<td><strong>Core / slot</strong></td>
+<td>One thread on an executor; runs one task at a time</td>
+<td>One pair of hands</td>
+</tr>
+<tr>
+<td><strong>Partition</strong></td>
+<td>A chunk of the data (a slice of rows)</td>
+<td>One tray of ingredients</td>
+</tr>
+<tr>
+<td><strong>Task</strong></td>
+<td>The work for <strong>one partition</strong> in one step</td>
+<td>Prepping one tray</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The key rule:</strong> <em>one task processes one partition on one core.</em> Parallelism = number of cores working at once. If your data has 4 partitions and the cluster has 32 cores, only 4 cores work; 28 sit idle. If it has 10,000 tiny partitions, Spark wastes time scheduling 10,000 tasks. Partition count matters, and you'll tune it in Week 3.</p>
+<p><strong>Where partitions come from:</strong>
+- <strong>Reading files:</strong> Spark splits files into chunks of about 128 MB (<code>spark.sql.files.maxPartitionBytes</code>). Your 15 MB wine CSV fits in <strong>one partition</strong>; a 10 GB dataset becomes about 80.
+- <strong>After a shuffle</strong> (e.g. <code>groupBy</code>): the number of shuffle partitions (default 200; adjusted automatically by AQE and on serverless).
+- <strong>Explicitly:</strong> <code>repartition(n)</code>, or <code>spark.range(start, end, step, numPartitions)</code>.</p>
+<hr />
+<h3 id="3-lazy-evaluation-transformations-vs-actions">3. Lazy evaluation: transformations vs actions<a class="anchor" href="#3-lazy-evaluation-transformations-vs-actions" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> Spark operations come in two kinds.</p>
+<table>
+<thead>
+<tr>
+<th>Transformations (lazy)</th>
+<th>Actions (trigger execution)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>select</code>, <code>filter</code>/<code>where</code>, <code>withColumn</code>, <code>join</code>, <code>groupBy().agg()</code>, <code>orderBy</code>, <code>distinct</code>, <code>union</code></td>
+<td><code>count()</code>, <code>show()</code>, <code>display()</code>, <code>collect()</code>, <code>take(n)</code>, <code>write…save()</code> / <code>saveAsTable()</code></td>
+</tr>
+<tr>
+<td>Return a <strong>new DataFrame</strong> (a description of work)</td>
+<td>Return a <strong>result</strong> or <strong>write data</strong></td>
+</tr>
+<tr>
+<td>Take ~milliseconds (nothing is computed)</td>
+<td>Take as long as the real work</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why lazy?</strong> Because Spark sees the <em>whole</em> chain before running anything, it can optimise across steps:
+- <strong>Predicate pushdown:</strong> a <code>filter</code> written at the end gets applied while <em>reading</em> the files, so less data is loaded.
+- <strong>Column pruning:</strong> only columns actually used are read (this matters a lot with Parquet/Delta).
+- <strong>Combining steps:</strong> consecutive <code>withColumn</code>/<code>filter</code> steps run in one pass over the data.</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+
+df = spark.range(0, 10_000_000)                           # transformation: instant
+ev = (df.withColumn(&quot;sq&quot;, F.col(&quot;id&quot;) * F.col(&quot;id&quot;))       # transformation: instant
+        .filter(&quot;id % 2 = 0&quot;))                             # transformation: instant
+ev.count()                                                 # ACTION: now Spark plans and runs everything
+</code></pre>
+<p>Measured locally: defining the transformations took <strong>0.18 s</strong>; the <code>count()</code> took <strong>1.8 s</strong> and returned <strong>5,000,000</strong>.</p>
+<p><strong>The consequence that surprises people:</strong> every action runs the plan <strong>from the beginning</strong>.</p>
+<pre><code class="language-python">cleaned = big_df.filter(...).withColumn(...)   # expensive cleaning
+cleaned.count()                                 # runs the cleaning
+cleaned.write.saveAsTable(&quot;silver&quot;)             # runs the cleaning AGAIN
+</code></pre>
+<p>Fixes: write once and read the result back; or <code>cache()</code> on classic compute (caching is restricted on serverless). Week 3 covers this.</p>
+<blockquote>
+<p><strong>Common mistake:</strong> calling <code>df.count()</code> after every step "to check it". Each count re-runs the whole chain. On large data that can double or triple a job's runtime.</p>
+</blockquote>
+<hr />
+<h3 id="4-narrow-vs-wide-transformations-a-first-look-at-shuffles">4. Narrow vs wide transformations: a first look at shuffles<a class="anchor" href="#4-narrow-vs-wide-transformations-a-first-look-at-shuffles" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Narrow:</strong> each output partition needs only <em>one</em> input partition. Examples: <code>filter</code>, <code>select</code>, <code>withColumn</code>. Each task works on its own partition independently.</li>
+<li><strong>Wide:</strong> an output partition needs rows from <em>many</em> input partitions. Examples: <code>groupBy</code>, <code>join</code>, <code>distinct</code>, <code>orderBy</code>. Spark must <strong>shuffle</strong>: redistribute rows across the cluster so that all rows with the same key end up together.</li>
+</ul>
+<p>Example: <code>groupBy("country").count()</code>. Rows for "France" are spread across every partition. To count them, all the France rows have to travel to the same task. That network transfer, plus the disk writes behind it, is the <strong>shuffle</strong>, usually the most expensive part of a job.</p>
+<p>Each shuffle splits the work into <strong>stages</strong>: stage 1 does everything up to the shuffle, and stage 2 continues after it. (Week 3 goes deep; today, learn to <em>spot</em> a shuffle in a plan.)</p>
+<hr />
+<h3 id="5-reading-explain-your-window-into-the-plan">5. Reading <code>explain()</code>: your window into the plan<a class="anchor" href="#5-reading-explain-your-window-into-the-plan" title="Permanent link">#</a></h3>
+<p>Spark turns your code into a <strong>logical plan</strong> (what to compute), optimises it (Catalyst optimizer), then picks a <strong>physical plan</strong> (how to compute it). <code>explain()</code> prints the physical plan, which you read <strong>from the bottom up</strong>.</p>
+<p>Real output for:</p>
+<pre><code class="language-python">(spark.range(0, 100)
+   .withColumn(&quot;even&quot;, F.col(&quot;id&quot;) % 2 == 0)
+   .filter(&quot;even&quot;)
+   .groupBy(&quot;even&quot;).count()
+   .explain())
+</code></pre>
+<pre><code>== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[even#17], functions=[count(1)])                    ← 5. final count per key
+   +- Exchange hashpartitioning(even#17, 8), ENSURE_REQUIREMENTS          ← 4. SHUFFLE by key
+      +- HashAggregate(keys=[even#17], functions=[partial_count(1)])      ← 3. partial count per partition
+         +- Project [((id#16L % 2) = 0) AS even#17]                       ← 2. compute the column
+            +- Filter ((id#16L % 2) = 0)                                  ← 1b. filter
+               +- Range (0, 100, step=1, splits=4)                        ← 1a. source: 4 partitions
+</code></pre>
+<p>What to notice:
+- <strong><code>Exchange</code></strong> = a shuffle. One <code>Exchange</code> means 2 stages.
+- <strong>Two <code>HashAggregate</code>s:</strong> Spark counts <em>within each partition first</em> (partial), shuffles only those small partial counts, then combines them. Far less data moves than if it shuffled every row.
+- The optimizer <strong>rewrote your filter</strong> to <code>id % 2 = 0</code> and placed it before the projection.
+- <strong><code>AdaptiveSparkPlan</code>:</strong> AQE (adaptive query execution) is on, so Spark may change the plan at runtime.</p>
+<hr />
+<h3 id="6-spark-connect-whats-different-on-serverless-free-edition">6. Spark Connect: what's different on serverless (Free Edition)<a class="anchor" href="#6-spark-connect-whats-different-on-serverless-free-edition" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> in classic Spark, your notebook <em>is</em> the driver. With <strong>Spark Connect</strong> (used by Databricks serverless), your notebook is a thin <strong>client</strong> that sends the plan to a remote Spark server, which executes it and returns results.</p>
+<p><strong>What this changes for you:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Classic compute</th>
+<th>Serverless (Spark Connect)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RDD API, <code>spark.sparkContext</code></td>
+<td>Available</td>
+<td><strong>Not available.</strong> Use DataFrame / SQL APIs</td>
+</tr>
+<tr>
+<td>Spark UI</td>
+<td>Available</td>
+<td><strong>Not available.</strong> Use the <strong>query profile</strong></td>
+</tr>
+<tr>
+<td>When a misspelled column errors</td>
+<td>Usually when you define the transformation</td>
+<td><strong>Often only when an action runs</strong> (analysis is deferred)</td>
+</tr>
+<tr>
+<td>Caching</td>
+<td><code>cache()</code> / <code>persist()</code></td>
+<td>Restricted (preview, newer environments only)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it matters in interviews:</strong> being able to say "on serverless, analysis is deferred, so errors surface at the action" shows hands-on, current experience. It also explains a confusing debugging moment: a typo in cell 3 that only fails in cell 9.</p>
+<blockquote>
+<p><strong>Deep dive (optional):</strong> Databricks docs, "Compare Spark Connect to Spark Classic" and "Serverless compute limitations".</p>
+</blockquote>
+<hr />
+<h2 id="-hands-on-25-min">🛠️ Hands-on (25 min)<a class="anchor" href="#-hands-on-25-min" title="Permanent link">#</a></h2>
+<p>Create a <strong>Python</strong> notebook <code>day02_spark_basics</code> (serverless).</p>
+<h3 id="exercise-1--see-lazy-evaluation-5-min">Exercise 1 — See lazy evaluation (5 min)<a class="anchor" href="#exercise-1--see-lazy-evaluation-5-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python">import time
+from pyspark.sql import functions as F
+
+t = time.time()
+df = spark.range(0, 50_000_000)
+ev = df.withColumn(&quot;sq&quot;, F.col(&quot;id&quot;) * F.col(&quot;id&quot;)).filter(&quot;id % 2 = 0&quot;)
+print(&quot;define:&quot;, round(time.time() - t, 3), &quot;s&quot;)
+
+t = time.time()
+print(&quot;rows:&quot;, ev.count())
+print(&quot;action:&quot;, round(time.time() - t, 2), &quot;s&quot;)
+</code></pre>
+<p><strong>Expected:</strong> "define" is near 0 s; "action" takes noticeably longer; rows = <strong>25,000,000</strong>. Run the <code>count()</code> cell twice: it does the work again each time.</p>
+<h3 id="exercise-2--partitions-and-tasks-7-min">Exercise 2 — Partitions and tasks (7 min)<a class="anchor" href="#exercise-2--partitions-and-tasks-7-min" title="Permanent link">#</a></h3>
+<p>You can't use <code>df.rdd.getNumPartitions()</code> on serverless (no RDDs), so count rows per partition with a DataFrame function instead:</p>
+<pre><code class="language-python">df4 = spark.range(0, 1000, 1, 4)      # ask for 4 partitions
+display(df4.groupBy(F.spark_partition_id().alias(&quot;partition&quot;)).count().orderBy(&quot;partition&quot;))
+</code></pre>
+<p><strong>Expected:</strong> 4 rows (partitions 0–3), <strong>250</strong> rows each.</p>
+<p>Now check the wine table from Day 1:</p>
+<pre><code class="language-python">wines = spark.table(&quot;workspace.default.wines_raw&quot;)
+display(wines.groupBy(F.spark_partition_id().alias(&quot;partition&quot;)).count())
+</code></pre>
+<p><strong>Expected:</strong> most likely a single partition holding all <strong>32,780</strong> rows. The table is small (a few MB), so Spark doesn't split it. <strong>Question:</strong> on a 32-core cluster, how many cores would work on a narrow transformation of this table? <em>(One. Think about what that means for a 50 GB table stored as one giant file.)</em></p>
+<h3 id="exercise-3--read-a-plan-8-min">Exercise 3 — Read a plan (8 min)<a class="anchor" href="#exercise-3--read-a-plan-8-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python">q = (wines.filter(F.col(&quot;price&quot;) &gt; 100)
+          .withColumn(&quot;country&quot;, F.trim(F.element_at(F.split(&quot;region&quot;, &quot;,&quot;), -1)))
+          .groupBy(&quot;country&quot;)
+          .agg(F.count(&quot;*&quot;).alias(&quot;wines&quot;), F.round(F.avg(&quot;rating&quot;), 2).alias(&quot;avg_rating&quot;)))
+q.explain()
+</code></pre>
+<p>Answer from the plan, before revealing:
+1. Where is the filter on <code>price</code> applied?
+2. Is there a shuffle? On what key?
+3. Do you see partial and final aggregation?</p>
+<details>
+<summary>What to look for</summary>
+<ol>
+<li>Near the bottom, at or next to the <strong>Scan</strong> of the table (often listed as <code>PushedFilters</code> / <code>DataFilters</code>). Spark pushed your filter down to the read.</li>
+<li>Yes: <code>Exchange hashpartitioning(country, …)</code>. Shuffling by <code>country</code> brings each country's rows together.</li>
+<li>Yes: a <code>HashAggregate</code> with <code>partial_count</code> / <code>partial_avg</code> <em>below</em> the Exchange, and the final <code>HashAggregate</code> <em>above</em> it.</li>
+</ol>
+<p>Run <code>display(q)</code> and then open the <strong>query profile</strong> (the "See performance" link under the cell output) to see the same steps with row counts and time per step. That's the serverless replacement for the Spark UI.</p>
+</details>
+<h3 id="exercise-4--the-deferred-error-surprise-5-min">Exercise 4 — The deferred-error surprise (5 min)<a class="anchor" href="#exercise-4--the-deferred-error-surprise-5-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python">bad = wines.select(&quot;nmae&quot;)      # typo on purpose
+print(&quot;defined without error?&quot;)
+</code></pre>
+<p>On serverless this cell will most likely <strong>succeed</strong>. Now run:</p>
+<pre><code class="language-python">bad.show()
+</code></pre>
+<p>It fails with an "unresolved column" error naming <code>nmae</code> and suggesting <code>name</code>. On classic compute, the first cell usually fails immediately.</p>
+<p><strong>Lesson:</strong> on serverless, an error message can point to a later cell than the one with the bug. Read the error text for the column or table name.</p>
+<hr />
+<h2 id="-interview-questions-10-min">🎯 Interview questions (10 min)<a class="anchor" href="#-interview-questions-10-min" title="Permanent link">#</a></h2>
+<h3 id="-easy">🟢 Easy<a class="anchor" href="#-easy" title="Permanent link">#</a></h3>
+<p><strong>E1. What's the difference between a transformation and an action? Give examples.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>A transformation (<code>filter</code>, <code>select</code>, <code>withColumn</code>, <code>join</code>, <code>groupBy</code>) returns a new DataFrame describing work, but computes nothing; it's lazy. An action (<code>count</code>, <code>show</code>, <code>collect</code>, <code>write</code>) triggers Spark to optimise the accumulated plan and run it on the cluster. Example: chaining five filters takes milliseconds; the <code>count()</code> at the end does all the work.</p>
+</details>
+<p><strong>E2. What are the driver and executors?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>The driver runs the main program: it builds and optimises the plan, splits it into stages and tasks, schedules them, and collects small results. Executors are worker processes on cluster nodes that run the tasks (one task per partition per core) and hold data in memory or on disk.</p>
+</details>
+<p><strong>E3. What is a partition?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>A chunk of a DataFrame's rows. It's the unit of parallelism: one task processes one partition on one core. Partitions come from file splits when reading (~128 MB each by default), from shuffle settings after wide operations, or from an explicit <code>repartition</code>.</p>
+</details>
+<h3 id="-medium">🟡 Medium<a class="anchor" href="#-medium" title="Permanent link">#</a></h3>
+<p><strong>M1. Why is Spark lazy? What does that let it do?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Seeing the whole chain before execution lets the Catalyst optimizer improve the plan: push filters down into the file scan (read less data), prune unused columns, combine consecutive steps into one pass, and pick join strategies. It also lets Spark rebuild lost partitions from the plan (lineage) if an executor fails. The downside: every action re-runs the plan unless results are saved or cached.</p>
+</details>
+<p><strong>M2. What happens, step by step, when you call <code>df.count()</code>?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>(1) The driver takes the logical plan of everything that built <code>df</code>; (2) Catalyst analyses it (resolves columns and tables), optimises it, and chooses a physical plan; (3) the plan is split into stages at shuffle boundaries; (4) each stage becomes a set of tasks, one per partition, scheduled on executor cores; (5) for a count, each task counts its partition's rows (a partial count), and those small numbers are combined into the final count; (6) the result returns to the driver. With AQE, the plan can be re-optimised between stages using real statistics.</p>
+</details>
+<p><strong>M3. Narrow vs wide transformations?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Narrow: each output partition depends on one input partition (<code>filter</code>, <code>select</code>, <code>withColumn</code>), so there's no data movement. Wide: an output partition depends on many input partitions (<code>groupBy</code>, <code>join</code>, <code>distinct</code>, <code>orderBy</code>), so Spark shuffles data across the network by key. Shuffles create stage boundaries and are usually the costliest part of a job, so a lot of optimisation is about avoiding or shrinking them.</p>
+</details>
+<h3 id="-hard">🔴 Hard<a class="anchor" href="#-hard" title="Permanent link">#</a></h3>
+<p><strong>H1. In the plan for <code>groupBy(...).count()</code> there are two HashAggregate operators. Why?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Spark does a <strong>two-phase aggregation</strong>. Before the shuffle, each task aggregates its own partition (<code>partial_count</code>), reducing millions of rows to one row per key per partition. Only these partial results are shuffled (<code>Exchange hashpartitioning</code>), and after the shuffle a final HashAggregate merges them. It's like combiners in MapReduce: it can cut shuffle volume by orders of magnitude. It works for algebraic aggregates (sum, count, min, max, avg as sum/count); exact <code>COUNT(DISTINCT)</code> needs more work.</p>
+</details>
+<p><strong>H2. What changes for a data engineer when moving from classic clusters to serverless (Spark Connect)?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>(1) No RDD API or <code>sparkContext</code>, so old code using <code>.rdd</code>, <code>sc.parallelize</code> or broadcast variables via <code>sc</code> must move to DataFrame/SQL equivalents; (2) no Spark UI: you diagnose with the query profile; (3) analysis is deferred, so schema and name errors appear at action time; (4) most Spark configs can't be set (sizing and tuning are automatic), so you optimise through code and data layout rather than cluster knobs; (5) caching is restricted; (6) streaming uses <code>availableNow</code> / once triggers. Upsides: instant start, no cluster management, and per-use billing.</p>
+</details>
+<h3 id="-tricky-scenario">🧩 Tricky scenario<a class="anchor" href="#-tricky-scenario" title="Permanent link">#</a></h3>
+<p><strong>T1. A notebook reads a large table, cleans it, then runs <code>display(df)</code>, <code>df.count()</code> and <code>df.write.saveAsTable(...)</code>. It takes three times longer than expected. Why, and what would you change?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Each of the three is an <strong>action</strong>, and each re-executes the whole read-and-clean plan from scratch, because Spark is lazy and doesn't keep intermediate results by default. So the expensive work runs three times. Fixes: (1) remove debugging actions (<code>display</code>, <code>count</code>) from production code; (2) write once, then run checks against the written table (cheap, and Delta keeps row counts in its statistics); (3) on classic compute, <code>cache()</code> a DataFrame that's genuinely reused, and unpersist it afterwards. Also check whether <code>display</code> is only showing a sample, while <code>count</code> and <code>write</code> scan everything.</p>
+</details>
+<hr />
+<h2 id="-key-takeaways">📌 Key takeaways<a class="anchor" href="#-key-takeaways" title="Permanent link">#</a></h2>
+<ol>
+<li>Spark splits data into <strong>partitions</strong>. <strong>One task = one partition = one core.</strong> Partition count controls parallelism.</li>
+<li><strong>Transformations are lazy; actions run the plan</strong>, and every action runs it from the start.</li>
+<li><strong>Wide transformations shuffle</strong> data by key and create stage boundaries. <code>Exchange</code> in a plan = a shuffle.</li>
+<li>Read <code>explain()</code> <strong>bottom-up</strong>. Look for pushed filters, Exchanges and two-phase aggregation.</li>
+<li>Serverless = <strong>Spark Connect</strong>: no RDDs or Spark UI, and errors may appear at action time.</li>
+</ol>
+<h2 id="-checklist">✅ Checklist<a class="anchor" href="#-checklist" title="Permanent link">#</a></h2>
+<ul>
+<li>[ ] Measured lazy vs action timing</li>
+<li>[ ] Counted rows per partition with <code>spark_partition_id()</code></li>
+<li>[ ] Explained a plan with a shuffle and two-phase aggregation</li>
+<li>[ ] Saw a deferred error on serverless</li>
+<li>[ ] Answered the interview questions aloud · logged in <a href="../../../../curriculum/progress.csv">progress.csv</a></li>
+</ul>
+<h2 id="-go-deeper">🔗 Go deeper<a class="anchor" href="#-go-deeper" title="Permanent link">#</a></h2>
+<ul>
+<li>Concepts: <a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html#5-spark">Spark section</a> · <a href="../../../01-data-engineering/interview-prep/04-spark-delta-performance.html#1-how-spark-runs-your-code">Spark/Delta performance §1</a> · Questions: <a href="../../../01-data-engineering/interview-prep/questions/E-spark.html">E2 narrow vs wide</a></li>
+<li>Your course material: <code>I:\Learning\Spark-Programming-In-Python-master\01-HelloSpark</code>, <code>02-spark-dataframe-demo.ipynb</code></li>
+<li>Docs: "Compare Spark Connect to Spark Classic"; "Query profile"</li>
+</ul>
+<p><strong>Tomorrow:</strong> reading data properly with explicit schemas, transforming it, and handling bad records. <a href="day-003-dataframes-reading-and-transforming.html">Day 3 →</a></p>
+<div class="foot">Generated from <a href="../../../../curriculum/phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.md">curriculum/phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

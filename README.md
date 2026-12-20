@@ -1,61 +1,68 @@
 # AI & Data Engineering Learning
 
-Amit's personal learning repository. It's organised in two phases: **data engineering first** (Databricks, Spark, pipelines, interview readiness), then **AI engineering** (LLMs, RAG, agents), built on top of it.
+Amit's personal learning repository: a **6-month, 1-hour-a-day curriculum** to become interview-ready for **Databricks data engineering** and **AI engineering** roles, with four real-world projects.
 
-> **Start here:** [`ROADMAP.md`](ROADMAP.md) shows what to do each week. [`PROGRESS.md`](PROGRESS.md) shows where you are.
+> **Start here → [curriculum/README.md](curriculum/README.md)** (how each day works) · **Today's lesson:** [Day 1](curriculum/phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.md) · **Full day-by-day plan:** [SYLLABUS.md](curriculum/SYLLABUS.md) · **Where you are:** [PROGRESS.md](PROGRESS.md)
 >
-> **Read in a browser:** open `html\index.html`. Every Markdown page has an HTML version with a sidebar, search filter, highlighted code and diagrams. After editing any `.md` file, rebuild with `pip install markdown` then `python tools/build_html.py`.
+> **Read in a browser:** open `html\index.html`: every page with a sidebar, search filter, highlighted code and diagrams. After editing any `.md` file, rebuild with `pip install markdown` then `python tools/build_html.py`.
 
 ## Structure
 
 ```
 ai_engineering/
 ├── README.md                 ← you are here
-├── ROADMAP.md                ← master plan: phases, weeks, which track session goes with which week
-├── PROGRESS.md               ← one dashboard linking every progress file
-├── MENTORING_GUIDE.md        ← one teaching standard for all tracks
-├── html/                     ← browsable HTML version of every page (open html/index.html)
-├── tools/build_html.py       ← regenerates html/ from the .md files
+├── ROADMAP.md                ← the 6-month plan on one page
+├── PROGRESS.md               ← where you are, plus the weekly log
+├── MENTORING_GUIDE.md        ← teaching standard for all lessons and mentoring sessions
 │
-├── 01-data-engineering/
-│   ├── LEARNING-PLAN.md      ← detailed 8-week plan (course + interview prep)
-│   ├── databricks-course/    ← labs, examples, sample data (Data Engineering with Databricks)
-│   ├── interview-prep/       ← concepts explained, 80+ questions with detailed answers, SQL, Spark/Delta, scenarios, design, drills
-│   └── tracks/               ← 30-session mentored tracks (30 min/day)
-│       ├── python/                  Python for data engineers
-│       ├── pyspark-databricks/      PySpark & Databricks internals
-│       └── architecture/            Data architecture & system design
+├── curriculum/               ← ★ THE MAIN PATH: 182 daily lessons (1 hr each)
+│   ├── README.md                    how a day works (warm-up → learn → hands-on → interview)
+│   ├── SYLLABUS.md                  all 26 weeks, day by day
+│   ├── progress.csv                 tick off each day (open in Excel)
+│   ├── interview-question-log.md    real interview questions you share, answered and mapped to days
+│   ├── phase-1-data-engineering/    weeks 1–14 (week 1 written; later weeks added as you progress)
+│   ├── phase-2-ai-engineering/      weeks 15–24 (to be added)
+│   └── phase-3-interview-readiness/ weeks 25–26 (to be added)
 │
-└── 02-ai-engineering/
-    ├── llm-engineering/      ← 8-week LLM Engineering course (weeks 1–8)
-    ├── agentic-ai-bootcamp/  ← LangGraph / LangChain bootcamp (started: Pydantic)
-    └── AI_Engineering_30_Day_Roadmap.xlsx  ← 30-day build plan (API → RAG → tools → agents)
+├── 01-data-engineering/      ← reference material used by the lessons
+│   ├── interview-prep/              concepts, 80+ questions with detailed answers, SQL, Spark/Delta, scenarios, design, drills
+│   ├── databricks-course/           labs, examples, sample data (labs are done in Week 8)
+│   ├── tracks/                      the original 30-session tracks (absorbed into the curriculum)
+│   └── LEARNING-PLAN.md             the earlier 8-week plan (replaced by the curriculum)
+│
+├── 02-ai-engineering/        ← reference material for Phase 2
+│   ├── llm-engineering/             8-week LLM Engineering course
+│   ├── agentic-ai-bootcamp/         LangGraph / LangChain bootcamp
+│   └── AI_Engineering_30_Day_Roadmap.xlsx
+│
+├── html/                     ← browsable HTML of every page
+└── tools/build_html.py       ← regenerates html/
 ```
 
-## How the pieces fit
-| Piece | What it's for | Daily time |
-|---|---|---|
-| `01-data-engineering/LEARNING-PLAN.md` | The main 8-week path: build pipelines (weeks 1–4), then get interview-ready (weeks 5–8) | 45–60 min |
-| `01-data-engineering/tracks/*` | Mentored 30-minute sessions that go deeper on Python, Spark and architecture. `ROADMAP.md` says which sessions go with which week | 30 min, ~5×/week |
-| `01-data-engineering/interview-prep/` | Self-study reference and runnable drills, used from week 1 | inside the plan |
-| `02-ai-engineering/` | Phase 2, after the data engineering plan | later |
+## How to study
+1. Open the day's lesson (from [SYLLABUS.md](curriculum/SYLLABUS.md) or `html/index.html`).
+2. Follow its four blocks: 🔁 warm-up (5 min) → 📖 learn (20) → 🛠️ hands-on (25) → 🎯 interview questions 🟢🟡🔴🧩 (10).
+3. Tick the day in [curriculum/progress.csv](curriculum/progress.csv); every Sunday, update [PROGRESS.md](PROGRESS.md).
+4. Got a real interview question? Share it in chat, and it goes into the [question log](curriculum/interview-question-log.md) and the right lesson.
 
 ## Quick start
 ```powershell
 cd I:\Learning\ai_engineering
-pip install "duckdb>=1.4"
-python 01-data-engineering\interview-prep\drills\01_sql_patterns.py   # SQL drill, no cloud account needed
+pip install "duckdb>=1.4" markdown
+python tools\build_html.py                                              # build the HTML site
+python 01-data-engineering\interview-prep\drills\01_sql_patterns.py     # SQL drill, no cloud account needed
 ```
-To start a mentored session, tell Claude: *"Start Python track Day 1 – I have 30 minutes"* (or PySpark / Architecture), and share the track's `PROGRESS.md` afterwards.
+Hands-on work uses **Databricks Free Edition** (set up on Day 1). Spark-UI labs in Week 3 use local PySpark.
 
 ## Python environments
-Virtual environments (`.venv`) are local only and aren't committed. They moved with their folders during the reorganisation:
-- `01-data-engineering\tracks\python\.venv`: `.venv\Scripts\python.exe` still works. If `pip` or activation misbehaves, recreate it: `python -m venv .venv` then `.venv\Scripts\python -m pip install -r requirements.txt` (if present).
-- `02-ai-engineering\llm-engineering\.venv`: if it errors, recreate it with `uv sync` from that folder (see the course README).
-- `02-ai-engineering\agentic-ai-bootcamp\.venv`: recreate with `python -m venv .venv` and `pip install -r requirements.txt`.
+Virtual environments (`.venv`) are local only and aren't committed:
+- `01-data-engineering\tracks\python\.venv`: `.venv\Scripts\python.exe` works. If `pip` or activation misbehaves, recreate it with `python -m venv .venv`.
+- `02-ai-engineering\llm-engineering\.venv`: recreate with `uv sync` from that folder if needed.
+- `02-ai-engineering\agentic-ai-bootcamp\.venv`: recreate with `python -m venv .venv` + `pip install -r requirements.txt`.
 
 API keys belong in `.env` files, which `.gitignore` excludes. Never commit them.
 
 ## Credits
-- `01-data-engineering/databricks-course/`: from [paiml/databricks-data-engineering](https://github.com/paiml/databricks-data-engineering) by Pragmatic AI Labs, Apache License 2.0 (see its `LICENSE`). Interview-prep material and the learning plan were added on top.
+- `01-data-engineering/databricks-course/`: from [paiml/databricks-data-engineering](https://github.com/paiml/databricks-data-engineering) by Pragmatic AI Labs, Apache License 2.0 (see its `LICENSE`).
 - `02-ai-engineering/llm-engineering/`: Ed Donner's LLM Engineering course materials (see its `LICENSE`).
+- Lesson datasets: the wine pricing data from the Databricks course; Olist e-commerce data (Kaggle) for Project 1.

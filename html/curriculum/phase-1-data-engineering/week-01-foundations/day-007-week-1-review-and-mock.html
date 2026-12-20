@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 7 — Week 1 review + mock interview</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="../../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../../interview-question-log.html">Real Interview Question Log</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a href="day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a class="current" href="day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="../../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="../../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="../../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="../../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="../../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">curriculum/phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.md</div>
+<h1 id="day-7--week-1-review--mock-interview">Day 7 — Week 1 review + mock interview<a class="anchor" href="#day-7--week-1-review--mock-interview" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase · Week</strong></td>
+<td>1 · Week 1: Foundations</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>60 min (Quiz 15 · Tricky scenarios 15 · Mock interview 20 · Reflection 10)</td>
+</tr>
+<tr>
+<td><strong>Covers</strong></td>
+<td>Days 1–6: lakehouse and Databricks, Spark execution, reading and transforming, aggregations and joins, Delta Lake, medallion and idempotency</td>
+</tr>
+</tbody>
+</table>
+<p><a href="day-006-mini-project-medallion-v0.html">← Day 6</a> · <a href="../../SYLLABUS.html">Syllabus</a> · Next week: Spark SQL, semi-structured data and tricky types (Day 8)</p>
+<p><strong>How to use today:</strong> do everything <em>without notes</em> first. Mark each answer ✅ (correct and confident), 🟡 (partly) or ❌. Every 🟡/❌ goes in the reflection table at the end, and you revisit that day's lesson section.</p>
+<hr />
+<h2 id="part-1--rapid-quiz-15-min-1-min-each">Part 1 — Rapid quiz (15 min, ~1 min each)<a class="anchor" href="#part-1--rapid-quiz-15-min-1-min-each" title="Permanent link">#</a></h2>
+<p><strong>Q1. Name three things a lakehouse provides that a plain data lake doesn't.</strong></p>
+<details>
+<summary>Answer</summary>
+<p>ACID transactions; UPDATE/DELETE/MERGE; schema enforcement and evolution; time travel; governance (fine-grained permissions, lineage); performance features (statistics, data skipping). Any three. <em>(Day 1)</em></p>
+</details>
+<p><strong>Q2. Write the full name of a table called <code>orders</code> in schema <code>silver</code> of catalog <code>prod</code>. What's a volume path for a file <code>x.csv</code> in volume <code>landing</code> of the same schema?</strong></p>
+<details>
+<summary>Answer</summary>
+<p><code>prod.silver.orders</code> · <code>/Volumes/prod/silver/landing/x.csv</code>. <em>(Day 1)</em></p>
+</details>
+<p><strong>Q3. You drop a managed table and an external table. What happens to the data files in each case?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Managed: files are deleted (recoverable with UNDROP within the retention window). External: only metadata is removed; files stay at their location. <em>(Day 1)</em></p>
+</details>
+<p><strong>Q4. Data has 4 partitions; the cluster has 64 cores. How many cores work on a <code>filter</code>?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>4: one task per partition. The other 60 cores sit idle. Parallelism is limited by partition count. <em>(Day 2)</em></p>
+</details>
+<p><strong>Q5. Which of these are actions: <code>filter</code>, <code>count</code>, <code>withColumn</code>, <code>write.saveAsTable</code>, <code>groupBy().agg()</code>, <code>show</code>?</strong></p>
+<details>
+<summary>Answer</summary>
+<p><code>count</code>, <code>write.saveAsTable</code>, <code>show</code>. The others are lazy transformations. <em>(Day 2)</em></p>
+</details>
+<p><strong>Q6. In <code>explain()</code> output, what does <code>Exchange</code> mean, and why are there two <code>HashAggregate</code> steps around it?</strong></p>
+<details>
+<summary>Answer</summary>
+<p><code>Exchange</code> = a shuffle (rows redistributed by key; a stage boundary). Two HashAggregates = two-phase aggregation: partial aggregates per partition before the shuffle, and a final merge after it, which shrinks the data that's shuffled. <em>(Day 2)</em></p>
+</details>
+<p><strong>Q7. Why can a misspelled column name fail several cells later on serverless?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Serverless uses Spark Connect, which defers analysis (name resolution) until an action executes the plan. <em>(Day 2)</em></p>
+</details>
+<p><strong>Q8. Which CSV option fixes doubled quotes (<code>""</code>) inside quoted fields, and what was the symptom in the wine data?</strong></p>
+<details>
+<summary>Answer</summary>
+<p><code>escape='"'</code>. Symptom: on 2,265 rows, columns shifted and note text landed in <code>price</code>, so <code>price</code> was inferred as STRING (or became NULL under an explicit schema), with no error raised. <em>(Days 1 and 3)</em></p>
+</details>
+<p><strong>Q9. PERMISSIVE vs DROPMALFORMED vs FAILFAST: which for Bronze, and why?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>PERMISSIVE, with a corrupt-record or rescued-data column: nothing is lost, and bad rows can be counted and fixed. DROPMALFORMED loses data silently; FAILFAST stops the whole load. <em>(Day 3)</em></p>
+</details>
+<p><strong>Q10. <code>filter(col("variety") != "Red Wine")</code>: which rows disappear unexpectedly?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Rows where <code>variety</code> is NULL, because <code>NULL != 'Red Wine'</code> is NULL, not true. <em>(Day 3)</em></p>
+</details>
+<p><strong>Q11. What's the difference between <code>left_semi</code> and <code>inner</code> joins in output columns and row counts?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Semi: left columns only, each left row at most once (existence filter). Inner: columns from both sides, and a left row repeated once per match. <em>(Day 4)</em></p>
+</details>
+<p><strong>Q12. Two orders for a wine joined to a catalogue that lists the wine 3 times: how many rows, and what's the bug called?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>6 rows: fan-out from a non-unique join key. Deduplicate the catalogue or join on a unique key. <em>(Day 4)</em></p>
+</details>
+<p><strong>Q13. Explain how Delta makes a multi-file write atomic.</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Data files are written first (invisible), then a single commit JSON is written to <code>_delta_log</code> with the next version number. Readers only see files referenced by committed versions, so a crash before the commit leaves no visible partial data. <em>(Day 5)</em></p>
+</details>
+<p><strong>Q14. You need to undo an UPDATE that ran without a WHERE clause. Which commands, in order?</strong></p>
+<details>
+<summary>Answer</summary>
+<p><code>DESCRIBE HISTORY t</code> (find the bad version) → <code>SELECT … FROM t VERSION AS OF n-1</code> (verify) → check for later legitimate writes → <code>RESTORE TABLE t TO VERSION AS OF n-1</code> → rerun downstream jobs. <em>(Day 5)</em></p>
+</details>
+<p><strong>Q15. Which write patterns are idempotent: append, overwrite, overwrite + replaceWhere, MERGE?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Overwrite (for full rebuilds), overwrite + replaceWhere (for a slice), and MERGE on a business key. Append is not idempotent. <em>(Days 5–6)</em></p>
+</details>
+<p><strong>Score:</strong> ___ / 15. Aim for 12+. Below 10? Re-read the 📖 sections of the days where you missed questions before starting Week 2.</p>
+<hr />
+<h2 id="part-2--tricky-scenarios-15-min">Part 2 — Tricky scenarios (15 min)<a class="anchor" href="#part-2--tricky-scenarios-15-min" title="Permanent link">#</a></h2>
+<p>Spend about 5 minutes on each: write bullet points before revealing.</p>
+<h3 id="scenario-a-the-new-export">Scenario A: "The new export"<a class="anchor" href="#scenario-a-the-new-export" title="Permanent link">#</a></h3>
+<p>The wine supplier moves to a new export tool. The next morning:
+- Bronze row count is normal (32,790).
+- Silver quarantine jumps from 0 to <strong>1,140</strong> rows, all "invalid rating".
+- Two new columns appear in the file: <code>sku</code> and <code>currency</code>.
+- Gold dashboards look normal, but finance asks why <em>Collectible</em> wines' average price jumped 8%.</p>
+<p>What happened, and what do you do?</p>
+<details>
+<summary>Model answer</summary>
+<p><strong>Hypotheses, ranked:</strong>
+1. <strong>Format change in <code>rating</code>:</strong> the new tool may write ratings as <code>"91/100"</code> or with a decimal comma (<code>"91,0"</code>). <code>try_cast</code> turns those into NULL, which the quality rule then quarantines. Check: <code>SELECT rating FROM bronze … WHERE try_cast(rating AS DOUBLE) IS NULL LIMIT 20</code>.
+2. <strong>The new columns shifted positions.</strong> If the reader maps columns <em>by position</em> using an explicit schema (as our Bronze does), adding <code>sku</code> and <code>currency</code> in the middle of the file shifts every later column. That could also explain the price change: a different column is now being read as <code>price</code>. Check the header against the schema.
+3. <strong>Currency:</strong> a new <code>currency</code> column suggests some prices may now be in EUR or GBP. Averages mixing currencies would explain the 8% shift in <em>Collectible</em> wines (many are French imports).</p>
+<p><strong>Actions:</strong>
+- <strong>Contain:</strong> hold the Gold refresh (or mark the dashboards as stale), since quarantine growth means Silver is incomplete.
+- <strong>Diagnose</strong> with the queries above; compare the old and new file headers.
+- <strong>Fix:</strong> read by <strong>header name</strong>, not position (or update the schema to include <code>sku</code> and <code>currency</code>); parse the new rating format explicitly; convert prices to one currency using a rates table (or filter to the expected currency) before aggregating.
+- <strong>Reprocess:</strong> rerun Silver and Gold from Bronze. Because the pipeline is idempotent, a rerun is safe.
+- <strong>Prevent:</strong> a schema-drift check (alert when the header changes); a quarantine-rate alert (e.g. &gt; 1%); a data contract with the supplier (agreed columns, formats, change notice).</p>
+</details>
+<h3 id="scenario-b-the-double-run">Scenario B: "The double run"<a class="anchor" href="#scenario-b-the-double-run" title="Permanent link">#</a></h3>
+<p>A scheduler bug triggers your daily pipeline twice, 2 minutes apart, and the runs overlap. Afterwards:
+- Bronze has the day's rows twice.
+- A later MERGE into another table fails with <em>"multiple source rows matched the same target row"</em>.</p>
+<p>Explain both symptoms and fix the design.</p>
+<details>
+<summary>Model answer</summary>
+<ul>
+<li><strong>Bronze doubled:</strong> the Bronze write used <code>append</code>, not per-file <code>replaceWhere</code>, so both runs added the same file's rows.</li>
+<li><strong>MERGE failure:</strong> the MERGE reads that day's Bronze rows as its source. With every key now appearing twice in the source, Delta refuses: each target row may match at most one source row.</li>
+</ul>
+<p><strong>Fixes:</strong>
+1. Make Bronze idempotent: <code>overwrite</code> + <code>replaceWhere _source_file = …</code> (or a per-date slice).
+2. Deduplicate the MERGE source anyway (<code>row_number</code> per key, latest first). Real sources can send duplicates too.
+3. Prevent overlap: set the job's <strong>max concurrent runs = 1</strong>, so a second trigger waits or is skipped.
+4. Add a uniqueness check on Bronze per file or day that alerts before downstream steps run.
+5. Clean up: replace the day's Bronze slice once, rerun the MERGE, and verify counts.</p>
+<p>Interview framing: "contain → diagnose → fix → prevent".</p>
+</details>
+<hr />
+<h2 id="part-3--mock-interview-20-min">Part 3 — Mock interview (20 min)<a class="anchor" href="#part-3--mock-interview-20-min" title="Permanent link">#</a></h2>
+<p><strong>Rules:</strong> set a timer. Answer each question <strong>aloud</strong> in at most 2 minutes, ideally recording yourself on your phone. Then reveal the model answer and score yourself with the rubric.</p>
+<p><strong>Rubric (0–2 each, so max 6 per question):</strong>
+- <strong>Correctness:</strong> 0 wrong · 1 partly right · 2 right and precise
+- <strong>Structure:</strong> 0 rambling · 1 some order · 2 clear (short answer → explanation → example)
+- <strong>Evidence:</strong> 0 none · 1 a generic example · 2 a concrete example from your own hands-on work (e.g. "in my wine pipeline…")</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Level</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>🟢</td>
+<td>What is a lakehouse, and why did it replace the lake + warehouse setup?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>🟢</td>
+<td>Explain transformations vs actions with an example.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>🟡</td>
+<td>Walk me through what happens when you run <code>df.groupBy("country").count().show()</code>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>🟡</td>
+<td>How do you handle corrupt or malformed records when ingesting files?</td>
+</tr>
+<tr>
+<td>5</td>
+<td>🟡</td>
+<td>Your join produced more rows than the left table. Why, and how do you fix it?</td>
+</tr>
+<tr>
+<td>6</td>
+<td>🟡</td>
+<td>What is Delta Lake's transaction log and what does it enable?</td>
+</tr>
+<tr>
+<td>7</td>
+<td>🔴</td>
+<td>Two jobs write to the same Delta table at the same time. What happens?</td>
+</tr>
+<tr>
+<td>8</td>
+<td>🔴</td>
+<td>Explain the DROPMALFORMED count-vs-collect discrepancy.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>🧩</td>
+<td>A pipeline failed halfway and the rerun inflated revenue by 40%. Diagnose and prevent.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>🧩</td>
+<td>Walk me through a pipeline you've built: design, quality and reruns.</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>Model answers 1–5</summary>
+<ol>
+<li><strong>Lakehouse:</strong> one copy of data in open formats in object storage, plus a transactional table format (Delta) giving ACID, MERGE, schema enforcement, time travel and governance. It replaced copying data between a lake (cheap, flexible, unreliable) and a warehouse (reliable, expensive, structured-only), which caused duplicated cost, inconsistent numbers and two permission models. <em>(Day 1 E1/M3)</em></li>
+<li><strong>Transformations vs actions:</strong> transformations are lazy descriptions (<code>filter</code>, <code>withColumn</code>, <code>join</code>); actions trigger execution (<code>count</code>, <code>show</code>, <code>write</code>). Example: in my Day 2 notebook, defining the transformations took 0.18 s, while the <code>count()</code> took about 1.8 s because that's when the work ran. Each action re-runs the plan. <em>(Day 2)</em></li>
+<li><strong>groupBy → count → show:</strong> the driver builds the plan; Catalyst optimises it; stage 1 scans the partitions and computes partial counts per country; an Exchange shuffles those partial counts by country; stage 2 merges them into final counts; <code>show</code> brings the first 20 rows to the driver. With AQE, the shuffle partitions may be coalesced. <em>(Day 2 M2/H1)</em></li>
+<li><strong>Malformed records:</strong> an explicit schema; PERMISSIVE mode with a corrupt-record column (or rescued data with Auto Loader / read_files) in Bronze; <code>try_cast</code> in Silver; rows failing rules go to a quarantine table with a reason; alert on quarantine rate; never validate with <code>count()</code> alone. My example: the wine file's escape issue showed up as 2,265 quarantined "invalid price" rows. <em>(Days 3, 6)</em></li>
+<li><strong>More rows after a join:</strong> fan-out, because the right side's key isn't unique. Check with <code>groupBy(key).count().filter("count &gt; 1")</code>. Fix: deduplicate the right side with <code>row_number</code> and a deterministic order, join on a unique key, or use a semi join if only existence matters. Example: Krug appears 3 times in the catalogue, so 2 orders became 6 rows and quantity tripled. <em>(Day 4)</em></li>
+</ol>
+</details>
+<details>
+<summary>Model answers 6–10</summary>
+<ol start="6">
+<li><strong>Transaction log:</strong> <code>_delta_log</code> holds ordered JSON commits of add/remove file actions, plus checkpoints. It enables atomic commits, isolated reads of a consistent version, optimistic concurrency, time travel and restore, schema enforcement (the schema is stored in the log), and file statistics for data skipping. <em>(Day 5)</em></li>
+<li><strong>Concurrent writers:</strong> optimistic concurrency. Both try to commit the next version; the loser checks for conflicts. Blind appends are retried automatically; overlapping modifications fail with a concurrent-modification exception. Mitigations: writers touch disjoint data (partition predicates), a concurrency limit of 1 for conflicting jobs, retries. <em>(Day 5 H2)</em></li>
+<li><strong>DROPMALFORMED discrepancy:</strong> column pruning. <code>count()</code> needs no columns, so fields aren't parsed and malformed values aren't detected; <code>collect()</code> parses every column, detects the bad row and drops it. Don't validate parsing with <code>count()</code>. <em>(Day 3 H1)</em></li>
+<li><strong>Revenue +40%:</strong> a non-idempotent append. Partial data was committed by the failed run, and the rerun appended the day again. Fix the data with replaceWhere from source or RESTORE plus a single rerun. Prevent with MERGE on <code>order_id</code> or a partition overwrite, a uniqueness test, and reconciliation with the source. <em>(Day 6 T1, RQ-002)</em></li>
+<li><strong>Your pipeline (wine medallion v0):</strong> Bronze holds raw strings with <code>_source_file</code> and <code>_ingested_at</code>, replaced per file with <code>replaceWhere</code>. Silver uses <code>try_cast</code> typing, cleaning, quality rules into a quarantine table with reasons, and deduplication by name (highest rating, then price): 32,780 → 32,726 rows. Gold has country × variety stats (38 rows) and top-rated wines (2,528). Reruns produce identical counts (proven). A known issue I found: an escape bug that would silently corrupt 2,265 prices, now caught by quarantine. <em>(Day 6)</em></li>
+</ol>
+</details>
+<p><strong>Mock score:</strong> ___ / 60. 45+ is ready to move on; 35–44, revisit the weakest areas; below 35, repeat the hands-on of your weakest day.</p>
+<hr />
+<h2 id="part-4--reflection-and-log-10-min">Part 4 — Reflection and log (10 min)<a class="anchor" href="#part-4--reflection-and-log-10-min" title="Permanent link">#</a></h2>
+<h3 id="weak-spots-table">Weak spots table<a class="anchor" href="#weak-spots-table" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Question / topic</th>
+<th>What I got wrong or was unsure about</th>
+<th>Day to revisit</th>
+<th>Re-checked?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="real-interview-questions-this-week">Real interview questions this week<a class="anchor" href="#real-interview-questions-this-week" title="Permanent link">#</a></h3>
+<p>Did you see or hear any interview questions this week? Share them in chat. They'll be answered in the <a href="../../interview-question-log.html">interview-question-log.md</a> and added to the matching day. This week's mapped questions: <strong>RQ-002</strong> (Day 6).</p>
+<h3 id="week-1-log">Week 1 log<a class="anchor" href="#week-1-log" title="Permanent link">#</a></h3>
+<p>Update <a href="../../../../curriculum/progress.csv">progress.csv</a> for days 1–7 (status, minutes, confidence 1–5, notes).</p>
+<h3 id="looking-ahead">Looking ahead<a class="anchor" href="#looking-ahead" title="Permanent link">#</a></h3>
+<p>Week 2 builds the transformation fluency every coding round tests: <strong>window functions</strong> (top-N, latest record, running totals), <strong>nested JSON</strong>, <strong>timestamps and time zones</strong> (where the famous "3,639 rows" bug lives), <strong>UDFs vs built-ins</strong>, and <strong>file formats</strong>, ending with a messy-feed mini-project.</p>
+<div class="foot">Generated from <a href="../../../../curriculum/phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.md">curriculum/phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

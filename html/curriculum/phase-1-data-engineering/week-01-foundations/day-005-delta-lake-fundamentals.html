@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 5 — Delta Lake fundamentals</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="../../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../../interview-question-log.html">Real Interview Question Log</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a href="day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a class="current" href="day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="../../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="../../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="../../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="../../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="../../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">curriculum/phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.md</div>
+<h1 id="day-5--delta-lake-fundamentals">Day 5 — Delta Lake fundamentals<a class="anchor" href="#day-5--delta-lake-fundamentals" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase · Week</strong></td>
+<td>1 · Week 1: Foundations</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>60 min</td>
+</tr>
+<tr>
+<td><strong>You'll need</strong></td>
+<td><code>workspace.default.wines_clean</code> (Day 3)</td>
+</tr>
+<tr>
+<td><strong>By the end you can</strong></td>
+<td>Explain what Delta adds to Parquet and how the transaction log works · use write modes correctly · run UPDATE, DELETE and MERGE · read table history and time-travel · restore a table · explain schema enforcement</td>
+</tr>
+</tbody>
+</table>
+<p><a href="day-004-aggregations-joins-spark-sql.html">← Day 4</a> · <a href="../../SYLLABUS.html">Syllabus</a> · <a href="day-006-mini-project-medallion-v0.html">Day 6 →</a></p>
+<hr />
+<h2 id="-warm-up-5-min">🔁 Warm-up (5 min)<a class="anchor" href="#-warm-up-5-min" title="Permanent link">#</a></h2>
+<p><strong>1. A join doubled your revenue. What's the first thing you check?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Whether the join key is unique on the side that should be unique: <code>groupBy(key).count().filter("count &gt; 1")</code>. Duplicate keys cause fan-out.</p>
+</details>
+<p><strong>2. What does a left anti join return?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Rows from the left side with no match on the right, using only the left's columns. Typical uses: orphan records, customers who never ordered.</p>
+</details>
+<p><strong>3. Why can <code>countDistinct</code> be expensive on huge tables, and what's the alternative?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>It has to shuffle every distinct value to count it exactly. <code>approx_count_distinct</code> (HyperLogLog) uses small fixed memory, with ~1–5% error.</p>
+</details>
+<hr />
+<h2 id="-learn-20-min">📖 Learn (20 min)<a class="anchor" href="#-learn-20-min" title="Permanent link">#</a></h2>
+<h3 id="1-why-plain-parquet-isnt-enough">1. Why plain Parquet isn't enough<a class="anchor" href="#1-why-plain-parquet-isnt-enough" title="Permanent link">#</a></h3>
+<p>Parquet is an excellent <em>file</em> format (columnar, compressed, with statistics), but a folder of Parquet files isn't a reliable <em>table</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Problem with a plain folder of files</th>
+<th>What goes wrong in practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No atomic writes</strong></td>
+<td>A job writes 60 of 100 files, then crashes. Readers see a half-written table</td>
+</tr>
+<tr>
+<td><strong>No updates or deletes</strong></td>
+<td>GDPR asks you to delete one customer: you must rewrite whole folders by hand</td>
+</tr>
+<tr>
+<td><strong>No isolation</strong></td>
+<td>A reader listing files while a writer adds and removes them sees an inconsistent mix</td>
+</tr>
+<tr>
+<td><strong>No schema enforcement</strong></td>
+<td>A job appends files with a different schema; readers break later</td>
+</tr>
+<tr>
+<td><strong>No history</strong></td>
+<td>A bad overwrite destroys yesterday's data for good</td>
+</tr>
+<tr>
+<td><strong>Slow listing</strong></td>
+<td>Finding which files form the table means listing millions of objects</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Delta Lake</strong> solves all of these with a <strong>transaction log</strong>, and is the default table format on Databricks. Every table you've created this week is already Delta.</p>
+<hr />
+<h3 id="2-how-the-transaction-log-works">2. How the transaction log works<a class="anchor" href="#2-how-the-transaction-log-works" title="Permanent link">#</a></h3>
+<p>A Delta table is a folder like:</p>
+<pre><code>wines_delta/
+├── _delta_log/
+│   ├── 00000000000000000000.json      ← version 0 (CREATE)
+│   ├── 00000000000000000001.json      ← version 1 (UPDATE)
+│   ├── 00000000000000000002.json      ← version 2 (DELETE)
+│   └── 00000000000000000010.checkpoint.parquet   ← periodic summary for fast reads
+├── part-00000-....snappy.parquet
+├── part-00001-....snappy.parquet
+└── ...
+</code></pre>
+<p>Each commit file lists <strong>actions</strong>:</p>
+<pre><code class="language-json">{&quot;commitInfo&quot;: {&quot;operation&quot;: &quot;UPDATE&quot;, &quot;operationParameters&quot;: {&quot;predicate&quot;: &quot;...&quot;}, ...}}
+{&quot;remove&quot;: {&quot;path&quot;: &quot;part-00000-aaa.snappy.parquet&quot;, ...}}
+{&quot;add&quot;:    {&quot;path&quot;: &quot;part-00000-bbb.snappy.parquet&quot;, &quot;stats&quot;: &quot;{\&quot;numRecords\&quot;: 5473, \&quot;minValues\&quot;: {...}, \&quot;maxValues\&quot;: {...}}&quot;}}
+</code></pre>
+<p><strong>How each guarantee is achieved:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Guarantee</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atomicity</strong> (all or nothing)</td>
+<td>Data files are written first. The commit JSON is written last, in a single atomic step. A crash before the commit leaves orphan files that no reader ever sees</td>
+</tr>
+<tr>
+<td><strong>Consistency / isolation</strong></td>
+<td>A reader picks a version and reads exactly the files that version lists. Concurrent writers use <em>optimistic concurrency</em>: each tries to create the next version number; if two writers conflict on the same data, one fails with a conflict error and retries</td>
+</tr>
+<tr>
+<td><strong>Durability</strong></td>
+<td>Committed files live in durable object storage</td>
+</tr>
+<tr>
+<td><strong>Time travel</strong></td>
+<td>Old versions' file lists remain in the log; their files stay until <code>VACUUM</code> deletes them</td>
+</tr>
+<tr>
+<td><strong>Fast queries</strong></td>
+<td>Per-file <strong>statistics</strong> (row count, min/max of columns) let queries skip files (Week 4)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important consequence: Delta never modifies a file in place.</strong> An <code>UPDATE</code> of one row rewrites the <em>whole Parquet file</em> containing it: the old file is "removed" in the log and a new one "added". (Deletion vectors, covered in Week 5, soften this by marking rows as deleted instead of rewriting the file.)</p>
+<hr />
+<h3 id="3-writing-data-save-modes">3. Writing data: save modes<a class="anchor" href="#3-writing-data-save-modes" title="Permanent link">#</a></h3>
+<pre><code class="language-python">df.write.mode(&quot;append&quot;).saveAsTable(&quot;t&quot;)      # add rows
+df.write.mode(&quot;overwrite&quot;).saveAsTable(&quot;t&quot;)   # replace ALL data (new version; old one still in history)
+df.write.mode(&quot;error&quot;).saveAsTable(&quot;t&quot;)       # default: fail if the table exists
+df.write.mode(&quot;ignore&quot;).saveAsTable(&quot;t&quot;)      # do nothing if the table exists
+</code></pre>
+<p>SQL equivalents: <code>INSERT INTO</code> (append), <code>INSERT OVERWRITE</code> / <code>CREATE OR REPLACE TABLE … AS</code> (overwrite).</p>
+<p><strong>Selective overwrite:</strong> replace only a slice, atomically:</p>
+<pre><code class="language-python">df.write.mode(&quot;overwrite&quot;).option(&quot;replaceWhere&quot;, &quot;load_date = '2026-01-15'&quot;).saveAsTable(&quot;t&quot;)
+</code></pre>
+<p>This is the basis of idempotent daily loads (Day 6, and the "revenue +40%" interview question).</p>
+<blockquote>
+<p><strong>Common mistake:</strong> using <code>append</code> for a daily job. If it reruns after a failure, the day's rows are added twice. <code>overwrite</code> with <code>replaceWhere</code> (or MERGE) makes reruns safe.</p>
+</blockquote>
+<hr />
+<h3 id="4-changing-data-update-delete-merge">4. Changing data: UPDATE, DELETE, MERGE<a class="anchor" href="#4-changing-data-update-delete-merge" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">UPDATE wines_delta SET price = price * 1.10 WHERE region LIKE '%Bordeaux%';
+DELETE FROM wines_delta WHERE rating &lt; 88;
+INSERT INTO wines_delta VALUES (...);
+</code></pre>
+<p><strong>MERGE</strong> (upsert) is the workhorse of data engineering. It applies a batch of changes in one atomic statement:</p>
+<pre><code class="language-sql">MERGE INTO wines_delta AS t
+USING price_changes AS s
+ON t.name = s.name
+WHEN MATCHED THEN UPDATE SET t.price = s.new_price
+WHEN NOT MATCHED THEN INSERT (name, region, variety, rating, price)
+                      VALUES (s.name, s.region, s.variety, s.rating, s.new_price);
+</code></pre>
+<ul>
+<li><strong>WHEN MATCHED:</strong> a row with that key exists, so update it (or delete it, with <code>THEN DELETE</code>).</li>
+<li><strong>WHEN NOT MATCHED:</strong> a new key, so insert it.</li>
+<li><strong>WHEN NOT MATCHED BY SOURCE:</strong> a target row missing from the source, so delete or flag it (useful for full syncs).</li>
+</ul>
+<p><strong>Rule:</strong> each target row may match <strong>at most one</strong> source row. If the source has duplicate keys, MERGE fails with an error that multiple source rows matched the same target row. Deduplicate the source first. (Duplicates on the <em>target</em> side are allowed; each matching target row gets updated, which is usually a sign of a data problem anyway.)</p>
+<hr />
+<h3 id="5-history-time-travel-and-restore">5. History, time travel and restore<a class="anchor" href="#5-history-time-travel-and-restore" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">DESCRIBE HISTORY wines_delta;
+</code></pre>
+<p>returns one row per version, with columns including <code>version</code>, <code>timestamp</code>, <code>userName</code>, <code>operation</code> (CREATE TABLE AS SELECT, UPDATE, DELETE, WRITE, MERGE…), <code>operationParameters</code> (e.g. the predicate) and <code>operationMetrics</code> (e.g. <code>numUpdatedRows</code>, <code>numDeletedRows</code>, <code>numTargetRowsInserted</code>).</p>
+<p><strong>Time travel:</strong></p>
+<pre><code class="language-sql">SELECT COUNT(*) FROM wines_delta VERSION AS OF 0;
+SELECT COUNT(*) FROM wines_delta TIMESTAMP AS OF '2026-12-21 10:00:00';
+</code></pre>
+<p><strong>Restore:</strong></p>
+<pre><code class="language-sql">RESTORE TABLE wines_delta TO VERSION AS OF 1;
+</code></pre>
+<p><code>RESTORE</code> doesn't delete history. It creates a <em>new</em> version whose contents equal version 1, so you can even undo a restore.</p>
+<p><strong>Retention:</strong> old files are deleted by <code>VACUUM</code> once they're older than the retention period (default <strong>7 days</strong>). After that, you can't travel back further. Time travel is an operational safety net, not a long-term backup or audit archive.</p>
+<hr />
+<h3 id="6-schema-enforcement-and-evolution">6. Schema enforcement and evolution<a class="anchor" href="#6-schema-enforcement-and-evolution" title="Permanent link">#</a></h3>
+<p>Delta <strong>rejects writes whose schema doesn't match</strong> the table. That's <em>enforcement</em>:</p>
+<pre><code class="language-python">extra = spark.createDataFrame([(&quot;X&quot;, 1.0, &quot;promo&quot;)], &quot;name STRING, price DOUBLE, campaign STRING&quot;)
+extra.write.mode(&quot;append&quot;).saveAsTable(&quot;workspace.default.wines_delta&quot;)
+# AnalysisException: [DELTA_METADATA_MISMATCH] / schema mismatch ... 'campaign'
+</code></pre>
+<p>When a new column is <strong>intended</strong>, allow <em>evolution</em> explicitly:</p>
+<pre><code class="language-python">extra.write.mode(&quot;append&quot;).option(&quot;mergeSchema&quot;, &quot;true&quot;).saveAsTable(&quot;...&quot;)
+</code></pre>
+<p>Existing rows get NULL in the new column. Renames, drops and type changes need more care (column mapping, type widening: Week 5).</p>
+<blockquote>
+<p><strong>Why this matters:</strong> without enforcement, one upstream change silently corrupts a table that 20 dashboards depend on. With it, the pipeline fails loudly, and you decide.</p>
+</blockquote>
+<hr />
+<h2 id="-hands-on-25-min">🛠️ Hands-on (25 min)<a class="anchor" href="#-hands-on-25-min" title="Permanent link">#</a></h2>
+<p>Use a <strong>SQL</strong> notebook <code>day05_delta</code> (Python cells marked).</p>
+<h3 id="step-1--create-a-delta-table-version-0">Step 1 — Create a Delta table (version 0)<a class="anchor" href="#step-1--create-a-delta-table-version-0" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">CREATE OR REPLACE TABLE workspace.default.wines_delta AS
+SELECT name, region, variety, rating, price
+FROM workspace.default.wines_clean
+WHERE country = 'France' AND variety = 'Red Wine';
+
+SELECT COUNT(*) AS rows, ROUND(AVG(price), 2) AS avg_price FROM workspace.default.wines_delta;
+</code></pre>
+<p><strong>Expected:</strong> <strong>5,473</strong> rows; average price <strong>83.38</strong>.</p>
+<h3 id="step-2--make-four-changes-versions-14">Step 2 — Make four changes (versions 1–4)<a class="anchor" href="#step-2--make-four-changes-versions-14" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">-- v1: Bordeaux prices +10%
+UPDATE workspace.default.wines_delta
+SET price = ROUND(price * 1.10, 2)
+WHERE region LIKE '%Bordeaux%';
+
+-- v2: remove low-rated wines
+DELETE FROM workspace.default.wines_delta WHERE rating &lt; 88;
+
+-- v3: add a new wine
+INSERT INTO workspace.default.wines_delta
+VALUES ('Chateau Exemple Rouge 2020', 'Bordeaux, France', 'Red Wine', 90.0, 24.99);
+
+-- v4: upsert price changes (2 existing wines + 1 new)
+CREATE OR REPLACE TEMP VIEW price_changes AS
+SELECT * FROM VALUES
+  ('Agly Brothers Cotes du Roussillon 2003',       'Côtes du Roussillon, Roussillon, South of France, France', 'Red Wine', 92.0, 24.50),
+  ('Alain Brumont Chateau Bouscasse Madiran 2011', 'Southwest, France',                                       'Red Wine', 92.0, 29.99),
+  ('Domaine Nouveau Cahors 2021',                  'Cahors, Southwest, France',                               'Red Wine', 89.0, 18.00)
+AS v(name, region, variety, rating, new_price);
+
+MERGE INTO workspace.default.wines_delta AS t
+USING price_changes AS s
+ON t.name = s.name
+WHEN MATCHED THEN UPDATE SET t.price = s.new_price
+WHEN NOT MATCHED THEN INSERT (name, region, variety, rating, price)
+                      VALUES (s.name, s.region, s.variety, s.rating, s.new_price);
+</code></pre>
+<p><strong>Expected along the way:</strong> v1 updates <strong>2,493</strong> rows; v2 deletes <strong>53</strong>; v4 updates <strong>2</strong> and inserts <strong>1</strong> (if the two names are unique in your table, which they should be).</p>
+<h3 id="step-3--read-the-history-5-min">Step 3 — Read the history (5 min)<a class="anchor" href="#step-3--read-the-history-5-min" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">DESCRIBE HISTORY workspace.default.wines_delta;
+</code></pre>
+<p>Find versions <strong>0 → 4</strong>, and in <code>operationMetrics</code> confirm: <code>numUpdatedRows = 2493</code> (v1), <code>numDeletedRows = 53</code> (v2), <code>numOutputRows = 1</code> (v3), <code>numTargetRowsUpdated = 2, numTargetRowsInserted = 1</code> (v4).</p>
+<p>Now the row counts per version:</p>
+<pre><code class="language-sql">SELECT 'v0' AS version, COUNT(*) AS rows FROM workspace.default.wines_delta VERSION AS OF 0
+UNION ALL SELECT 'v2', COUNT(*) FROM workspace.default.wines_delta VERSION AS OF 2
+UNION ALL SELECT 'now', COUNT(*) FROM workspace.default.wines_delta;
+</code></pre>
+<p><strong>Expected:</strong> v0 = <strong>5,473</strong> · v2 = <strong>5,420</strong> · now = <strong>5,422</strong> (5,420 + 1 insert + 1 merged insert).</p>
+<h3 id="step-4--oops-recover-from-a-bad-write-5-min">Step 4 — "Oops": recover from a bad write (5 min)<a class="anchor" href="#step-4--oops-recover-from-a-bad-write-5-min" title="Permanent link">#</a></h3>
+<p>Simulate a mistake:</p>
+<pre><code class="language-sql">UPDATE workspace.default.wines_delta SET price = 0;      -- v5: someone forgot the WHERE clause!
+SELECT ROUND(AVG(price), 2) FROM workspace.default.wines_delta;  -- 0.00
+</code></pre>
+<p>Recover it <strong>without</strong> reloading from source:</p>
+<details>
+<summary>Solution</summary>
+<pre><code class="language-sql">DESCRIBE HISTORY workspace.default.wines_delta;            -- the bad UPDATE is version 5
+SELECT ROUND(AVG(price), 2) FROM workspace.default.wines_delta VERSION AS OF 4;   -- check v4 is good
+RESTORE TABLE workspace.default.wines_delta TO VERSION AS OF 4;
+SELECT ROUND(AVG(price), 2) FROM workspace.default.wines_delta;   -- back to normal
+DESCRIBE HISTORY workspace.default.wines_delta;            -- v6 = RESTORE; v5 is still in history
+</code></pre>
+<p>This is the real incident playbook: find the bad version in the history, verify the previous one, restore, and note that the restore itself is recorded as a version.</p>
+</details>
+<h3 id="step-5--schema-enforcement-python-cell-3-min">Step 5 — Schema enforcement (Python cell, 3 min)<a class="anchor" href="#step-5--schema-enforcement-python-cell-3-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python"># Same columns and types as the table, plus one new column: campaign
+extra = spark.sql(&quot;&quot;&quot;
+  SELECT 'Test Wine 2022' AS name, 'Bordeaux, France' AS region, 'Red Wine' AS variety,
+         CAST(88.0 AS DOUBLE) AS rating, CAST(15.00 AS DECIMAL(10,2)) AS price,
+         'summer_promo' AS campaign&quot;&quot;&quot;)
+
+try:
+    extra.write.mode(&quot;append&quot;).saveAsTable(&quot;workspace.default.wines_delta&quot;)
+except Exception as e:
+    print(&quot;Rejected:&quot;, str(e)[:200])
+
+extra.write.mode(&quot;append&quot;).option(&quot;mergeSchema&quot;, &quot;true&quot;).saveAsTable(&quot;workspace.default.wines_delta&quot;)
+display(spark.sql(&quot;SELECT name, price, campaign FROM workspace.default.wines_delta WHERE campaign IS NOT NULL&quot;))
+</code></pre>
+<p><strong>Expected:</strong> the first write is rejected with a schema-mismatch error; with <code>mergeSchema</code> it succeeds, and the table gains a <code>campaign</code> column (NULL for all old rows).</p>
+<h3 id="step-6--look-at-the-files-optional-2-min">Step 6 — Look at the files (optional, 2 min)<a class="anchor" href="#step-6--look-at-the-files-optional-2-min" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">DESCRIBE DETAIL workspace.default.wines_delta;
+</code></pre>
+<p>Note <code>numFiles</code>, and the version-related details. Compare <code>numFiles</code> before and after an UPDATE in a fresh table: rewriting whole files is how Delta updates work.</p>
+<hr />
+<h2 id="-interview-questions-10-min">🎯 Interview questions (10 min)<a class="anchor" href="#-interview-questions-10-min" title="Permanent link">#</a></h2>
+<h3 id="-easy">🟢 Easy<a class="anchor" href="#-easy" title="Permanent link">#</a></h3>
+<p><strong>E1. What is Delta Lake?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>An open-source table format that stores data as Parquet files plus a transaction log (<code>_delta_log</code>). The log adds ACID transactions, UPDATE/DELETE/MERGE, schema enforcement and evolution, time travel, and file-level statistics for data skipping. It's the default table format on Databricks.</p>
+</details>
+<p><strong>E2. What does <code>DESCRIBE HISTORY</code> show?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>One row per table version: version number, timestamp, user, operation (WRITE, UPDATE, DELETE, MERGE, OPTIMIZE, RESTORE…), its parameters (like the predicate), and metrics (rows updated, inserted, deleted, files added and removed). It's the first place to look when investigating "who changed this table and when".</p>
+</details>
+<p><strong>E3. What's the difference between append and overwrite modes?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Append adds the new rows to the existing data. Overwrite replaces all the table's data with the new data, as a new version (the old data stays available through time travel until vacuumed). <code>replaceWhere</code> with overwrite replaces only the rows matching a condition, e.g. one date.</p>
+</details>
+<h3 id="-medium">🟡 Medium<a class="anchor" href="#-medium" title="Permanent link">#</a></h3>
+<p><strong>M1. How does time travel work, and what limits it?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Each version in the transaction log records which data files make up the table. Querying <code>VERSION AS OF n</code> or <code>TIMESTAMP AS OF t</code> reads that version's file list. Old files remain until <code>VACUUM</code> deletes unreferenced files older than the retention period (7 days by default), so you can't travel back past the vacuum horizon. Log retention also limits how far back the history goes. It's for recovery, auditing recent changes and reproducing results, not long-term archiving.</p>
+</details>
+<p><strong>M2. Explain MERGE and a common error it throws.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>MERGE applies inserts, updates and deletes from a source to a target in one atomic transaction, based on a match condition: WHEN MATCHED → update/delete; WHEN NOT MATCHED → insert; WHEN NOT MATCHED BY SOURCE → delete/flag target rows absent from the source. A common error: multiple source rows match the same target row, i.e. duplicate keys in the source batch. Fix it by deduplicating the source first, e.g. keep the latest record per key with <code>row_number</code>.</p>
+</details>
+<p><strong>M3. What is schema enforcement and how do you allow a new column?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Delta checks every write against the table schema and rejects mismatches (unknown columns, incompatible types), so bad data can't silently corrupt the table. To add an intended new column, use <code>.option("mergeSchema", "true")</code> on the write (or <code>ALTER TABLE ADD COLUMN</code>); existing rows get NULL in it. Renames and drops need column mapping; type changes need type widening or a rewrite.</p>
+</details>
+<h3 id="-hard">🔴 Hard<a class="anchor" href="#-hard" title="Permanent link">#</a></h3>
+<p><strong>H1. How does Delta guarantee atomicity when writing many files to object storage, which has no transactions?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Data files are written first, under unique names; they're invisible because no committed log entry references them yet. Then the writer creates the next commit file (<code>000…N.json</code>) in a single operation that fails if that version already exists (a put-if-absent / mutual-exclusion guarantee; Databricks coordinates this on stores that lack it natively). Readers only see files referenced by committed versions, so either the commit exists and all its files are visible, or it doesn't and none are. Leftover files from failed writes are removed later by VACUUM.</p>
+</details>
+<p><strong>H2. Two jobs write to the same Delta table at the same time. What happens?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Delta uses optimistic concurrency control. Both read the latest version, write their data files, and try to commit version N+1. The first succeeds. The second detects that a newer version exists and checks whether the two transactions conflict, e.g. both modified the same files or partitions, or one deleted files the other read. If they don't conflict (say, both are blind appends), it retries as N+2 automatically. If they do, it fails with a concurrent-modification exception (such as ConcurrentAppendException or ConcurrentDeleteReadException). Mitigations: have writers touch disjoint data (partition predicates in MERGE conditions), serialise conflicting jobs (concurrency 1), use retries, and rely on row-level concurrency where available.</p>
+</details>
+<h3 id="-tricky-scenario">🧩 Tricky scenario<a class="anchor" href="#-tricky-scenario" title="Permanent link">#</a></h3>
+<p><strong>T1. Someone ran <code>UPDATE orders SET status = 'cancelled'</code> without a WHERE clause on a production table 30 minutes ago. Dashboards now show 100% cancellations. What do you do, step by step?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>(1) <strong>Contain:</strong> pause downstream jobs that read <code>orders</code>, so the bad data doesn't spread into aggregates, and tell stakeholders. (2) <strong>Find the bad version:</strong> <code>DESCRIBE HISTORY orders</code> shows the UPDATE, its user and timestamp, say version 812. (3) <strong>Check whether anything legitimate came after it:</strong> if other writes happened after 812, a plain restore would lose them, so you'd instead MERGE the correct <code>status</code> values from <code>VERSION AS OF 811</code> back into the current table for the affected rows. (4) <strong>Verify:</strong> compare counts and status distribution between version 811 and what you're about to restore. (5) <strong>Restore:</strong> <code>RESTORE TABLE orders TO VERSION AS OF 811</code> (if nothing came after), which is recorded as a new version. (6) <strong>Re-run downstream jobs</strong> for the affected period (they should be idempotent). (7) <strong>Prevent:</strong> restrict direct UPDATE rights on production tables to pipelines (Unity Catalog grants), require changes through reviewed jobs, and alert on large UPDATE/DELETE metrics in the history.</p>
+</details>
+<hr />
+<h2 id="-key-takeaways">📌 Key takeaways<a class="anchor" href="#-key-takeaways" title="Permanent link">#</a></h2>
+<ol>
+<li>Delta = <strong>Parquet + a transaction log</strong>. The log gives atomic commits, isolation, history and statistics.</li>
+<li>Delta <strong>never edits files in place</strong>: updates rewrite whole files (until deletion vectors, Week 5).</li>
+<li>Use <strong>overwrite + <code>replaceWhere</code> or MERGE</strong> for reruns, not blind append.</li>
+<li><strong>MERGE needs unique source keys</strong>; deduplicate first.</li>
+<li><strong><code>DESCRIBE HISTORY</code> + time travel + <code>RESTORE</code></strong> is your incident toolkit, within the VACUUM retention window.</li>
+</ol>
+<h2 id="-checklist">✅ Checklist<a class="anchor" href="#-checklist" title="Permanent link">#</a></h2>
+<ul>
+<li>[ ] Created <code>wines_delta</code> and made 4 changes (versions 0–4)</li>
+<li>[ ] Read the metrics in <code>DESCRIBE HISTORY</code></li>
+<li>[ ] Recovered from the "no WHERE clause" accident with <code>RESTORE</code></li>
+<li>[ ] Saw schema enforcement reject a write, then evolved the schema deliberately</li>
+<li>[ ] Interview questions aloud · <a href="../../../../curriculum/progress.csv">progress.csv</a></li>
+</ul>
+<h2 id="-go-deeper">🔗 Go deeper<a class="anchor" href="#-go-deeper" title="Permanent link">#</a></h2>
+<ul>
+<li>Questions: <a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F1 Delta vs Parquet</a>, <a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F5 time travel</a>, <a href="../../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G1 schema evolution</a></li>
+<li>Your course material: <code>I:\Learning\databricks-masterclass\delta_lake\00 DML Operations On Delta Tables.ipynb</code>, <code>01 Time Travel &amp; Versioning.ipynb</code>, <code>02 Schema Validation.ipynb</code>; <code>Databricks-Certified-...\10. Delta+Lake.pdf</code></li>
+</ul>
+<p><strong>Tomorrow:</strong> put the week together and build a Bronze → Silver → Gold pipeline that's safe to rerun. <a href="day-006-mini-project-medallion-v0.html">Day 6 →</a></p>
+<div class="foot">Generated from <a href="../../../../curriculum/phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.md">curriculum/phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

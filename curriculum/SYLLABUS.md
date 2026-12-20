@@ -1,0 +1,323 @@
+# Syllabus: 182 Days, Day by Day
+
+One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock interview. Lessons that are already written are linked; the rest are written week by week, in this order.
+
+**Columns:** *Topic* · *Concepts* you'll learn · *Hands-on* you'll build · *Interview focus*: the kind of questions that day prepares you for.
+
+**Contents:** [Phase 1: Data engineering](#phase-1--data-engineering-on-databricks-weeks-114) (weeks 1–14) · [Phase 2: AI engineering](#phase-2--ai-engineering-on-databricks-weeks-1524) (weeks 15–24) · [Phase 3: Interview readiness](#phase-3--interview-readiness-weeks-2526) (weeks 25–26)
+
+---
+
+# Phase 1 — Data engineering on Databricks (weeks 1–14)
+
+## Week 1 — Foundations: lakehouse, Spark and Delta basics
+**Goal:** understand what Databricks is and how Spark executes code; read, transform and write data; build your first Bronze → Silver → Gold pipeline.
+
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| [1](phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.md) | The lakehouse and the Databricks platform | Warehouse vs lake vs lakehouse; control vs compute plane; serverless; Unity Catalog's catalog.schema.table; volumes; managed vs external | Set up Free Edition; create schema + volume; upload a CSV; query it with SQL; create your first table | "What is a lakehouse?", "Where does my data physically live?" |
+| [2](phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.md) | How Spark works | Distributed processing; driver and executors; partitions; lazy evaluation; transformations vs actions; DAG; Spark Connect | Watch lazy evaluation happen; read `explain()` output; count rows per partition | "Transformation vs action?", "What happens when you run `count()`?" |
+| [3](phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.md) | DataFrames I: reading and transforming | Reading CSV/JSON/Parquet; schema inference vs explicit schema; select/filter/withColumn/cast; NULLs; bad-record handling; ANSI mode | Load and clean the wine dataset with an explicit schema; handle malformed rows | "inferSchema in production?", "Handling corrupt records?" |
+| [4](phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.md) | DataFrames II: aggregations, joins, Spark SQL | groupBy/agg; join types incl. semi/anti; Spark SQL vs DataFrame API (same plan); temp views; first look at shuffles | Price and rating analytics; find orphans with an anti join; compare SQL and DataFrame plans | "Left semi vs inner join?", "Why did my join multiply rows?" |
+| [5](phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.md) | Delta Lake fundamentals | Why Delta; transaction log; ACID; save modes; DESCRIBE HISTORY/DETAIL; time travel; UPDATE/DELETE/MERGE; schema enforcement | Create a Delta table, change it 5 ways, travel back in time, restore it | "Delta vs Parquet?", "How does time travel work?" |
+| [6](phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.md) | Mini-project: medallion pipeline v0 | Bronze/Silver/Gold responsibilities; ingestion metadata; idempotent writes; reruns | Build wine Bronze → Silver → Gold in notebooks and prove reruns don't duplicate | "Walk me through your pipeline", "Revenue +40% after a rerun" |
+| [7](phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.md) | Review + mock interview | Spaced repetition of days 1–6 | 15-question quiz, 2 tricky scenarios, 10-question mock | Mixed |
+
+## Week 2 — Spark SQL, semi-structured data and tricky types
+**Goal:** be fluent in the transformations that appear in every coding round, and the data types that cause production bugs.
+
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 8 | Window functions in Spark | Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE) | Top-N per group, latest record per key, running revenue, in SQL and PySpark | Top-N, dedupe, "second-highest salary" (RQ-001) |
+| 9 | Semi-structured data | Structs, arrays, maps; explode vs explode_outer; from_json/schema_of_json; VARIANT type | Flatten nested order JSON with items and payments | "Flatten nested JSON in PySpark" |
+| 10 | Dates, timestamps and time zones | Session time zone; UTC storage; to_utc_timestamp / from_utc_timestamp; DST; date_trunc; ANSI cast errors | Reproduce and fix a midnight timezone bug (the "3,639 rows" bug) | "Why are daily totals off near midnight?" |
+| 11 | UDFs vs built-ins | Python UDF vs pandas UDF vs SQL UDF; Arrow; higher-order functions (transform, filter, aggregate) | Replace a slow UDF with built-ins; measure the difference | "Why are Python UDFs slow?" |
+| 12 | File formats and writing data | CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); `read_files`; save modes; partitionBy; output file count | Read messy files; write partitioned output; inspect the files | "CSV vs Parquet vs Delta", "Why so many small files?" |
+| 13 | Mini-project: messy order feed → clean Silver | Data profiling; quality counts; quarantine | Clean and flatten a nested feed; quarantine bad rows; report quality metrics | "How do you handle bad data?" |
+| 14 | Review + mock (SQL / PySpark coding round) | | 6 timed coding problems | Coding round |
+
+## Week 3 — Spark internals: how your code actually runs
+**Goal:** read a query plan and explain where time goes. *Local PySpark is set up this week for Spark UI labs.*
+
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 15 | Execution model | Jobs, stages, tasks; narrow vs wide; Catalyst (logical → optimised → physical plan); Tungsten; Photon | Read four `explain("formatted")` outputs; predict the stage count | "Narrow vs wide transformations" |
+| 16 | Shuffles and partitions | Shuffle mechanics; shuffle partitions; repartition vs coalesce; partition sizing | Local Spark UI lab: watch a shuffle; tune partition counts | "repartition vs coalesce" |
+| 17 | Join strategies | Broadcast hash, sort-merge, shuffle hash, nested loop; hints; thresholds | Force each strategy and compare plans and times | "2 TB ⨝ 200 MB" (RQ-005) |
+| 18 | AQE and the query profile | Coalescing partitions, switching joins, skew splitting at runtime; reading Databricks' query profile | Same query with AQE on/off locally; read a query profile on Databricks | "What is AQE?" |
+| 19 | Memory, spill and caching | Executor memory regions; spill; cache/persist (classic vs serverless); lineage and checkpointing | Cause and fix a spill locally; cache vs no cache | "Your job spills to disk: what now?" |
+| 20 | Lab: diagnose three slow queries | Diagnostic method: measure → hypothesise → change one thing | Fix three prepared slow queries; write before/after notes | "Optimise a slow Spark job" |
+| 21 | Review + mock (Spark internals round) | | | Internals rapid-fire + 2 scenarios |
+
+## Week 4 — Performance tuning and data layout
+**Goal:** fix slowness at its root, which is usually data layout and skew.
+
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 22 | Data skew | Detecting skew; AQE skew join; NULL keys; salting; two-stage aggregation | Create a skewed join; fix it three ways | "What is skew and how did you handle it?" |
+| 23 | Small files and OPTIMIZE | Why small files hurt; OPTIMIZE; optimized writes; auto-compaction; target file size | Generate 5,000 tiny files; compact; compare query times | "Too many small files: impact and fix" |
+| 24 | Data skipping and clustering | File statistics; partitioning vs Z-order vs liquid clustering; sargable filters; stats on the first 32 columns | Cluster a table; compare files pruned in the query profile | "Billion-row table, 10 rows, slow" (RQ-003) |
+| 25 | Compute and cost | Serverless vs classic; Photon; DBUs; autoscaling; spot instances; cost attribution | Read billing system tables; estimate a job's cost | "How do you reduce Databricks cost?" |
+| 26 | Writing efficient Spark | Column pruning; predicate pushdown; avoiding collect; loops of withColumn; broadcast variables (concept) | Refactor an inefficient notebook; measure | Code-review style questions |
+| 27 | Tricky scenario lab | Runtime regression, slow MERGE, OOM on collect | Three hands-on investigations with write-ups | Scenario round |
+| 28 | Review + mock | | | Performance round |
+
+## Week 5 — Delta Lake deep dive
+**Goal:** master MERGE, SCD and Delta internals, the most-asked Databricks topics.
+
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 29 | Transaction log internals | Commits, checkpoints, optimistic concurrency, isolation levels, conflict exceptions | Read `_delta_log` JSON; cause a write conflict | "How does Delta guarantee ACID?" |
+| 30 | MERGE in depth | Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance | Upserts and deletes; trigger and fix the duplicate-key error | "Write an upsert", "MERGE is slow" |
+| 31 | SCD Type 1 and 2 by hand | Hash-based change detection; the union trick; point-in-time joins | Build an SCD2 customer dimension; verify a rerun adds nothing | "SCD2 at scale" (RQ-004) |
+| 32 | Schema enforcement and evolution | mergeSchema; column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints | Evolve a table safely; block bad data with constraints | "A producer added a column" |
+| 33 | Time travel, VACUUM, clones, Change Data Feed | Retention; RESTORE; deletion vectors; shallow vs deep clone; CDF | Recover from a bad write; feed a downstream table from CDF | "Recover from a bad write", "What is CDF?" |
+| 34 | Mini-project: SCD2 + CDF pipeline | Idempotency testing | Customer SCD2 → CDF → downstream mart; rerun test | Pipeline walkthrough |
+| 35 | Review + mock | | | Delta round |
+
+## Week 6 — Incremental ingestion and Structured Streaming basics
+**Goal:** load only what's new, exactly once.
+
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 36 | Ingestion patterns | Full vs incremental vs CDC; watermark tables; COPY INTO; idempotency | Watermark-based incremental load with MERGE | "Full vs incremental load" |
+| 37 | Auto Loader | cloudFiles; directory listing vs file events; checkpoints; schema inference, hints and evolution modes; rescued data | Ingest arriving files; add a column mid-stream | "How does Auto Loader avoid reprocessing?" |
+| 38 | Structured Streaming fundamentals | Unbounded-table model; sources/sinks; output modes; triggers (`availableNow` on serverless); checkpoints; exactly-once | First streaming query, file source → Delta | "How does Spark achieve exactly-once?" |
+| 39 | Streaming with Delta | Streaming from a Delta table; foreachBatch + MERGE; CDF as a stream | Upsert stream with foreachBatch | "Streaming upserts" |
+| 40 | Kafka and event sources | Topics, partitions, offsets, consumer groups; reading Kafka in Spark; Event Hubs; replay | Local Kafka-style simulation; read offsets (from your Kafka course folders) | "Kafka consumer lag" |
+| 41 | Lab: messy incremental ingestion | Late files, duplicate files, schema change | Make the pipeline survive all three; prove it with counts | "Hourly pipeline has duplicates" (RQ-006) |
+| 42 | Review + mock | | | Ingestion round |
+
+## Week 7 — Streaming deep dive
+**Goal:** handle event time, late data and state correctly.
+
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 43 | Event time, windows, watermarks | Event vs processing time; tumbling, sliding and session windows; watermark semantics | Windowed aggregation with late events | "What is a watermark?" |
+| 44 | Stateful streaming | State store; deduplication within a watermark; state growth; state TTL | Deduplicate a duplicate-heavy stream; watch state size | "Duplicates in streaming" |
+| 45 | Streaming joins | Stream-static vs stream-stream joins; watermark and time-bound requirements | Join orders and payments streams | "Joining two streams" |
+| 46 | Late data in batch | Rolling lookback; restatement policy; bitemporal modelling | Lookback pipeline (extends drill 4); a bitemporal query | "Late data keeps changing yesterday's numbers" |
+| 47 | Streaming reliability | Restart and recovery; checkpoint problems; reprocessing; monitoring query progress | Kill and restart a stream; verify no loss or duplication | "A stream failed overnight: recovery?" |
+| 48 | Lab: real-time payments aggregation | Correctness checks for streams | Late + duplicate payments → correct per-minute totals | Streaming design |
+| 49 | Review + mock | | | Streaming round |
+
+## Week 8 — Lakeflow Declarative Pipelines (the course labs)
+**Goal:** build pipelines the modern Databricks way. *Labs 1–6 of the Databricks course are done this week.*
+
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 50 | Declarative pipelines | Streaming tables vs materialized views vs views; dependency graph; triggered vs continuous; dev vs prod | Course Lab 1 | "Declarative vs imperative pipelines" |
+| 51 | Expectations | Warn / drop / fail; quarantine pattern; event log queries | Course Lab 2 + quarantine table | "Data quality in pipelines" |
+| 52 | Streaming in pipelines | Auto Loader in pipelines; streaming tables; full refresh | Course Lab 3 | "When is a streaming table right?" |
+| 53 | Auto CDC (apply_changes) | SCD1/SCD2; `sequence_by`; deletes; out-of-order events | Course Lab 6 | "apply_changes vs a hand-written MERGE" |
+| 54 | Pipeline operations | Parameters; multi-file pipelines; incremental MV refresh; monitoring; cost | Course Labs 4–5 | "How do you operate pipelines?" |
+| 55 | Lab: rebuild weeks 5–6 declaratively | Hand-written vs declarative trade-offs | Rebuild SCD2 + ingestion as one pipeline | Trade-off discussion |
+| 56 | Review + mock | | | Lakeflow round |
+
+## Week 9 — Project 1: Retail lakehouse (Olist)
+**Goal:** a complete, documented, portfolio-grade batch pipeline.
+
+| Day | Topic | Hands-on |
+|---|---|---|
+| 57 | Kickoff | Requirements, data exploration, architecture diagram, data contracts |
+| 58 | Bronze | Ingest 9 CSVs with Auto Loader; metadata columns |
+| 59 | Silver | Types, dedupe, timezone handling done once, quality rules, quarantine |
+| 60 | Gold | Star schema (fct_orders, dim_customer SCD2, dim_product), KPIs |
+| 61 | Reliability | Idempotent reruns; inject late data; independent reconciliation job |
+| 62 | Documentation | README, diagram, results, LinkedIn post draft |
+| 63 | Review + project defence | Explain it in 5 and in 20 minutes; answer probing questions |
+
+## Week 10 — Orchestration, testing and CI/CD
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
+| 65 | Orchestration patterns | Backfills, for-each and conditional tasks, run-if, SLAs and alerts; Airflow comparison | Backfill 30 days safely | "Backfill without hurting production" |
+| 66 | Git folders and Asset Bundles | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
+| 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests | Unit-test Project 1 transformations | "How do you test PySpark?" |
+| 68 | CI/CD | GitHub Actions; promotion; rollback; secrets | CI that tests and deploys the bundle | "Describe your CI/CD" |
+| 69 | Lab | Bundle + job + tests + CI for Project 1, end to end | |
+| 70 | Review + mock | | | DevOps round |
+
+## Week 11 — Governance and security (Unity Catalog)
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 71 | Unity Catalog deep dive | Securables, privileges and inheritance, ownership, external locations, storage credentials | Design a catalog layout for dev/prod | "How does UC security work?" |
+| 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification | Row filters + masks on Project 1 | "Row-level security" |
+| 73 | Lineage, audit, system tables | Lineage; audit logs; billing, job and pipeline system tables | Cost + usage dashboard | "Who changed this table?" |
+| 74 | Sharing and federation | Delta Sharing; Lakehouse Federation; clean rooms (concept) | Share a table; federate a query | "Multi-cloud data access" |
+| 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets | Right-to-be-forgotten runbook | "Securing PII" |
+| 76 | Lab | Governance pack for Project 1 | | |
+| 77 | Review + mock | | | Governance round |
+
+## Week 12 — Data modelling and serving
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 78 | Dimensional modelling | Grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
+| 79 | Other models | Data Vault, one-big-table vs star: when each fits a lakehouse | Compare query patterns | "Star vs snowflake vs OBT" |
+| 80 | Databricks SQL | Warehouses; query performance; result caching; materialized views | Tune 3 dashboard queries | "Speed up BI queries" |
+| 81 | Semantic layer | Metric views; consistent KPI definitions; AI/BI dashboards; Genie spaces | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
+| 82 | Serving patterns | BI, reverse ETL, APIs, Lakebase (OLTP) | Serve a gold table to an app | "Serving data to applications" |
+| 83 | Lab | Dashboards + metrics for Project 1 | | |
+| 84 | Review + mock | | | Modelling round |
+
+## Week 13 — Project 2: Real-time messaging analytics
+| Day | Topic | Hands-on |
+|---|---|---|
+| 85 | Design | WhatsApp-style status events; requirements; estimates; architecture |
+| 86 | Generator + Bronze | Event generator; landing; streaming Bronze |
+| 87 | Silver | Dedupe (message_id, status); status precedence for out-of-order events; watermarks |
+| 88 | Gold | Delivery/read funnels per campaign and window; cost per conversation |
+| 89 | Operations | Monitoring; inject failures (restart, schema change, late burst); backfill |
+| 90 | Documentation | Diagram, demo, batch vs streaming cost comparison |
+| 91 | Review + project defence | |
+
+## Week 14 — Data engineering interview sprint
+| Day | Topic | Hands-on |
+|---|---|---|
+| 92 | SQL round | 12 patterns timed + NULL / fan-out traps |
+| 93 | PySpark coding round | Dedupe, top-N, sessionization, flatten JSON, timed |
+| 94 | Internals | Spark/Delta/Databricks rapid-fire + scenarios |
+| 95 | System design | Batch design + streaming design, full mocks |
+| 96 | Behavioral | 6 STAR stories from your real work |
+| 97 | Certification | Databricks Data Engineer Associate practice; close gaps |
+| 98 | Full mock loop | Phase 1 retrospective |
+
+---
+
+# Phase 2 — AI engineering on Databricks (weeks 15–24)
+
+## Week 15 — LLM foundations for engineers
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 99 | How LLMs work | Tokens; context window; attention (intuition); sampling (temperature, top-p); cost and latency model | Token counting; temperature experiments | "Explain an LLM to an engineer" |
+| 100 | Calling models on Databricks | Foundation Model APIs; OpenAI-compatible client; external models via AI Gateway | First chat completion from a notebook | "Hosted vs external models" |
+| 101 | Prompt engineering | System prompts; few-shot; delimiters; reasoning vs concise; templates; prompt registry | Build and version a prompt | "Prompt engineering best practices" |
+| 102 | AI Functions in SQL | ai_query, ai_classify, ai_extract, ai_summarize, ai_parse_document | Batch-classify product reviews in SQL | "LLMs inside data pipelines" |
+| 103 | Structured outputs | JSON schema; Pydantic validation; retries; failure handling | Reliable extraction with validation | "Getting reliable JSON from LLMs" |
+| 104 | Lab: LLM enrichment pipeline | Accuracy vs cost check | Enrich Olist reviews in a job; measure accuracy and cost | "LLM pipeline design" |
+| 105 | Review + mock | | | LLM basics round |
+
+## Week 16 — Embeddings and retrieval
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 106 | Embeddings | What vectors capture; cosine vs dot product; embedding models; dimensions; normalisation | Similarity experiments | "What is an embedding?" |
+| 107 | Chunking | Fixed, recursive, semantic, structure-aware; overlap; metadata; tables and PDFs | Compare chunkers on the same docs | "How do you chunk documents?" |
+| 108 | Document ingestion pipeline | Parsing; incremental chunk tables; deletes and updates | Docs → chunks Delta table (DE skills applied) | "Keeping an index fresh" |
+| 109 | Vector Search on Databricks | Endpoints; Delta Sync index; managed vs self-managed embeddings; filters; hybrid search | Index your repo's docs | "How does vector search work?" |
+| 110 | Retrieval quality | recall@k, MRR; reranking; query rewriting; hybrid; labelled eval sets | Measure and improve retrieval | "Improve RAG retrieval" |
+| 111 | Lab | Index + retrieval evaluation over this repo's docs | | |
+| 112 | Review + mock | | | Retrieval round |
+
+## Week 17 — RAG applications
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 113 | RAG architecture | Prompt assembly; grounding; citations; context budgeting | Diagram + minimal RAG | "Design a RAG system" |
+| 114 | Building a RAG chain | LangChain/LangGraph vs plain Python; Databricks LLM + retriever | RAG chain v1 | Coding RAG |
+| 115 | Multi-turn RAG | Conversation memory; follow-up rewriting | Chat RAG | "Follow-up questions in RAG" |
+| 116 | Failure modes | Hallucination; stale index; conflicting docs; PII leakage; lost-in-the-middle | Reproduce and fix 3 failures | Tricky RAG scenarios |
+| 117 | Tracing | MLflow tracing; spans; debugging retrieval vs generation | Trace and debug RAG v1 | "How do you debug an LLM app?" |
+| 118 | Lab: "Ask my learning repo" v1 | With citations | | |
+| 119 | Review + mock | | | RAG round |
+
+## Week 18 — Evaluation and quality
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 120 | Why evaluation is hard | Golden datasets; synthetic evaluation data | Build a 50-question eval set | "How do you evaluate an LLM app?" |
+| 121 | MLflow 3 GenAI evaluation | `mlflow.genai.evaluate`; built-in LLM judges; custom scorers | Evaluate RAG v1 | "LLM-as-judge pros and cons" |
+| 122 | Human feedback | Review app; labelling; aligning judges with humans | Collect and use feedback | "Human vs automatic evaluation" |
+| 123 | Optimisation | Prompt and model iteration; quality vs cost vs latency; A/B tests | Measured improvement v1 → v2 | "Choosing a model" |
+| 124 | Production monitoring | Production tracing; inference tables; online evaluation; drift | Monitoring dashboard | "Monitoring LLM quality in production" |
+| 125 | Lab | Evaluation suite + v2 with measured gain | | |
+| 126 | Review + mock | | | Evaluation round |
+
+## Week 19 — Agents I
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 127 | What is an agent? | Tool calling; ReAct loop; workflows vs agents (when *not* to use agents) | Minimal tool-calling loop | "Agent vs workflow" |
+| 128 | Tools | Unity Catalog functions as tools; tool design (descriptions, schemas, idempotency, safety) | Three UC tools | "Designing tools for agents" |
+| 129 | Agent Framework | Authoring interfaces; LangGraph agents; logging with MLflow | First Databricks agent | "Building agents on Databricks" |
+| 130 | LangGraph deep dive | State, nodes, edges, conditional routing, checkpoints | Graph agent (uses your bootcamp folder) | LangGraph questions |
+| 131 | Text-to-SQL agents | Schema grounding; read-only guardrails; LIMIT; blocking destructive SQL; Genie comparison | Safe SQL tool | "Risks of text-to-SQL" |
+| 132 | Lab: SQL analyst agent over Project 1 | | | |
+| 133 | Review + mock | | | Agents round |
+
+## Week 20 — Agents II
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 134 | Planning | Plan-and-execute; reflection; multi-step reasoning | Planning agent | "How do agents plan?" |
+| 135 | Memory | Short-term state; long-term memory (Delta/Lakebase); summarisation | Agent with memory | "Agent memory design" |
+| 136 | Multi-agent patterns | Supervisor, router, handoffs; Agent Bricks overview | Supervisor with 2 sub-agents | "When multi-agent?" |
+| 137 | Safety | Human-in-the-loop approvals; guardrails; prompt-injection defence | Approval step + injection tests | "Securing agents" |
+| 138 | MCP | Model Context Protocol; managed MCP servers; connecting tools | Connect an MCP tool | "What is MCP?" |
+| 139 | Lab: Project 3 kickoff | Design the data incident agent | | |
+| 140 | Review + mock | | | Agents round |
+
+## Week 21 — Project 3: Data incident agent
+| Day | Topic | Hands-on |
+|---|---|---|
+| 141 | Design and tools | Tools over quality results, system tables, lineage, safe queries |
+| 142 | Build + tracing | Agent v1 |
+| 143 | Evaluation dataset | Inject 10 incidents into projects 1–2; judges |
+| 144 | Iterate | Improve tools and prompts; measure |
+| 145 | Agent vs rules | Compare with rule-based diagnostics; write up findings |
+| 146 | Documentation | README, demo, post |
+| 147 | Review + project defence | |
+
+## Week 22 — LLMOps and deployment
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 148 | Packaging and registry | Logging agents to UC; versions; aliases | Register an agent | "Versioning AI apps" |
+| 149 | Model Serving | Endpoints; scaling; latency; Free Edition limits | Deploy an agent endpoint | "Serving LLM apps" |
+| 150 | AI Gateway | Rate limits; usage tracking; guardrails; fallbacks; inference tables | Put the gateway in front | "Governing LLM usage" |
+| 151 | Databricks Apps | Simple UI (Streamlit/Gradio); authentication | Chat UI for RAG | "Shipping an AI app" |
+| 152 | Cost and latency | Caching; smaller models; prompt compression; batching; routing | Cut cost 50% at the same quality | "Reduce LLM cost" |
+| 153 | Lab | Deploy RAG v2: gateway + app + monitoring | | |
+| 154 | Review + mock | | | LLMOps round |
+
+## Week 23 — Advanced topics and AI system design
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 155 | Fine-tune vs RAG vs prompt | Decision framework; LoRA concept; data preparation | Decide for 4 scenarios | "When to fine-tune?" |
+| 156 | Batch inference at scale | `ai_query` on large tables; throughput; errors; cost | Enrich 100k rows reliably | "LLMs on millions of rows" |
+| 157 | AI security and governance | Prompt injection; data exfiltration; PII redaction; permission-aware retrieval; audit | Red-team your RAG | "Secure an enterprise RAG" |
+| 158 | Multimodal and documents | Images, tables, OCR pipelines | Parse invoices | "Make PDFs queryable" |
+| 159 | AI system design 1 | Framework; enterprise RAG over 10k documents with permissions | Full design | Design round |
+| 160 | AI system design 2 | Support agent at scale; LLM batch enrichment pipeline | Two designs | Design round |
+| 161 | Review + mock | | | AI design round |
+
+## Week 24 — Project 4: Enterprise knowledge assistant
+| Day | Topic | Hands-on |
+|---|---|---|
+| 162 | Design | Permission-aware ingestion, hybrid retrieval, agent tools (docs + data), evaluation, serving |
+| 163 | Ingestion + index | Incremental updates and deletes |
+| 164 | Agent | Retrieval + SQL tool, tracing |
+| 165 | Evaluation | Iterate with measurements |
+| 166 | Deploy | Serving, gateway, app, monitoring |
+| 167 | Documentation | README, demo script, post |
+| 168 | Review + project defence | |
+
+---
+
+# Phase 3 — Interview readiness (weeks 25–26)
+
+## Week 25 — Portfolio and certifications
+| Day | Topic | Hands-on |
+|---|---|---|
+| 169 | Portfolio | Four projects with READMEs, diagrams, results tables |
+| 170 | Resume and LinkedIn | Quantified bullets; profile |
+| 171 | Generative AI Engineer Associate | Exam guide domains; find gaps |
+| 172 | Generative AI Engineer Associate | Practice set; weak areas |
+| 173 | Data Engineer Associate | Refresh (if not yet taken) |
+| 174 | Story bank | 8 STAR stories mapped to projects |
+| 175 | Review + mock | |
+
+## Week 26 — Final mock-interview sprint
+| Day | Topic |
+|---|---|
+| 176 | Mock: SQL + PySpark coding |
+| 177 | Mock: Spark / Delta / Databricks deep dive |
+| 178 | Mock: data system design |
+| 179 | Mock: AI engineering + AI system design |
+| 180 | Mock: behavioral + project deep dive |
+| 181 | Weak-area repair day |
+| 182 | Retrospective + next 6-month plan |

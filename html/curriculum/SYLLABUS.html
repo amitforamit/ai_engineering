@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syllabus: 182 Days, Day by Day</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a class="current" href="SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="interview-question-log.html">Real Interview Question Log</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a href="phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">curriculum/SYLLABUS.md</div>
+<h1 id="syllabus-182-days-day-by-day">Syllabus: 182 Days, Day by Day<a class="anchor" href="#syllabus-182-days-day-by-day" title="Permanent link">#</a></h1>
+<p>One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock interview. Lessons that are already written are linked; the rest are written week by week, in this order.</p>
+<p><strong>Columns:</strong> <em>Topic</em> · <em>Concepts</em> you'll learn · <em>Hands-on</em> you'll build · <em>Interview focus</em>: the kind of questions that day prepares you for.</p>
+<p><strong>Contents:</strong> <a href="#phase-1--data-engineering-on-databricks-weeks-114">Phase 1: Data engineering</a> (weeks 1–14) · <a href="#phase-2--ai-engineering-on-databricks-weeks-1524">Phase 2: AI engineering</a> (weeks 15–24) · <a href="#phase-3--interview-readiness-weeks-2526">Phase 3: Interview readiness</a> (weeks 25–26)</p>
+<hr />
+<h1 id="phase-1--data-engineering-on-databricks-weeks-114">Phase 1 — Data engineering on Databricks (weeks 1–14)<a class="anchor" href="#phase-1--data-engineering-on-databricks-weeks-114" title="Permanent link">#</a></h1>
+<h2 id="week-1--foundations-lakehouse-spark-and-delta-basics">Week 1 — Foundations: lakehouse, Spark and Delta basics<a class="anchor" href="#week-1--foundations-lakehouse-spark-and-delta-basics" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> understand what Databricks is and how Spark executes code; read, transform and write data; build your first Bronze → Silver → Gold pipeline.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">1</a></td>
+<td>The lakehouse and the Databricks platform</td>
+<td>Warehouse vs lake vs lakehouse; control vs compute plane; serverless; Unity Catalog's catalog.schema.table; volumes; managed vs external</td>
+<td>Set up Free Edition; create schema + volume; upload a CSV; query it with SQL; create your first table</td>
+<td>"What is a lakehouse?", "Where does my data physically live?"</td>
+</tr>
+<tr>
+<td><a href="phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">2</a></td>
+<td>How Spark works</td>
+<td>Distributed processing; driver and executors; partitions; lazy evaluation; transformations vs actions; DAG; Spark Connect</td>
+<td>Watch lazy evaluation happen; read <code>explain()</code> output; count rows per partition</td>
+<td>"Transformation vs action?", "What happens when you run <code>count()</code>?"</td>
+</tr>
+<tr>
+<td><a href="phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">3</a></td>
+<td>DataFrames I: reading and transforming</td>
+<td>Reading CSV/JSON/Parquet; schema inference vs explicit schema; select/filter/withColumn/cast; NULLs; bad-record handling; ANSI mode</td>
+<td>Load and clean the wine dataset with an explicit schema; handle malformed rows</td>
+<td>"inferSchema in production?", "Handling corrupt records?"</td>
+</tr>
+<tr>
+<td><a href="phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">4</a></td>
+<td>DataFrames II: aggregations, joins, Spark SQL</td>
+<td>groupBy/agg; join types incl. semi/anti; Spark SQL vs DataFrame API (same plan); temp views; first look at shuffles</td>
+<td>Price and rating analytics; find orphans with an anti join; compare SQL and DataFrame plans</td>
+<td>"Left semi vs inner join?", "Why did my join multiply rows?"</td>
+</tr>
+<tr>
+<td><a href="phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">5</a></td>
+<td>Delta Lake fundamentals</td>
+<td>Why Delta; transaction log; ACID; save modes; DESCRIBE HISTORY/DETAIL; time travel; UPDATE/DELETE/MERGE; schema enforcement</td>
+<td>Create a Delta table, change it 5 ways, travel back in time, restore it</td>
+<td>"Delta vs Parquet?", "How does time travel work?"</td>
+</tr>
+<tr>
+<td><a href="phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">6</a></td>
+<td>Mini-project: medallion pipeline v0</td>
+<td>Bronze/Silver/Gold responsibilities; ingestion metadata; idempotent writes; reruns</td>
+<td>Build wine Bronze → Silver → Gold in notebooks and prove reruns don't duplicate</td>
+<td>"Walk me through your pipeline", "Revenue +40% after a rerun"</td>
+</tr>
+<tr>
+<td><a href="phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">7</a></td>
+<td>Review + mock interview</td>
+<td>Spaced repetition of days 1–6</td>
+<td>15-question quiz, 2 tricky scenarios, 10-question mock</td>
+<td>Mixed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-2--spark-sql-semi-structured-data-and-tricky-types">Week 2 — Spark SQL, semi-structured data and tricky types<a class="anchor" href="#week-2--spark-sql-semi-structured-data-and-tricky-types" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> be fluent in the transformations that appear in every coding round, and the data types that cause production bugs.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>Window functions in Spark</td>
+<td>Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE)</td>
+<td>Top-N per group, latest record per key, running revenue, in SQL and PySpark</td>
+<td>Top-N, dedupe, "second-highest salary" (RQ-001)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Semi-structured data</td>
+<td>Structs, arrays, maps; explode vs explode_outer; from_json/schema_of_json; VARIANT type</td>
+<td>Flatten nested order JSON with items and payments</td>
+<td>"Flatten nested JSON in PySpark"</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Dates, timestamps and time zones</td>
+<td>Session time zone; UTC storage; to_utc_timestamp / from_utc_timestamp; DST; date_trunc; ANSI cast errors</td>
+<td>Reproduce and fix a midnight timezone bug (the "3,639 rows" bug)</td>
+<td>"Why are daily totals off near midnight?"</td>
+</tr>
+<tr>
+<td>11</td>
+<td>UDFs vs built-ins</td>
+<td>Python UDF vs pandas UDF vs SQL UDF; Arrow; higher-order functions (transform, filter, aggregate)</td>
+<td>Replace a slow UDF with built-ins; measure the difference</td>
+<td>"Why are Python UDFs slow?"</td>
+</tr>
+<tr>
+<td>12</td>
+<td>File formats and writing data</td>
+<td>CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
+<td>Read messy files; write partitioned output; inspect the files</td>
+<td>"CSV vs Parquet vs Delta", "Why so many small files?"</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Mini-project: messy order feed → clean Silver</td>
+<td>Data profiling; quality counts; quarantine</td>
+<td>Clean and flatten a nested feed; quarantine bad rows; report quality metrics</td>
+<td>"How do you handle bad data?"</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Review + mock (SQL / PySpark coding round)</td>
+<td></td>
+<td>6 timed coding problems</td>
+<td>Coding round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-3--spark-internals-how-your-code-actually-runs">Week 3 — Spark internals: how your code actually runs<a class="anchor" href="#week-3--spark-internals-how-your-code-actually-runs" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> read a query plan and explain where time goes. <em>Local PySpark is set up this week for Spark UI labs.</em></p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>Execution model</td>
+<td>Jobs, stages, tasks; narrow vs wide; Catalyst (logical → optimised → physical plan); Tungsten; Photon</td>
+<td>Read four <code>explain("formatted")</code> outputs; predict the stage count</td>
+<td>"Narrow vs wide transformations"</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Shuffles and partitions</td>
+<td>Shuffle mechanics; shuffle partitions; repartition vs coalesce; partition sizing</td>
+<td>Local Spark UI lab: watch a shuffle; tune partition counts</td>
+<td>"repartition vs coalesce"</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Join strategies</td>
+<td>Broadcast hash, sort-merge, shuffle hash, nested loop; hints; thresholds</td>
+<td>Force each strategy and compare plans and times</td>
+<td>"2 TB ⨝ 200 MB" (RQ-005)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>AQE and the query profile</td>
+<td>Coalescing partitions, switching joins, skew splitting at runtime; reading Databricks' query profile</td>
+<td>Same query with AQE on/off locally; read a query profile on Databricks</td>
+<td>"What is AQE?"</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Memory, spill and caching</td>
+<td>Executor memory regions; spill; cache/persist (classic vs serverless); lineage and checkpointing</td>
+<td>Cause and fix a spill locally; cache vs no cache</td>
+<td>"Your job spills to disk: what now?"</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Lab: diagnose three slow queries</td>
+<td>Diagnostic method: measure → hypothesise → change one thing</td>
+<td>Fix three prepared slow queries; write before/after notes</td>
+<td>"Optimise a slow Spark job"</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Review + mock (Spark internals round)</td>
+<td></td>
+<td></td>
+<td>Internals rapid-fire + 2 scenarios</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-4--performance-tuning-and-data-layout">Week 4 — Performance tuning and data layout<a class="anchor" href="#week-4--performance-tuning-and-data-layout" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> fix slowness at its root, which is usually data layout and skew.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td>Data skew</td>
+<td>Detecting skew; AQE skew join; NULL keys; salting; two-stage aggregation</td>
+<td>Create a skewed join; fix it three ways</td>
+<td>"What is skew and how did you handle it?"</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Small files and OPTIMIZE</td>
+<td>Why small files hurt; OPTIMIZE; optimized writes; auto-compaction; target file size</td>
+<td>Generate 5,000 tiny files; compact; compare query times</td>
+<td>"Too many small files: impact and fix"</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Data skipping and clustering</td>
+<td>File statistics; partitioning vs Z-order vs liquid clustering; sargable filters; stats on the first 32 columns</td>
+<td>Cluster a table; compare files pruned in the query profile</td>
+<td>"Billion-row table, 10 rows, slow" (RQ-003)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Compute and cost</td>
+<td>Serverless vs classic; Photon; DBUs; autoscaling; spot instances; cost attribution</td>
+<td>Read billing system tables; estimate a job's cost</td>
+<td>"How do you reduce Databricks cost?"</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Writing efficient Spark</td>
+<td>Column pruning; predicate pushdown; avoiding collect; loops of withColumn; broadcast variables (concept)</td>
+<td>Refactor an inefficient notebook; measure</td>
+<td>Code-review style questions</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Tricky scenario lab</td>
+<td>Runtime regression, slow MERGE, OOM on collect</td>
+<td>Three hands-on investigations with write-ups</td>
+<td>Scenario round</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Performance round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-5--delta-lake-deep-dive">Week 5 — Delta Lake deep dive<a class="anchor" href="#week-5--delta-lake-deep-dive" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> master MERGE, SCD and Delta internals, the most-asked Databricks topics.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29</td>
+<td>Transaction log internals</td>
+<td>Commits, checkpoints, optimistic concurrency, isolation levels, conflict exceptions</td>
+<td>Read <code>_delta_log</code> JSON; cause a write conflict</td>
+<td>"How does Delta guarantee ACID?"</td>
+</tr>
+<tr>
+<td>30</td>
+<td>MERGE in depth</td>
+<td>Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance</td>
+<td>Upserts and deletes; trigger and fix the duplicate-key error</td>
+<td>"Write an upsert", "MERGE is slow"</td>
+</tr>
+<tr>
+<td>31</td>
+<td>SCD Type 1 and 2 by hand</td>
+<td>Hash-based change detection; the union trick; point-in-time joins</td>
+<td>Build an SCD2 customer dimension; verify a rerun adds nothing</td>
+<td>"SCD2 at scale" (RQ-004)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Schema enforcement and evolution</td>
+<td>mergeSchema; column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints</td>
+<td>Evolve a table safely; block bad data with constraints</td>
+<td>"A producer added a column"</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Time travel, VACUUM, clones, Change Data Feed</td>
+<td>Retention; RESTORE; deletion vectors; shallow vs deep clone; CDF</td>
+<td>Recover from a bad write; feed a downstream table from CDF</td>
+<td>"Recover from a bad write", "What is CDF?"</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Mini-project: SCD2 + CDF pipeline</td>
+<td>Idempotency testing</td>
+<td>Customer SCD2 → CDF → downstream mart; rerun test</td>
+<td>Pipeline walkthrough</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Delta round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-6--incremental-ingestion-and-structured-streaming-basics">Week 6 — Incremental ingestion and Structured Streaming basics<a class="anchor" href="#week-6--incremental-ingestion-and-structured-streaming-basics" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> load only what's new, exactly once.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36</td>
+<td>Ingestion patterns</td>
+<td>Full vs incremental vs CDC; watermark tables; COPY INTO; idempotency</td>
+<td>Watermark-based incremental load with MERGE</td>
+<td>"Full vs incremental load"</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Auto Loader</td>
+<td>cloudFiles; directory listing vs file events; checkpoints; schema inference, hints and evolution modes; rescued data</td>
+<td>Ingest arriving files; add a column mid-stream</td>
+<td>"How does Auto Loader avoid reprocessing?"</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Structured Streaming fundamentals</td>
+<td>Unbounded-table model; sources/sinks; output modes; triggers (<code>availableNow</code> on serverless); checkpoints; exactly-once</td>
+<td>First streaming query, file source → Delta</td>
+<td>"How does Spark achieve exactly-once?"</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Streaming with Delta</td>
+<td>Streaming from a Delta table; foreachBatch + MERGE; CDF as a stream</td>
+<td>Upsert stream with foreachBatch</td>
+<td>"Streaming upserts"</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Kafka and event sources</td>
+<td>Topics, partitions, offsets, consumer groups; reading Kafka in Spark; Event Hubs; replay</td>
+<td>Local Kafka-style simulation; read offsets (from your Kafka course folders)</td>
+<td>"Kafka consumer lag"</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Lab: messy incremental ingestion</td>
+<td>Late files, duplicate files, schema change</td>
+<td>Make the pipeline survive all three; prove it with counts</td>
+<td>"Hourly pipeline has duplicates" (RQ-006)</td>
+</tr>
+<tr>
+<td>42</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Ingestion round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-7--streaming-deep-dive">Week 7 — Streaming deep dive<a class="anchor" href="#week-7--streaming-deep-dive" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> handle event time, late data and state correctly.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>43</td>
+<td>Event time, windows, watermarks</td>
+<td>Event vs processing time; tumbling, sliding and session windows; watermark semantics</td>
+<td>Windowed aggregation with late events</td>
+<td>"What is a watermark?"</td>
+</tr>
+<tr>
+<td>44</td>
+<td>Stateful streaming</td>
+<td>State store; deduplication within a watermark; state growth; state TTL</td>
+<td>Deduplicate a duplicate-heavy stream; watch state size</td>
+<td>"Duplicates in streaming"</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Streaming joins</td>
+<td>Stream-static vs stream-stream joins; watermark and time-bound requirements</td>
+<td>Join orders and payments streams</td>
+<td>"Joining two streams"</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Late data in batch</td>
+<td>Rolling lookback; restatement policy; bitemporal modelling</td>
+<td>Lookback pipeline (extends drill 4); a bitemporal query</td>
+<td>"Late data keeps changing yesterday's numbers"</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Streaming reliability</td>
+<td>Restart and recovery; checkpoint problems; reprocessing; monitoring query progress</td>
+<td>Kill and restart a stream; verify no loss or duplication</td>
+<td>"A stream failed overnight: recovery?"</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Lab: real-time payments aggregation</td>
+<td>Correctness checks for streams</td>
+<td>Late + duplicate payments → correct per-minute totals</td>
+<td>Streaming design</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Streaming round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-8--lakeflow-declarative-pipelines-the-course-labs">Week 8 — Lakeflow Declarative Pipelines (the course labs)<a class="anchor" href="#week-8--lakeflow-declarative-pipelines-the-course-labs" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> build pipelines the modern Databricks way. <em>Labs 1–6 of the Databricks course are done this week.</em></p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>Declarative pipelines</td>
+<td>Streaming tables vs materialized views vs views; dependency graph; triggered vs continuous; dev vs prod</td>
+<td>Course Lab 1</td>
+<td>"Declarative vs imperative pipelines"</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Expectations</td>
+<td>Warn / drop / fail; quarantine pattern; event log queries</td>
+<td>Course Lab 2 + quarantine table</td>
+<td>"Data quality in pipelines"</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Streaming in pipelines</td>
+<td>Auto Loader in pipelines; streaming tables; full refresh</td>
+<td>Course Lab 3</td>
+<td>"When is a streaming table right?"</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Auto CDC (apply_changes)</td>
+<td>SCD1/SCD2; <code>sequence_by</code>; deletes; out-of-order events</td>
+<td>Course Lab 6</td>
+<td>"apply_changes vs a hand-written MERGE"</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Pipeline operations</td>
+<td>Parameters; multi-file pipelines; incremental MV refresh; monitoring; cost</td>
+<td>Course Labs 4–5</td>
+<td>"How do you operate pipelines?"</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Lab: rebuild weeks 5–6 declaratively</td>
+<td>Hand-written vs declarative trade-offs</td>
+<td>Rebuild SCD2 + ingestion as one pipeline</td>
+<td>Trade-off discussion</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Lakeflow round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-9--project-1-retail-lakehouse-olist">Week 9 — Project 1: Retail lakehouse (Olist)<a class="anchor" href="#week-9--project-1-retail-lakehouse-olist" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> a complete, documented, portfolio-grade batch pipeline.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Hands-on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>57</td>
+<td>Kickoff</td>
+<td>Requirements, data exploration, architecture diagram, data contracts</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Bronze</td>
+<td>Ingest 9 CSVs with Auto Loader; metadata columns</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Silver</td>
+<td>Types, dedupe, timezone handling done once, quality rules, quarantine</td>
+</tr>
+<tr>
+<td>60</td>
+<td>Gold</td>
+<td>Star schema (fct_orders, dim_customer SCD2, dim_product), KPIs</td>
+</tr>
+<tr>
+<td>61</td>
+<td>Reliability</td>
+<td>Idempotent reruns; inject late data; independent reconciliation job</td>
+</tr>
+<tr>
+<td>62</td>
+<td>Documentation</td>
+<td>README, diagram, results, LinkedIn post draft</td>
+</tr>
+<tr>
+<td>63</td>
+<td>Review + project defence</td>
+<td>Explain it in 5 and in 20 minutes; answer probing questions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-10--orchestration-testing-and-cicd">Week 10 — Orchestration, testing and CI/CD<a class="anchor" href="#week-10--orchestration-testing-and-cicd" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64</td>
+<td>Lakeflow Jobs</td>
+<td>Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update)</td>
+<td>Orchestrate Project 1</td>
+<td>"Design a DAG with retries"</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Orchestration patterns</td>
+<td>Backfills, for-each and conditional tasks, run-if, SLAs and alerts; Airflow comparison</td>
+<td>Backfill 30 days safely</td>
+<td>"Backfill without hurting production"</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Git folders and Asset Bundles</td>
+<td>Bundle layout; dev/prod targets; deploy</td>
+<td>Put Project 1 in a bundle</td>
+<td>"How do you deploy Databricks code?"</td>
+</tr>
+<tr>
+<td>67</td>
+<td>Testing pipelines</td>
+<td>pytest with a local SparkSession; DataFrame equality; fixtures; data tests</td>
+<td>Unit-test Project 1 transformations</td>
+<td>"How do you test PySpark?"</td>
+</tr>
+<tr>
+<td>68</td>
+<td>CI/CD</td>
+<td>GitHub Actions; promotion; rollback; secrets</td>
+<td>CI that tests and deploys the bundle</td>
+<td>"Describe your CI/CD"</td>
+</tr>
+<tr>
+<td>69</td>
+<td>Lab</td>
+<td>Bundle + job + tests + CI for Project 1, end to end</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>70</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>DevOps round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-11--governance-and-security-unity-catalog">Week 11 — Governance and security (Unity Catalog)<a class="anchor" href="#week-11--governance-and-security-unity-catalog" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>71</td>
+<td>Unity Catalog deep dive</td>
+<td>Securables, privileges and inheritance, ownership, external locations, storage credentials</td>
+<td>Design a catalog layout for dev/prod</td>
+<td>"How does UC security work?"</td>
+</tr>
+<tr>
+<td>72</td>
+<td>Fine-grained access</td>
+<td>Row filters, column masks, dynamic views, tags, PII classification</td>
+<td>Row filters + masks on Project 1</td>
+<td>"Row-level security"</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Lineage, audit, system tables</td>
+<td>Lineage; audit logs; billing, job and pipeline system tables</td>
+<td>Cost + usage dashboard</td>
+<td>"Who changed this table?"</td>
+</tr>
+<tr>
+<td>74</td>
+<td>Sharing and federation</td>
+<td>Delta Sharing; Lakehouse Federation; clean rooms (concept)</td>
+<td>Share a table; federate a query</td>
+<td>"Multi-cloud data access"</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Compliance</td>
+<td>GDPR deletes (DELETE + VACUUM); retention; encryption; secrets</td>
+<td>Right-to-be-forgotten runbook</td>
+<td>"Securing PII"</td>
+</tr>
+<tr>
+<td>76</td>
+<td>Lab</td>
+<td>Governance pack for Project 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>77</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Governance round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-12--data-modelling-and-serving">Week 12 — Data modelling and serving<a class="anchor" href="#week-12--data-modelling-and-serving" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>78</td>
+<td>Dimensional modelling</td>
+<td>Grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members</td>
+<td>Model a new subject area</td>
+<td>"Design a sales fact table"</td>
+</tr>
+<tr>
+<td>79</td>
+<td>Other models</td>
+<td>Data Vault, one-big-table vs star: when each fits a lakehouse</td>
+<td>Compare query patterns</td>
+<td>"Star vs snowflake vs OBT"</td>
+</tr>
+<tr>
+<td>80</td>
+<td>Databricks SQL</td>
+<td>Warehouses; query performance; result caching; materialized views</td>
+<td>Tune 3 dashboard queries</td>
+<td>"Speed up BI queries"</td>
+</tr>
+<tr>
+<td>81</td>
+<td>Semantic layer</td>
+<td>Metric views; consistent KPI definitions; AI/BI dashboards; Genie spaces</td>
+<td>Define KPIs once; build a dashboard</td>
+<td>"Finance and sales disagree on revenue"</td>
+</tr>
+<tr>
+<td>82</td>
+<td>Serving patterns</td>
+<td>BI, reverse ETL, APIs, Lakebase (OLTP)</td>
+<td>Serve a gold table to an app</td>
+<td>"Serving data to applications"</td>
+</tr>
+<tr>
+<td>83</td>
+<td>Lab</td>
+<td>Dashboards + metrics for Project 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>84</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Modelling round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-13--project-2-real-time-messaging-analytics">Week 13 — Project 2: Real-time messaging analytics<a class="anchor" href="#week-13--project-2-real-time-messaging-analytics" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Hands-on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>85</td>
+<td>Design</td>
+<td>WhatsApp-style status events; requirements; estimates; architecture</td>
+</tr>
+<tr>
+<td>86</td>
+<td>Generator + Bronze</td>
+<td>Event generator; landing; streaming Bronze</td>
+</tr>
+<tr>
+<td>87</td>
+<td>Silver</td>
+<td>Dedupe (message_id, status); status precedence for out-of-order events; watermarks</td>
+</tr>
+<tr>
+<td>88</td>
+<td>Gold</td>
+<td>Delivery/read funnels per campaign and window; cost per conversation</td>
+</tr>
+<tr>
+<td>89</td>
+<td>Operations</td>
+<td>Monitoring; inject failures (restart, schema change, late burst); backfill</td>
+</tr>
+<tr>
+<td>90</td>
+<td>Documentation</td>
+<td>Diagram, demo, batch vs streaming cost comparison</td>
+</tr>
+<tr>
+<td>91</td>
+<td>Review + project defence</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-14--data-engineering-interview-sprint">Week 14 — Data engineering interview sprint<a class="anchor" href="#week-14--data-engineering-interview-sprint" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Hands-on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>92</td>
+<td>SQL round</td>
+<td>12 patterns timed + NULL / fan-out traps</td>
+</tr>
+<tr>
+<td>93</td>
+<td>PySpark coding round</td>
+<td>Dedupe, top-N, sessionization, flatten JSON, timed</td>
+</tr>
+<tr>
+<td>94</td>
+<td>Internals</td>
+<td>Spark/Delta/Databricks rapid-fire + scenarios</td>
+</tr>
+<tr>
+<td>95</td>
+<td>System design</td>
+<td>Batch design + streaming design, full mocks</td>
+</tr>
+<tr>
+<td>96</td>
+<td>Behavioral</td>
+<td>6 STAR stories from your real work</td>
+</tr>
+<tr>
+<td>97</td>
+<td>Certification</td>
+<td>Databricks Data Engineer Associate practice; close gaps</td>
+</tr>
+<tr>
+<td>98</td>
+<td>Full mock loop</td>
+<td>Phase 1 retrospective</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="phase-2--ai-engineering-on-databricks-weeks-1524">Phase 2 — AI engineering on Databricks (weeks 15–24)<a class="anchor" href="#phase-2--ai-engineering-on-databricks-weeks-1524" title="Permanent link">#</a></h1>
+<h2 id="week-15--llm-foundations-for-engineers">Week 15 — LLM foundations for engineers<a class="anchor" href="#week-15--llm-foundations-for-engineers" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99</td>
+<td>How LLMs work</td>
+<td>Tokens; context window; attention (intuition); sampling (temperature, top-p); cost and latency model</td>
+<td>Token counting; temperature experiments</td>
+<td>"Explain an LLM to an engineer"</td>
+</tr>
+<tr>
+<td>100</td>
+<td>Calling models on Databricks</td>
+<td>Foundation Model APIs; OpenAI-compatible client; external models via AI Gateway</td>
+<td>First chat completion from a notebook</td>
+<td>"Hosted vs external models"</td>
+</tr>
+<tr>
+<td>101</td>
+<td>Prompt engineering</td>
+<td>System prompts; few-shot; delimiters; reasoning vs concise; templates; prompt registry</td>
+<td>Build and version a prompt</td>
+<td>"Prompt engineering best practices"</td>
+</tr>
+<tr>
+<td>102</td>
+<td>AI Functions in SQL</td>
+<td>ai_query, ai_classify, ai_extract, ai_summarize, ai_parse_document</td>
+<td>Batch-classify product reviews in SQL</td>
+<td>"LLMs inside data pipelines"</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Structured outputs</td>
+<td>JSON schema; Pydantic validation; retries; failure handling</td>
+<td>Reliable extraction with validation</td>
+<td>"Getting reliable JSON from LLMs"</td>
+</tr>
+<tr>
+<td>104</td>
+<td>Lab: LLM enrichment pipeline</td>
+<td>Accuracy vs cost check</td>
+<td>Enrich Olist reviews in a job; measure accuracy and cost</td>
+<td>"LLM pipeline design"</td>
+</tr>
+<tr>
+<td>105</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>LLM basics round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-16--embeddings-and-retrieval">Week 16 — Embeddings and retrieval<a class="anchor" href="#week-16--embeddings-and-retrieval" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>106</td>
+<td>Embeddings</td>
+<td>What vectors capture; cosine vs dot product; embedding models; dimensions; normalisation</td>
+<td>Similarity experiments</td>
+<td>"What is an embedding?"</td>
+</tr>
+<tr>
+<td>107</td>
+<td>Chunking</td>
+<td>Fixed, recursive, semantic, structure-aware; overlap; metadata; tables and PDFs</td>
+<td>Compare chunkers on the same docs</td>
+<td>"How do you chunk documents?"</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Document ingestion pipeline</td>
+<td>Parsing; incremental chunk tables; deletes and updates</td>
+<td>Docs → chunks Delta table (DE skills applied)</td>
+<td>"Keeping an index fresh"</td>
+</tr>
+<tr>
+<td>109</td>
+<td>Vector Search on Databricks</td>
+<td>Endpoints; Delta Sync index; managed vs self-managed embeddings; filters; hybrid search</td>
+<td>Index your repo's docs</td>
+<td>"How does vector search work?"</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Retrieval quality</td>
+<td>recall@k, MRR; reranking; query rewriting; hybrid; labelled eval sets</td>
+<td>Measure and improve retrieval</td>
+<td>"Improve RAG retrieval"</td>
+</tr>
+<tr>
+<td>111</td>
+<td>Lab</td>
+<td>Index + retrieval evaluation over this repo's docs</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>112</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Retrieval round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-17--rag-applications">Week 17 — RAG applications<a class="anchor" href="#week-17--rag-applications" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>113</td>
+<td>RAG architecture</td>
+<td>Prompt assembly; grounding; citations; context budgeting</td>
+<td>Diagram + minimal RAG</td>
+<td>"Design a RAG system"</td>
+</tr>
+<tr>
+<td>114</td>
+<td>Building a RAG chain</td>
+<td>LangChain/LangGraph vs plain Python; Databricks LLM + retriever</td>
+<td>RAG chain v1</td>
+<td>Coding RAG</td>
+</tr>
+<tr>
+<td>115</td>
+<td>Multi-turn RAG</td>
+<td>Conversation memory; follow-up rewriting</td>
+<td>Chat RAG</td>
+<td>"Follow-up questions in RAG"</td>
+</tr>
+<tr>
+<td>116</td>
+<td>Failure modes</td>
+<td>Hallucination; stale index; conflicting docs; PII leakage; lost-in-the-middle</td>
+<td>Reproduce and fix 3 failures</td>
+<td>Tricky RAG scenarios</td>
+</tr>
+<tr>
+<td>117</td>
+<td>Tracing</td>
+<td>MLflow tracing; spans; debugging retrieval vs generation</td>
+<td>Trace and debug RAG v1</td>
+<td>"How do you debug an LLM app?"</td>
+</tr>
+<tr>
+<td>118</td>
+<td>Lab: "Ask my learning repo" v1</td>
+<td>With citations</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>119</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>RAG round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-18--evaluation-and-quality">Week 18 — Evaluation and quality<a class="anchor" href="#week-18--evaluation-and-quality" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>120</td>
+<td>Why evaluation is hard</td>
+<td>Golden datasets; synthetic evaluation data</td>
+<td>Build a 50-question eval set</td>
+<td>"How do you evaluate an LLM app?"</td>
+</tr>
+<tr>
+<td>121</td>
+<td>MLflow 3 GenAI evaluation</td>
+<td><code>mlflow.genai.evaluate</code>; built-in LLM judges; custom scorers</td>
+<td>Evaluate RAG v1</td>
+<td>"LLM-as-judge pros and cons"</td>
+</tr>
+<tr>
+<td>122</td>
+<td>Human feedback</td>
+<td>Review app; labelling; aligning judges with humans</td>
+<td>Collect and use feedback</td>
+<td>"Human vs automatic evaluation"</td>
+</tr>
+<tr>
+<td>123</td>
+<td>Optimisation</td>
+<td>Prompt and model iteration; quality vs cost vs latency; A/B tests</td>
+<td>Measured improvement v1 → v2</td>
+<td>"Choosing a model"</td>
+</tr>
+<tr>
+<td>124</td>
+<td>Production monitoring</td>
+<td>Production tracing; inference tables; online evaluation; drift</td>
+<td>Monitoring dashboard</td>
+<td>"Monitoring LLM quality in production"</td>
+</tr>
+<tr>
+<td>125</td>
+<td>Lab</td>
+<td>Evaluation suite + v2 with measured gain</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>126</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Evaluation round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-19--agents-i">Week 19 — Agents I<a class="anchor" href="#week-19--agents-i" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>127</td>
+<td>What is an agent?</td>
+<td>Tool calling; ReAct loop; workflows vs agents (when <em>not</em> to use agents)</td>
+<td>Minimal tool-calling loop</td>
+<td>"Agent vs workflow"</td>
+</tr>
+<tr>
+<td>128</td>
+<td>Tools</td>
+<td>Unity Catalog functions as tools; tool design (descriptions, schemas, idempotency, safety)</td>
+<td>Three UC tools</td>
+<td>"Designing tools for agents"</td>
+</tr>
+<tr>
+<td>129</td>
+<td>Agent Framework</td>
+<td>Authoring interfaces; LangGraph agents; logging with MLflow</td>
+<td>First Databricks agent</td>
+<td>"Building agents on Databricks"</td>
+</tr>
+<tr>
+<td>130</td>
+<td>LangGraph deep dive</td>
+<td>State, nodes, edges, conditional routing, checkpoints</td>
+<td>Graph agent (uses your bootcamp folder)</td>
+<td>LangGraph questions</td>
+</tr>
+<tr>
+<td>131</td>
+<td>Text-to-SQL agents</td>
+<td>Schema grounding; read-only guardrails; LIMIT; blocking destructive SQL; Genie comparison</td>
+<td>Safe SQL tool</td>
+<td>"Risks of text-to-SQL"</td>
+</tr>
+<tr>
+<td>132</td>
+<td>Lab: SQL analyst agent over Project 1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>133</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Agents round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-20--agents-ii">Week 20 — Agents II<a class="anchor" href="#week-20--agents-ii" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>134</td>
+<td>Planning</td>
+<td>Plan-and-execute; reflection; multi-step reasoning</td>
+<td>Planning agent</td>
+<td>"How do agents plan?"</td>
+</tr>
+<tr>
+<td>135</td>
+<td>Memory</td>
+<td>Short-term state; long-term memory (Delta/Lakebase); summarisation</td>
+<td>Agent with memory</td>
+<td>"Agent memory design"</td>
+</tr>
+<tr>
+<td>136</td>
+<td>Multi-agent patterns</td>
+<td>Supervisor, router, handoffs; Agent Bricks overview</td>
+<td>Supervisor with 2 sub-agents</td>
+<td>"When multi-agent?"</td>
+</tr>
+<tr>
+<td>137</td>
+<td>Safety</td>
+<td>Human-in-the-loop approvals; guardrails; prompt-injection defence</td>
+<td>Approval step + injection tests</td>
+<td>"Securing agents"</td>
+</tr>
+<tr>
+<td>138</td>
+<td>MCP</td>
+<td>Model Context Protocol; managed MCP servers; connecting tools</td>
+<td>Connect an MCP tool</td>
+<td>"What is MCP?"</td>
+</tr>
+<tr>
+<td>139</td>
+<td>Lab: Project 3 kickoff</td>
+<td>Design the data incident agent</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>140</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>Agents round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-21--project-3-data-incident-agent">Week 21 — Project 3: Data incident agent<a class="anchor" href="#week-21--project-3-data-incident-agent" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Hands-on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>141</td>
+<td>Design and tools</td>
+<td>Tools over quality results, system tables, lineage, safe queries</td>
+</tr>
+<tr>
+<td>142</td>
+<td>Build + tracing</td>
+<td>Agent v1</td>
+</tr>
+<tr>
+<td>143</td>
+<td>Evaluation dataset</td>
+<td>Inject 10 incidents into projects 1–2; judges</td>
+</tr>
+<tr>
+<td>144</td>
+<td>Iterate</td>
+<td>Improve tools and prompts; measure</td>
+</tr>
+<tr>
+<td>145</td>
+<td>Agent vs rules</td>
+<td>Compare with rule-based diagnostics; write up findings</td>
+</tr>
+<tr>
+<td>146</td>
+<td>Documentation</td>
+<td>README, demo, post</td>
+</tr>
+<tr>
+<td>147</td>
+<td>Review + project defence</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-22--llmops-and-deployment">Week 22 — LLMOps and deployment<a class="anchor" href="#week-22--llmops-and-deployment" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>148</td>
+<td>Packaging and registry</td>
+<td>Logging agents to UC; versions; aliases</td>
+<td>Register an agent</td>
+<td>"Versioning AI apps"</td>
+</tr>
+<tr>
+<td>149</td>
+<td>Model Serving</td>
+<td>Endpoints; scaling; latency; Free Edition limits</td>
+<td>Deploy an agent endpoint</td>
+<td>"Serving LLM apps"</td>
+</tr>
+<tr>
+<td>150</td>
+<td>AI Gateway</td>
+<td>Rate limits; usage tracking; guardrails; fallbacks; inference tables</td>
+<td>Put the gateway in front</td>
+<td>"Governing LLM usage"</td>
+</tr>
+<tr>
+<td>151</td>
+<td>Databricks Apps</td>
+<td>Simple UI (Streamlit/Gradio); authentication</td>
+<td>Chat UI for RAG</td>
+<td>"Shipping an AI app"</td>
+</tr>
+<tr>
+<td>152</td>
+<td>Cost and latency</td>
+<td>Caching; smaller models; prompt compression; batching; routing</td>
+<td>Cut cost 50% at the same quality</td>
+<td>"Reduce LLM cost"</td>
+</tr>
+<tr>
+<td>153</td>
+<td>Lab</td>
+<td>Deploy RAG v2: gateway + app + monitoring</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>154</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>LLMOps round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-23--advanced-topics-and-ai-system-design">Week 23 — Advanced topics and AI system design<a class="anchor" href="#week-23--advanced-topics-and-ai-system-design" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Concepts</th>
+<th>Hands-on</th>
+<th>Interview focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>155</td>
+<td>Fine-tune vs RAG vs prompt</td>
+<td>Decision framework; LoRA concept; data preparation</td>
+<td>Decide for 4 scenarios</td>
+<td>"When to fine-tune?"</td>
+</tr>
+<tr>
+<td>156</td>
+<td>Batch inference at scale</td>
+<td><code>ai_query</code> on large tables; throughput; errors; cost</td>
+<td>Enrich 100k rows reliably</td>
+<td>"LLMs on millions of rows"</td>
+</tr>
+<tr>
+<td>157</td>
+<td>AI security and governance</td>
+<td>Prompt injection; data exfiltration; PII redaction; permission-aware retrieval; audit</td>
+<td>Red-team your RAG</td>
+<td>"Secure an enterprise RAG"</td>
+</tr>
+<tr>
+<td>158</td>
+<td>Multimodal and documents</td>
+<td>Images, tables, OCR pipelines</td>
+<td>Parse invoices</td>
+<td>"Make PDFs queryable"</td>
+</tr>
+<tr>
+<td>159</td>
+<td>AI system design 1</td>
+<td>Framework; enterprise RAG over 10k documents with permissions</td>
+<td>Full design</td>
+<td>Design round</td>
+</tr>
+<tr>
+<td>160</td>
+<td>AI system design 2</td>
+<td>Support agent at scale; LLM batch enrichment pipeline</td>
+<td>Two designs</td>
+<td>Design round</td>
+</tr>
+<tr>
+<td>161</td>
+<td>Review + mock</td>
+<td></td>
+<td></td>
+<td>AI design round</td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-24--project-4-enterprise-knowledge-assistant">Week 24 — Project 4: Enterprise knowledge assistant<a class="anchor" href="#week-24--project-4-enterprise-knowledge-assistant" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Hands-on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>162</td>
+<td>Design</td>
+<td>Permission-aware ingestion, hybrid retrieval, agent tools (docs + data), evaluation, serving</td>
+</tr>
+<tr>
+<td>163</td>
+<td>Ingestion + index</td>
+<td>Incremental updates and deletes</td>
+</tr>
+<tr>
+<td>164</td>
+<td>Agent</td>
+<td>Retrieval + SQL tool, tracing</td>
+</tr>
+<tr>
+<td>165</td>
+<td>Evaluation</td>
+<td>Iterate with measurements</td>
+</tr>
+<tr>
+<td>166</td>
+<td>Deploy</td>
+<td>Serving, gateway, app, monitoring</td>
+</tr>
+<tr>
+<td>167</td>
+<td>Documentation</td>
+<td>README, demo script, post</td>
+</tr>
+<tr>
+<td>168</td>
+<td>Review + project defence</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="phase-3--interview-readiness-weeks-2526">Phase 3 — Interview readiness (weeks 25–26)<a class="anchor" href="#phase-3--interview-readiness-weeks-2526" title="Permanent link">#</a></h1>
+<h2 id="week-25--portfolio-and-certifications">Week 25 — Portfolio and certifications<a class="anchor" href="#week-25--portfolio-and-certifications" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Hands-on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>169</td>
+<td>Portfolio</td>
+<td>Four projects with READMEs, diagrams, results tables</td>
+</tr>
+<tr>
+<td>170</td>
+<td>Resume and LinkedIn</td>
+<td>Quantified bullets; profile</td>
+</tr>
+<tr>
+<td>171</td>
+<td>Generative AI Engineer Associate</td>
+<td>Exam guide domains; find gaps</td>
+</tr>
+<tr>
+<td>172</td>
+<td>Generative AI Engineer Associate</td>
+<td>Practice set; weak areas</td>
+</tr>
+<tr>
+<td>173</td>
+<td>Data Engineer Associate</td>
+<td>Refresh (if not yet taken)</td>
+</tr>
+<tr>
+<td>174</td>
+<td>Story bank</td>
+<td>8 STAR stories mapped to projects</td>
+</tr>
+<tr>
+<td>175</td>
+<td>Review + mock</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="week-26--final-mock-interview-sprint">Week 26 — Final mock-interview sprint<a class="anchor" href="#week-26--final-mock-interview-sprint" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>176</td>
+<td>Mock: SQL + PySpark coding</td>
+</tr>
+<tr>
+<td>177</td>
+<td>Mock: Spark / Delta / Databricks deep dive</td>
+</tr>
+<tr>
+<td>178</td>
+<td>Mock: data system design</td>
+</tr>
+<tr>
+<td>179</td>
+<td>Mock: AI engineering + AI system design</td>
+</tr>
+<tr>
+<td>180</td>
+<td>Mock: behavioral + project deep dive</td>
+</tr>
+<tr>
+<td>181</td>
+<td>Weak-area repair day</td>
+</tr>
+<tr>
+<td>182</td>
+<td>Retrospective + next 6-month plan</td>
+</tr>
+</tbody>
+</table>
+<div class="foot">Generated from <a href="../../curriculum/SYLLABUS.md">curriculum/SYLLABUS.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

@@ -1,5 +1,8 @@
 # 01 · Data Engineering
 
+> **The main study path is now the daily curriculum: [`../curriculum/`](../curriculum/README.md).** The folders below are reference material that its lessons link to.
+
+
 | Folder / file | What it is | When you use it |
 |---|---|---|
 | [`LEARNING-PLAN.md`](LEARNING-PLAN.md) | Detailed 8-week plan: build pipelines (weeks 1–4), then interview readiness (weeks 5–8) | Every day: it's the main path |

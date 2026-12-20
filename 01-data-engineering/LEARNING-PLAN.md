@@ -1,5 +1,8 @@
 # Learning Plan v2: Data Engineering with Databricks + Interview Prep
 
+> **⚠️ Replaced:** this 8-week plan has been superseded by the 6-month daily curriculum in [`../curriculum/`](../curriculum/README.md) ([syllabus](../curriculum/SYLLABUS.md)). It's kept for reference only.
+
+
 Repo: `I:\Learning\ai_engineering` (GitHub: amitforamit/ai_engineering). This plan lives in `01-data-engineering/`.
 Folders used below: `databricks-course/` (labs, examples, data), `interview-prep/`, and the 30-session tracks in `tracks/`. Overall map: `../ROADMAP.md`.
 

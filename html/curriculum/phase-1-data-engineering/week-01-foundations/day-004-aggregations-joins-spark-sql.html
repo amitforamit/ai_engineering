@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 4 — DataFrames II: aggregations, joins and Spark SQL</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="../../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../../interview-question-log.html">Real Interview Question Log</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a href="day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a class="current" href="day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="../../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="../../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="../../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="../../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="../../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">curriculum/phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.md</div>
+<h1 id="day-4--dataframes-ii-aggregations-joins-and-spark-sql">Day 4 — DataFrames II: aggregations, joins and Spark SQL<a class="anchor" href="#day-4--dataframes-ii-aggregations-joins-and-spark-sql" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase · Week</strong></td>
+<td>1 · Week 1: Foundations</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>60 min</td>
+</tr>
+<tr>
+<td><strong>You'll need</strong></td>
+<td><code>workspace.default.wines_clean</code> (Day 3); price update files in the <code>raw</code> volume</td>
+</tr>
+<tr>
+<td><strong>By the end you can</strong></td>
+<td>Aggregate with groupBy/agg · use all join types, including semi and anti · avoid fan-out, NULL-key and ambiguous-column bugs · move freely between Spark SQL and the DataFrame API</td>
+</tr>
+</tbody>
+</table>
+<p><a href="day-003-dataframes-reading-and-transforming.html">← Day 3</a> · <a href="../../SYLLABUS.html">Syllabus</a> · <a href="day-005-delta-lake-fundamentals.html">Day 5 →</a></p>
+<hr />
+<h2 id="-warm-up-5-min">🔁 Warm-up (5 min)<a class="anchor" href="#-warm-up-5-min" title="Permanent link">#</a></h2>
+<p><strong>1. Why did an explicit schema with the default escape give NULL prices instead of an error?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>PERMISSIVE mode (the default) turns values that can't be parsed into NULL instead of failing. The shifted text couldn't be cast to DECIMAL, so it silently became NULL.</p>
+</details>
+<p><strong>2. What's the difference between <code>filter(col("x") != "A")</code> and <code>filter(~col("x").eqNullSafe("A"))</code>?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>The first drops rows where <code>x</code> is NULL (<code>NULL != 'A'</code> is NULL, not true). The second keeps them, because null-safe equality treats NULL as a comparable value.</p>
+</details>
+<p><strong>3. Name two reasons to prefer built-in functions over Python UDFs.</strong></p>
+<details>
+<summary>Answer</summary>
+<p>They run inside the optimised engine with no per-row Python serialisation, and the optimizer can understand and optimise them (e.g. push down filters). UDFs are a black box to Catalyst.</p>
+</details>
+<hr />
+<h2 id="-learn-20-min">📖 Learn (20 min)<a class="anchor" href="#-learn-20-min" title="Permanent link">#</a></h2>
+<h3 id="1-aggregations">1. Aggregations<a class="anchor" href="#1-aggregations" title="Permanent link">#</a></h3>
+<p><strong>The pattern:</strong> <code>groupBy(keys).agg(aggregations)</code>.</p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+
+by_variety = (wines.groupBy(&quot;variety&quot;)
+                   .agg(F.count(&quot;*&quot;).alias(&quot;wines&quot;),
+                        F.round(F.avg(&quot;price&quot;), 2).alias(&quot;avg_price&quot;),
+                        F.round(F.avg(&quot;rating&quot;), 2).alias(&quot;avg_rating&quot;),
+                        F.max(&quot;price&quot;).alias(&quot;max_price&quot;))
+                   .orderBy(F.desc(&quot;wines&quot;)))
+</code></pre>
+<p>Real output (wine dataset):</p>
+<table>
+<thead>
+<tr>
+<th>variety</th>
+<th style="text-align: right;">wines</th>
+<th style="text-align: right;">avg_price</th>
+<th style="text-align: right;">avg_rating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red Wine</td>
+<td style="text-align: right;">23350</td>
+<td style="text-align: right;">60.19</td>
+<td style="text-align: right;">91.40</td>
+</tr>
+<tr>
+<td>White Wine</td>
+<td style="text-align: right;">7445</td>
+<td style="text-align: right;">37.02</td>
+<td style="text-align: right;">90.47</td>
+</tr>
+<tr>
+<td>Sparkling &amp; Champagne</td>
+<td style="text-align: right;">850</td>
+<td style="text-align: right;">62.43</td>
+<td style="text-align: right;">91.36</td>
+</tr>
+<tr>
+<td>Pink and Rosé</td>
+<td style="text-align: right;">494</td>
+<td style="text-align: right;">25.62</td>
+<td style="text-align: right;">90.18</td>
+</tr>
+<tr>
+<td><strong>NULL</strong></td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">86.29</td>
+<td style="text-align: right;">91.76</td>
+</tr>
+<tr>
+<td>Collectible</td>
+<td style="text-align: right;">218</td>
+<td style="text-align: right;">168.05</td>
+<td style="text-align: right;">93.63</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Things to notice:</strong>
+- <strong>NULL forms its own group.</strong> The 358 wines with no variety are grouped together. Decide whether that's right, or label them <code>'Unknown'</code> before grouping.
+- <strong>HAVING in DataFrames = a filter after agg:</strong> <code>.agg(...).filter("wines &gt;= 200")</code>.
+- <strong><code>count("*")</code> vs <code>count("col")</code>:</strong> rows vs non-NULL values, exactly as in SQL.
+- <strong>Exact vs approximate distinct counts:</strong> <code>countDistinct("region")</code> gives <strong>405</strong> (exact; needs a big shuffle on large data). <code>approx_count_distinct("region")</code> gave <strong>397</strong> (HyperLogLog, within ~5% by default, much cheaper). On billions of rows, the approximate version is often the right engineering call. Say so in interviews.</p>
+<p><strong>Useful aggregate functions:</strong> <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>, <code>count</code>, <code>countDistinct</code>, <code>approx_count_distinct</code>, <code>collect_list</code> / <code>collect_set</code> (gather values into an array), <code>first</code> / <code>last</code> (non-deterministic without ordering), <code>percentile_approx</code>, <code>stddev</code>, <code>count_if</code> (SQL), <code>max_by(col, by)</code> (value of <code>col</code> at the max of <code>by</code>).</p>
+<hr />
+<h3 id="2-join-types-all-of-them-with-when-to-use-each">2. Join types: all of them, with when to use each<a class="anchor" href="#2-join-types-all-of-them-with-when-to-use-each" title="Permanent link">#</a></h3>
+<p>Take <code>updates</code> (5 price changes + 1 made-up wine) and <code>wines</code> (the catalogue):</p>
+<table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Returns</th>
+<th>Use when</th>
+<th>Example result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inner</code></td>
+<td>Matching rows from both sides</td>
+<td>You only want matches</td>
+<td>5 rows</td>
+</tr>
+<tr>
+<td><code>left</code> (left outer)</td>
+<td>All left rows; NULLs where no match</td>
+<td>Keep every fact even if the dimension is missing</td>
+<td>6 rows; "Mystery Malbec" has NULL catalogue columns</td>
+</tr>
+<tr>
+<td><code>right</code></td>
+<td>All right rows</td>
+<td>Rare; flip the tables and use left</td>
+<td></td>
+</tr>
+<tr>
+<td><code>full</code> (full outer)</td>
+<td>All rows from both</td>
+<td>Reconciliation: find what's missing on <em>either</em> side</td>
+<td></td>
+</tr>
+<tr>
+<td><strong><code>left_semi</code></strong></td>
+<td>Left rows that <strong>have</strong> a match; <strong>left columns only; never duplicates</strong></td>
+<td>"Updates for wines we sell" (filter by existence)</td>
+<td>5 rows</td>
+</tr>
+<tr>
+<td><strong><code>left_anti</code></strong></td>
+<td>Left rows with <strong>no</strong> match</td>
+<td>Orphans, "never ordered", data-quality checks</td>
+<td>1 row: Mystery Malbec 2020</td>
+</tr>
+<tr>
+<td><code>cross</code></td>
+<td>Every combination</td>
+<td>Generating grids (dates × stores); dangerous on big data</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">semi = updates.join(wines, updates.wine_name == wines.name, &quot;left_semi&quot;)   # 5 rows
+anti = updates.join(wines, updates.wine_name == wines.name, &quot;left_anti&quot;)   # 1 row
+</code></pre>
+<p><strong>Why semi and anti joins matter:</strong> they answer existence questions <em>without multiplying rows</em>. That leads to the most important join bug.</p>
+<hr />
+<h3 id="3-the-three-classic-join-bugs">3. The three classic join bugs<a class="anchor" href="#3-the-three-classic-join-bugs" title="Permanent link">#</a></h3>
+<h4 id="bug-1-fan-out-duplicate-keys-multiply-rows">Bug 1: Fan-out (duplicate keys multiply rows)<a class="anchor" href="#bug-1-fan-out-duplicate-keys-multiply-rows" title="Permanent link">#</a></h4>
+<p>The catalogue has <strong>51 names that appear more than once</strong>. "Krug Vintage Brut 1990" appears 3 times (different ratings and prices):</p>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th style="text-align: right;">rating</th>
+<th style="text-align: right;">price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Krug Vintage Brut 1990</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">559.19</td>
+</tr>
+<tr>
+<td>Krug Vintage Brut 1990</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">460.29</td>
+</tr>
+<tr>
+<td>Krug Vintage Brut 1990</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">520.67</td>
+</tr>
+</tbody>
+</table>
+<p>Two sales orders of Krug (qty 2 and qty 1) joined to the catalogue by name produce <strong>6 rows</strong>, and <code>SUM(qty)</code> reports <strong>9 bottles instead of 3</strong>. Every row on one side is repeated once for each match on the other.</p>
+<p><strong>Prevention:</strong> before any join, check that the key is unique on the side that should be unique:</p>
+<pre><code class="language-python">wines.groupBy(&quot;name&quot;).count().filter(&quot;count &gt; 1&quot;).count()   # 51, so not unique!
+</code></pre>
+<p>Then deduplicate (choose one row per key with a rule) or join on a truly unique key. Joining to a deduplicated catalogue gives 2 rows: correct.</p>
+<h4 id="bug-2-null-keys-never-match">Bug 2: NULL keys never match<a class="anchor" href="#bug-2-null-keys-never-match" title="Permanent link">#</a></h4>
+<p><code>NULL = NULL</code> isn't true, so rows with a NULL join key never match in any join type. In a left join they survive with NULLs on the right side; in an inner join they vanish. If NULL keys are meaningful, use null-safe equality (<code>eqNullSafe</code> / <code>&lt;=&gt;</code>). More often they indicate a data problem to quarantine.</p>
+<h4 id="bug-3-ambiguous-columns-after-a-join">Bug 3: Ambiguous columns after a join<a class="anchor" href="#bug-3-ambiguous-columns-after-a-join" title="Permanent link">#</a></h4>
+<pre><code class="language-python">j = updates.join(wines, updates.wine_name == wines.name)
+j.select(&quot;price&quot;)     # AMBIGUOUS: both sides have &quot;price&quot;
+</code></pre>
+<p><strong>Fixes:</strong> alias the DataFrames and qualify columns, rename before joining, or join on a shared column name using a list (<code>df1.join(df2, ["id"])</code>), which keeps a single <code>id</code> column.</p>
+<pre><code class="language-python">u, w = updates.alias(&quot;u&quot;), wines.alias(&quot;w&quot;)
+cmp = (u.join(w, F.col(&quot;u.wine_name&quot;) == F.col(&quot;w.name&quot;))
+        .select(&quot;u.wine_name&quot;, F.col(&quot;w.price&quot;).alias(&quot;old_price&quot;), F.col(&quot;u.price&quot;).alias(&quot;new_price&quot;)))
+</code></pre>
+<hr />
+<h3 id="4-spark-sql-and-the-dataframe-api-are-the-same-engine">4. Spark SQL and the DataFrame API are the same engine<a class="anchor" href="#4-spark-sql-and-the-dataframe-api-are-the-same-engine" title="Permanent link">#</a></h3>
+<p>Register a DataFrame as a temporary view and query it with SQL:</p>
+<pre><code class="language-python">wines.createOrReplaceTempView(&quot;wines_v&quot;)
+top = spark.sql(&quot;&quot;&quot;
+  SELECT country, COUNT(*) AS wines, ROUND(AVG(price), 2) AS avg_price
+  FROM wines_v GROUP BY country ORDER BY wines DESC LIMIT 5
+&quot;&quot;&quot;)
+</code></pre>
+<p>The SQL and the equivalent DataFrame code produce <strong>identical physical plans</strong> (verified):</p>
+<pre><code>HashAggregate(keys=[country], functions=[avg(...)])
++- Exchange hashpartitioning(country, 8)
+   +- HashAggregate(keys=[country], functions=[partial_avg(...)])
+      +- Project [price, trim(element_at(split(region, ','), -1)) AS country]
+         +- FileScan csv [region, price] ... ReadSchema: struct&lt;region:string,price:decimal(10,2)&gt;
+</code></pre>
+<p>Both go through the same Catalyst optimizer, so <strong>choose by readability</strong>, not speed. Common practice: SQL for set-based logic and analysts' code; the DataFrame API when you need Python control flow, reusable functions or dynamic column lists. Notice also <code>ReadSchema: struct&lt;region, price&gt;</code>: only the 2 needed columns are read (column pruning).</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>DataFrame API</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temp view (this session only)</td>
+<td><code>df.createOrReplaceTempView("v")</code></td>
+<td><code>CREATE TEMP VIEW v AS …</code></td>
+</tr>
+<tr>
+<td>Permanent view (Unity Catalog)</td>
+<td>—</td>
+<td><code>CREATE VIEW catalog.schema.v AS …</code></td>
+</tr>
+<tr>
+<td>Table</td>
+<td><code>df.write.saveAsTable("c.s.t")</code></td>
+<td><code>CREATE TABLE c.s.t AS …</code></td>
+</tr>
+<tr>
+<td>Back to a DataFrame</td>
+<td><code>spark.table("c.s.t")</code> / <code>spark.sql(...)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Deep dive:</strong> <code>spark.sql()</code> accepts named parameters: <code>spark.sql("SELECT * FROM wines_v WHERE price &gt; :p", args={"p": 100})</code>. That's safer than f-strings (no SQL injection) and keeps the plan cacheable.</p>
+</blockquote>
+<hr />
+<h2 id="-hands-on-25-min">🛠️ Hands-on (25 min)<a class="anchor" href="#-hands-on-25-min" title="Permanent link">#</a></h2>
+<p>Python notebook <code>day04_agg_joins</code>. Start with:</p>
+<pre><code class="language-python">from pyspark.sql import functions as F
+wines = spark.table(&quot;workspace.default.wines_clean&quot;)
+</code></pre>
+<h3 id="exercise-1--aggregations-7-min">Exercise 1 — Aggregations (7 min)<a class="anchor" href="#exercise-1--aggregations-7-min" title="Permanent link">#</a></h3>
+<p>a) The variety summary above (wines, avg price, avg rating), with NULL variety shown as <code>'Unknown'</code>.
+b) The top 5 <strong>regions</strong> by average rating, among regions with at least 200 wines.
+c) The number of wines per <code>price_band</code>.</p>
+<details>
+<summary>Solution + expected output</summary>
+<pre><code class="language-python"># a
+display(wines.withColumn(&quot;variety&quot;, F.coalesce(&quot;variety&quot;, F.lit(&quot;Unknown&quot;)))
+             .groupBy(&quot;variety&quot;)
+             .agg(F.count(&quot;*&quot;).alias(&quot;wines&quot;), F.round(F.avg(&quot;price&quot;), 2).alias(&quot;avg_price&quot;),
+                  F.round(F.avg(&quot;rating&quot;), 2).alias(&quot;avg_rating&quot;))
+             .orderBy(F.desc(&quot;wines&quot;)))
+
+# b
+display(wines.groupBy(&quot;region&quot;)
+             .agg(F.count(&quot;*&quot;).alias(&quot;wines&quot;), F.round(F.avg(&quot;rating&quot;), 2).alias(&quot;avg_rating&quot;),
+                  F.round(F.avg(&quot;price&quot;), 2).alias(&quot;avg_price&quot;))
+             .filter(&quot;wines &gt;= 200&quot;)
+             .orderBy(F.desc(&quot;avg_rating&quot;)).limit(5))
+
+# c
+display(wines.groupBy(&quot;price_band&quot;).count().orderBy(&quot;price_band&quot;))
+</code></pre>
+<p>(b), real output:</p>
+<table>
+<thead>
+<tr>
+<th>region</th>
+<th style="text-align: right;">wines</th>
+<th style="text-align: right;">avg_rating</th>
+<th style="text-align: right;">avg_price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pauillac, Bordeaux, France</td>
+<td style="text-align: right;">393</td>
+<td style="text-align: right;">92.88</td>
+<td style="text-align: right;">132.29</td>
+</tr>
+<tr>
+<td>Chateauneuf-du-Pape, Rhone, France</td>
+<td style="text-align: right;">812</td>
+<td style="text-align: right;">92.61</td>
+<td style="text-align: right;">98.78</td>
+</tr>
+<tr>
+<td>St. Emilion, Bordeaux, France</td>
+<td style="text-align: right;">610</td>
+<td style="text-align: right;">92.58</td>
+<td style="text-align: right;">113.60</td>
+</tr>
+<tr>
+<td>Pessac-Leognan, Bordeaux, France</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">92.54</td>
+<td style="text-align: right;">109.26</td>
+</tr>
+<tr>
+<td>St-Julien, Bordeaux, France</td>
+<td style="text-align: right;">242</td>
+<td style="text-align: right;">92.48</td>
+<td style="text-align: right;">103.08</td>
+</tr>
+</tbody>
+</table>
+<p>(c): budget <strong>10,626</strong> · mid <strong>19,729</strong> · premium <strong>2,425</strong>.</p>
+</details>
+<h3 id="exercise-2--joins-with-price-updates-10-min">Exercise 2 — Joins with price updates (10 min)<a class="anchor" href="#exercise-2--joins-with-price-updates-10-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python">updates = (spark.read.option(&quot;header&quot;, True)
+             .schema(&quot;wine_name STRING, price DECIMAL(10,2), effective_date DATE&quot;)
+             .csv(&quot;/Volumes/workspace/default/raw/2024-01-1*.csv&quot;))
+mystery = spark.createDataFrame([(&quot;Mystery Malbec 2020&quot;, 19.99, &quot;2024-01-16&quot;)],
+                                &quot;wine_name STRING, price DOUBLE, effective_date STRING&quot;) \
+               .selectExpr(&quot;wine_name&quot;, &quot;CAST(price AS DECIMAL(10,2)) AS price&quot;, &quot;CAST(effective_date AS DATE) AS effective_date&quot;)
+updates_all = updates.unionByName(mystery)
+</code></pre>
+<p>Tasks:
+1. How many updates refer to wines in the catalogue? (semi join)
+2. Which updates refer to unknown wines? (anti join)
+3. Show old price, new price and % change for each matched update, with no ambiguous columns.</p>
+<details>
+<summary>Solution + expected output</summary>
+<pre><code class="language-python">print(updates_all.join(wines, updates_all.wine_name == wines.name, &quot;left_semi&quot;).count())   # 5
+display(updates_all.join(wines, updates_all.wine_name == wines.name, &quot;left_anti&quot;))         # Mystery Malbec 2020
+
+u, w = updates.alias(&quot;u&quot;), wines.alias(&quot;w&quot;)
+display(u.join(w, F.col(&quot;u.wine_name&quot;) == F.col(&quot;w.name&quot;))
+         .select(&quot;u.wine_name&quot;, F.col(&quot;w.price&quot;).alias(&quot;old_price&quot;), F.col(&quot;u.price&quot;).alias(&quot;new_price&quot;),
+                 &quot;u.effective_date&quot;,
+                 F.round((F.col(&quot;u.price&quot;) - F.col(&quot;w.price&quot;)) / F.col(&quot;w.price&quot;) * 100, 1).alias(&quot;pct_change&quot;))
+         .orderBy(&quot;wine_name&quot;, &quot;effective_date&quot;))
+</code></pre>
+<p>Real output:</p>
+<table>
+<thead>
+<tr>
+<th>wine_name</th>
+<th style="text-align: right;">old_price</th>
+<th style="text-align: right;">new_price</th>
+<th>effective_date</th>
+<th style="text-align: right;">pct_change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1000 Stories … Batch Blue Carignan 2016</td>
+<td style="text-align: right;">28.60</td>
+<td style="text-align: right;">29.99</td>
+<td>2024-01-15</td>
+<td style="text-align: right;">4.9</td>
+</tr>
+<tr>
+<td>1000 Stories … Batch Blue Carignan 2016</td>
+<td style="text-align: right;">28.60</td>
+<td style="text-align: right;">28.99</td>
+<td>2024-01-16</td>
+<td style="text-align: right;">1.4</td>
+</tr>
+<tr>
+<td>1000 Stories … Gold Rush Red 2016</td>
+<td style="text-align: right;">31.32</td>
+<td style="text-align: right;">32.50</td>
+<td>2024-01-15</td>
+<td style="text-align: right;">3.8</td>
+</tr>
+<tr>
+<td>14 Hands Cabernet Sauvignon 2015</td>
+<td style="text-align: right;">9.46</td>
+<td style="text-align: right;">13.49</td>
+<td>2024-01-15</td>
+<td style="text-align: right;">42.6</td>
+</tr>
+<tr>
+<td>14 Hands Chardonnay 2011</td>
+<td style="text-align: right;">39.88</td>
+<td style="text-align: right;">10.99</td>
+<td>2024-01-16</td>
+<td style="text-align: right;"><strong>−72.4</strong></td>
+</tr>
+</tbody>
+</table>
+<p>🚩 A 72% price drop is suspicious. Is it a real clearance, a typo, or the wrong wine? A good pipeline would flag changes beyond a threshold (say ±30%) for review instead of applying them blindly. Remember this for the interview section.</p>
+</details>
+<h3 id="exercise-3--reproduce-and-fix-fan-out-5-min">Exercise 3 — Reproduce and fix fan-out (5 min)<a class="anchor" href="#exercise-3--reproduce-and-fix-fan-out-5-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python">sales = spark.createDataFrame([(1, &quot;Krug Vintage Brut 1990&quot;, 2), (2, &quot;Krug Vintage Brut 1990&quot;, 1)],
+                              &quot;order_id INT, wine_name STRING, qty INT&quot;)
+bad = sales.join(wines, sales.wine_name == wines.name)
+print(&quot;rows:&quot;, bad.count(), &quot;| qty:&quot;, bad.agg(F.sum(&quot;qty&quot;)).first()[0])     # rows: 6 | qty: 9
+</code></pre>
+<p>Now fix it so the result has 2 rows and qty 3, keeping each wine's <strong>highest-rated</strong> catalogue row.</p>
+<details>
+<summary>Solution</summary>
+<pre><code class="language-python">from pyspark.sql import Window
+w_best = Window.partitionBy(&quot;name&quot;).orderBy(F.desc(&quot;rating&quot;), F.desc(&quot;price&quot;))
+wines_unique = (wines.withColumn(&quot;rn&quot;, F.row_number().over(w_best))
+                     .filter(&quot;rn = 1&quot;).drop(&quot;rn&quot;))
+
+good = sales.join(wines_unique, sales.wine_name == wines_unique.name)
+print(&quot;rows:&quot;, good.count(), &quot;| qty:&quot;, good.agg(F.sum(&quot;qty&quot;)).first()[0])   # rows: 2 | qty: 3
+</code></pre>
+<p>This is the "keep the latest/best record per key" pattern. You'll use it constantly (it's Week 2's first topic, window functions). A tie-breaker in <code>orderBy</code> (<code>price</code>) makes the choice deterministic.</p>
+</details>
+<h3 id="exercise-4--sql-vs-dataframe-plans-3-min">Exercise 4 — SQL vs DataFrame plans (3 min)<a class="anchor" href="#exercise-4--sql-vs-dataframe-plans-3-min" title="Permanent link">#</a></h3>
+<p>Write the "top 5 countries by number of wines" query in SQL against a temp view <strong>and</strong> in the DataFrame API. Call <code>.explain()</code> on both and confirm the plans match.</p>
+<hr />
+<h2 id="-interview-questions-10-min">🎯 Interview questions (10 min)<a class="anchor" href="#-interview-questions-10-min" title="Permanent link">#</a></h2>
+<h3 id="-easy">🟢 Easy<a class="anchor" href="#-easy" title="Permanent link">#</a></h3>
+<p><strong>E1. What's the difference between a left semi join and an inner join?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>An inner join returns columns from both tables and repeats a left row once per matching right row. A left semi join returns only the left table's columns, and each left row at most once, if any match exists. It's a filter by existence, like SQL's <code>WHERE EXISTS</code>. Use semi when you only need to know a match exists; it avoids fan-out and is often cheaper.</p>
+</details>
+<p><strong>E2. How do you write HAVING with the DataFrame API?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Filter after aggregating: <code>df.groupBy("region").agg(F.count("*").alias("n")).filter("n &gt;= 200")</code>. The filter applies to the aggregated result, which is exactly what HAVING does.</p>
+</details>
+<p><strong>E3. Is Spark SQL faster than the DataFrame API?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>No. Both compile to the same logical plan, are optimised by the same Catalyst optimizer and produce the same physical plan. Choose based on readability and team conventions. (A Python UDF <em>is</em> slower than built-ins in either API, but that's about UDFs, not SQL vs DataFrames.)</p>
+</details>
+<h3 id="-medium">🟡 Medium<a class="anchor" href="#-medium" title="Permanent link">#</a></h3>
+<p><strong>M1. After a join your revenue total doubled. What happened and how do you prevent it?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Fan-out: the join key wasn't unique on the side assumed to be unique (e.g. a dimension with duplicate rows per key), so each fact row matched several rows and was repeated before summing. Diagnose with <code>groupBy(key).count().filter("count &gt; 1")</code> on the dimension. Fix by deduplicating the dimension (<code>row_number</code> over the key with a deterministic order), joining on a truly unique key, or using a semi join when you only need existence. Prevent it with uniqueness tests on dimension keys in the pipeline.</p>
+</details>
+<p><strong>M2. When would you use <code>approx_count_distinct</code> instead of <code>countDistinct</code>?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>When the data is large and a small error (~1–5%) is acceptable, such as dashboards of daily unique users or exploratory analysis. Exact distinct counts require shuffling all distinct values, which is expensive at billions of rows; HyperLogLog-based approximation uses small fixed memory per group. For financial or contractual numbers, use exact counts.</p>
+</details>
+<p><strong>M3. How do you avoid ambiguous column errors after a join?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Alias both DataFrames and refer to qualified columns (<code>F.col("u.price")</code>); or rename overlapping columns before the join; or, when keys share a name, join with a list (<code>df1.join(df2, ["id"])</code>) so only one <code>id</code> remains. Then select explicitly afterwards; don't carry <code>*</code> from both sides into the next step.</p>
+</details>
+<h3 id="-hard">🔴 Hard<a class="anchor" href="#-hard" title="Permanent link">#</a></h3>
+<p><strong>H1. Explain how Spark executes <code>groupBy("country").agg(avg("price"))</code>, including what's shuffled.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Stage 1: each task scans its partition, reading only <code>region</code> and <code>price</code> (column pruning), computes <code>country</code>, and does a <strong>partial aggregation</strong>: per country, it keeps a running sum and count (avg is computed as sum/count). Shuffle: only those partial (sum, count) pairs per country per partition are written and sent, hash-partitioned by country. Stage 2: each task receives all partial results for its countries, merges sums and counts, and computes sum/count = avg. Because of the partial step, shuffle volume is roughly <em>partitions × distinct countries</em> rather than <em>all rows</em>. With AQE, the number of post-shuffle partitions may be coalesced automatically.</p>
+</details>
+<p><strong>H2. Your full outer join for reconciliation is very slow on two 1-billion-row tables. What do you do?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>(1) Reduce the data first: reconcile only the needed columns (key + a hash of the compared columns), and only the affected partitions, like recent dates. (2) Compare aggregates first (counts and sums per day or partition) and join row-level only where the aggregates differ. (3) Check for skew on the join key (e.g. many NULL or default keys) and handle those separately. (4) Make sure both sides are laid out so the join is efficient: clustered on the key, or pre-aggregated. (5) Use anti joins in both directions instead of a full outer join when you only need "missing on each side". These steps often cut a billion-row join to a few million rows.</p>
+</details>
+<h3 id="-tricky-scenario">🧩 Tricky scenario<a class="anchor" href="#-tricky-scenario" title="Permanent link">#</a></h3>
+<p><strong>T1. A price update makes a wine 72% cheaper. Your pipeline applies it automatically and the e-commerce site starts selling a ₹3,300 wine for ₹900. How should the pipeline have handled it?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Business-rule validation, not just technical validation. The record was valid (right types, no NULLs), so schema checks passed. Add a rule such as "a price change beyond ±30% versus the current price is held for review", and implement it in the Silver layer: compare each update with the current price (a join like today's Exercise 2), route suspicious changes to a quarantine/review table, apply the rest, and alert the owner. Use a "warn and hold" severity, since failing the whole pipeline would also block the legitimate updates. Record who approved overrides. In interviews, this shows you think about <strong>business correctness</strong>, not only technical correctness.</p>
+</details>
+<hr />
+<h2 id="-key-takeaways">📌 Key takeaways<a class="anchor" href="#-key-takeaways" title="Permanent link">#</a></h2>
+<ol>
+<li><code>groupBy().agg()</code> does a <strong>two-phase aggregation</strong>; NULL keys form their own group.</li>
+<li><strong>Semi and anti joins</strong> answer "exists / doesn't exist" without multiplying rows.</li>
+<li>Before joining, <strong>check the key is unique</strong> where it should be. Fan-out silently inflates totals.</li>
+<li>NULL keys never match; ambiguous columns need aliases or renaming.</li>
+<li><strong>SQL and DataFrames are the same engine.</strong> Choose for readability.</li>
+</ol>
+<h2 id="-checklist">✅ Checklist<a class="anchor" href="#-checklist" title="Permanent link">#</a></h2>
+<ul>
+<li>[ ] Variety, region and price-band aggregations done</li>
+<li>[ ] Semi and anti joins with the price updates</li>
+<li>[ ] Reproduced fan-out (6 rows, qty 9) and fixed it (2 rows, qty 3)</li>
+<li>[ ] Compared SQL and DataFrame plans</li>
+<li>[ ] Interview questions aloud · <a href="../../../../curriculum/progress.csv">progress.csv</a></li>
+</ul>
+<h2 id="-go-deeper">🔗 Go deeper<a class="anchor" href="#-go-deeper" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../../../01-data-engineering/interview-prep/03-sql-patterns.html#pattern-12-the-fan-out-trap-inflated-totals-after-a-join">SQL patterns 5, 6 and 12 (anti, semi, fan-out)</a> · Questions: <a href="../../../01-data-engineering/interview-prep/questions/A-sql.html">A6 INNER vs LEFT</a>, <a href="../../../01-data-engineering/interview-prep/questions/E-spark.html">E3 join strategies</a></li>
+<li>Your course material: <code>I:\Learning\Spark-Programming-In-Python-master\13-AggDemo</code>, <code>14-GroupingDemo</code>, <code>17-SparkJoinDemo</code>, <code>18-OuterJoinDemo</code></li>
+</ul>
+<p><strong>Tomorrow:</strong> Delta Lake: what makes tables reliable, and how to change and time-travel them. <a href="day-005-delta-lake-fundamentals.html">Day 5 →</a></p>
+<div class="foot">Generated from <a href="../../../../curriculum/phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.md">curriculum/phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

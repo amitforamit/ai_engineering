@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 6 — Mini-project: medallion pipeline v0</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="../../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../../interview-question-log.html">Real Interview Question Log</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a href="day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a class="current" href="day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="../../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="../../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="../../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="../../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="../../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">curriculum/phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.md</div>
+<h1 id="day-6--mini-project-medallion-pipeline-v0">Day 6 — Mini-project: medallion pipeline v0<a class="anchor" href="#day-6--mini-project-medallion-pipeline-v0" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase · Week</strong></td>
+<td>1 · Week 1: Foundations</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>60 min (Learn 10 · Build 35 · Interview 10 · Wrap-up 5)</td>
+</tr>
+<tr>
+<td><strong>You'll need</strong></td>
+<td>Files in <code>/Volumes/workspace/default/raw/</code>; everything from days 1–5</td>
+</tr>
+<tr>
+<td><strong>By the end you can</strong></td>
+<td>Design Bronze/Silver/Gold layers and their responsibilities · capture ingestion metadata · deduplicate and quality-check in Silver · build Gold tables · <strong>prove</strong> your pipeline is safe to rerun</td>
+</tr>
+</tbody>
+</table>
+<p><a href="day-005-delta-lake-fundamentals.html">← Day 5</a> · <a href="../../SYLLABUS.html">Syllabus</a> · <a href="day-007-week-1-review-and-mock.html">Day 7 →</a></p>
+<hr />
+<h2 id="-warm-up-5-min">🔁 Warm-up (5 min)<a class="anchor" href="#-warm-up-5-min" title="Permanent link">#</a></h2>
+<p><strong>1. Why is a daily job that uses <code>mode("append")</code> dangerous?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>If it reruns (after a failure or by mistake), the same rows are appended again: duplicates and inflated totals. Use overwrite with <code>replaceWhere</code> for the slice, or MERGE on a key.</p>
+</details>
+<p><strong>2. How do you undo a bad write to a Delta table?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Find the last good version in <code>DESCRIBE HISTORY</code>, verify it with <code>VERSION AS OF</code>, then <code>RESTORE TABLE t TO VERSION AS OF n</code>. Check first whether legitimate writes came after the bad one.</p>
+</details>
+<p><strong>3. What does MERGE require of the source data?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>At most one source row per target row, i.e. unique keys in the source batch. Deduplicate first.</p>
+</details>
+<hr />
+<h2 id="-learn-10-min">📖 Learn (10 min)<a class="anchor" href="#-learn-10-min" title="Permanent link">#</a></h2>
+<h3 id="1-what-each-layer-is-responsible-for">1. What each layer is responsible for<a class="anchor" href="#1-what-each-layer-is-responsible-for" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Purpose</th>
+<th>Rules</th>
+<th>Our tables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bronze</strong></td>
+<td>A faithful copy of what arrived</td>
+<td>Don't change values; keep every row; add <strong>ingestion metadata</strong> (when, from which file); loose types (strings) so nothing is lost</td>
+<td><code>workspace.bronze.wine_prices_raw</code></td>
+</tr>
+<tr>
+<td><strong>Silver</strong></td>
+<td>Clean, typed, deduplicated, trustworthy entities</td>
+<td>Cast types; standardise values; deduplicate by business key; apply quality rules; route bad rows to <strong>quarantine</strong></td>
+<td><code>workspace.silver.wines</code>, <code>workspace.silver.wines_quarantine</code></td>
+</tr>
+<tr>
+<td><strong>Gold</strong></td>
+<td>Business-ready answers</td>
+<td>Aggregations, KPIs and business logic for specific uses (dashboards, ML features)</td>
+<td><code>workspace.gold.wine_stats_by_country_variety</code>, <code>workspace.gold.top_rated_wines</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why keep Bronze untouched?</strong> When a bug is found in Silver logic (like Day 1's escape problem, or a timezone conversion), you fix the code and <strong>rebuild Silver and Gold from Bronze</strong>, with no need to re-fetch from the source, which may not even keep history.</p>
+<p><strong>Why ingestion metadata?</strong> <code>_ingested_at</code> and <code>_source_file</code> answer "where did this row come from?" during investigations, and let you reload or delete one file's rows precisely.</p>
+<h3 id="2-idempotency-the-property-you-must-prove">2. Idempotency: the property you must prove<a class="anchor" href="#2-idempotency-the-property-you-must-prove" title="Permanent link">#</a></h3>
+<p>A pipeline step is <strong>idempotent</strong> if running it twice with the same input leaves exactly the same result as running it once. Pipelines <em>will</em> be rerun: retries after failures, backfills, someone clicking "Run" twice.</p>
+<table>
+<thead>
+<tr>
+<th>Write pattern</th>
+<th>Idempotent?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>append</code></td>
+<td>❌</td>
+<td>A rerun adds the rows again</td>
+</tr>
+<tr>
+<td><code>overwrite</code> (whole table)</td>
+<td>✅ (for full rebuilds)</td>
+<td>The result is always "exactly this input". Expensive for big tables</td>
+</tr>
+<tr>
+<td><code>overwrite</code> + <code>replaceWhere "&lt;slice&gt;"</code></td>
+<td>✅</td>
+<td>Replaces just the slice being loaded (a date, a file), atomically</td>
+</tr>
+<tr>
+<td><code>MERGE</code> on a business key</td>
+<td>✅</td>
+<td>Existing keys are updated, not duplicated</td>
+</tr>
+</tbody>
+</table>
+<p>Today's design: Bronze replaces <strong>per source file</strong> (<code>replaceWhere _source_file = …</code>); Silver and Gold are <strong>full rebuilds</strong> (overwrite), which is fine at 32k rows. In Weeks 5–6 you'll make Silver incremental with MERGE.</p>
+<hr />
+<h2 id="-build-35-min">🛠️ Build (35 min)<a class="anchor" href="#-build-35-min" title="Permanent link">#</a></h2>
+<p>Create a Python notebook <code>day06_medallion_v0</code>. Build it cell by cell, run each cell, and check the expected numbers.</p>
+<h3 id="cell-1--setup-schemas-for-each-layer">Cell 1 — Setup: schemas for each layer<a class="anchor" href="#cell-1--setup-schemas-for-each-layer" title="Permanent link">#</a></h3>
+<pre><code class="language-python">from pyspark.sql import functions as F
+from pyspark.sql import Window
+
+for schema in [&quot;bronze&quot;, &quot;silver&quot;, &quot;gold&quot;]:
+    spark.sql(f&quot;CREATE SCHEMA IF NOT EXISTS workspace.{schema}&quot;)
+
+SOURCE_FILE = &quot;/Volumes/workspace/default/raw/wine-prices.csv&quot;
+</code></pre>
+<h3 id="cell-2--bronze-raw-strings--metadata-replaced-per-file">Cell 2 — Bronze: raw strings + metadata, replaced per file<a class="anchor" href="#cell-2--bronze-raw-strings--metadata-replaced-per-file" title="Permanent link">#</a></h3>
+<pre><code class="language-python">bronze_schema = &quot;&quot;&quot;row_idx STRING, name STRING, grape STRING, region STRING,
+                   variety STRING, rating STRING, notes STRING, price STRING&quot;&quot;&quot;   # all STRING: nothing can fail to parse
+
+bronze_df = (spark.read
+    .option(&quot;header&quot;, True)
+    .option(&quot;escape&quot;, '&quot;')                   # Day 1's lesson
+    .schema(bronze_schema)
+    .csv(SOURCE_FILE)
+    .withColumn(&quot;_source_file&quot;, F.col(&quot;_metadata.file_path&quot;))
+    .withColumn(&quot;_ingested_at&quot;, F.current_timestamp()))
+
+(bronze_df.write
+    .mode(&quot;overwrite&quot;)
+    .option(&quot;replaceWhere&quot;, f&quot;_source_file = '{SOURCE_FILE}'&quot;)   # replace only this file's rows
+    .saveAsTable(&quot;workspace.bronze.wine_prices_raw&quot;))
+
+print(spark.table(&quot;workspace.bronze.wine_prices_raw&quot;).count())   # Expected: 32780
+</code></pre>
+<blockquote>
+<p><strong>First run note:</strong> on the very first run the table doesn't exist yet. If <code>replaceWhere</code> complains, run once with plain <code>mode("overwrite")</code> (no <code>replaceWhere</code>), then switch back. Check whether <code>_metadata.file_path</code> shows the path as <code>dbfs:/Volumes/...</code> or <code>/Volumes/...</code> in your workspace, and use that exact string in <code>SOURCE_FILE</code>.</p>
+</blockquote>
+<h3 id="cell-3--silver-types-cleaning-quality-rules-quarantine-dedupe">Cell 3 — Silver: types, cleaning, quality rules, quarantine, dedupe<a class="anchor" href="#cell-3--silver-types-cleaning-quality-rules-quarantine-dedupe" title="Permanent link">#</a></h3>
+<p><strong>Your task:</strong> write Silver from Bronze, following these rules. Try it yourself, then compare with the solution.
+1. Cast <code>rating</code> to DOUBLE and <code>price</code> to DECIMAL(10,2) using <strong>try_cast</strong> (so bad values become NULL instead of failing the job).
+2. Drop <code>row_idx</code> and <code>grape</code>. Trim <code>variety</code>; empty becomes <code>'Unknown'</code>.
+3. Add <code>country</code> (last part of <code>region</code>) and <code>vintage</code> (from Day 3).
+4. <strong>Quality rules</strong>: a row is <em>invalid</em> if <code>name</code> is NULL, <code>price</code> is NULL or ≤ 0, or <code>rating</code> is NULL or outside 80–100. Invalid rows go to <code>workspace.silver.wines_quarantine</code>, with a <code>_dq_reason</code> column.
+5. <strong>Deduplicate</strong> valid rows: one row per <code>name</code>, keeping the highest <code>rating</code>, then the highest <code>price</code> as a tie-breaker.
+6. Keep <code>_source_file</code> and <code>_ingested_at</code> for lineage.</p>
+<details>
+<summary>Solution</summary>
+<pre><code class="language-python">bronze = spark.table(&quot;workspace.bronze.wine_prices_raw&quot;)
+
+typed = (bronze
+  .withColumn(&quot;rating&quot;, F.expr(&quot;try_cast(rating AS DOUBLE)&quot;))
+  .withColumn(&quot;price&quot;,  F.expr(&quot;try_cast(price AS DECIMAL(10,2))&quot;))
+  .drop(&quot;row_idx&quot;, &quot;grape&quot;)
+  .withColumn(&quot;variety&quot;, F.when(F.trim(&quot;variety&quot;).isNull() | (F.trim(&quot;variety&quot;) == &quot;&quot;), &quot;Unknown&quot;)
+                          .otherwise(F.trim(&quot;variety&quot;)))
+  .withColumn(&quot;country&quot;, F.trim(F.element_at(F.split(&quot;region&quot;, &quot;,&quot;), -1)))
+  .withColumn(&quot;vintage&quot;, F.expr(&quot;try_cast(nullif(regexp_extract(name, '(19|20)\\\\d{2}', 0), '') AS INT)&quot;)))
+
+dq_reason = (F.when(F.col(&quot;name&quot;).isNull(), &quot;missing name&quot;)
+              .when(F.col(&quot;price&quot;).isNull() | (F.col(&quot;price&quot;) &lt;= 0), &quot;invalid price&quot;)
+              .when(F.col(&quot;rating&quot;).isNull() | ~F.col(&quot;rating&quot;).between(80, 100), &quot;invalid rating&quot;))
+
+checked = typed.withColumn(&quot;_dq_reason&quot;, dq_reason)
+
+quarantine = checked.filter(F.col(&quot;_dq_reason&quot;).isNotNull())
+valid      = checked.filter(F.col(&quot;_dq_reason&quot;).isNull()).drop(&quot;_dq_reason&quot;)
+
+w = Window.partitionBy(&quot;name&quot;).orderBy(F.desc(&quot;rating&quot;), F.desc(&quot;price&quot;))
+silver = (valid.withColumn(&quot;_rn&quot;, F.row_number().over(w))
+               .filter(&quot;_rn = 1&quot;).drop(&quot;_rn&quot;))
+
+quarantine.write.mode(&quot;overwrite&quot;).saveAsTable(&quot;workspace.silver.wines_quarantine&quot;)
+silver.write.mode(&quot;overwrite&quot;).option(&quot;overwriteSchema&quot;, &quot;true&quot;).saveAsTable(&quot;workspace.silver.wines&quot;)
+
+print(&quot;quarantined:&quot;, spark.table(&quot;workspace.silver.wines_quarantine&quot;).count())   # Expected: 0 for this file
+print(&quot;silver:&quot;, spark.table(&quot;workspace.silver.wines&quot;).count())                    # Expected: 32726
+</code></pre>
+<p><strong>Why 32,726?</strong> Bronze has 32,780 rows; 51 names appear more than once (54 extra rows); 32,780 − 54 = 32,726.</p>
+<p><strong>Why 0 quarantined?</strong> This file is clean once read with the right escape. Prove the quarantine works: temporarily read Bronze <em>without</em> <code>escape='"'</code> and rerun Silver. You'll see <strong>2,265</strong> rows quarantined as "invalid price": the Day 1 bug, now caught automatically instead of silently.</p>
+</details>
+<h3 id="cell-4--gold-two-business-tables">Cell 4 — Gold: two business tables<a class="anchor" href="#cell-4--gold-two-business-tables" title="Permanent link">#</a></h3>
+<ol>
+<li><code>gold.wine_stats_by_country_variety</code>: per country and variety, the number of wines, average rating and average price, for groups with <strong>at least 50 wines</strong>, ordered by average rating.</li>
+<li><code>gold.top_rated_wines</code>: wines rated <strong>95+</strong>, with name, country, variety, vintage, rating and price.</li>
+</ol>
+<details>
+<summary>Solution + expected output</summary>
+<pre><code class="language-python">silver = spark.table(&quot;workspace.silver.wines&quot;)
+
+stats = (silver.groupBy(&quot;country&quot;, &quot;variety&quot;)
+  .agg(F.count(&quot;*&quot;).alias(&quot;wines&quot;),
+       F.round(F.avg(&quot;rating&quot;), 2).alias(&quot;avg_rating&quot;),
+       F.round(F.avg(&quot;price&quot;), 2).alias(&quot;avg_price&quot;))
+  .filter(&quot;wines &gt;= 50&quot;)
+  .orderBy(F.desc(&quot;avg_rating&quot;)))
+stats.write.mode(&quot;overwrite&quot;).saveAsTable(&quot;workspace.gold.wine_stats_by_country_variety&quot;)
+
+top = (silver.filter(&quot;rating &gt;= 95&quot;)
+  .select(&quot;name&quot;, &quot;country&quot;, &quot;variety&quot;, &quot;vintage&quot;, &quot;rating&quot;, &quot;price&quot;))
+top.write.mode(&quot;overwrite&quot;).saveAsTable(&quot;workspace.gold.top_rated_wines&quot;)
+
+print(spark.table(&quot;workspace.gold.wine_stats_by_country_variety&quot;).count())   # Expected: 38
+print(spark.table(&quot;workspace.gold.top_rated_wines&quot;).count())                 # Expected: 2528
+display(spark.table(&quot;workspace.gold.wine_stats_by_country_variety&quot;).limit(5))
+</code></pre>
+<p>Real output (top 5 by average rating):</p>
+<table>
+<thead>
+<tr>
+<th>country</th>
+<th>variety</th>
+<th style="text-align: right;">wines</th>
+<th style="text-align: right;">avg_rating</th>
+<th style="text-align: right;">avg_price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>France</td>
+<td>Collectible</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">93.90</td>
+<td style="text-align: right;">191.26</td>
+</tr>
+<tr>
+<td>Portugal</td>
+<td>Collectible</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">93.52</td>
+<td style="text-align: right;">170.31</td>
+</tr>
+<tr>
+<td>France</td>
+<td>Unknown</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">92.65</td>
+<td style="text-align: right;">171.08</td>
+</tr>
+<tr>
+<td>France</td>
+<td>Sparkling &amp; Champagne</td>
+<td style="text-align: right;">470</td>
+<td style="text-align: right;">92.00</td>
+<td style="text-align: right;">80.72</td>
+</tr>
+<tr>
+<td>France</td>
+<td>Red Wine</td>
+<td style="text-align: right;">5460</td>
+<td style="text-align: right;">91.97</td>
+<td style="text-align: right;">83.37</td>
+</tr>
+</tbody>
+</table>
+<p>Note "France / Unknown" ranks third: those 60 wines have no variety. Is that a useful insight or a data gap to fix upstream? Write a one-line note on it; that's the judgement interviewers ask about.</p>
+</details>
+<h3 id="cell-5--prove-idempotency-the-most-important-cell-today">Cell 5 — Prove idempotency (the most important cell today)<a class="anchor" href="#cell-5--prove-idempotency-the-most-important-cell-today" title="Permanent link">#</a></h3>
+<p>Run this check, then <strong>re-run cells 2–4</strong> and run the check again:</p>
+<pre><code class="language-python">def snapshot():
+    return {t: spark.table(t).count() for t in [
+        &quot;workspace.bronze.wine_prices_raw&quot;, &quot;workspace.silver.wines&quot;,
+        &quot;workspace.silver.wines_quarantine&quot;, &quot;workspace.gold.wine_stats_by_country_variety&quot;,
+        &quot;workspace.gold.top_rated_wines&quot;]}
+
+print(snapshot())
+</code></pre>
+<p><strong>Expected both times:</strong> <code>{bronze: 32780, silver: 32726, quarantine: 0, stats: 38, top: 2528}</code>. Identical results, so the pipeline is idempotent.</p>
+<p><strong>Now see what non-idempotent looks like.</strong> In a scratch cell, append Bronze again:</p>
+<pre><code class="language-python">bronze_df.write.mode(&quot;append&quot;).saveAsTable(&quot;workspace.bronze.wine_prices_raw&quot;)
+print(spark.table(&quot;workspace.bronze.wine_prices_raw&quot;).count())   # 65560: every row twice
+</code></pre>
+<p>Rerun Silver: does deduplication hide the problem? <em>(Yes: Silver dedupes by name, so its count stays 32,726. But Bronze is now wrong, and any table without dedupe would double.)</em> Fix Bronze by rerunning Cell 2 with <code>replaceWhere</code>; the count returns to 32,780.</p>
+<h3 id="cell-6--write-a-5-line-readme-in-a-markdown-cell">Cell 6 — Write a 5-line README (in a Markdown cell)<a class="anchor" href="#cell-6--write-a-5-line-readme-in-a-markdown-cell" title="Permanent link">#</a></h3>
+<p>Document: sources; each table and its grain; quality rules; how reruns are safe; one known data issue (e.g. "60 French wines have no variety"). Writing this now is practice for explaining projects in interviews.</p>
+<hr />
+<h2 id="-interview-questions-10-min">🎯 Interview questions (10 min)<a class="anchor" href="#-interview-questions-10-min" title="Permanent link">#</a></h2>
+<h3 id="-easy">🟢 Easy<a class="anchor" href="#-easy" title="Permanent link">#</a></h3>
+<p><strong>E1. What are the Bronze, Silver and Gold layers?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Bronze holds raw data as received, plus ingestion metadata, so it can be reprocessed. Silver holds cleaned, typed, deduplicated and validated entities: the trustworthy, reusable layer. Gold holds business-level tables (aggregates, KPIs, features) built for specific consumers like dashboards or ML. Each layer has a clear responsibility, which makes pipelines easier to debug, rebuild and govern.</p>
+</details>
+<p><strong>E2. Why add <code>_ingested_at</code> and <code>_source_file</code> columns?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Traceability and recovery: they show when and from which file every row arrived, which helps investigate bad data, reload or delete one file's rows precisely, and measure latency and freshness.</p>
+</details>
+<h3 id="-medium">🟡 Medium<a class="anchor" href="#-medium" title="Permanent link">#</a></h3>
+<p><strong>M1. How do you make a pipeline safe to rerun?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Make every write idempotent: overwrite the exact slice being processed with <code>replaceWhere</code> (per date or per source file), or MERGE on a business key instead of appending. Deduplicate inputs before a MERGE. Rely on atomic commits (Delta), so a failed run leaves no partial data. Then <em>prove</em> it: run twice and compare counts and totals. In my wine pipeline, Bronze is replaced per source file, and Silver and Gold are rebuilt, so a second run produces identical counts.</p>
+</details>
+<p><strong>M2. Why quarantine bad rows instead of dropping them?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Dropped rows vanish without a trace, so totals are silently understated and nobody knows. Quarantined rows, with a reason column, can be counted, alerted on, investigated, fixed and replayed. It also gives a quality metric over time (quarantine rate). Dropping is acceptable only for data that's known to be useless.</p>
+</details>
+<h3 id="-hard">🔴 Hard<a class="anchor" href="#-hard" title="Permanent link">#</a></h3>
+<p><strong>H1. Your Silver step deduplicates, so appending Bronze twice didn't change Silver's count. Is the pipeline therefore fine?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>No. Deduplication <em>masks</em> the problem; it doesn't make the write idempotent. Bronze is now wrong (twice the rows), which wastes storage and compute, misleads anyone querying Bronze, and breaks any other consumer that doesn't dedupe (e.g. a row-count reconciliation or an audit). Deduplication can also pick a <em>different</em> surviving row on ties, making results non-deterministic. The fix belongs at the write: replace per file or slice, or MERGE. Deduplication handles genuine source duplicates, not our own reruns.</p>
+</details>
+<h3 id="-tricky-scenario-a-real-interview-question-rq-002">🧩 Tricky scenario (a real interview question: RQ-002)<a class="anchor" href="#-tricky-scenario-a-real-interview-question-rq-002" title="Permanent link">#</a></h3>
+<p><strong>T1. "Yesterday's pipeline failed halfway. You reran it this morning and revenue went up 40%. What went wrong, and how do you prevent it?"</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>The write wasn't idempotent. The failed run had already committed part of the day's data (for example several small appends, or one append per batch), and the rerun appended the whole day again, so the rows from the failed run were counted twice. To fix the data: delete that day's rows and reload them once (or <code>replaceWhere</code> the date from source), or <code>RESTORE</code> the table to the version before the failed run and rerun once. Then recompute downstream aggregates. To prevent it: write with MERGE on <code>order_id</code>, or overwrite the date partition with <code>replaceWhere</code>, as one atomic commit; add a uniqueness check on <code>order_id</code> that fails the job; and reconcile daily revenue with the source system. You can see this exact failure reproduced in <a href="../../../../01-data-engineering/interview-prep/drills/02_idempotency.py">drill 2</a>.</p>
+</details>
+<hr />
+<h2 id="-key-takeaways">📌 Key takeaways<a class="anchor" href="#-key-takeaways" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Bronze = untouched + metadata</strong>, <strong>Silver = clean, typed, deduped, validated</strong>, <strong>Gold = business answers</strong>.</li>
+<li>Bronze as all-STRING means nothing is lost at ingestion; typing happens in Silver with <code>try_cast</code>, plus quarantine.</li>
+<li><strong>Idempotency must be proven</strong>: run twice, compare counts.</li>
+<li>Deduplication in Silver <strong>doesn't excuse</strong> non-idempotent writes upstream.</li>
+<li>A short README per pipeline is the habit that makes you good at explaining projects.</li>
+</ol>
+<h2 id="-checklist">✅ Checklist<a class="anchor" href="#-checklist" title="Permanent link">#</a></h2>
+<ul>
+<li>[ ] Bronze 32,780 · Silver 32,726 · Quarantine 0 · Gold stats 38 · Top rated 2,528</li>
+<li>[ ] Ran the pipeline twice with identical counts</li>
+<li>[ ] Reproduced the append duplicate (65,560) and fixed it</li>
+<li>[ ] (Bonus) Showed quarantine catching 2,265 rows when <code>escape</code> is removed</li>
+<li>[ ] README cell written · <a href="../../../../curriculum/progress.csv">progress.csv</a></li>
+</ul>
+<h2 id="-go-deeper">🔗 Go deeper<a class="anchor" href="#-go-deeper" title="Permanent link">#</a></h2>
+<ul>
+<li>Concepts: <a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html#10-failure-recovery">idempotency §10</a>, <a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html#8-data-quality">data quality §8</a> · Questions: <a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C1 explain your pipeline</a>, <a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C4 idempotency</a>, <a href="../../../01-data-engineering/interview-prep/questions/I-data-quality.html">I1 quality</a></li>
+<li>Course labs this mirrors: <a href="../../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4 (Bronze)</a>, <a href="../../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5 (Silver/Gold)</a>. You'll redo them the declarative way in Week 8.</li>
+</ul>
+<p><strong>Tomorrow:</strong> review the week, a mock interview, and two tricky scenarios. <a href="day-007-week-1-review-and-mock.html">Day 7 →</a></p>
+<div class="foot">Generated from <a href="../../../../curriculum/phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.md">curriculum/phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

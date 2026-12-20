@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 1 — The lakehouse and the Databricks platform</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="../../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../../interview-question-log.html">Real Interview Question Log</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a class="current" href="day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="../../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="../../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="../../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="../../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="../../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">curriculum/phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.md</div>
+<h1 id="day-1--the-lakehouse-and-the-databricks-platform">Day 1 — The lakehouse and the Databricks platform<a class="anchor" href="#day-1--the-lakehouse-and-the-databricks-platform" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase · Week</strong></td>
+<td>1 · Data engineering — Week 1: Foundations</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>60 min (Learn 20 · Hands-on 25 · Interview 10 · Wrap-up 5)</td>
+</tr>
+<tr>
+<td><strong>You'll need</strong></td>
+<td>A browser; the file <code>wine-prices.csv</code> (in <code>I:\Learning\ai_engineering\01-data-engineering\databricks-course\data\</code>)</td>
+</tr>
+<tr>
+<td><strong>By the end you can</strong></td>
+<td>Explain what a lakehouse is and why it exists · describe how Databricks is built · navigate Unity Catalog · load a file and query it · spot your first real data-quality bug</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../README.html">← Curriculum home</a> · <a href="../../SYLLABUS.html">Syllabus</a> · <a href="day-002-how-spark-works.html">Next: Day 2 →</a></p>
+<hr />
+<h2 id="-warm-up-5-min">🔁 Warm-up (5 min)<a class="anchor" href="#-warm-up-5-min" title="Permanent link">#</a></h2>
+<p>This is the first day, so the warm-up checks what you already know from SQL. Answer aloud, then reveal.</p>
+<p><strong>1. You run <code>SELECT region, AVG(price) FROM wines GROUP BY region</code> on a 2 TB table in Postgres. Why might it be slow, even with an index on <code>region</code>?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Postgres is a <strong>row store</strong>: to average <code>price</code> it has to read every full row (all columns) from disk, which means reading most of the 2 TB. An index on <code>region</code> helps <em>find</em> rows for one region, but an aggregation over all regions still scans everything. It also runs on <strong>one machine</strong>, so it's limited by that machine's disk and CPU. Analytical engines solve both problems with <strong>columnar storage</strong> (read only <code>region</code> and <code>price</code>) and <strong>distributed processing</strong> (many machines scan in parallel). That's what today is about.</p>
+</details>
+<p><strong>2. What's the difference between <code>COUNT(*)</code> and <code>COUNT(price)</code>?</strong></p>
+<details>
+<summary>Answer</summary>
+<p><code>COUNT(*)</code> counts rows. <code>COUNT(price)</code> counts rows where <code>price</code> is <strong>not NULL</strong>. Their difference is the number of NULL prices, a quick data-quality check you'll use today.</p>
+</details>
+<hr />
+<h2 id="-learn-20-min">📖 Learn (20 min)<a class="anchor" href="#-learn-20-min" title="Permanent link">#</a></h2>
+<h3 id="1-three-generations-of-analytics-platforms">1. Three generations of analytics platforms<a class="anchor" href="#1-three-generations-of-analytics-platforms" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> analytical data has been stored in three main architectures over 30 years. Interviewers like asking <em>why</em> each one replaced the last.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Data warehouse (1990s →)</th>
+<th>Data lake (2010s →)</th>
+<th>Lakehouse (2020s →)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Examples</td>
+<td>Teradata, Oracle, later Snowflake, Redshift</td>
+<td>Hadoop HDFS, then S3 / ADLS files</td>
+<td>Databricks (Delta Lake), Iceberg-based platforms</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Proprietary, inside the warehouse</td>
+<td>Cheap open files (CSV, JSON, Parquet) in object storage</td>
+<td>Open files in object storage + a <strong>table format</strong> with a transaction log</td>
+</tr>
+<tr>
+<td>Schema</td>
+<td>Enforced when writing</td>
+<td>Applied when reading ("schema on read")</td>
+<td>Enforced, but can evolve in a controlled way</td>
+</tr>
+<tr>
+<td>Strengths</td>
+<td>Fast SQL, reliable, ACID transactions</td>
+<td>Cheap, any data type (logs, images), good for ML</td>
+<td>Both: cheap open storage <strong>and</strong> ACID, fast SQL, governance</td>
+</tr>
+<tr>
+<td>Weaknesses</td>
+<td>Expensive; only structured data; lock-in; awkward for ML</td>
+<td>No transactions, no updates, became "data swamps"</td>
+<td>Needs discipline in file layout and governance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why the lakehouse appeared:</strong> companies were running <em>two</em> systems, a lake for raw data and ML plus a warehouse for BI, and copying data between them nightly. That meant two copies, two sets of permissions, numbers that didn't match, and double the cost. The lakehouse idea: keep <strong>one copy</strong> of the data in cheap, open object storage, and add a layer that gives it warehouse features.</p>
+<p><strong>How:</strong> the key invention is the <strong>open table format</strong> (Delta Lake, Apache Iceberg). Data stays in Parquet files, and a <strong>transaction log</strong> next to them records exactly which files make up the table at each version. That log is what makes ACID transactions, <code>UPDATE</code>/<code>MERGE</code>, time travel and schema enforcement possible on plain files. (Day 5 covers Delta in depth.)</p>
+<p><strong>Example:</strong> a retailer's POS transactions, website clickstream (JSON) and product images all land in object storage. The same Delta tables serve the finance dashboard (SQL), the demand-forecasting model (Python/ML) and the recommendation pipeline: one copy, one set of permissions.</p>
+<blockquote>
+<p><strong>Common mistake in interviews:</strong> saying "a lakehouse is a data lake with SQL on top". SQL on files existed before (Hive, Presto). The real difference is <strong>transactions and reliability on open storage</strong>, provided by the table format.</p>
+</blockquote>
+<hr />
+<h3 id="2-how-databricks-is-built-control-plane-and-compute-plane">2. How Databricks is built: control plane and compute plane<a class="anchor" href="#2-how-databricks-is-built-control-plane-and-compute-plane" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> Databricks splits into two parts.</p>
+<pre class="mermaid">flowchart TB
+    subgraph CP[&quot;Control plane (managed by Databricks)&quot;]
+        UI[Web UI, notebooks, SQL editor]
+        JOBS[Jobs scheduler, pipelines]
+        UC[Unity Catalog: metadata and permissions]
+    end
+    subgraph DP[&quot;Compute plane (where data is processed)&quot;]
+        SL[Serverless compute&lt;br/&gt;runs in Databricks' account]
+        CL[Classic clusters&lt;br/&gt;run in YOUR cloud account]
+    end
+    subgraph ST[&quot;Cloud object storage (S3 / ADLS / GCS)&quot;]
+        F[(Parquet files + Delta logs&lt;br/&gt;= your tables and volumes)]
+    end
+    UI --&gt; SL
+    UI --&gt; CL
+    JOBS --&gt; SL
+    UC -. governs access .-&gt; F
+    SL --&gt; F
+    CL --&gt; F
+</pre>
+<ul>
+<li><strong>Control plane:</strong> the "brain". It holds the web app, notebooks, job definitions and Unity Catalog's metadata (which tables exist, who can access them). It doesn't process your data.</li>
+<li><strong>Compute plane:</strong> the "muscle", the machines that run Spark and SQL.</li>
+<li><strong>Classic compute:</strong> clusters (VMs) created in <em>your</em> cloud account. You choose node types and sizes.</li>
+<li><strong>Serverless compute:</strong> machines in Databricks' account, started in seconds, sized automatically, billed per use. <strong>Free Edition is serverless-only.</strong></li>
+<li><strong>Storage:</strong> your data lives as files in <strong>cloud object storage</strong> (S3, ADLS Gen2 or GCS), <em>not</em> inside Databricks. In Free Edition, Databricks provides this storage for you.</li>
+</ul>
+<p><strong>Why this design:</strong> separating storage from compute means you can scale them independently (store petabytes cheaply; spin up compute only when needed) and run many engines on the same data. Keeping the control plane separate lets Databricks run the platform while data stays in the customer's storage.</p>
+<blockquote>
+<p><strong>Interview tip:</strong> "Where does my data physically live?" is a favourite question. The answer: in cloud object storage, as Parquet data files plus Delta transaction-log files. Databricks manages the metadata and compute; the files sit in storage.</p>
+</blockquote>
+<hr />
+<h3 id="3-unity-catalog-how-data-is-organised-and-secured">3. Unity Catalog: how data is organised and secured<a class="anchor" href="#3-unity-catalog-how-data-is-organised-and-secured" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> Unity Catalog (UC) is Databricks' governance layer: one place that defines <strong>what data exists, who can access it, and where it came from</strong> (lineage), across every workspace and every tool (SQL, Python, BI).</p>
+<p><strong>The three-level namespace:</strong></p>
+<pre><code>catalog  .  schema  .  table / view / volume / function / model
+workspace . default . wines_raw
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Think of it as</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metastore</strong></td>
+<td>The top container, one per region</td>
+<td>Set up by admins; you rarely touch it</td>
+</tr>
+<tr>
+<td><strong>Catalog</strong></td>
+<td>A database server or environment</td>
+<td><code>dev</code>, <code>prod</code>, or a business unit (<code>finance</code>)</td>
+</tr>
+<tr>
+<td><strong>Schema</strong> (= database)</td>
+<td>A folder of related objects</td>
+<td><code>bronze</code>, <code>silver</code>, <code>gold</code>, or a domain (<code>sales</code>)</td>
+</tr>
+<tr>
+<td><strong>Table / view</strong></td>
+<td>Structured data</td>
+<td><code>orders</code>, <code>daily_revenue</code></td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>Governed storage for <strong>files</strong> (CSV, JSON, images, PDFs)</td>
+<td>Landing zone for raw files</td>
+</tr>
+<tr>
+<td><strong>Function / model</strong></td>
+<td>SQL/Python functions; ML models</td>
+<td>Reusable logic; registered models</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Free Edition comes with:</strong>
+- catalog <code>workspace</code> with schema <code>default</code>: where you'll create things;
+- catalog <code>samples</code>: read-only sample datasets (e.g. <code>samples.nyctaxi.trips</code>).</p>
+<p><strong>Volumes, explained:</strong> a table is for rows and columns. A <strong>volume</strong> is for <em>files</em> before they become tables: the CSV someone uploads, the JSON an API drops. A volume has a path like:</p>
+<pre><code>/Volumes/&lt;catalog&gt;/&lt;schema&gt;/&lt;volume&gt;/&lt;folder&gt;/&lt;file&gt;
+/Volumes/workspace/default/raw/wine-prices.csv
+</code></pre>
+<p>Access to that path is controlled by UC permissions, just like a table.</p>
+<p><strong>Managed vs external tables:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Managed table</th>
+<th>External table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who chooses the storage location</td>
+<td>Unity Catalog (inside the schema's managed storage)</td>
+<td>You (a path you register as an <em>external location</em>)</td>
+</tr>
+<tr>
+<td><code>DROP TABLE</code></td>
+<td>Deletes metadata <strong>and the data files</strong></td>
+<td>Deletes metadata only; files stay</td>
+</tr>
+<tr>
+<td>Use when</td>
+<td>Default choice; UC can auto-optimise it</td>
+<td>Data shared with other tools that read the path directly; existing data you don't want to move</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Common mistake:</strong> creating external tables "to be safe". Managed tables are the recommended default. They get automatic optimisation, and <code>UNDROP</code> can recover a dropped managed table within a retention window.</p>
+</blockquote>
+<hr />
+<h3 id="4-the-data-engineers-job-in-one-picture">4. The data engineer's job in one picture<a class="anchor" href="#4-the-data-engineers-job-in-one-picture" title="Permanent link">#</a></h3>
+<p>Everything in the next 26 weeks fits this flow:</p>
+<pre class="mermaid">flowchart LR
+    S[Sources&lt;br/&gt;DBs, APIs, files, events] --&gt; I[Ingest&lt;br/&gt;Auto Loader, CDC]
+    I --&gt; B[(Bronze&lt;br/&gt;raw, as received)]
+    B --&gt; SV[(Silver&lt;br/&gt;cleaned, typed, deduped)]
+    SV --&gt; G[(Gold&lt;br/&gt;business-ready)]
+    G --&gt; C[Consumers&lt;br/&gt;BI, ML, AI apps, APIs]
+    Q[Quality checks] -.-&gt; SV
+    O[Orchestration + monitoring] -.-&gt; I
+    O -.-&gt; G
+    UCX[Unity Catalog governance] -.-&gt; B
+    UCX -.-&gt; SV
+    UCX -.-&gt; G
+</pre>
+<p>Today you'll do the very first step by hand: put a raw file in a volume and turn it into a table.</p>
+<blockquote>
+<p><strong>Deep dive (optional):</strong> Databricks' "Medallion architecture" docs page; and in your repo, <a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html#2-storage-how-data-is-kept">concepts guide §2 Storage</a>.</p>
+</blockquote>
+<hr />
+<h2 id="-hands-on-25-min">🛠️ Hands-on (25 min)<a class="anchor" href="#-hands-on-25-min" title="Permanent link">#</a></h2>
+<p><strong>Goal:</strong> set up your workspace, load the wine dataset into a volume, query it, create your first Delta table, and find a real data bug.</p>
+<h3 id="step-1--sign-in-to-databricks-free-edition-3-min">Step 1 — Sign in to Databricks Free Edition (3 min)<a class="anchor" href="#step-1--sign-in-to-databricks-free-edition-3-min" title="Permanent link">#</a></h3>
+<ol>
+<li>Go to <strong>databricks.com/learn/free-edition</strong> and sign up (Google or email).</li>
+<li>Look at the left sidebar. You'll use: <strong>Workspace</strong> (your notebooks and files), <strong>Catalog</strong> (browse data), <strong>SQL Editor</strong>, <strong>Jobs &amp; Pipelines</strong>, and <strong>New → Notebook</strong>.</li>
+</ol>
+<h3 id="step-2--create-a-volume-and-upload-files-5-min">Step 2 — Create a volume and upload files (5 min)<a class="anchor" href="#step-2--create-a-volume-and-upload-files-5-min" title="Permanent link">#</a></h3>
+<ol>
+<li>Click <strong>New → Notebook</strong>. Name it <code>day01_first_look</code>. At the top, set the language to <strong>SQL</strong>. It attaches to <strong>Serverless</strong> compute automatically.</li>
+<li>In the first cell, run:
+   <code>sql
+   CREATE VOLUME IF NOT EXISTS workspace.default.raw
+   COMMENT 'Landing zone for raw files';</code></li>
+<li>Open <strong>Catalog → workspace → default → Volumes → raw</strong>, click <strong>Upload to this volume</strong>, and upload <code>wine-prices.csv</code>, <code>2024-01-15.csv</code> and <code>2024-01-16.csv</code> (from <code>I:\Learning\ai_engineering\01-data-engineering\databricks-course\data\</code>).</li>
+<li>Back in the notebook, list the files:
+   <code>sql
+   LIST '/Volumes/workspace/default/raw/';</code>
+   <strong>Expected:</strong> three rows (path, name, size). <code>wine-prices.csv</code> is about 15 MB.</li>
+</ol>
+<h3 id="step-3--query-the-file-directly-without-loading-it-5-min">Step 3 — Query the file directly, without loading it (5 min)<a class="anchor" href="#step-3--query-the-file-directly-without-loading-it-5-min" title="Permanent link">#</a></h3>
+<p><code>read_files</code> reads files in a volume and infers a schema:</p>
+<pre><code class="language-sql">SELECT * FROM read_files(
+  '/Volumes/workspace/default/raw/wine-prices.csv',
+  format =&gt; 'csv',
+  header =&gt; true
+) LIMIT 5;
+</code></pre>
+<p>Now check the row count and the inferred column types:</p>
+<pre><code class="language-sql">SELECT COUNT(*) FROM read_files('/Volumes/workspace/default/raw/wine-prices.csv',
+                                format =&gt; 'csv', header =&gt; true);
+-- Expected: 32780
+
+DESCRIBE QUERY
+SELECT * FROM read_files('/Volumes/workspace/default/raw/wine-prices.csv',
+                         format =&gt; 'csv', header =&gt; true);
+</code></pre>
+<p>🔎 <strong>Look closely at the type of <code>price</code>.</strong> It should be a number, but you'll see <code>STRING</code>. Keep that in mind for step 5. (If your workspace shows <code>DOUBLE</code>, a default may have changed. Run step 5's check anyway: checking is the habit being taught.)</p>
+<h3 id="step-4--create-your-first-table-4-min">Step 4 — Create your first table (4 min)<a class="anchor" href="#step-4--create-your-first-table-4-min" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">CREATE OR REPLACE TABLE workspace.default.wines_raw AS
+SELECT * FROM read_files('/Volumes/workspace/default/raw/wine-prices.csv',
+                         format =&gt; 'csv', header =&gt; true);
+
+DESCRIBE DETAIL workspace.default.wines_raw;
+</code></pre>
+<p>In the <code>DESCRIBE DETAIL</code> output, find:
+- <code>format</code> → <strong>delta</strong> (every table you create is Delta by default);
+- <code>location</code> → a cloud storage path (this is where the files physically live);
+- <code>numFiles</code> and <code>sizeInBytes</code>.</p>
+<p>Open <strong>Catalog → workspace → default → Tables → wines_raw</strong> and explore the <em>Columns</em>, <em>Sample data</em>, <em>Details</em> and <em>History</em> tabs.</p>
+<h3 id="step-5--investigate-the-bug-why-is-price-a-string-8-min">Step 5 — Investigate the bug: why is <code>price</code> a STRING? (8 min)<a class="anchor" href="#step-5--investigate-the-bug-why-is-price-a-string-8-min" title="Permanent link">#</a></h3>
+<p>A column inferred as STRING usually means <em>some</em> values aren't numbers. Find them:</p>
+<pre><code class="language-sql">SELECT name, price
+FROM workspace.default.wines_raw
+WHERE try_cast(price AS DOUBLE) IS NULL
+LIMIT 5;
+</code></pre>
+<p><strong>Expected:</strong> rows where <code>price</code> contains <em>text</em>, such as <code>" a partnership between importer Dan Philips"</code>.</p>
+<p>Count them:</p>
+<pre><code class="language-sql">SELECT COUNT(*) AS broken_rows
+FROM workspace.default.wines_raw
+WHERE try_cast(price AS DOUBLE) IS NULL;
+-- Expected: 2265
+</code></pre>
+<p><strong>Think before revealing:</strong> text from the <em>notes</em> column has ended up in <em>price</em>. What could cause columns to shift on some rows but not others?</p>
+<details>
+<summary>Explanation and fix</summary>
+<p>Open the CSV in a text editor and search for a note containing quotes. You'll find something like:</p>
+<pre><code>...,&quot;&quot;&quot;The aim of this project, a partnership between importer Dan Philips, renowned ...&quot;&quot;,...
+</code></pre>
+<p>The file follows the CSV standard (RFC 4180): a field containing commas is wrapped in quotes, and <strong>a quote inside a quoted field is written as two quotes (<code>""</code>)</strong>. Spark's CSV reader, which <code>read_files</code> also uses, defaults to backslash (<code>\</code>) as the escape character, not <code>"</code>. When it meets <code>""</code>, it thinks the quoted field has ended. The commas inside the note then split it into extra fields, pushing note text into the <code>price</code> column. That happens only on the 2,265 rows whose notes contain quotes, which is why most rows look fine.</p>
+<p><strong>Fix:</strong> tell the reader that quotes are escaped by doubling them:</p>
+<pre><code class="language-sql">CREATE OR REPLACE TABLE workspace.default.wines_raw AS
+SELECT * FROM read_files('/Volumes/workspace/default/raw/wine-prices.csv',
+                         format =&gt; 'csv', header =&gt; true, escape =&gt; '&quot;');
+
+DESCRIBE TABLE workspace.default.wines_raw;      -- price is now DOUBLE
+SELECT COUNT(*) FROM workspace.default.wines_raw
+WHERE try_cast(price AS DOUBLE) IS NULL;          -- 0
+</code></pre>
+<p><strong>The lesson:</strong> the first read "worked": no error, the correct row count. Silent corruption is more dangerous than a crash. That's why you check types and value distributions, not just row counts, every time you load a new source. (The course's own <code>bronze.py</code> uses <code>escape='"'</code> for exactly this reason.)</p>
+</details>
+<h3 id="challenge-if-you-have-time">Challenge (if you have time)<a class="anchor" href="#challenge-if-you-have-time" title="Permanent link">#</a></h3>
+<p>Using the fixed <code>wines_raw</code> table, answer with SQL:
+1. How many distinct <code>variety</code> values are there, and how many rows have no variety?
+2. What's the average, minimum and maximum price?
+3. Which wine is the most expensive?
+4. How many wine names appear more than once?
+5. What's odd about the <code>grape</code> column?</p>
+<details>
+<summary>Solutions (verified on this dataset)</summary>
+<pre><code class="language-sql">-- 1
+SELECT COUNT(DISTINCT variety) AS varieties, COUNT(*) - COUNT(variety) AS no_variety
+FROM workspace.default.wines_raw;                       -- 8 varieties, 358 rows with no variety
+
+-- 2
+SELECT ROUND(AVG(price), 2), MIN(price), MAX(price)
+FROM workspace.default.wines_raw;                       -- 55.45, 9.0, 799.44
+
+-- 3
+SELECT name, price FROM workspace.default.wines_raw
+ORDER BY price DESC LIMIT 1;                            -- Gramona III Lustros 2005, 799.44
+
+-- 4
+SELECT COUNT(*) FROM (
+  SELECT name FROM workspace.default.wines_raw GROUP BY name HAVING COUNT(*) &gt; 1
+);                                                      -- 51 names (54 extra rows)
+
+-- 5
+SELECT COUNT(*) - COUNT(grape) AS grape_nulls, COUNT(*) AS total
+FROM workspace.default.wines_raw;                       -- 32780 of 32780: the column is completely empty
+</code></pre>
+<p>Each of these is a real data-quality finding you'll deal with in later days: missing categories (1), duplicates (4), and useless columns to drop (5).</p>
+</details>
+<h3 id="optional-explore-the-samples">Optional: explore the samples<a class="anchor" href="#optional-explore-the-samples" title="Permanent link">#</a></h3>
+<pre><code class="language-sql">SHOW TABLES IN samples.nyctaxi;
+SELECT * FROM samples.nyctaxi.trips LIMIT 10;
+</code></pre>
+<hr />
+<h2 id="-interview-questions-10-min">🎯 Interview questions (10 min)<a class="anchor" href="#-interview-questions-10-min" title="Permanent link">#</a></h2>
+<p>Answer each aloud in under a minute, then reveal the model answer.</p>
+<h3 id="-easy">🟢 Easy<a class="anchor" href="#-easy" title="Permanent link">#</a></h3>
+<p><strong>E1. What is a lakehouse?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>A lakehouse stores data once, in open file formats in cheap cloud object storage (like a data lake), and adds a table format with a transaction log, such as Delta Lake, which gives warehouse features: ACID transactions, updates and MERGE, schema enforcement, time travel, governance and fast SQL. That lets BI, data engineering and ML all work on the same copy of the data instead of copying between a lake and a warehouse.</p>
+</details>
+<p><strong>E2. What is a volume in Unity Catalog, and how is it different from a table?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>A volume is governed storage for <strong>files</strong> (CSV, JSON, images, PDFs), addressed by a path like <code>/Volumes/catalog/schema/volume/file.csv</code>. A table holds structured rows and columns with a schema. Volumes are typically the landing zone for raw files before they're loaded into tables, and access to both is controlled by Unity Catalog permissions.</p>
+</details>
+<p><strong>E3. Explain the three-level namespace.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p><code>catalog.schema.object</code>. A catalog is the top-level container, often an environment or business unit (<code>prod</code>). A schema groups related objects (<code>sales</code> or <code>silver</code>). Objects are tables, views, volumes, functions and models. Example: <code>prod.sales.orders</code>. Permissions can be granted at each level and are inherited downwards.</p>
+</details>
+<h3 id="-medium">🟡 Medium<a class="anchor" href="#-medium" title="Permanent link">#</a></h3>
+<p><strong>M1. Managed vs external tables: what's the difference, and which would you use?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>For a <strong>managed</strong> table, Unity Catalog controls the storage location, and dropping the table deletes the data files too. For an <strong>external</strong> table, you specify a storage path (a registered external location); dropping it removes only the metadata, and the files stay. I default to managed tables: they're simpler to govern, Databricks can optimise them automatically, and a dropped managed table can be recovered with <code>UNDROP</code> within the retention period. I'd use external tables when other systems need to read the files directly at a known path, or when registering data that already exists and shouldn't be moved.</p>
+</details>
+<p><strong>M2. What are the control plane and compute plane in Databricks?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>The control plane is the Databricks-managed backend: the web UI, notebooks, job scheduler, and Unity Catalog's metadata and permissions. The compute plane is where data is actually processed. With classic compute, clusters run in the customer's own cloud account; with serverless, they run in Databricks' account and start in seconds. The data itself sits in cloud object storage. Separating them lets storage and compute scale independently and keeps data in the customer's storage.</p>
+</details>
+<p><strong>M3. Why might you choose a lakehouse over a traditional data warehouse for a new platform?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Four reasons: (1) <strong>one copy of the data</strong> for BI, ML and AI, instead of copying between a lake and a warehouse; (2) <strong>open formats</strong> (Delta/Parquet), so there's no lock-in and other engines can read them; (3) <strong>all data types</strong>, including semi-structured and unstructured data like JSON logs and documents; (4) <strong>cost</strong>, since storage is cheap object storage and compute scales independently. The trade-off is that you need discipline around file layout, governance and table maintenance. A warehouse can still be simpler for a small, purely BI workload.</p>
+</details>
+<h3 id="-hard">🔴 Hard<a class="anchor" href="#-hard" title="Permanent link">#</a></h3>
+<p><strong>H1. What exactly makes Delta Lake "transactional" if the data is just Parquet files in object storage?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>The <code>_delta_log</code> folder. Each write adds a new numbered JSON commit file listing which Parquet files were <strong>added</strong> and <strong>removed</strong>. A reader builds the table's current state by replaying the log (with periodic checkpoint files summarising it), so it only sees files from completed commits. A crashed job never writes its commit file, which makes its partial files invisible: that's <strong>atomicity</strong>. Concurrent writers use <strong>optimistic concurrency</strong>: each tries to write the next version number, and if two writers conflict on the same data, one fails and retries. That gives isolation. Old versions stay readable until VACUUM removes their files, which is how time travel works. (Day 5 and Week 5 go deeper.)</p>
+</details>
+<p><strong>H2. A colleague says: "Our data is in Databricks, so if Databricks goes down we lose access to it." Is that right?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Partly. The data files themselves live in cloud object storage, as Parquet plus Delta logs, in an open format. If the Databricks control plane were unavailable, the files would still exist, and other engines that read Delta (Spark outside Databricks, DuckDB, Trino, or Iceberg readers via UniForm) could read them. What you'd lose temporarily is Databricks compute, the UI, jobs and Unity Catalog's permission enforcement. That's a practical advantage of open table formats over proprietary warehouse storage. One caveat: for managed tables you'd need storage-level access to the location, which is normally controlled through UC.</p>
+</details>
+<h3 id="-tricky-scenario">🧩 Tricky scenario<a class="anchor" href="#-tricky-scenario" title="Permanent link">#</a></h3>
+<p><strong>T1. A new CSV source loads with no errors and the right row count, but a week later finance says average prices on the dashboard are wrong. What could have happened, and how would you have caught it on day one?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>A silent parsing problem, exactly what you saw in today's hands-on. A quoting or escape mismatch (or a delimiter inside a field) shifts columns on <em>some</em> rows. The load succeeds and the row count is correct, but values land in the wrong columns; when cast to numbers, they become NULL or garbage. Averages are then computed over a subset of rows, or over wrong values.</p>
+<p>To catch it on day one: (1) check <strong>inferred types</strong>, since a numeric column inferred as STRING is a red flag; (2) profile values: <code>COUNT(*) WHERE try_cast(price AS DOUBLE) IS NULL</code>, plus min, max and distinct counts; (3) use an <strong>explicit schema</strong> with a bad-record setting (rescued data or a corrupt-record column), so bad rows are captured rather than silently nulled; (4) <strong>reconcile</strong> a key total against the source system. To fix it here: <code>escape =&gt; '"'</code> for RFC 4180 CSVs.</p>
+</details>
+<hr />
+<h2 id="-key-takeaways">📌 Key takeaways<a class="anchor" href="#-key-takeaways" title="Permanent link">#</a></h2>
+<ol>
+<li>A lakehouse = <strong>open files in object storage + a transactional table format</strong> (Delta), so BI, ML and AI share one governed copy of the data.</li>
+<li>Databricks = <strong>control plane</strong> (UI, jobs, Unity Catalog) + <strong>compute plane</strong> (serverless or classic). Data lives in <strong>cloud object storage</strong>.</li>
+<li>Unity Catalog organises everything as <strong>catalog.schema.object</strong>, and governs tables <em>and</em> files (volumes).</li>
+<li>Every table you create is <strong>Delta</strong> by default; managed tables are the default choice.</li>
+<li>A load with no errors can still be <strong>silently wrong</strong>: always check types and values, not just row counts.</li>
+</ol>
+<h2 id="-checklist">✅ Checklist<a class="anchor" href="#-checklist" title="Permanent link">#</a></h2>
+<ul>
+<li>[ ] Free Edition workspace created</li>
+<li>[ ] Volume <code>workspace.default.raw</code> holds the 3 CSV files</li>
+<li>[ ] <code>wines_raw</code> table created <strong>with</strong> <code>escape =&gt; '"'</code>, and <code>price</code> is numeric</li>
+<li>[ ] Answered the 5 challenge questions</li>
+<li>[ ] Answered the 8 interview questions aloud</li>
+<li>[ ] Logged today in <a href="../../../../curriculum/progress.csv">progress.csv</a></li>
+</ul>
+<h2 id="-go-deeper">🔗 Go deeper<a class="anchor" href="#-go-deeper" title="Permanent link">#</a></h2>
+<ul>
+<li>Concepts guide: <a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html#2-storage-how-data-is-kept">storage and Delta</a> · Question bank: <a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C6 lake vs warehouse</a>, <a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F1 Delta vs Parquet</a>, <a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F4 managed vs external</a></li>
+<li>Your course material: <code>I:\Learning\Databricks-Certified-Data-Engineer-Associate\3. What+is+Databricks.pdf</code> and <code>1- Databricks Lakehouse Platform\</code></li>
+<li>Databricks docs: "What is a data lakehouse?", "What is Unity Catalog?", "What are Unity Catalog volumes?"</li>
+</ul>
+<p><strong>Tomorrow:</strong> how Spark actually runs your code: driver, executors, partitions and lazy evaluation. <a href="day-002-how-spark-works.html">Day 2 →</a></p>
+<div class="foot">Generated from <a href="../../../../curriculum/phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.md">curriculum/phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

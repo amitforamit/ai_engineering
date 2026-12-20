@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 3 — DataFrames I: reading and transforming data</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../../PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="../../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../../interview-question-log.html">Real Interview Question Log</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a href="day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a class="current" href="day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="../../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="../../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="../../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="../../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="../../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="../../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">curriculum/phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.md</div>
+<h1 id="day-3--dataframes-i-reading-and-transforming-data">Day 3 — DataFrames I: reading and transforming data<a class="anchor" href="#day-3--dataframes-i-reading-and-transforming-data" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase · Week</strong></td>
+<td>1 · Week 1: Foundations</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>60 min</td>
+</tr>
+<tr>
+<td><strong>You'll need</strong></td>
+<td>Free Edition; files in <code>/Volumes/workspace/default/raw/</code> from Day 1</td>
+</tr>
+<tr>
+<td><strong>By the end you can</strong></td>
+<td>Read files with the right options · choose inferred vs explicit schemas · handle malformed records · transform columns with built-in functions · handle NULLs and ANSI casting errors</td>
+</tr>
+</tbody>
+</table>
+<p><a href="day-002-how-spark-works.html">← Day 2</a> · <a href="../../SYLLABUS.html">Syllabus</a> · <a href="day-004-aggregations-joins-spark-sql.html">Day 4 →</a></p>
+<hr />
+<h2 id="-warm-up-5-min">🔁 Warm-up (5 min)<a class="anchor" href="#-warm-up-5-min" title="Permanent link">#</a></h2>
+<p><strong>1. You define 10 transformations, then call <code>count()</code> and <code>show()</code>. How many times is the data read?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Twice. Each action re-executes the full plan from the source, unless results are written out or cached.</p>
+</details>
+<p><strong>2. What does <code>Exchange hashpartitioning(country, 200)</code> in a plan mean?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>A shuffle: rows are redistributed across 200 partitions by a hash of <code>country</code>, so all rows for the same country end up in the same partition. It marks a stage boundary.</p>
+</details>
+<p><strong>3. On serverless, a typo in a column name didn't fail in the cell where you wrote it. Why?</strong></p>
+<details>
+<summary>Answer</summary>
+<p>Serverless uses Spark Connect, which defers analysis (resolving names) to execution time. The error appears when an action runs.</p>
+</details>
+<hr />
+<h2 id="-learn-20-min">📖 Learn (20 min)<a class="anchor" href="#-learn-20-min" title="Permanent link">#</a></h2>
+<h3 id="1-the-reader-api">1. The reader API<a class="anchor" href="#1-the-reader-api" title="Permanent link">#</a></h3>
+<p>Every file read follows the same pattern:</p>
+<pre><code class="language-python">df = (spark.read
+        .format(&quot;csv&quot;)                 # csv | json | parquet | delta | text | ...
+        .option(&quot;header&quot;, True)        # format-specific options
+        .schema(my_schema)             # optional but recommended
+        .load(&quot;/Volumes/workspace/default/raw/wine-prices.csv&quot;))
+</code></pre>
+<p>Shortcuts: <code>spark.read.csv(path, header=True)</code>, <code>spark.read.json(path)</code>, <code>spark.read.parquet(path)</code>, and <code>spark.table("catalog.schema.table")</code> for tables. In SQL: <code>read_files(...)</code> (Day 1).</p>
+<p><strong>The CSV options you'll actually need:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>When to change it</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header</code></td>
+<td>false</td>
+<td>File has a header row</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>sep</code> / <code>delimiter</code></td>
+<td><code>,</code></td>
+<td>Pipe- or tab-separated files</td>
+<td><code>"\|"</code>, <code>"\t"</code></td>
+</tr>
+<tr>
+<td><code>quote</code></td>
+<td><code>"</code></td>
+<td>Rarely</td>
+<td></td>
+</tr>
+<tr>
+<td><code>escape</code></td>
+<td><code>\</code></td>
+<td><strong>RFC 4180 files</strong> that escape quotes by doubling them (<code>""</code>). Most exports from Excel and databases</td>
+<td><code>'"'</code> (the Day 1 bug)</td>
+</tr>
+<tr>
+<td><code>multiLine</code></td>
+<td>false</td>
+<td>Quoted fields contain line breaks</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>nullValue</code></td>
+<td><code>""</code></td>
+<td>Source writes NULL as <code>NA</code>, <code>\N</code>, <code>null</code></td>
+<td><code>"NA"</code></td>
+</tr>
+<tr>
+<td><code>dateFormat</code> / <code>timestampFormat</code></td>
+<td>ISO</td>
+<td>Dates like <code>15/01/2024</code></td>
+<td><code>"dd/MM/yyyy"</code></td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>PERMISSIVE</td>
+<td>How to treat malformed rows (§3)</td>
+<td><code>"FAILFAST"</code></td>
+</tr>
+<tr>
+<td><code>encoding</code></td>
+<td>UTF-8</td>
+<td>Legacy files</td>
+<td><code>"ISO-8859-1"</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>JSON:</strong> one object per line by default; set <code>multiLine=True</code> for a single pretty-printed JSON document or array. <strong>Parquet / Delta:</strong> self-describing, so the schema comes with the file and no parsing options are needed.</p>
+<hr />
+<h3 id="2-schema-inferred-vs-explicit">2. Schema: inferred vs explicit<a class="anchor" href="#2-schema-inferred-vs-explicit" title="Permanent link">#</a></h3>
+<p><strong>What:</strong> a schema is the list of column names and types. Spark can <strong>infer</strong> it by sampling the data, or you can <strong>declare</strong> it.</p>
+<p><strong>Inference is convenient but risky:</strong>
+- <strong>Cost:</strong> for CSV/JSON, <code>inferSchema</code> reads the data an extra time just to guess types. On large files that doubles the read.
+- <strong>Wrong guesses:</strong> a zip code <code>00501</code> becomes integer <code>501</code>; a column that's numeric except for one bad row becomes STRING; an ID that looks numeric gets inferred as INT but later exceeds the INT range.
+- <strong>Unstable:</strong> a new file with different values can produce a <em>different</em> schema tomorrow, and downstream code breaks.</p>
+<p><strong>Rule:</strong> infer while exploring; declare explicit schemas in production pipelines.</p>
+<p><strong>Two ways to declare a schema:</strong></p>
+<pre><code class="language-python"># 1) DDL string: short, readable
+schema_ddl = &quot;&quot;&quot;row_idx INT, name STRING, grape STRING, region STRING,
+                variety STRING, rating DOUBLE, notes STRING, price DECIMAL(10,2)&quot;&quot;&quot;
+
+# 2) StructType: verbose, but programmatic (useful for generated or nested schemas)
+from pyspark.sql import types as T
+schema = T.StructType([
+    T.StructField(&quot;row_idx&quot;, T.IntegerType()),
+    T.StructField(&quot;name&quot;,    T.StringType()),
+    T.StructField(&quot;grape&quot;,   T.StringType()),
+    T.StructField(&quot;region&quot;,  T.StringType()),
+    T.StructField(&quot;variety&quot;, T.StringType()),
+    T.StructField(&quot;rating&quot;,  T.DoubleType()),
+    T.StructField(&quot;notes&quot;,   T.StringType()),
+    T.StructField(&quot;price&quot;,   T.DecimalType(10, 2)),
+])
+</code></pre>
+<p>Real output, comparing what inference chose with the explicit schema (with the default escape setting):</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th><code>inferSchema=True</code></th>
+<th>Explicit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_c0</code> / <code>row_idx</code></td>
+<td>integer (unnamed header, so <code>_c0</code>)</td>
+<td>INT, renamed</td>
+</tr>
+<tr>
+<td><code>rating</code></td>
+<td>double</td>
+<td>DOUBLE</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><strong>string</strong> (because of the 2,265 shifted rows)</td>
+<td>DECIMAL(10,2)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Why DECIMAL for money?</strong> <code>DOUBLE</code> is binary floating point: <code>0.1 + 0.2 = 0.30000000000000004</code>. Summing millions of prices as DOUBLE drifts by cents. <code>DECIMAL(10,2)</code> stores exact values. Interviewers notice this detail.</p>
+</blockquote>
+<p><strong>But an explicit schema doesn't fix bad parsing on its own.</strong> With the explicit schema and the <em>default</em> escape, the 2,266 shifted rows don't error: their <code>price</code> just becomes <strong>NULL</strong>. The schema turned a visible problem (a STRING column) into a silent one (NULLs). Explicit schemas must be paired with bad-record handling and checks.</p>
+<hr />
+<h3 id="3-malformed-records-permissive-dropmalformed-failfast">3. Malformed records: PERMISSIVE, DROPMALFORMED, FAILFAST<a class="anchor" href="#3-malformed-records-permissive-dropmalformed-failfast" title="Permanent link">#</a></h3>
+<p>Given this file:</p>
+<pre><code>name,price
+A,10.5
+B,abc
+C,12
+</code></pre>
+<p>with schema <code>name STRING, price DOUBLE</code>, the <code>mode</code> option decides what happens to row B:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Behaviour</th>
+<th>Result (real output)</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PERMISSIVE</code> (default)</td>
+<td>Keep the row; unparseable fields become NULL; optionally store the raw line in a corrupt-record column</td>
+<td>3 rows; B has <code>price = NULL</code>, <code>_corrupt_record = "B,abc"</code></td>
+<td>Bronze ingestion: keep everything, flag problems</td>
+</tr>
+<tr>
+<td><code>DROPMALFORMED</code></td>
+<td>Silently drop bad rows</td>
+<td>2 rows (A and C)</td>
+<td>Rarely: silent data loss</td>
+</tr>
+<tr>
+<td><code>FAILFAST</code></td>
+<td>Throw an error on the first bad row</td>
+<td>Job fails: <code>MALFORMED_RECORD_IN_PARSING</code></td>
+<td>Strict contracts, where bad data must stop the pipeline</td>
+</tr>
+</tbody>
+</table>
+<p>To capture the bad lines in PERMISSIVE mode, add the column to the schema:</p>
+<pre><code class="language-python">bad = (spark.read.option(&quot;header&quot;, True)
+         .schema(&quot;name STRING, price DOUBLE, _corrupt_record STRING&quot;)
+         .option(&quot;mode&quot;, &quot;PERMISSIVE&quot;)
+         .option(&quot;columnNameOfCorruptRecord&quot;, &quot;_corrupt_record&quot;)
+         .csv(path))
+</code></pre>
+<p>Real output:</p>
+<pre><code>+----+-----+---------------+
+|name|price|_corrupt_record|
++----+-----+---------------+
+|   A| 10.5|           NULL|
+|   B| NULL|          B,abc|
+|   C| 12.0|           NULL|
++----+-----+---------------+
+</code></pre>
+<p><strong>Databricks alternatives:</strong> <code>badRecordsPath</code> writes bad records to files; Auto Loader and <code>read_files</code> support a <strong>rescued data column</strong> (<code>_rescued_data</code>), which collects values that don't fit the schema, so nothing is lost. You'll use that in Week 6.</p>
+<blockquote>
+<p><strong>🧩 A trap worth knowing:</strong> with <code>DROPMALFORMED</code>, running <code>df.count()</code> returned <strong>3</strong>, but <code>df.collect()</code> returned <strong>2</strong> rows (both measured). Why? For <code>count()</code>, Spark doesn't need any column values, so it skips parsing the columns entirely (column pruning), and the malformed row is never detected. Lesson: never trust <code>count()</code> to validate parsing. Check actual values.</p>
+</blockquote>
+<hr />
+<h3 id="4-column-transformations-the-core-toolkit">4. Column transformations: the core toolkit<a class="anchor" href="#4-column-transformations-the-core-toolkit" title="Permanent link">#</a></h3>
+<pre><code class="language-python">from pyspark.sql import functions as F
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Function</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pick or rename columns</td>
+<td><code>select</code>, <code>alias</code>, <code>withColumnRenamed</code></td>
+<td><code>df.select("name", F.col("price").alias("usd_price"))</code></td>
+</tr>
+<tr>
+<td>Add or replace a column</td>
+<td><code>withColumn</code>, <code>withColumns</code> (several at once)</td>
+<td><code>df.withColumn("price_inr", F.col("price") * 83)</code></td>
+</tr>
+<tr>
+<td>Remove columns</td>
+<td><code>drop</code></td>
+<td><code>df.drop("grape", "row_idx")</code></td>
+</tr>
+<tr>
+<td>Filter rows</td>
+<td><code>filter</code> / <code>where</code></td>
+<td><code>df.filter((F.col("rating") &gt;= 95) &amp; (F.col("price") &lt; 50))</code></td>
+</tr>
+<tr>
+<td>Conditional logic</td>
+<td><code>when</code> / <code>otherwise</code></td>
+<td><code>F.when(F.col("price") &gt; 100, "premium").otherwise("standard")</code></td>
+</tr>
+<tr>
+<td>Change type</td>
+<td><code>cast</code>, <code>try_cast</code> (SQL)</td>
+<td><code>F.col("rating").cast("int")</code></td>
+</tr>
+<tr>
+<td>String cleanup</td>
+<td><code>trim</code>, <code>lower</code>, <code>upper</code>, <code>regexp_replace</code></td>
+<td><code>F.trim("variety")</code></td>
+</tr>
+<tr>
+<td>Extract with a pattern</td>
+<td><code>regexp_extract</code></td>
+<td><code>F.regexp_extract("name", r"(19\|20)\d{2}", 0)</code></td>
+</tr>
+<tr>
+<td>Split strings</td>
+<td><code>split</code>, <code>element_at</code> (−1 = last)</td>
+<td><code>F.element_at(F.split("region", ","), -1)</code></td>
+</tr>
+<tr>
+<td>Constants</td>
+<td><code>lit</code></td>
+<td><code>F.lit("wine-prices.csv")</code></td>
+</tr>
+<tr>
+<td>SQL expressions inside Python</td>
+<td><code>F.expr</code>, <code>selectExpr</code></td>
+<td><code>df.selectExpr("price * 83 AS price_inr")</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why built-in functions?</strong> They run inside Spark's optimised engine (JVM / Photon). A Python function wrapped as a UDF sends every row to a Python process and back, which is often 10× slower. Always look for a built-in first (Week 2, Day 11).</p>
+<blockquote>
+<p><strong>Common mistakes:</strong> using Python's <code>and</code> / <code>or</code> instead of <code>&amp;</code> / <code>|</code> in conditions, and forgetting the brackets: <code>(F.col("a") &gt; 1) &amp; (F.col("b") &lt; 5)</code>. Without brackets, Python's operator precedence produces a confusing error.</p>
+</blockquote>
+<hr />
+<h3 id="5-nulls-and-ansi-mode">5. NULLs and ANSI mode<a class="anchor" href="#5-nulls-and-ansi-mode" title="Permanent link">#</a></h3>
+<p><strong>NULL handling:</strong></p>
+<pre><code class="language-python">df.filter(F.col(&quot;variety&quot;).isNull())                  # never == None
+df.withColumn(&quot;variety&quot;, F.coalesce(&quot;variety&quot;, F.lit(&quot;Unknown&quot;)))
+df.fillna({&quot;variety&quot;: &quot;Unknown&quot;})                     # same, for several columns
+df.dropna(subset=[&quot;name&quot;, &quot;price&quot;])                   # drop rows missing key fields
+</code></pre>
+<p>Remember: <code>NULL = NULL</code> is not true. Comparisons with NULL return NULL, and <code>filter</code> drops rows where the condition is NULL. So <code>filter(F.col("variety") != "Red Wine")</code> <strong>also drops rows where variety is NULL</strong>. A classic bug.</p>
+<p><strong>ANSI mode (on by default in Databricks SQL and serverless):</strong> invalid operations raise errors instead of quietly returning NULL.</p>
+<pre><code class="language-sql">SELECT CAST('abc' AS INT);
+-- [CAST_INVALID_INPUT] The value 'abc' of the type &quot;STRING&quot; cannot be cast to &quot;INT&quot;
+-- because it is malformed ... Use `try_cast` to tolerate malformed input and return NULL instead.
+
+SELECT try_cast('abc' AS INT);   -- NULL
+</code></pre>
+<p>Use <code>try_cast</code> (SQL) when you <em>expect</em> some bad values and want NULLs to check afterwards. Let errors happen when bad values mean the pipeline must stop.</p>
+<hr />
+<h2 id="-hands-on-25-min">🛠️ Hands-on (25 min)<a class="anchor" href="#-hands-on-25-min" title="Permanent link">#</a></h2>
+<p>Python notebook <code>day03_read_transform</code>.</p>
+<h3 id="step-1--reproduce-the-silent-null-problem-5-min">Step 1 — Reproduce the silent NULL problem (5 min)<a class="anchor" href="#step-1--reproduce-the-silent-null-problem-5-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python">from pyspark.sql import functions as F
+
+path = &quot;/Volumes/workspace/default/raw/wine-prices.csv&quot;
+schema_ddl = &quot;&quot;&quot;row_idx INT, name STRING, grape STRING, region STRING,
+                variety STRING, rating DOUBLE, notes STRING, price DECIMAL(10,2)&quot;&quot;&quot;
+
+wines_wrong = spark.read.option(&quot;header&quot;, True).schema(schema_ddl).csv(path)
+print(&quot;rows:&quot;, wines_wrong.count())
+print(&quot;NULL prices:&quot;, wines_wrong.filter(&quot;price IS NULL&quot;).count())
+</code></pre>
+<p><strong>Expected:</strong> rows <strong>32,780</strong>; NULL prices <strong>2,266</strong>. No error at all.</p>
+<h3 id="step-2--fix-it-and-prove-it-3-min">Step 2 — Fix it and prove it (3 min)<a class="anchor" href="#step-2--fix-it-and-prove-it-3-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python">wines = (spark.read.option(&quot;header&quot;, True)
+           .option(&quot;escape&quot;, '&quot;')
+           .schema(schema_ddl)
+           .csv(path))
+print(&quot;NULL prices:&quot;, wines.filter(&quot;price IS NULL&quot;).count())   # Expected: 0
+wines.printSchema()
+</code></pre>
+<h3 id="step-3--clean-and-enrich-10-min">Step 3 — Clean and enrich (10 min)<a class="anchor" href="#step-3--clean-and-enrich-10-min" title="Permanent link">#</a></h3>
+<p>Build <code>clean</code> with these rules:
+1. Drop <code>row_idx</code> (a leftover pandas index) and <code>grape</code> (100% empty).
+2. Trim <code>variety</code>; turn empty strings into NULL.
+3. Add <code>vintage</code>: the first 4-digit year (19xx or 20xx) in <code>name</code>, as INT; NULL if none.
+4. Add <code>country</code>: the last comma-separated part of <code>region</code>, trimmed.
+5. Add <code>price_band</code>: <code>budget</code> (&lt; 20), <code>mid</code> (20–75), <code>premium</code> (&gt; 75).</p>
+<p>Try it yourself first.</p>
+<details>
+<summary>Solution</summary>
+<pre><code class="language-python">clean = (wines
+  .drop(&quot;row_idx&quot;, &quot;grape&quot;)
+  .withColumn(&quot;variety&quot;, F.when(F.trim(&quot;variety&quot;) == &quot;&quot;, None).otherwise(F.trim(&quot;variety&quot;)))
+  .withColumn(&quot;vintage&quot;, F.regexp_extract(&quot;name&quot;, r&quot;(19|20)\d{2}&quot;, 0))
+  .withColumn(&quot;vintage&quot;, F.when(F.col(&quot;vintage&quot;) == &quot;&quot;, None).otherwise(F.col(&quot;vintage&quot;).cast(&quot;int&quot;)))
+  .withColumn(&quot;country&quot;, F.trim(F.element_at(F.split(&quot;region&quot;, &quot;,&quot;), -1)))
+  .withColumn(&quot;price_band&quot;,
+      F.when(F.col(&quot;price&quot;) &lt; 20, &quot;budget&quot;)
+       .when(F.col(&quot;price&quot;) &lt;= 75, &quot;mid&quot;)
+       .otherwise(&quot;premium&quot;)))
+
+display(clean.select(&quot;name&quot;, &quot;variety&quot;, &quot;vintage&quot;, &quot;region&quot;, &quot;country&quot;, &quot;rating&quot;, &quot;price&quot;, &quot;price_band&quot;).limit(5))
+print(&quot;variety NULL:&quot;, clean.filter(F.col(&quot;variety&quot;).isNull()).count())   # 358
+print(&quot;vintage NULL:&quot;, clean.filter(F.col(&quot;vintage&quot;).isNull()).count())   # 475
+</code></pre>
+<p>Real output (first rows):</p>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th>variety</th>
+<th>vintage</th>
+<th>region</th>
+<th>country</th>
+<th>rating</th>
+<th>price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1000 Stories Bourbon Barrel Aged Batch Blue Carignan 2016</td>
+<td>Red Wine</td>
+<td>2016</td>
+<td>Mendocino, California</td>
+<td>California</td>
+<td>91.0</td>
+<td>28.60</td>
+</tr>
+<tr>
+<td>1000 Stories Bourbon Barrel Aged Gold Rush Red 2016</td>
+<td>Red Wine</td>
+<td>2016</td>
+<td>California</td>
+<td>California</td>
+<td>89.0</td>
+<td>31.32</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notes:</strong>
+- <code>regexp_extract</code> returns <code>""</code> (not NULL) when there's no match, hence the second <code>when</code>.
+- Notice "1000 Stories" isn't mistaken for a year: the pattern requires 19xx or 20xx. But a wine called "2000 Hills Shiraz 2015" <em>would</em> return 2000. A more robust rule takes the <strong>last</strong> year in the name. Can you write it? (Hint: a pattern ending in <code>(?!.*(19|20)\d{2})</code>, or <code>F.expr("regexp_extract_all(name, '(19|20)\\\\d{2}', 0)")</code> and take the last element.)
+- "Country" is really "state or country" for US wines (California). A real pipeline would map US states to "USA". That's a data-modelling decision to note.</p>
+</details>
+<h3 id="step-4--bad-record-modes-on-a-tiny-file-5-min">Step 4 — Bad-record modes on a tiny file (5 min)<a class="anchor" href="#step-4--bad-record-modes-on-a-tiny-file-5-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python">dbutils.fs.put(&quot;/Volumes/workspace/default/raw/bad.csv&quot;,
+               &quot;name,price\nA,10.5\nB,abc\nC,12\n&quot;, overwrite=True)
+p = &quot;/Volumes/workspace/default/raw/bad.csv&quot;
+
+perm = (spark.read.option(&quot;header&quot;, True)
+          .schema(&quot;name STRING, price DOUBLE, _corrupt_record STRING&quot;)
+          .option(&quot;columnNameOfCorruptRecord&quot;, &quot;_corrupt_record&quot;).csv(p))
+display(perm)
+
+drop = spark.read.option(&quot;header&quot;, True).schema(&quot;name STRING, price DOUBLE&quot;).option(&quot;mode&quot;, &quot;DROPMALFORMED&quot;).csv(p)
+print(&quot;count():&quot;, drop.count(), &quot;| rows collected:&quot;, len(drop.collect()))
+
+spark.read.option(&quot;header&quot;, True).schema(&quot;name STRING, price DOUBLE&quot;).option(&quot;mode&quot;, &quot;FAILFAST&quot;).csv(p).show()
+</code></pre>
+<p><strong>Expected:</strong> PERMISSIVE shows B with <code>_corrupt_record = "B,abc"</code>; DROPMALFORMED may print <code>count(): 3 | rows collected: 2</code> (the pruning trap); FAILFAST raises <code>MALFORMED_RECORD_IN_PARSING</code>.</p>
+<h3 id="step-5--save-your-work-2-min">Step 5 — Save your work (2 min)<a class="anchor" href="#step-5--save-your-work-2-min" title="Permanent link">#</a></h3>
+<pre><code class="language-python">clean.write.mode(&quot;overwrite&quot;).saveAsTable(&quot;workspace.default.wines_clean&quot;)
+display(spark.sql(&quot;SELECT country, COUNT(*) AS wines FROM workspace.default.wines_clean GROUP BY country ORDER BY wines DESC LIMIT 5&quot;))
+</code></pre>
+<p><strong>Expected:</strong> California 10,328 · France 7,931 · Italy 4,090 · Spain 1,848 · Australia 1,655.</p>
+<hr />
+<h2 id="-interview-questions-10-min">🎯 Interview questions (10 min)<a class="anchor" href="#-interview-questions-10-min" title="Permanent link">#</a></h2>
+<h3 id="-easy">🟢 Easy<a class="anchor" href="#-easy" title="Permanent link">#</a></h3>
+<p><strong>E1. Why would you define an explicit schema instead of using inferSchema?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Three reasons: (1) <strong>performance</strong>: inference scans the data an extra time; (2) <strong>correctness</strong>: inference guesses wrong (leading zeros dropped from zip codes, numbers inferred as strings because of one bad value, IDs overflowing INT); (3) <strong>stability</strong>: the inferred schema can change from file to file, breaking downstream code. Explicit schemas make the contract clear, and with a bad-record setting they also expose data that doesn't fit.</p>
+</details>
+<p><strong>E2. What does <code>withColumn</code> do, and what's <code>withColumns</code>?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p><code>withColumn(name, expr)</code> returns a new DataFrame with a column added, or replaced if the name exists. <code>withColumns({...})</code> adds several columns at once. Prefer it, or a single <code>select</code>, over long chains or loops of <code>withColumn</code>, because each call adds a projection to the plan, and hundreds of them slow down planning.</p>
+</details>
+<p><strong>E3. How do you filter rows where a column is NULL?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p><code>df.filter(F.col("x").isNull())</code>, or in SQL <code>WHERE x IS NULL</code>. Never <code>== None</code> / <code>= NULL</code>: comparisons with NULL return NULL, which <code>filter</code> treats as false.</p>
+</details>
+<h3 id="-medium">🟡 Medium<a class="anchor" href="#-medium" title="Permanent link">#</a></h3>
+<p><strong>M1. Explain PERMISSIVE, DROPMALFORMED and FAILFAST. Which would you use in a Bronze layer?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>PERMISSIVE keeps every row, sets unparseable fields to NULL, and can store the raw line in a corrupt-record column. DROPMALFORMED silently discards bad rows. FAILFAST throws on the first bad row. For Bronze I'd use PERMISSIVE with a corrupt-record or rescued-data column (or Auto Loader's rescued data), so nothing is lost and bad rows can be counted, alerted on and fixed. FAILFAST suits strict contracts where bad input must stop the run. DROPMALFORMED is rarely acceptable because it loses data silently.</p>
+</details>
+<p><strong>M2. Why does <code>filter(col("variety") != "Red Wine")</code> lose rows you might expect to keep?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>For rows where <code>variety</code> is NULL, <code>NULL != 'Red Wine'</code> evaluates to NULL, not true, and <code>filter</code> keeps only rows where the condition is true, so NULL-variety rows disappear. If they should be kept: <code>filter((col("variety") != "Red Wine") | col("variety").isNull())</code>, or use null-safe equality: <code>~col("variety").eqNullSafe("Red Wine")</code>.</p>
+</details>
+<p><strong>M3. What is ANSI mode and how does it change behaviour?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>ANSI mode makes Spark SQL follow standard SQL error semantics: an invalid cast (<code>CAST('abc' AS INT)</code>), an arithmetic overflow, or a division by zero raises an error instead of silently returning NULL. It's on by default on Databricks serverless and SQL warehouses. It surfaces data problems early. When bad values are expected, use <code>try_cast</code>, <code>try_divide</code> and so on to get NULLs deliberately, then count them.</p>
+</details>
+<h3 id="-hard">🔴 Hard<a class="anchor" href="#-hard" title="Permanent link">#</a></h3>
+<p><strong>H1. With DROPMALFORMED, <code>count()</code> returned 3 but <code>collect()</code> returned 2. Explain.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Column pruning plus lazy parsing. To count rows, Spark needs no column values, so the CSV reader skips converting fields to their types, and the malformed price "abc" is never parsed or detected. <code>collect()</code> needs every column, so parsing happens, the row fails, and it's dropped. In general, parse-mode behaviour applies only to columns actually read, so <code>count()</code> is not a valid way to validate parsing. Validate by reading and checking real values, or with an explicit corrupt-record column.</p>
+</details>
+<p><strong>H2. A CSV load produced the right row count, but 7% of prices are NULL. Walk through your diagnosis.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>(1) Look at sample rows where price is NULL, and their other columns: text in numeric fields suggests column shifting. (2) Compare with the raw file in a text editor: look for quotes, delimiters or line breaks inside fields. (3) Test hypotheses with reader options: <code>escape='"'</code> for doubled quotes, <code>multiLine=True</code> for embedded newlines, the right <code>sep</code>, and <code>encoding</code>. (4) Read with a corrupt-record column to capture the exact failing lines. (5) Fix, then verify NULL counts drop to the expected level, and reconcile totals with the source. That's exactly the wine dataset's issue: 2,266 rows shifted by doubled quotes.</p>
+</details>
+<h3 id="-tricky-scenario">🧩 Tricky scenario<a class="anchor" href="#-tricky-scenario" title="Permanent link">#</a></h3>
+<p><strong>T1. Yesterday's file had <code>customer_id</code> values like <code>00123</code>. Today's dashboard shows customers <code>123</code> and <code>00123</code> as different people. What happened?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Different loads typed the column differently. One run inferred <code>customer_id</code> as an integer (dropping the leading zeros: <code>00123</code> → <code>123</code>), and another read it as a string (keeping <code>00123</code>), so joins and group-bys treat them as different keys. The root cause is schema inference on identifiers. Fix: an explicit schema with IDs as STRING (identifiers aren't numbers you do arithmetic on); backfill the affected data with consistent typing; add a test that IDs match the expected pattern (e.g. 5 digits with leading zeros).</p>
+</details>
+<hr />
+<h2 id="-key-takeaways">📌 Key takeaways<a class="anchor" href="#-key-takeaways" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Explicit schemas in production</strong>; inference is for exploration only.</li>
+<li>Know the CSV options: <strong><code>escape='"'</code> and <code>multiLine</code></strong> solve most "weird CSV" bugs.</li>
+<li>Bronze uses <strong>PERMISSIVE + a corrupt-record or rescued-data column</strong>. Never validate parsing with <code>count()</code>.</li>
+<li><strong>Built-in functions</strong> over UDFs; <code>&amp;</code> / <code>|</code> with brackets for conditions.</li>
+<li>NULL comparisons return NULL, so filters can drop rows silently. ANSI mode makes bad casts fail loudly; <code>try_cast</code> is the deliberate escape hatch.</li>
+</ol>
+<h2 id="-checklist">✅ Checklist<a class="anchor" href="#-checklist" title="Permanent link">#</a></h2>
+<ul>
+<li>[ ] Reproduced 2,266 silent NULLs, then fixed them</li>
+<li>[ ] Built <code>wines_clean</code> with vintage, country and price band</li>
+<li>[ ] Tried all three bad-record modes and saw the count trap</li>
+<li>[ ] Interview questions aloud · <a href="../../../../curriculum/progress.csv">progress.csv</a></li>
+</ul>
+<h2 id="-go-deeper">🔗 Go deeper<a class="anchor" href="#-go-deeper" title="Permanent link">#</a></h2>
+<ul>
+<li>Questions: <a href="../../../01-data-engineering/interview-prep/questions/A-sql.html">A7 NULLs</a>, <a href="../../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G1 schema changes</a></li>
+<li>Your course material: <code>I:\Learning\Spark-Programming-In-Python-master\04-SparkSchemaDemo</code>, <code>10-ExploringColumns</code>; <code>Databricks-Certified-...\2- ELT with Spark SQL and Python\2.1 - Querying Files.sql</code></li>
+</ul>
+<p><strong>Tomorrow:</strong> aggregations, joins (including the ones interviewers love: semi and anti), and Spark SQL. <a href="day-004-aggregations-joins-spark-sql.html">Day 4 →</a></p>
+<div class="foot">Generated from <a href="../../../../curriculum/phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.md">curriculum/phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

@@ -30,9 +30,10 @@ EXCLUDE_DIRS = {".git", ".venv", "venv", "node_modules", "html", "__pycache__",
 
 # Sidebar order: (section title, [paths relative to ROOT])
 NAV = [
-    ("Start here", ["README.md", "ROADMAP.md", "PROGRESS.md", "MENTORING_GUIDE.md"]),
-    ("01 · Data engineering", ["01-data-engineering/README.md", "01-data-engineering/LEARNING-PLAN.md"]),
-    ("Interview prep", [
+    ("Start here", ["README.md", "ROADMAP.md", "PROGRESS.md"]),
+    ("Curriculum", ["curriculum/README.md", "curriculum/SYLLABUS.md", "curriculum/interview-question-log.md"]),
+    ("__WEEKS__", "curriculum/phase-*/week-*"),
+    ("Reference: interview prep", [
         "01-data-engineering/interview-prep/README.md",
         "01-data-engineering/interview-prep/01-concepts-cheatsheet.md",
         "01-data-engineering/interview-prep/02-question-bank.md",
@@ -46,8 +47,8 @@ NAV = [
         "01-data-engineering/interview-prep/drills/README.md",
         "01-data-engineering/interview-prep/projects/portfolio-project.md",
     ]),
-    ("Question bank: answers", "01-data-engineering/interview-prep/questions/*.md"),
-    ("Databricks course", [
+    ("Reference: question bank answers", "01-data-engineering/interview-prep/questions/*.md"),
+    ("Reference: Databricks course", [
         "01-data-engineering/databricks-course/README.md",
         "01-data-engineering/databricks-course/docs/outline.md",
         "01-data-engineering/databricks-course/labs/lab-1.md",
@@ -59,8 +60,9 @@ NAV = [
         "01-data-engineering/databricks-course/docs/capstone-project.md",
         "01-data-engineering/databricks-course/examples/README.md",
     ]),
-    ("Tracks", "01-data-engineering/tracks/**/*.md"),
-    ("02 · AI engineering", ["02-ai-engineering/README.md"]),
+    ("Reference: other", ["MENTORING_GUIDE.md", "01-data-engineering/README.md",
+                          "01-data-engineering/LEARNING-PLAN.md", "02-ai-engineering/README.md"]),
+    ("Reference: original tracks", "01-data-engineering/tracks/**/*.md"),
 ]
 
 
@@ -101,7 +103,16 @@ def rel_url(target: Path, from_file: Path) -> str:
 
 def nav_entries(md_set: set[Path]) -> list[tuple[str, list[Path]]]:
     sections, used = [], set()
+    expanded = []
     for title, spec in NAV:
+        if title == "__WEEKS__":                      # one sidebar section per curriculum week folder
+            for wk in sorted(ROOT.glob(spec)):
+                if wk.is_dir():
+                    label = re.sub(r"^week-0?(\d+)-?", r"Week \1 · ", wk.name).replace("-", " ").strip(" ·")
+                    expanded.append((label.title().replace("Week", "Week"), wk.relative_to(ROOT).as_posix() + "/*.md"))
+        else:
+            expanded.append((title, spec))
+    for title, spec in expanded:
         paths = sorted(ROOT.glob(spec)) if isinstance(spec, str) else [ROOT / p for p in spec]
         paths = [p for p in paths if p in md_set]
         used.update(paths)
@@ -136,6 +147,8 @@ code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;
 pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
 pre.mermaid{background:var(--bg);text-align:center}
 blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
 .foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
 @media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
 """
@@ -166,7 +179,7 @@ HREF_RE = re.compile(r'(href|src)="([^"]+)"')
 
 def convert(md: Path, md_set: set[Path], sections) -> tuple[str, list[tuple[str, Path, str]]]:
     text = md.read_text(encoding="utf-8")
-    conv = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
+    conv = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc", "md_in_html"],
                              extension_configs={"toc": {"slugify": gh_slug, "permalink": "#",
                                                         "permalink_class": "anchor"}})
     body = conv.convert(text)

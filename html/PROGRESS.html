@@ -26,16 +26,18 @@ code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;
 pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
 pre.mermaid{background:var(--bg);text-align:center}
 blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
 .foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
 @media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
 </style></head>
 <body><div class="layout">
 <nav class="side"><a class="brand" href="index.html">AI &amp; Data Engineering</a>
 <input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
-<h4>Start here</h4><ul><li><a href="index.html">AI &amp; Data Engineering Learning</a></li><li><a href="ROADMAP.html">Master Roadmap</a></li><li><a class="current" href="PROGRESS.html">Progress Dashboard</a></li><li><a href="MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li></ul><h4>01 · Data engineering</h4><ul><li><a href="01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li></ul><h4>Interview prep</h4><ul><li><a href="01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Question bank: answers</h4><ul><li><a href="01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Databricks course</h4><ul><li><a href="01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Tracks</h4><ul><li><a href="01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>02 · AI engineering</h4><ul><li><a href="02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Other pages</h4><ul><li><a href="01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<h4>Start here</h4><ul><li><a href="index.html">AI &amp; Data Engineering Learning</a></li><li><a href="ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a class="current" href="PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="curriculum/README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="curriculum/SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="curriculum/interview-question-log.html">Real Interview Question Log</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a href="curriculum/phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="curriculum/phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="curriculum/phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="curriculum/phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="curriculum/phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="curriculum/phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="curriculum/phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
 <main><div class="crumb">PROGRESS.md</div>
 <h1 id="progress-dashboard">Progress Dashboard<a class="anchor" href="#progress-dashboard" title="Permanent link">#</a></h1>
-<p>The single place to see where you are. Update it every Sunday. The detailed logs stay in each linked file.</p>
+<p>The single place to see where you are. Tick each day in <a href="../curriculum/progress.csv">curriculum/progress.csv</a>, and update this page every Sunday.</p>
 <h2 id="current-position">Current position<a class="anchor" href="#current-position" title="Permanent link">#</a></h2>
 <table>
 <thead>
@@ -47,74 +49,87 @@ blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);backg
 <tbody>
 <tr>
 <td>Phase</td>
-<td>1: Data engineering</td>
+<td>1: Data engineering on Databricks</td>
 </tr>
 <tr>
-<td>Main plan week</td>
-<td>0: Setup (not started)</td>
+<td>Current day</td>
+<td>Day 1, not started</td>
 </tr>
 <tr>
-<td>Started on</td>
+<td>Start date</td>
 <td></td>
 </tr>
 <tr>
-<td>Target interview date</td>
-<td></td>
+<td>Target first interviews</td>
+<td>after Week 14 (data engineering) · after Week 26 (both tracks)</td>
 </tr>
 </tbody>
 </table>
-<h2 id="status-by-area">Status by area<a class="anchor" href="#status-by-area" title="Permanent link">#</a></h2>
+<h2 id="phase-progress">Phase progress<a class="anchor" href="#phase-progress" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Area</th>
-<th>Detailed progress file</th>
+<th>Phase</th>
+<th>Weeks</th>
+<th>Days done</th>
 <th>Status</th>
-<th>Next step</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>8-week main plan</td>
-<td><a href="01-data-engineering/LEARNING-PLAN.html"><code>01-data-engineering/LEARNING-PLAN.md</code></a> (checkboxes)</td>
+<td>1 · Data engineering</td>
+<td>1–14</td>
+<td>0 / 98</td>
 <td>Not started</td>
-<td>Week 0 setup</td>
 </tr>
 <tr>
-<td>Interview topics</td>
-<td><a href="../01-data-engineering/interview-prep/progress-tracker.csv"><code>01-data-engineering/interview-prep/progress-tracker.csv</code></a></td>
-<td>0 / 30 topics</td>
+<td>2 · AI engineering</td>
+<td>15–24</td>
+<td>0 / 70</td>
 <td>—</td>
 </tr>
 <tr>
-<td>Python track</td>
-<td><a href="01-data-engineering/tracks/python/PROGRESS.html"><code>tracks/python/PROGRESS.md</code></a></td>
-<td>Day 1, not started</td>
-<td>Day 1</td>
-</tr>
-<tr>
-<td>PySpark track</td>
-<td><a href="01-data-engineering/tracks/pyspark-databricks/PROGRESS.html"><code>tracks/pyspark-databricks/PROGRESS.md</code></a></td>
-<td>Day 1, not started</td>
-<td>Starts week 4</td>
-</tr>
-<tr>
-<td>Architecture track</td>
-<td><a href="01-data-engineering/tracks/architecture/PROGRESS.html"><code>tracks/architecture/PROGRESS.md</code></a></td>
-<td>Day 1, not started</td>
-<td>Starts week 7</td>
-</tr>
-<tr>
-<td>Portfolio project</td>
-<td><a href="01-data-engineering/interview-prep/projects/portfolio-project.html"><code>interview-prep/projects/portfolio-project.md</code></a></td>
-<td>Not started</td>
-<td>v0.1 in week 6</td>
-</tr>
-<tr>
-<td>AI engineering</td>
-<td><a href="02-ai-engineering/README.html"><code>02-ai-engineering/</code></a></td>
-<td>Parked until phase 2</td>
+<td>3 · Interview readiness</td>
+<td>25–26</td>
+<td>0 / 14</td>
 <td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="projects">Projects<a class="anchor" href="#projects" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Week</th>
+<th>Status</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Retail lakehouse (Olist)</td>
+<td>9</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>2 · Real-time messaging analytics</td>
+<td>13</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>3 · Data incident agent</td>
+<td>21</td>
+<td>—</td>
+<td></td>
+</tr>
+<tr>
+<td>4 · Enterprise knowledge assistant</td>
+<td>24</td>
+<td>—</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -122,17 +137,17 @@ blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);backg
 <table>
 <thead>
 <tr>
-<th>Week ending</th>
-<th>Main plan</th>
-<th>Track sessions done</th>
-<th>Drills / questions practised</th>
-<th>Confidence change</th>
-<th>Blockers</th>
+<th>Week</th>
+<th>Days done</th>
+<th>Quiz score (/15)</th>
+<th>Mock score (/60)</th>
+<th>Weak spots</th>
+<th>Real interview questions added</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td></td>
+<td>1</td>
 <td></td>
 <td></td>
 <td></td>
@@ -141,11 +156,12 @@ blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);backg
 </tr>
 </tbody>
 </table>
-<h2 id="weekly-review-questions-sunday-10-minutes">Weekly review questions (Sunday, 10 minutes)<a class="anchor" href="#weekly-review-questions-sunday-10-minutes" title="Permanent link">#</a></h2>
+<h2 id="sunday-review-10-minutes">Sunday review (10 minutes)<a class="anchor" href="#sunday-review-10-minutes" title="Permanent link">#</a></h2>
 <ol>
-<li>What can I now explain without notes that I couldn't last week?</li>
-<li>Which question or drill did I get wrong? Redo it now.</li>
-<li>Am I on schedule? If not, what do I drop or move: never a checkpoint, only optional reading.</li>
+<li>What can I explain now without notes that I couldn't a week ago?</li>
+<li>Which quiz or mock answers were 🟡/❌? Re-read those sections and redo one question.</li>
+<li>Am I on schedule? If not, drop optional deep dives, never the hands-on or the day-7 review.</li>
+<li>Any real interview questions seen this week? Share them so they're added to the <a href="curriculum/interview-question-log.html">question log</a>.</li>
 </ol>
 <div class="foot">Generated from <a href="../PROGRESS.md">PROGRESS.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>
