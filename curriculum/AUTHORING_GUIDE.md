@@ -17,7 +17,7 @@ This is the **project memory** for the curriculum: the standard every new lesson
 |---|---|
 | **Learner** | Amit, Pune. Comfortable with SQL and Python; new-ish to Spark |
 | **Goal** | Interview-ready for **Databricks data engineering + AI engineering** roles; real-world projects, tricky scenarios, tricky concepts |
-| **Pace** | **1 hour a day, 26 weeks (182 days)**, plus ~10 min/day system design |
+| **Pace** | **1 hour a day, 27 weeks (189 days)**, plus ~10 min/day system design |
 | **Environments** | **Databricks Free Edition** daily (serverless, Spark Connect). **Paid Azure Databricks with a $10/month budget** only for ☁️ labs. Local Python/DuckDB/PySpark for drills |
 | **Focus** | Databricks platform first; structured AI engineering in Phase 2 |
 | **Context** | Indian companies and examples welcome (₹, IST, UPI, Indian retail/telecom); he runs a WhatsApp Business API venture (Dev Hero), useful for streaming/messaging examples |
@@ -29,7 +29,7 @@ This is the **project memory** for the curriculum: the standard every new lesson
 
 ```
 curriculum/
-├── SYLLABUS.md                      182 days; one row per day; ☁️ and 🏗️ markers
+├── SYLLABUS.md                      189 days; one row per day; ☁️ and 🏗️ markers
 ├── progress.csv                     one row per day (mirror of the course DB)
 ├── session-progress.csv             every session (mirror of the course DB)
 ├── MY-PROGRESS.md                   dashboard page
@@ -180,4 +180,5 @@ Use the **current product names** and mention the former name once per lesson, s
 - [resources/external-resources.md](resources/external-resources.md): visual guides and GitHub repos per week; link them under 🔗 Go deeper.
 - [resources/ai-engineering-production-concepts.md](resources/ai-engineering-production-concepts.md): RAG, fine-tuning, evals, observability, caching, guardrails, feedback loops. Phase 2 lessons go deeper than this page, never shallower.
 - [interview-question-log.md](interview-question-log.md): every RQ and every question in the coverage map must be answerable from the lessons of its mapped week.
+- [resources/jd-coverage-map.md](resources/jd-coverage-map.md): job descriptions Amit shares. Follow its "How a new JD is processed" steps; when writing a week, check the map for SYLLABUS rows changed because of a JD and teach the added items, and turn its likely interview questions into that week's questions.
 - New screenshots or posts from Amit: verify claims, then add to field notes, the log, drills or the right week. Never copy text; explain in your own words.

@@ -8,7 +8,7 @@
 - Database: curriculum/course.db (SQLite; standard library only, nothing to install).
   Tables: sessions (current status per session) and events (every click, with time).
 - Mirrors, rewritten after every change so progress is visible in Git:
-  curriculum/progress.csv (status/date_done/notes columns of the 182 days) and
+  curriculum/progress.csv (status/date_done/notes columns of the 189 days) and
   curriculum/session-progress.csv (every session: days, system design, Azure labs).
 - If course.db is missing (e.g. a fresh clone on another PC), it is rebuilt from
   session-progress.csv on start.

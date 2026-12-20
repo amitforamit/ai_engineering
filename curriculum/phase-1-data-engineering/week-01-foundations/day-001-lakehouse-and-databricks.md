@@ -139,7 +139,7 @@ Access to that path is controlled by UC permissions, just like a table.
 
 ### 4. The data engineer's job in one picture
 
-Everything in the next 26 weeks fits this flow:
+Everything in the next 27 weeks fits this flow:
 
 ```mermaid
 flowchart LR

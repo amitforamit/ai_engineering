@@ -3,6 +3,7 @@
 markdown>=3.5          # tools/build_html.py
 duckdb>=1.4            # interview-prep drills (MERGE INTO needs 1.4+)
 pandas>=2.2            # DuckDB .df() results, quick analysis
+pyarrow>=17            # Parquet in pandas (Day 12 CSV vs Parquet; field notes §12.1)
 pytest>=8              # tests for your own transformation code
 ruff>=0.6              # linting (course lint)
 ipykernel>=6.29        # use .venv as a Jupyter / VS Code notebook kernel

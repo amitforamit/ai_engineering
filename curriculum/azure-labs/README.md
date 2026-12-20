@@ -21,7 +21,7 @@ Each lab replaces or extends the hands-on part of its day, so the day stays at a
 | **A6** | 72 | **Governance on real Unity Catalog**: grants on external locations, row filters, column masks, ownership | Admin-level UC objects | ~$0.30 | Written in Week 11 |
 | **A7** | 73 | **Your own cost dashboard** from `system.billing.usage` + list prices, plus Azure Cost Management by tag | Real billing data | ~$0.30 | Written in Week 11 |
 | **A8** | 150 | **Unity Gateway (formerly AI Gateway) with an external model** (Azure OpenAI): rate limits, usage tracking, guardrails; pay-per-token, a few cents | External model routing | ~$1 | Written in Week 22 |
-| **A9** | 169 | **Portfolio run**: Project 1 as a scheduled job on jobs compute in Azure; screenshots of lineage, run history, costs | Production-style evidence | ~$2 | Written in Week 25 |
+| **A9** | 176 | **Portfolio run**: Project 1 as a scheduled job on jobs compute in Azure; screenshots of lineage, run history, costs | Production-style evidence | ~$2 | Written in Week 26 |
 
 **Total over 6 months: about $8.** That leaves room to repeat any lab, while staying well under $10 in every month.
 

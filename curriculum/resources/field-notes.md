@@ -17,6 +17,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 9 | The architecture landscape | 8, 12, 23 | System-design weeks |
 | 10 | Market signals and your portfolio | 14, 25 | Portfolio week |
 | 11 | Startup ideas that fit your skills | — | Optional |
+| 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
 
 ---
 
@@ -39,6 +40,9 @@ Databricks renamed several products in 2026. **Checked against Databricks' offic
 | Git folders | Databricks Repos |
 | Data + AI Platform | Data Intelligence Platform, Lakehouse Platform |
 | Data profiling | Lakehouse Monitoring |
+| Databricks Model Training | Mosaic AI Model Training |
+| Foundation Model Fine-tuning | Foundation Model Training |
+| Model Serving | Mosaic AI Model Serving |
 
 > **Interview tip:** "In Delta Live Tables, now Lakeflow Spark Declarative Pipelines, I'd…" shows you're current without confusing an interviewer who learned the old names. A rename is usually not a breaking change.
 
@@ -203,7 +207,7 @@ What December 2026 job posts asked for (Databricks principal engineer, AI-infra 
 | Kafka, CDC architectures | Weeks 6–7, 13; lab A3 (Event Hubs' Kafka endpoint) | Kafka fundamentals (partitions, consumer groups, lag) beyond Event Hubs |
 | Vector databases, RAG pipelines over thousands of documents | Weeks 16–17, Project 4 | — |
 | CI/CD: GitHub Actions, Azure DevOps; **Terraform**; Docker; Kubernetes | Week 10 (bundles, GitHub Actions) | Terraform for Databricks/Azure, Docker basics: optional extras |
-| Airflow | — | Airflow basics (DAGs, operators, scheduling), since many companies orchestrate Databricks from Airflow |
+| Airflow | Day 65 (added December 2026: Airflow basics and triggering Databricks) | — |
 | dbt + Snowflake + Power BI | Week 12 (modelling, semantic layer) | Optional: dbt on Databricks lab |
 | Agentic AI, MCP, multimodal, inference optimisation | Weeks 19–23 | — |
 | Performance tuning, governance, cost | Weeks 3–4, 11, labs A1/A7 | — |
@@ -228,3 +232,97 @@ From a widely shared list of 67 ideas Y Combinator says it wants founders to bui
 | Self-maintaining APIs | Self-healing pipelines (section 7) applied to integrations |
 
 Treat these as idea prompts, not validated markets; any one would also make a strong portfolio project.
+
+---
+
+## 12. From JDs and posts (December 2026, batch 2)
+
+Three job descriptions and five posts you shared on 20 December 2026. The JDs are mapped skill by skill in the [JD coverage map](jd-coverage-map.md); the posts are below.
+
+### 12.1 Why Parquet beats CSV, with real numbers
+
+**The post's claim:** CSV is stored row by row, so reading one column out of 50 still reads all 50; Parquet is stored column by column, so it reads just that column, and similar values sitting together compress well. One line in pandas: `df.to_parquet("sales.parquet")` (needs `pyarrow`). For small files, CSV is fine.
+
+**Checked, and it holds.** One million synthetic sales rows, 11 columns, run with pandas 3.1 and pyarrow 26 on a small Linux VM:
+
+| | CSV | Parquet (snappy) |
+|---|---|---|
+| File size | **62.8 MB** | **17.7 MB** (3.5× smaller) |
+| Sum one column (`amount`), best of 3 | ~0.07 s | ~0.007 s (~10× faster) |
+
+Sizes are reproducible with the seed below; timings depend on your machine, the ratio is what matters. Two details the post skips:
+- **Compression depends on the data.** `city` (8 distinct values) compressed to about 0.4 MB for a million rows, while near-unique `customer_id` barely compressed (7.8 MB → 4.8 MB). Low-cardinality columns are where columnar formats shine (dictionary encoding).
+- **Parquet also skips rows, not just columns.** Each row group stores min/max statistics per column, so a filter like `order_date = '2026-03-01'` can skip whole row groups. CSV has no statistics. Delta adds a transaction log on top of Parquet files (Day 5), and data skipping and clustering build on these statistics (Week 4).
+
+```python
+# course python parquet_vs_csv.py   (needs: course pip install pyarrow)
+import os, time, numpy as np, pandas as pd
+rng = np.random.default_rng(42)
+n = 1_000_000
+cities = ["Pune","Mumbai","Delhi","Bengaluru","Chennai","Hyderabad","Kolkata","Ahmedabad"]
+df = pd.DataFrame({
+    "order_id": np.arange(1, n + 1),
+    "order_date": pd.to_datetime("2026-01-01") + pd.to_timedelta(rng.integers(0, 365, n), unit="D"),
+    "city": rng.choice(cities, n),
+    "store_id": rng.integers(1, 401, n),
+    "product_id": rng.integers(1, 5001, n),
+    "qty": rng.integers(1, 6, n),
+    "unit_price": rng.integers(50, 5000, n),
+    "payment": rng.choice(["UPI", "Card", "Cash", "Wallet"], n),
+    "channel": rng.choice(["store", "app", "web"], n),
+    "customer_id": rng.integers(1, 200001, n),
+})
+df["amount"] = df.qty * df.unit_price
+df.to_csv("sales.csv", index=False)
+df.to_parquet("sales.parquet")
+for f in ["sales.csv", "sales.parquet"]:
+    print(f, round(os.path.getsize(f) / 1e6, 1), "MB")
+t = time.perf_counter(); pd.read_csv("sales.csv")["amount"].sum(); print("csv", round(time.perf_counter() - t, 3), "s")
+t = time.perf_counter(); pd.read_parquet("sales.parquet", columns=["amount"])["amount"].sum(); print("parquet", round(time.perf_counter() - t, 3), "s")
+```
+
+Expected: `sales.csv 62.8 MB`, `sales.parquet 17.7 MB`, and a Parquet time roughly a tenth of the CSV time. Practise on **Day 12**.
+
+### 12.2 From HDFS and self-managed Spark to cloud storage and Databricks
+
+**The post's picture:** engineers used to run HDFS (distributed storage) and Spark (distributed compute) themselves; now storage is a cloud service (S3, ADLS, GCS) and Spark is a managed service (Databricks), so engineers focus on building applications.
+
+**What actually changed, and what to say in an interview:**
+
+| Then | Now | What it means |
+|---|---|---|
+| HDFS on the same nodes as compute | Object storage, separate from compute | Scale storage and compute independently; clusters can be turned off without losing data |
+| NameNode holds all file metadata | Cloud service handles metadata and durability | No NameNode memory limits or failover to manage, but listing millions of files is slow, so table formats track files in their own log |
+| Data locality: move compute to the data | Data read over the network | Columnar formats, pruning and caching matter more |
+| Atomic directory rename used to commit job output | Object stores historically had no atomic rename | Delta's transaction log gives atomic commits (Day 5, Week 5) |
+| A platform team patches and tunes clusters | Serverless / managed compute | Engineers spend time on data models, quality and cost instead |
+
+The skills don't disappear: someone still has to understand partitions, shuffles and file layout when a job is slow (Weeks 3–4). Migrating the old estate is its own job market (SD-26, Day 180, [JD-03](jd-coverage-map.md#jd-03--rplus-analytics-data-engineers-for-legacy-platform-modernisation)). Read with **Day 1** and again in **Week 26**.
+
+### 12.3 Trusted data for AI agents
+
+**The post's point** (*as reported*: Databricks raised a large round with a stated focus on giving AI agents trusted data and business context): a data engineer used to worry about bad data reaching a dashboard; now bad data can drive an agent's decisions. Quality, lineage, governance and business context matter more as companies automate decisions, so AI makes the data engineer's job bigger, not smaller.
+
+**Why it's true, concretely:** a person looking at a dashboard may notice that revenue looks odd; an agent acts on the number. So:
+- **Quality status travels with the data:** tools return freshness and completeness flags, and the agent says "data is 2 days old" instead of answering silently (Day 128).
+- **Business context is explicit:** metric views define "revenue" once; table and column comments say which table is the source of truth (Day 81, SD-19).
+- **Lineage gives the blast radius** when something upstream breaks (Day 73, Week 21).
+- **Evaluation includes data failures:** inject a stale table and check the agent notices (Week 21, Project 3).
+
+Interview question with model answer: [JD coverage map Q9](jd-coverage-map.md#likely-interview-questions-from-these-jds).
+
+### 12.4 Prepare to demonstrate, not just to answer
+
+**The post's advice:** before switching jobs, prepare to show you can handle the role. Read the JD, list its skills, and for each major skill have one example or project. Practise explaining architecture, data flow, trade-offs, failure handling and performance decisions. Make sure every technical claim on your CV survives a follow-up question. Communication counts: explain complex things clearly.
+
+**How the course uses it:** the [JD-driven prep worksheet](jd-coverage-map.md#jd-driven-interview-prep-worksheet) turns each JD into a table of skill → your example → architecture → trade-off → failure → hardest follow-up. Fill it for one real JD on **Day 96** (Week 14) and for every JD you apply to in **Week 26** (Days 177 and 181). Each project's "defend it" day is the practice for explaining clearly.
+
+### 12.5 Airflow and Snowflake
+
+**The post:** a free Apache Airflow + Snowflake masterclass (*Data Stack with Prem*, as shared; the post's links are shortened LinkedIn links, so search the channel name instead of trusting them). Airflow and Snowflake appear often in JDs, so they're worth knowing even on a Databricks path.
+
+**What you need for interviews (Day 65):**
+- **Airflow:** a DAG is Python code that defines tasks and dependencies; **operators** do work (run SQL, call an API, trigger a Databricks job); **sensors** wait for something (a file, a partition); **XCom** passes small values between tasks; `catchup` and `start_date` control backfills.
+- **Airflow + Databricks:** the Databricks provider's `DatabricksRunNowOperator` triggers an existing Lakeflow job; `DatabricksWorkflowTaskGroup` defines a Databricks job from inside the DAG ([provider docs](https://airflow.apache.org/docs/apache-airflow-providers-databricks/stable/operators/workflow.html)). Rule: let Airflow orchestrate across systems and Databricks do the compute, and don't stack retries in both.
+- **Snowflake:** a cloud warehouse with separate storage and virtual warehouses (compute); see the [platform map](#9-the-architecture-landscape) for its equivalent of each Databricks layer. Many JDs accept "Databricks **or** Snowflake": answer with the shared ideas (separation of storage and compute, columnar storage, clustering, governance) and then the differences.
+- **Optional weekend project:** run Airflow locally (Docker) with one DAG that loads a CSV to Snowflake's free trial and triggers a Databricks job, and compare it with doing the same in Lakeflow Jobs.

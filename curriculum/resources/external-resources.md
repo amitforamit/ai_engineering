@@ -35,7 +35,7 @@ Free, high-quality resources (16 interactive visual guides and 5 GitHub reposito
 | [microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) | 21 short lessons on building GenAI apps (prompting, RAG, agents, security) | 15–17 supplement |
 | [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | 100+ runnable agent and RAG app examples: project ideas and reference code | 17–24 |
 | [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | General system design: scaling, caching, queues, consistency, plus worked designs | 12–14, 23, 26 |
-| [yangshun/tech-interview-handbook](https://github.com/yangshun/tech-interview-handbook) | Interview process, coding patterns, behavioural answers, résumé tips | 14, 25–26 |
+| [yangshun/tech-interview-handbook](https://github.com/yangshun/tech-interview-handbook) | Interview process, coding patterns, behavioural answers, résumé tips | 14, 26–27 |
 
 **A word of caution on example repos:** collections like awesome-llm-apps are great for ideas but vary in quality. Read the code critically. Is there evaluation? Error handling? Secrets kept out of code? Spotting those gaps is itself interview practice.
 
@@ -95,6 +95,13 @@ Free, high-quality resources (16 interactive visual guides and 5 GitHub reposito
 - **system-design-primer:** reuse its framework for Days 159–160 AI system design.
 - **LLMs-from-scratch:** the fine-tuning chapters, to see LoRA-style training concretely.
 
-### Weeks 24–26: Project 4, portfolio, mock sprint
+### Week 24: Model training: CPT, post-training and multimodal LLMs
+- **[rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch):** the pre-training, classification fine-tuning and instruction fine-tuning chapters, plus its LoRA and preference-tuning (DPO) bonus material (Days 164–166).
+- **[Hugging Face TRL](https://huggingface.co/docs/trl) and [PEFT](https://huggingface.co/docs/peft) docs:** the libraries the hands-on uses for SFT, DPO and LoRA adapters.
+- **Papers worth one careful read** (abstract, figures, conclusion): [LoRA](https://arxiv.org/abs/2106.09685) (Day 165), [DPO](https://arxiv.org/abs/2305.18290) (Day 166), [CLIP](https://arxiv.org/abs/2103.00020) and [LLaVA](https://arxiv.org/abs/2304.08485) (Day 167).
+- **HF Viewer:** open a vision-language model and find its vision encoder, projector and language model (Day 167).
+- **Free GPU notebooks:** [Kaggle](https://www.kaggle.com/code) or [Google Colab](https://colab.research.google.com); quotas change, so check them before Day 162.
+
+### Weeks 25–27: Project 4, portfolio, mock sprint
 - **awesome-llm-apps:** compare your Project 4 with a similar example; write down what yours does better (evaluation, governance, Databricks-native data pipeline). That's your interview story.
 - **tech-interview-handbook:** final behavioural prep and offer negotiation.

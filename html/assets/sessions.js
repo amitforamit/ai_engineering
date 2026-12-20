@@ -1129,148 +1129,197 @@ window.COURSE_SESSIONS = [
 {
 "id": "day-162",
 "kind": "day",
-"title": "Design",
-"group": "Week 24 · Project 4: Enterprise knowledge assistant",
+"title": "The training stack, end to end",
+"group": "Week 24 · Model training: CPT, post-training and multimodal LLMs",
 "url": null
 },
 {
 "id": "day-163",
 "kind": "day",
-"title": "Ingestion + index",
-"group": "Week 24 · Project 4: Enterprise knowledge assistant",
+"title": "Training data pipelines (the DE part)",
+"group": "Week 24 · Model training: CPT, post-training and multimodal LLMs",
 "url": null
 },
 {
 "id": "day-164",
 "kind": "day",
-"title": "Agent",
-"group": "Week 24 · Project 4: Enterprise knowledge assistant",
+"title": "Continued pre-training",
+"group": "Week 24 · Model training: CPT, post-training and multimodal LLMs",
 "url": null
 },
 {
 "id": "day-165",
 "kind": "day",
-"title": "Evaluation",
-"group": "Week 24 · Project 4: Enterprise knowledge assistant",
+"title": "Supervised fine-tuning with LoRA / QLoRA",
+"group": "Week 24 · Model training: CPT, post-training and multimodal LLMs",
 "url": null
 },
 {
 "id": "day-166",
 "kind": "day",
-"title": "Deploy",
-"group": "Week 24 · Project 4: Enterprise knowledge assistant",
+"title": "Preference tuning and serving a tuned model",
+"group": "Week 24 · Model training: CPT, post-training and multimodal LLMs",
 "url": null
 },
 {
 "id": "day-167",
 "kind": "day",
-"title": "Documentation",
-"group": "Week 24 · Project 4: Enterprise knowledge assistant",
+"title": "Multimodal architectures and model evaluation",
+"group": "Week 24 · Model training: CPT, post-training and multimodal LLMs",
 "url": null
 },
 {
 "id": "day-168",
 "kind": "day",
-"title": "Review + project defence",
-"group": "Week 24 · Project 4: Enterprise knowledge assistant",
+"title": "Review + mock",
+"group": "Week 24 · Model training: CPT, post-training and multimodal LLMs",
 "url": null
 },
 {
 "id": "day-169",
 "kind": "day",
-"title": "Portfolio",
-"group": "Week 25 · Portfolio and certifications",
+"title": "Design",
+"group": "Week 25 · Project 4: Enterprise knowledge assistant",
 "url": null
 },
 {
 "id": "day-170",
 "kind": "day",
-"title": "Resume and LinkedIn",
-"group": "Week 25 · Portfolio and certifications",
+"title": "Ingestion + index",
+"group": "Week 25 · Project 4: Enterprise knowledge assistant",
 "url": null
 },
 {
 "id": "day-171",
 "kind": "day",
-"title": "Generative AI Engineer Associate",
-"group": "Week 25 · Portfolio and certifications",
+"title": "Agent",
+"group": "Week 25 · Project 4: Enterprise knowledge assistant",
 "url": null
 },
 {
 "id": "day-172",
 "kind": "day",
-"title": "Generative AI Engineer Associate",
-"group": "Week 25 · Portfolio and certifications",
+"title": "Evaluation",
+"group": "Week 25 · Project 4: Enterprise knowledge assistant",
 "url": null
 },
 {
 "id": "day-173",
 "kind": "day",
-"title": "Data Engineer Associate",
-"group": "Week 25 · Portfolio and certifications",
+"title": "Deploy",
+"group": "Week 25 · Project 4: Enterprise knowledge assistant",
 "url": null
 },
 {
 "id": "day-174",
 "kind": "day",
-"title": "Story bank",
-"group": "Week 25 · Portfolio and certifications",
+"title": "Documentation",
+"group": "Week 25 · Project 4: Enterprise knowledge assistant",
 "url": null
 },
 {
 "id": "day-175",
 "kind": "day",
-"title": "Review + mock",
-"group": "Week 25 · Portfolio and certifications",
+"title": "Review + project defence",
+"group": "Week 25 · Project 4: Enterprise knowledge assistant",
 "url": null
 },
 {
 "id": "day-176",
 "kind": "day",
-"title": "Mock: SQL + PySpark coding",
-"group": "Week 26 · Final mock-interview sprint",
+"title": "Portfolio",
+"group": "Week 26 · Portfolio and certifications",
 "url": null
 },
 {
 "id": "day-177",
 "kind": "day",
-"title": "Mock: Spark / Delta / Databricks deep dive",
-"group": "Week 26 · Final mock-interview sprint",
+"title": "Resume and LinkedIn",
+"group": "Week 26 · Portfolio and certifications",
 "url": null
 },
 {
 "id": "day-178",
 "kind": "day",
-"title": "Mock: data system design",
-"group": "Week 26 · Final mock-interview sprint",
+"title": "Generative AI Engineer Associate",
+"group": "Week 26 · Portfolio and certifications",
 "url": null
 },
 {
 "id": "day-179",
 "kind": "day",
-"title": "Mock: AI engineering + AI system design",
-"group": "Week 26 · Final mock-interview sprint",
+"title": "Generative AI Engineer Associate",
+"group": "Week 26 · Portfolio and certifications",
 "url": null
 },
 {
 "id": "day-180",
 "kind": "day",
-"title": "Mock: behavioral + project deep dive",
-"group": "Week 26 · Final mock-interview sprint",
+"title": "Legacy migration lab",
+"group": "Week 26 · Portfolio and certifications",
 "url": null
 },
 {
 "id": "day-181",
 "kind": "day",
-"title": "Weak-area repair day",
-"group": "Week 26 · Final mock-interview sprint",
+"title": "Story bank",
+"group": "Week 26 · Portfolio and certifications",
 "url": null
 },
 {
 "id": "day-182",
 "kind": "day",
+"title": "Review + mock",
+"group": "Week 26 · Portfolio and certifications",
+"url": null
+},
+{
+"id": "day-183",
+"kind": "day",
+"title": "Mock: SQL + PySpark coding",
+"group": "Week 27 · Final mock-interview sprint",
+"url": null
+},
+{
+"id": "day-184",
+"kind": "day",
+"title": "Mock: Spark / Delta / Databricks deep dive",
+"group": "Week 27 · Final mock-interview sprint",
+"url": null
+},
+{
+"id": "day-185",
+"kind": "day",
+"title": "Mock: data system design",
+"group": "Week 27 · Final mock-interview sprint",
+"url": null
+},
+{
+"id": "day-186",
+"kind": "day",
+"title": "Mock: AI engineering + AI system design",
+"group": "Week 27 · Final mock-interview sprint",
+"url": null
+},
+{
+"id": "day-187",
+"kind": "day",
+"title": "Mock: behavioral + project deep dive",
+"group": "Week 27 · Final mock-interview sprint",
+"url": null
+},
+{
+"id": "day-188",
+"kind": "day",
+"title": "Weak-area repair day",
+"group": "Week 27 · Final mock-interview sprint",
+"url": null
+},
+{
+"id": "day-189",
+"kind": "day",
 "title": "Retrospective + next 6-month plan",
-"group": "Week 26 · Final mock-interview sprint",
+"group": "Week 27 · Final mock-interview sprint",
 "url": null
 },
 {
@@ -1437,22 +1486,29 @@ window.COURSE_SESSIONS = [
 {
 "id": "SD-24",
 "kind": "sd",
-"title": "Data plane for an enterprise knowledge assistant",
+"title": "Training-data pipeline for a domain LLM (Indian legal judgments, English + Hindi)",
 "group": "Week 24",
 "url": null
 },
 {
 "id": "SD-25",
 "kind": "sd",
-"title": "Migrating on-prem Hadoop/Informatica to Azure Databricks",
+"title": "Data plane for an enterprise knowledge assistant",
 "group": "Week 25",
 "url": null
 },
 {
 "id": "SD-26",
 "kind": "sd",
-"title": "Global logistics shipment tracking",
+"title": "Migrating on-prem Hadoop/Informatica and Oracle PL/SQL to Azure Databricks",
 "group": "Week 26",
+"url": null
+},
+{
+"id": "SD-27",
+"kind": "sd",
+"title": "Global logistics shipment tracking",
+"group": "Week 27",
 "url": null
 },
 {
@@ -1522,7 +1578,7 @@ window.COURSE_SESSIONS = [
 "id": "A9",
 "kind": "lab",
 "title": "Portfolio run",
-"group": "169",
+"group": "176",
 "url": null
 }
 ];
