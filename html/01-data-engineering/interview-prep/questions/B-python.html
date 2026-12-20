@@ -65,6 +65,23 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 .pg-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .pg-table{font-size:13.5px}.pg-d,.pg-n{color:var(--muted);font-size:12.5px}
 @media (prefers-color-scheme:dark){.st-started{background:#1e3a8a;color:#dbeafe}.st-partial{background:#78350f;color:#fef3c7}.st-completed{background:#14532d;color:#dcfce7}}
+.dg-wrap{border:1px solid var(--border);border-radius:10px;margin:1em 0;background:var(--bg);overflow:hidden}
+.dg-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--border);background:var(--side);font-size:12px}
+.dg-btn{min-width:30px;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:15px;line-height:1}
+.dg-btn:hover{border-color:var(--link)}
+.dg-pct{min-width:44px;text-align:center;color:var(--muted)}
+.dg-hint{margin-left:auto;color:var(--muted)}
+.dg-view{position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.dg-view.dg-dragging{cursor:grabbing}
+.dg-stage{transform-origin:0 0;display:block;will-change:transform}
+.dg-stage pre.mermaid{margin:0;border:0;padding:16px}
+.dg-wrap.dg-full{display:flex;flex-direction:column;border-radius:0;border:0;margin:0}
+.dg-wrap.dg-full .dg-view{flex:1;height:auto}
+.dg-wrap.dg-full .dg-stage{display:inline-block}
+.dg-wrap.dg-full .dg-stage svg{max-width:none!important}
+.dg-wrap.dg-max{position:fixed;inset:0;z-index:1000}
+.dg-wrap:fullscreen{width:100vw;height:100vh;background:var(--bg)}
+@media (max-width:600px){.dg-hint{display:none}}
 @media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
 </style></head>
 <body><button id="navtoggle" title="Show / hide navigation" aria-label="Toggle navigation">&#9776;</button><div class="layout">
@@ -242,9 +259,11 @@ flat = (df
     const h=document.body.classList.toggle('navhidden'); lstore.set(HKEY,h?'1':'0'); };
 })();
 </script>
-<script src="../../../assets/sessions.js"></script><script src="../../../assets/tracker.js"></script>
+<script src="../../../assets/sessions.js"></script><script src="../../../assets/tracker.js"></script><script src="../../../assets/diagram.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))window.hljs&&hljs.highlightElement(el)});</script>
 <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+mermaid.initialize({startOnLoad:false,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});
+await mermaid.run({querySelector:'pre.mermaid'}).catch(e=>console.error(e));
+if (window.enhanceDiagrams) window.enhanceDiagrams();</script>
 </body></html>

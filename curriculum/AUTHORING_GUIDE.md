@@ -49,7 +49,7 @@ curriculum/
 | Titles | First line `# Day N — Title` / `# 🏗️ SD-NN — Title` / `# ☁️ Azure Lab A<N> — Title` (em dash) |
 | Links | Relative Markdown links between `.md` files. Anchors are GitHub-style slugs; a heading starting with an emoji gets a leading `-` (e.g. `#-monday--why-the-business-problem-10-min`). The HTML build checks every link and anchor |
 | Hidden answers | `<details markdown="1"><summary>Model answer</summary> … </details>`; always `markdown="1"` so Markdown renders inside |
-| Diagrams | Mermaid code blocks (rendered in HTML) |
+| Diagrams | Mermaid code blocks. In HTML every diagram gets zoom (− / + / reset), drag-to-pan, Ctrl+scroll zoom and a full-screen button automatically (`tools/assets/diagram.js`) |
 
 ---
 
