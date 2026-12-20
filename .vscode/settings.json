@@ -1,3 +1,3 @@
 {
-    "python.defaultInterpreterPath": "${workspaceFolder}/python_lerning/.venv/Scripts/python.exe"
+    "python.defaultInterpreterPath": "${workspaceFolder}/01-data-engineering/tracks/python/.venv/Scripts/python.exe"
 }
