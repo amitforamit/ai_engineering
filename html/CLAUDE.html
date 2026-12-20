@@ -104,9 +104,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <li>Follow the day skeleton and the interview-depth standard (core 🟢🟡🔴🧩 + 🎯 Interview drill+ ≈15 items) in the guide; Day 7 = review + mock.</li>
 <li>Include its SD-NN system-design case study and any ☁️ lab due.</li>
 <li>Use verified code and real outputs; keep session IDs <code>day-NNN</code>, <code>SD-NN</code>, <code>A&lt;N&gt;</code> (progress tracking depends on them).</li>
-<li>Rebuild: <code>python tools/build_html.py</code> must print <code>broken: 0</code>.</li>
+<li>Rebuild: <code>course build</code> (Windows) or <code>python3 tools/build_html.py</code> (Linux) must print <code>broken: 0</code>.</li>
 <li>Commit locally (<code>git update-index --add --stdin</code> + commit as amitforamit). Don't push from Cowork; never commit secrets or <code>curriculum/course.db</code>.</li>
 </ol>
+<h2 id="python-environment">Python environment<a class="anchor" href="#python-environment" title="Permanent link">#</a></h2>
+<ul>
+<li>On Amit's Windows PC everything runs from the project venv <code>.venv</code> (repo root): create/update with <code>setup_env.bat</code> (<code>spark</code> / <code>ai</code> / <code>all</code> extras), run with <code>course &lt;command&gt;</code> (<code>build</code>, <code>serve</code>, <code>start</code>, <code>drills</code>, <code>lint</code>, <code>test</code>, <code>python</code>, <code>pip</code>, <code>shell</code>, <code>info</code>). Write instructions in lessons that way, e.g. <code>course python file.py</code>, <code>course pip install x</code>; add new packages to <code>requirements.txt</code>.</li>
+<li>Automated or remote runs in a Linux shell can't use the Windows <code>.venv</code>: use <code>python3</code> (install <code>requirements.txt</code> into a throwaway venv outside the repo if packages are missing). Never create a venv inside the repo from Linux.</li>
+</ul>
 <h2 id="templates">Templates<a class="anchor" href="#templates" title="Permanent link">#</a></h2>
 <p><code>tools/templates/day.md</code>, <code>day-7-review.md</code>, <code>system-design.md</code>, <code>azure-lab.md</code>.</p>
 <div class="foot">Generated from <a href="../CLAUDE.md">CLAUDE.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>

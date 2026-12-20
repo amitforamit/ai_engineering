@@ -3,9 +3,9 @@
 These are small runnable exercises: one concept each, with self-checks. They need no cloud account.
 
 ```bash
-pip install "duckdb>=1.4"      # MERGE INTO needs DuckDB 1.4+
-cd interview-prep/drills
-python 01_sql_patterns.py
+:: from the repo root, using the project .venv (setup_env.bat installs duckdb>=1.4, needed for MERGE INTO)
+course drills                                                   :: run all five
+course python 01-data-engineering\interview-prep\drills\01_sql_patterns.py   :: run one
 ```
 
 | Drill | Interview question it answers |

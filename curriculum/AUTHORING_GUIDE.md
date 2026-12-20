@@ -147,7 +147,7 @@ Plain English, short sentences, active voice. Explain **why** before **how**. Ev
 1. Folder `phase-X-…/week-NN-<slug>/` with `day-NNN-….md` × 7, following §3–§5 (check the SYLLABUS rows for that week; keep topics consistent, or update SYLLABUS if they change).
 2. SD-NN case study (§6); Azure lab(s) due that week (§7).
 3. Update: SYLLABUS (links), `system-design/README.md` status, `azure-labs/README.md` status, `interview-question-log.md` if real questions map to the week, previous Day 7's "Looking ahead" and the previous day's "Tomorrow" link.
-4. Verify code (§8); then `python tools/build_html.py` → **must report `broken: 0`**.
+4. Verify code (§8); then `course build` (Windows; `python3 tools/build_html.py` from Linux) → **must report `broken: 0`**.
 5. Check a page in a browser: sidebar, progress buttons, hidden answers, Mermaid.
 6. Commit locally (the Cowork environment cannot push; Amit pushes): stage with `git update-index --add --stdin` from a file list (avoids slow `git add -A` on the LLM course folder), then `git -c user.name=amitforamit -c user.email=amitforamit@gmail.com commit`. Never commit `.env`, credentials or `curriculum/course.db`.
 
@@ -157,6 +157,7 @@ Plain English, short sentences, active voice. Explain **why** before **how**. Ev
 
 | Tool | What it does |
 |---|---|
+| `setup_env.bat` · `course <command>` | Create the project `.venv` (Python 3.13, `requirements.txt`; extras `spark`, `ai`, `all`) and run everything through it: `course build`, `serve`, `start`, `drills`, `lint`, `test`, `python`, `pip`, `shell`, `info`. Lessons tell Amit to install packages with `course pip install …` (and add them to `requirements.txt`) |
 | `python tools/build_html.py` | Builds `html/` from every `.md`: collapsible sidebar (collapsed by default, scrollable over 7 items), filter, progress widgets on session pages, `assets/sessions.js` manifest for My progress, link + anchor checker |
 | `python tools/course_server.py` | Serves the site at http://127.0.0.1:8765; stores progress in `curriculum/course.db` (SQLite: `sessions`, `events`); mirrors to `progress.csv` and `session-progress.csv`; rebuilds the DB from `session-progress.csv` on a new machine |
 | `tools/assets/tracker.js` | Progress buttons + My progress dashboard (falls back to browser storage when the server isn't running, then syncs) |

@@ -1,0 +1,3 @@
+# Optional: local PySpark for offline Spark practice and the free fallback of the Spark UI labs (Week 3).
+# Needs Java 17+ installed (set JAVA_HOME). Install with:  setup_env.bat spark   (or: course setup spark)
+pyspark>=4.0,<4.1      # matches the version the Week 1 outputs were verified with (4.0.1)

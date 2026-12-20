@@ -373,7 +373,7 @@ def main() -> int:
         dst = out_path(md)
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.write_text(page, encoding="utf-8")
-        all_links += [(md, *l) for l in links]
+        all_links += [(md, *lk) for lk in links]
 
     # Link check: targets exist, and #anchors exist in the target page
     ids_cache: dict[Path, set[str]] = {}

@@ -94,7 +94,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <p>Amit's personal learning repository: a <strong>6-month, 1-hour-a-day curriculum</strong> to become interview-ready for <strong>Databricks data engineering</strong> and <strong>AI engineering</strong> roles, with four real-world projects.</p>
 <blockquote>
 <p><strong>Start here → <a href="curriculum/README.html">curriculum/README.md</a></strong> (how each day works) · <strong>Today's lesson:</strong> <a href="curriculum/phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1</a> · <strong>Full day-by-day plan:</strong> <a href="curriculum/SYLLABUS.html">SYLLABUS.md</a> · <strong>Where you are:</strong> <a href="PROGRESS.html">PROGRESS.md</a></p>
-<p><strong>Read in a browser and track progress:</strong> run <code>python tools\course_server.py</code> (it opens the site at http://127.0.0.1:8765). Every lesson has <strong>Started / Partly done / Completed</strong> buttons with a date and a note, saved to the course database <code>curriculum/course.db</code>; <a href="curriculum/MY-PROGRESS.html">📊 My progress</a> shows everything. You can also just open <code>html\index.html</code> (progress is then kept in that browser until you next use the server). After editing any <code>.md</code> file, rebuild with <code>pip install markdown</code> then <code>python tools/build_html.py</code>.</p>
+<p><strong>Read in a browser and track progress:</strong> run <code>course start</code> (it builds the site and opens the site at http://127.0.0.1:8765). Every lesson has <strong>Started / Partly done / Completed</strong> buttons with a date and a note, saved to the course database <code>curriculum/course.db</code>; <a href="curriculum/MY-PROGRESS.html">📊 My progress</a> shows everything. You can also just open <code>html\index.html</code> (progress is then kept in that browser until you next use the server). After editing any <code>.md</code> file, rebuild with <code>course build</code>. (First time: <code>setup_env.bat</code>.)</p>
 </blockquote>
 <h2 id="structure">Structure<a class="anchor" href="#structure" title="Permanent link">#</a></h2>
 <pre><code>ai_engineering/
@@ -136,18 +136,41 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <li>Got a real interview question? Share it in chat, and it goes into the <a href="curriculum/interview-question-log.html">question log</a> and the right lesson.</li>
 </ol>
 <h2 id="quick-start">Quick start<a class="anchor" href="#quick-start" title="Permanent link">#</a></h2>
-<pre><code class="language-powershell">cd I:\Learning\ai_engineering
-pip install &quot;duckdb&gt;=1.4&quot; markdown
-python tools\build_html.py                                              # build the HTML site
-python tools\course_server.py                                           # open the site + progress tracking
-python 01-data-engineering\interview-prep\drills\01_sql_patterns.py     # SQL drill, no cloud account needed
+<p>Everything runs from <strong>one project virtual environment</strong> (<code>.venv</code> in this folder), not your global Python.</p>
+<pre><code class="language-bat">cd I:\Learning\ai_engineering
+setup_env.bat              :: once: creates .venv (Python 3.13) and installs requirements.txt
+course start               :: build the HTML site and open it with progress tracking
+course drills              :: run all SQL drills (no cloud account needed)
+course help                :: every command
 </code></pre>
-<p>Hands-on work uses <strong>Databricks Free Edition</strong> (set up on Day 1). Spark-UI labs in Week 3 use local PySpark.</p>
-<h2 id="python-environments">Python environments<a class="anchor" href="#python-environments" title="Permanent link">#</a></h2>
-<p>Virtual environments (<code>.venv</code>) are local only and aren't committed:
-- <code>01-data-engineering\tracks\python\.venv</code>: <code>.venv\Scripts\python.exe</code> works. If <code>pip</code> or activation misbehaves, recreate it with <code>python -m venv .venv</code>.
-- <code>02-ai-engineering\llm-engineering\.venv</code>: recreate with <code>uv sync</code> from that folder if needed.
-- <code>02-ai-engineering\agentic-ai-bootcamp\.venv</code>: recreate with <code>python -m venv .venv</code> + <code>pip install -r requirements.txt</code>.</p>
+<p>Hands-on work uses <strong>Databricks Free Edition</strong> (set up on Day 1). For local PySpark (Week 3 fallback): <code>setup_env.bat spark</code> (needs Java 17+).</p>
+<h2 id="python-environment">Python environment<a class="anchor" href="#python-environment" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project env</strong></td>
+<td><code>.venv</code> at the repo root, created by <code>setup_env.bat</code> from <a href="../requirements.txt"><code>requirements.txt</code></a> (+ <a href="../requirements-spark.txt"><code>requirements-spark.txt</code></a> with <code>spark</code>, the AI course packages with <code>ai</code>, or <code>all</code>). Not committed</td>
+</tr>
+<tr>
+<td><strong>Run anything with it</strong></td>
+<td><code>course &lt;command&gt;</code>: <code>build</code>, <code>serve</code>, <code>start</code>, <code>drills</code>, <code>lint</code>, <code>test</code>, <code>python &lt;file&gt;</code>, <code>pip &lt;args&gt;</code>, <code>shell</code> (new terminal with <code>.venv</code> activated), <code>info</code></td>
+</tr>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>Ctrl+Shift+P → <em>Python: Select Interpreter</em> → <code>.\.venv\Scripts\python.exe</code>. Notebooks: pick the kernel <strong>Python (ai_engineering)</strong></td>
+</tr>
+<tr>
+<td><strong>Older per-folder envs</strong></td>
+<td><code>01-data-engineering\tracks\python\.venv</code> and <code>02-ai-engineering\agentic-ai-bootcamp\.venv</code> are superseded; you can delete them. <code>02-ai-engineering\llm-engineering</code> can still use its own <code>uv</code> env if you follow that course's own instructions</td>
+</tr>
+</tbody>
+</table>
 <p>API keys belong in <code>.env</code> files, which <code>.gitignore</code> excludes. Never commit them.</p>
 <h2 id="credits">Credits<a class="anchor" href="#credits" title="Permanent link">#</a></h2>
 <ul>

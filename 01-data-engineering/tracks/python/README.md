@@ -6,23 +6,22 @@ Practice for 30 minutes per session. The goal is to explain Python clearly, writ
 
 ## Practice environment
 
-A Python virtual environment is available at `.venv` inside this folder. It isolates practice packages from other projects and includes `ipykernel` for notebook use.
+Use the **project environment** at the repo root (`.venv`, created once with `setup_env.bat`; it includes `ipykernel` for notebooks). The old `.venv` inside this folder is superseded and can be deleted.
 
 From the repository root, activate it in PowerShell:
 
 ```powershell
-.\01-data-engineering\tracks\python\.venv\Scripts\Activate.ps1
-python --version
-python 01-data-engineering/tracks/python/exercises/day_01.py
+course python --version
+course python 01-data-engineering/tracks/python/exercises/day_01.py
 ```
 
 If activation is blocked by your shell policy, invoke its interpreter directly:
 
 ```powershell
-.\01-data-engineering\tracks\python\.venv\Scripts\python.exe 01-data-engineering/tracks/python/exercises/day_01.py
+.\.venv\Scripts\python.exe 01-data-engineering/tracks/python/exercises/day_01.py
 ```
 
-For `scratchpd.ipynb`, select this environment's interpreter as the notebook kernel: `I:\Learning\ai_engineering\01-data-engineering\tracks\python\.venv\Scripts\python.exe`. Run `import sys; print(sys.executable)` in a cell to confirm the selection. Use `deactivate` to leave an activated terminal environment. The `.venv` directory is excluded from Git.
+For `scratchpd.ipynb`, select the kernel **Python (ai_engineering)** (or the interpreter `I:\Learning\ai_engineering\.venv\Scripts\python.exe`). Run `import sys; print(sys.executable)` in a cell to confirm the selection. Use `deactivate` to leave an activated terminal environment. The `.venv` directory is excluded from Git.
 
 ## Daily routine
 

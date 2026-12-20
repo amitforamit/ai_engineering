@@ -84,7 +84,7 @@ Every lesson file uses the same structure:
 |---|---|---|
 | **Databricks Free Edition** | Most hands-on work (notebooks, SQL, Delta, Auto Loader, pipelines, Jobs, Unity Catalog, AI features) | [databricks.com/learn/free-edition](https://www.databricks.com/learn/free-edition), set up on Day 1 |
 | **Azure Databricks (paid, $10/month)** | ~10 short ☁️ labs: Spark UI, ADLS + Unity Catalog, Event Hubs, ADF + Key Vault, CI/CD, governance, cost, AI Gateway | [Lab A0](azure-labs/A0-azure-setup-and-budget-guardrails.md) in Week 1: budget alerts, cluster policy, teardown checklist. Overview: [azure-labs/](azure-labs/README.md) |
-| **Local Python + PySpark** | Unit tests, offline practice, free fallback for the Spark UI labs | Week 3 setup (`pip install pyspark`, Java 17+) |
+| **Local Python + PySpark** | Unit tests, offline practice, free fallback for the Spark UI labs | Week 3 setup: `setup_env.bat spark` (installs PySpark into the project `.venv`; needs Java 17+) |
 | **DuckDB** | Fast SQL drills on your laptop | Already used in `01-data-engineering/interview-prep/drills/` |
 | **GitHub** | Portfolio, CI/CD (week 10) | Your `amitforamit/ai_engineering` repo |
 

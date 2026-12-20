@@ -4,7 +4,7 @@ Amit's personal learning repository: a **6-month, 1-hour-a-day curriculum** to b
 
 > **Start here → [curriculum/README.md](curriculum/README.md)** (how each day works) · **Today's lesson:** [Day 1](curriculum/phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.md) · **Full day-by-day plan:** [SYLLABUS.md](curriculum/SYLLABUS.md) · **Where you are:** [PROGRESS.md](PROGRESS.md)
 >
-> **Read in a browser and track progress:** run `python tools\course_server.py` (it opens the site at http://127.0.0.1:8765). Every lesson has **Started / Partly done / Completed** buttons with a date and a note, saved to the course database `curriculum/course.db`; [📊 My progress](curriculum/MY-PROGRESS.md) shows everything. You can also just open `html\index.html` (progress is then kept in that browser until you next use the server). After editing any `.md` file, rebuild with `pip install markdown` then `python tools/build_html.py`.
+> **Read in a browser and track progress:** run `course start` (it builds the site and opens the site at http://127.0.0.1:8765). Every lesson has **Started / Partly done / Completed** buttons with a date and a note, saved to the course database `curriculum/course.db`; [📊 My progress](curriculum/MY-PROGRESS.md) shows everything. You can also just open `html\index.html` (progress is then kept in that browser until you next use the server). After editing any `.md` file, rebuild with `course build`. (First time: `setup_env.bat`.)
 
 ## Structure
 
@@ -48,20 +48,24 @@ ai_engineering/
 4. Got a real interview question? Share it in chat, and it goes into the [question log](curriculum/interview-question-log.md) and the right lesson.
 
 ## Quick start
-```powershell
-cd I:\Learning\ai_engineering
-pip install "duckdb>=1.4" markdown
-python tools\build_html.py                                              # build the HTML site
-python tools\course_server.py                                           # open the site + progress tracking
-python 01-data-engineering\interview-prep\drills\01_sql_patterns.py     # SQL drill, no cloud account needed
-```
-Hands-on work uses **Databricks Free Edition** (set up on Day 1). Spark-UI labs in Week 3 use local PySpark.
+Everything runs from **one project virtual environment** (`.venv` in this folder), not your global Python.
 
-## Python environments
-Virtual environments (`.venv`) are local only and aren't committed:
-- `01-data-engineering\tracks\python\.venv`: `.venv\Scripts\python.exe` works. If `pip` or activation misbehaves, recreate it with `python -m venv .venv`.
-- `02-ai-engineering\llm-engineering\.venv`: recreate with `uv sync` from that folder if needed.
-- `02-ai-engineering\agentic-ai-bootcamp\.venv`: recreate with `python -m venv .venv` + `pip install -r requirements.txt`.
+```bat
+cd I:\Learning\ai_engineering
+setup_env.bat              :: once: creates .venv (Python 3.13) and installs requirements.txt
+course start               :: build the HTML site and open it with progress tracking
+course drills              :: run all SQL drills (no cloud account needed)
+course help                :: every command
+```
+Hands-on work uses **Databricks Free Edition** (set up on Day 1). For local PySpark (Week 3 fallback): `setup_env.bat spark` (needs Java 17+).
+
+## Python environment
+| | |
+|---|---|
+| **Project env** | `.venv` at the repo root, created by `setup_env.bat` from [`requirements.txt`](requirements.txt) (+ [`requirements-spark.txt`](requirements-spark.txt) with `spark`, the AI course packages with `ai`, or `all`). Not committed |
+| **Run anything with it** | `course <command>`: `build`, `serve`, `start`, `drills`, `lint`, `test`, `python <file>`, `pip <args>`, `shell` (new terminal with `.venv` activated), `info` |
+| **VS Code** | Ctrl+Shift+P → *Python: Select Interpreter* → `.\.venv\Scripts\python.exe`. Notebooks: pick the kernel **Python (ai_engineering)** |
+| **Older per-folder envs** | `01-data-engineering\tracks\python\.venv` and `02-ai-engineering\agentic-ai-bootcamp\.venv` are superseded; you can delete them. `02-ai-engineering\llm-engineering` can still use its own `uv` env if you follow that course's own instructions |
 
 API keys belong in `.env` files, which `.gitignore` excludes. Never commit them.
 

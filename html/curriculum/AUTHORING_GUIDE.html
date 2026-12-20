@@ -289,7 +289,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <li>Folder <code>phase-X-…/week-NN-&lt;slug&gt;/</code> with <code>day-NNN-….md</code> × 7, following §3–§5 (check the SYLLABUS rows for that week; keep topics consistent, or update SYLLABUS if they change).</li>
 <li>SD-NN case study (§6); Azure lab(s) due that week (§7).</li>
 <li>Update: SYLLABUS (links), <code>system-design/README.md</code> status, <code>azure-labs/README.md</code> status, <code>interview-question-log.md</code> if real questions map to the week, previous Day 7's "Looking ahead" and the previous day's "Tomorrow" link.</li>
-<li>Verify code (§8); then <code>python tools/build_html.py</code> → <strong>must report <code>broken: 0</code></strong>.</li>
+<li>Verify code (§8); then <code>course build</code> (Windows; <code>python3 tools/build_html.py</code> from Linux) → <strong>must report <code>broken: 0</code></strong>.</li>
 <li>Check a page in a browser: sidebar, progress buttons, hidden answers, Mermaid.</li>
 <li>Commit locally (the Cowork environment cannot push; Amit pushes): stage with <code>git update-index --add --stdin</code> from a file list (avoids slow <code>git add -A</code> on the LLM course folder), then <code>git -c user.name=amitforamit -c user.email=amitforamit@gmail.com commit</code>. Never commit <code>.env</code>, credentials or <code>curriculum/course.db</code>.</li>
 </ol>
@@ -303,6 +303,10 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>setup_env.bat</code> · <code>course &lt;command&gt;</code></td>
+<td>Create the project <code>.venv</code> (Python 3.13, <code>requirements.txt</code>; extras <code>spark</code>, <code>ai</code>, <code>all</code>) and run everything through it: <code>course build</code>, <code>serve</code>, <code>start</code>, <code>drills</code>, <code>lint</code>, <code>test</code>, <code>python</code>, <code>pip</code>, <code>shell</code>, <code>info</code>. Lessons tell Amit to install packages with <code>course pip install …</code> (and add them to <code>requirements.txt</code>)</td>
+</tr>
 <tr>
 <td><code>python tools/build_html.py</code></td>
 <td>Builds <code>html/</code> from every <code>.md</code>: collapsible sidebar (collapsed by default, scrollable over 7 items), filter, progress widgets on session pages, <code>assets/sessions.js</code> manifest for My progress, link + anchor checker</td>

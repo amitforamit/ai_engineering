@@ -94,16 +94,15 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <p>Teaching standard: <a href="../../../MENTORING_GUIDE.html">detailed concepts, worked examples, context, and all steps</a>. This applies to every current and future lesson.</p>
 <p>Practice for 30 minutes per session. The goal is to explain Python clearly, write correct code, and defend production tradeoffs in a senior data engineering interview.</p>
 <h2 id="practice-environment">Practice environment<a class="anchor" href="#practice-environment" title="Permanent link">#</a></h2>
-<p>A Python virtual environment is available at <code>.venv</code> inside this folder. It isolates practice packages from other projects and includes <code>ipykernel</code> for notebook use.</p>
+<p>Use the <strong>project environment</strong> at the repo root (<code>.venv</code>, created once with <code>setup_env.bat</code>; it includes <code>ipykernel</code> for notebooks). The old <code>.venv</code> inside this folder is superseded and can be deleted.</p>
 <p>From the repository root, activate it in PowerShell:</p>
-<pre><code class="language-powershell">.\01-data-engineering\tracks\python\.venv\Scripts\Activate.ps1
-python --version
-python 01-data-engineering/tracks/python/exercises/day_01.py
+<pre><code class="language-powershell">course python --version
+course python 01-data-engineering/tracks/python/exercises/day_01.py
 </code></pre>
 <p>If activation is blocked by your shell policy, invoke its interpreter directly:</p>
-<pre><code class="language-powershell">.\01-data-engineering\tracks\python\.venv\Scripts\python.exe 01-data-engineering/tracks/python/exercises/day_01.py
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe 01-data-engineering/tracks/python/exercises/day_01.py
 </code></pre>
-<p>For <code>scratchpd.ipynb</code>, select this environment's interpreter as the notebook kernel: <code>I:\Learning\ai_engineering\01-data-engineering\tracks\python\.venv\Scripts\python.exe</code>. Run <code>import sys; print(sys.executable)</code> in a cell to confirm the selection. Use <code>deactivate</code> to leave an activated terminal environment. The <code>.venv</code> directory is excluded from Git.</p>
+<p>For <code>scratchpd.ipynb</code>, select the kernel <strong>Python (ai_engineering)</strong> (or the interpreter <code>I:\Learning\ai_engineering\.venv\Scripts\python.exe</code>). Run <code>import sys; print(sys.executable)</code> in a cell to confirm the selection. Use <code>deactivate</code> to leave an activated terminal environment. The <code>.venv</code> directory is excluded from Git.</p>
 <h2 id="daily-routine">Daily routine<a class="anchor" href="#daily-routine" title="Permanent link">#</a></h2>
 <table>
 <thead>

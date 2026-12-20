@@ -78,7 +78,7 @@
     el.className = 'st-mode ' + (m === 'db' ? 'st-db' : 'st-local');
     el.textContent = m === 'db'
       ? 'Saved to the course DB (curriculum/course.db).'
-      : 'Saved in this browser only. Start the course server (python tools/course_server.py) to store progress in the course DB; progress saved here moves there automatically the next time this page finds the server.';
+      : 'Saved in this browser only. Start the course server (course start) to store progress in the course DB; progress saved here moves there automatically the next time this page finds the server.';
   }
   function datesText(rec) {
     var p = [];

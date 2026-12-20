@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local course server: serves the HTML site and stores session progress in a course DB.
 
+    course serve                             # Windows, via the project .venv (or: course start)
     python tools/course_server.py            # opens http://127.0.0.1:8765 in your browser
     python tools/course_server.py --port 9000 --no-browser
 
@@ -267,7 +268,7 @@ def main() -> int:
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
     if not (HTML / "index.html").exists():
-        print("html/ not built yet: run  python tools/build_html.py  first")
+        print("html/ not built yet: run  course build  (or python tools/build_html.py) first")
         return 1
     init_db()
     export()
