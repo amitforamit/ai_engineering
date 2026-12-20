@@ -173,5 +173,8 @@ Did you see or hear any interview questions this week? Share them in chat. They'
 ### Week 1 log
 Update [progress.csv](../../progress.csv) for days 1–7 (status, minutes, confidence 1–5, notes).
 
+### ☁️ Azure setup (once this week, ~30 min)
+If you haven't yet, do [Azure Lab A0: workspace setup and budget guardrails](../../azure-labs/A0-azure-setup-and-budget-guardrails.md): a $10 budget with alerts, a cost-safe cluster policy, tags, your spend query, and the teardown checklist. Your first real Azure lab (Spark UI) is on Day 16.
+
 ### Looking ahead
 Week 2 builds the transformation fluency every coding round tests: **window functions** (top-N, latest record, running totals), **nested JSON**, **timestamps and time zones** (where the famous "3,639 rows" bug lives), **UDFs vs built-ins**, and **file formats**, ending with a messy-feed mini-project.

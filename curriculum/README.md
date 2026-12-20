@@ -59,6 +59,7 @@ Every lesson file uses the same structure:
 | 🛠️ **Hands-on** | 25 min | Do the exercise step by step on Databricks Free Edition (or locally). Expected output is given; the full solution is hidden until you've tried |
 | 🎯 **Interview** | 10 min | Answer the questions aloud: 🟢 Easy · 🟡 Medium · 🔴 Hard · 🧩 Tricky scenario. Model answers are hidden; reveal and compare |
 | ✅ **Wrap-up** | — | Tick the checklist and log the day in [progress.csv](progress.csv) |
+| ☁️ **Azure lab** (some days) | within the 25 min | On marked days, part of the hands-on runs in your paid Azure workspace. Always finish with the teardown checklist |
 
 **Day 7 of every week** is a review and mock-interview day: a mixed quiz on the week, a tricky scenario, a 10-question mock interview, and space for the real interview questions you've shared that week.
 
@@ -79,7 +80,8 @@ Every lesson file uses the same structure:
 | Tool | Used for | Setup |
 |---|---|---|
 | **Databricks Free Edition** | Most hands-on work (notebooks, SQL, Delta, Auto Loader, pipelines, Jobs, Unity Catalog, AI features) | [databricks.com/learn/free-edition](https://www.databricks.com/learn/free-edition), set up on Day 1 |
-| **Local Python + PySpark** | Spark UI labs (Free Edition has no Spark UI), unit tests, offline practice | Week 3 setup (`pip install pyspark`, Java 17+) |
+| **Azure Databricks (paid, $10/month)** | ~10 short ☁️ labs: Spark UI, ADLS + Unity Catalog, Event Hubs, ADF + Key Vault, CI/CD, governance, cost, AI Gateway | [Lab A0](azure-labs/A0-azure-setup-and-budget-guardrails.md) in Week 1: budget alerts, cluster policy, teardown checklist. Overview: [azure-labs/](azure-labs/README.md) |
+| **Local Python + PySpark** | Unit tests, offline practice, free fallback for the Spark UI labs | Week 3 setup (`pip install pyspark`, Java 17+) |
 | **DuckDB** | Fast SQL drills on your laptop | Already used in `01-data-engineering/interview-prep/drills/` |
 | **GitHub** | Portfolio, CI/CD (week 10) | Your `amitforamit/ai_engineering` repo |
 

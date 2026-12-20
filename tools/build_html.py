@@ -32,6 +32,7 @@ EXCLUDE_DIRS = {".git", ".venv", "venv", "node_modules", "html", "__pycache__",
 NAV = [
     ("Start here", ["README.md", "ROADMAP.md", "PROGRESS.md"]),
     ("Curriculum", ["curriculum/README.md", "curriculum/SYLLABUS.md", "curriculum/interview-question-log.md"]),
+    ("☁️ Azure labs ($10/month)", "curriculum/azure-labs/*.md"),
     ("__WEEKS__", "curriculum/phase-*/week-*"),
     ("Reference: interview prep", [
         "01-data-engineering/interview-prep/README.md",

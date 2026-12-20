@@ -4,6 +4,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 **Columns:** *Topic* · *Concepts* you'll learn · *Hands-on* you'll build · *Interview focus*: the kind of questions that day prepares you for.
 
+**☁️ = Azure lab day.** About ten short labs use your paid Azure Databricks workspace ($10/month budget) for things Free Edition can't do: Spark UI, ADLS + Unity Catalog, Event Hubs, ADF + Key Vault, CI/CD, governance, cost, AI Gateway. Each one replaces part of that day's hands-on. Schedule, budget and cost log: [azure-labs/README.md](azure-labs/README.md).
+
 **Contents:** [Phase 1: Data engineering](#phase-1--data-engineering-on-databricks-weeks-114) (weeks 1–14) · [Phase 2: AI engineering](#phase-2--ai-engineering-on-databricks-weeks-1524) (weeks 15–24) · [Phase 3: Interview readiness](#phase-3--interview-readiness-weeks-2526) (weeks 25–26)
 
 ---
@@ -21,7 +23,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | [4](phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.md) | DataFrames II: aggregations, joins, Spark SQL | groupBy/agg; join types incl. semi/anti; Spark SQL vs DataFrame API (same plan); temp views; first look at shuffles | Price and rating analytics; find orphans with an anti join; compare SQL and DataFrame plans | "Left semi vs inner join?", "Why did my join multiply rows?" |
 | [5](phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.md) | Delta Lake fundamentals | Why Delta; transaction log; ACID; save modes; DESCRIBE HISTORY/DETAIL; time travel; UPDATE/DELETE/MERGE; schema enforcement | Create a Delta table, change it 5 ways, travel back in time, restore it | "Delta vs Parquet?", "How does time travel work?" |
 | [6](phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.md) | Mini-project: medallion pipeline v0 | Bronze/Silver/Gold responsibilities; ingestion metadata; idempotent writes; reruns | Build wine Bronze → Silver → Gold in notebooks and prove reruns don't duplicate | "Walk me through your pipeline", "Revenue +40% after a rerun" |
-| [7](phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.md) | Review + mock interview | Spaced repetition of days 1–6 | 15-question quiz, 2 tricky scenarios, 10-question mock | Mixed |
+| [7](phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.md) | Review + mock interview | Spaced repetition of days 1–6 | 15-question quiz, 2 tricky scenarios, 10-question mock · ☁️ [A0: Azure setup + budget guardrails](azure-labs/A0-azure-setup-and-budget-guardrails.md) (once, any day this week, ~30 min) | Mixed |
 
 ## Week 2 — Spark SQL, semi-structured data and tricky types
 **Goal:** be fluent in the transformations that appear in every coding round, and the data types that cause production bugs.
@@ -37,16 +39,16 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 14 | Review + mock (SQL / PySpark coding round) | | 6 timed coding problems | Coding round |
 
 ## Week 3 — Spark internals: how your code actually runs
-**Goal:** read a query plan and explain where time goes. *Local PySpark is set up this week for Spark UI labs.*
+**Goal:** read a query plan and explain where time goes. *Spark UI labs run on a small Azure cluster (☁️ A1); local PySpark is the free fallback.*
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 15 | Execution model | Jobs, stages, tasks; narrow vs wide; Catalyst (logical → optimised → physical plan); Tungsten; Photon | Read four `explain("formatted")` outputs; predict the stage count | "Narrow vs wide transformations" |
-| 16 | Shuffles and partitions | Shuffle mechanics; shuffle partitions; repartition vs coalesce; partition sizing | Local Spark UI lab: watch a shuffle; tune partition counts | "repartition vs coalesce" |
+| 16 | Shuffles and partitions | Shuffle mechanics; shuffle partitions; repartition vs coalesce; partition sizing | ☁️ A1 (session 1): Spark UI on a single-node Azure cluster: watch a shuffle; tune partition counts (local PySpark as fallback) | "repartition vs coalesce" |
 | 17 | Join strategies | Broadcast hash, sort-merge, shuffle hash, nested loop; hints; thresholds | Force each strategy and compare plans and times | "2 TB ⨝ 200 MB" (RQ-005) |
 | 18 | AQE and the query profile | Coalescing partitions, switching joins, skew splitting at runtime; reading Databricks' query profile | Same query with AQE on/off locally; read a query profile on Databricks | "What is AQE?" |
 | 19 | Memory, spill and caching | Executor memory regions; spill; cache/persist (classic vs serverless); lineage and checkpointing | Cause and fix a spill locally; cache vs no cache | "Your job spills to disk: what now?" |
-| 20 | Lab: diagnose three slow queries | Diagnostic method: measure → hypothesise → change one thing | Fix three prepared slow queries; write before/after notes | "Optimise a slow Spark job" |
+| 20 | Lab: diagnose three slow queries | Diagnostic method: measure → hypothesise → change one thing | ☁️ A1 (session 2): fix three prepared slow queries using the Spark UI; write before/after notes | "Optimise a slow Spark job" |
 | 21 | Review + mock (Spark internals round) | | | Internals rapid-fire + 2 scenarios |
 
 ## Week 4 — Performance tuning and data layout
@@ -81,10 +83,10 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 36 | Ingestion patterns | Full vs incremental vs CDC; watermark tables; COPY INTO; idempotency | Watermark-based incremental load with MERGE | "Full vs incremental load" |
-| 37 | Auto Loader | cloudFiles; directory listing vs file events; checkpoints; schema inference, hints and evolution modes; rescued data | Ingest arriving files; add a column mid-stream | "How does Auto Loader avoid reprocessing?" |
+| 37 | Auto Loader | cloudFiles; directory listing vs file events; checkpoints; schema inference, hints and evolution modes; rescued data | Ingest arriving files; add a column mid-stream · ☁️ A2: the same from your own ADLS Gen2 via a Unity Catalog external location | "How does Auto Loader avoid reprocessing?" |
 | 38 | Structured Streaming fundamentals | Unbounded-table model; sources/sinks; output modes; triggers (`availableNow` on serverless); checkpoints; exactly-once | First streaming query, file source → Delta | "How does Spark achieve exactly-once?" |
 | 39 | Streaming with Delta | Streaming from a Delta table; foreachBatch + MERGE; CDF as a stream | Upsert stream with foreachBatch | "Streaming upserts" |
-| 40 | Kafka and event sources | Topics, partitions, offsets, consumer groups; reading Kafka in Spark; Event Hubs; replay | Local Kafka-style simulation; read offsets (from your Kafka course folders) | "Kafka consumer lag" |
+| 40 | Kafka and event sources | Topics, partitions, offsets, consumer groups; reading Kafka in Spark; Event Hubs; replay | ☁️ A3: real Azure Event Hubs (Kafka endpoint) → Structured Streaming; offsets, consumer groups, replay | "Kafka consumer lag" |
 | 41 | Lab: messy incremental ingestion | Late files, duplicate files, schema change | Make the pipeline survive all three; prove it with counts | "Hourly pipeline has duplicates" (RQ-006) |
 | 42 | Review + mock | | | Ingestion round |
 
@@ -131,10 +133,10 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
-| 65 | Orchestration patterns | Backfills, for-each and conditional tasks, run-if, SLAs and alerts; Airflow comparison | Backfill 30 days safely | "Backfill without hurting production" |
+| 65 | Orchestration patterns | Backfills, for-each and conditional tasks, run-if, SLAs and alerts; Airflow comparison | Backfill 30 days safely · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production" |
 | 66 | Git folders and Asset Bundles | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
 | 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests | Unit-test Project 1 transformations | "How do you test PySpark?" |
-| 68 | CI/CD | GitHub Actions; promotion; rollback; secrets | CI that tests and deploys the bundle | "Describe your CI/CD" |
+| 68 | CI/CD | GitHub Actions; promotion; rollback; secrets | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
 | 69 | Lab | Bundle + job + tests + CI for Project 1, end to end | |
 | 70 | Review + mock | | | DevOps round |
 
@@ -142,8 +144,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 71 | Unity Catalog deep dive | Securables, privileges and inheritance, ownership, external locations, storage credentials | Design a catalog layout for dev/prod | "How does UC security work?" |
-| 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification | Row filters + masks on Project 1 | "Row-level security" |
-| 73 | Lineage, audit, system tables | Lineage; audit logs; billing, job and pipeline system tables | Cost + usage dashboard | "Who changed this table?" |
+| 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification | ☁️ A6: external locations, storage credentials, row filters + masks on real Unity Catalog | "Row-level security" |
+| 73 | Lineage, audit, system tables | Lineage; audit logs; billing, job and pipeline system tables | ☁️ A7: dashboard of your own Azure spend from `system.billing` tables + Cost Management | "Who changed this table?" |
 | 74 | Sharing and federation | Delta Sharing; Lakehouse Federation; clean rooms (concept) | Share a table; federate a query | "Multi-cloud data access" |
 | 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets | Right-to-be-forgotten runbook | "Securing PII" |
 | 76 | Lab | Governance pack for Project 1 | | |
@@ -268,7 +270,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 |---|---|---|---|---|
 | 148 | Packaging and registry | Logging agents to UC; versions; aliases | Register an agent | "Versioning AI apps" |
 | 149 | Model Serving | Endpoints; scaling; latency; Free Edition limits | Deploy an agent endpoint | "Serving LLM apps" |
-| 150 | AI Gateway | Rate limits; usage tracking; guardrails; fallbacks; inference tables | Put the gateway in front | "Governing LLM usage" |
+| 150 | AI Gateway | Rate limits; usage tracking; guardrails; fallbacks; inference tables | Put the gateway in front · ☁️ A8: route an external model (Azure OpenAI) through AI Gateway, pay-per-token | "Governing LLM usage" |
 | 151 | Databricks Apps | Simple UI (Streamlit/Gradio); authentication | Chat UI for RAG | "Shipping an AI app" |
 | 152 | Cost and latency | Caching; smaller models; prompt compression; batching; routing | Cut cost 50% at the same quality | "Reduce LLM cost" |
 | 153 | Lab | Deploy RAG v2: gateway + app + monitoring | | |
@@ -303,7 +305,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 ## Week 25 — Portfolio and certifications
 | Day | Topic | Hands-on |
 |---|---|---|
-| 169 | Portfolio | Four projects with READMEs, diagrams, results tables |
+| 169 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |
 | 170 | Resume and LinkedIn | Quantified bullets; profile |
 | 171 | Generative AI Engineer Associate | Exam guide domains; find gaps |
 | 172 | Generative AI Engineer Associate | Practice set; weak areas |

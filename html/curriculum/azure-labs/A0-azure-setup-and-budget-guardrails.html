@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>☁️ Azure Lab A0 — Workspace setup and budget guardrails</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a>
+<input id="q" placeholder="Filter pages…" oninput="for(const a of document.querySelectorAll('nav.side li')){a.style.display=a.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'}">
+<h4>Start here</h4><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li></ul><h4>Curriculum</h4><ul><li><a href="../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../interview-question-log.html">Real Interview Question Log</a></li></ul><h4>☁️ Azure labs ($10/month)</h4><ul><li><a class="current" href="A0-azure-setup-and-budget-guardrails.html">☁️ Azure Lab A0 — Workspace setup and budget guardrails</a></li><li><a href="README.html">☁️ Azure Labs ($10 / month)</a></li></ul><h4>Week 1 · Foundations</h4><ul><li><a href="../phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul><h4>Reference: interview prep</h4><ul><li><a href="../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul><h4>Reference: question bank answers</h4><ul><li><a href="../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul><h4>Reference: Databricks course</h4><ul><li><a href="../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul><h4>Reference: other</h4><ul><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul><h4>Reference: original tracks</h4><ul><li><a href="../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul><h4>Other pages</h4><ul><li><a href="../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></nav>
+<main><div class="crumb">curriculum/azure-labs/A0-azure-setup-and-budget-guardrails.md</div>
+<h1 id="-azure-lab-a0--workspace-setup-and-budget-guardrails">☁️ Azure Lab A0 — Workspace setup and budget guardrails<a class="anchor" href="#-azure-lab-a0--workspace-setup-and-budget-guardrails" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>When</strong></td>
+<td>Week 1, once, any day (or the weekend). About 30–40 min</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>~$0–0.50 (one short cluster start to test the policy)</td>
+</tr>
+<tr>
+<td><strong>You'll need</strong></td>
+<td>Azure subscription access; an Azure Databricks workspace (Premium tier), or rights to create one</td>
+</tr>
+<tr>
+<td><strong>By the end you have</strong></td>
+<td>A $10 monthly budget with alerts · a cost-safe cluster policy · tags on everything · a query that shows your own Databricks spend · a teardown checklist</td>
+</tr>
+</tbody>
+</table>
+<p><a href="README.html">← Azure labs home</a> · <a href="../README.html">Curriculum home</a></p>
+<blockquote>
+<p><strong>The rule for the whole course:</strong> Free Edition is where you learn every day. The paid Azure workspace is a <strong>lab</strong> you open for a specific purpose, use for 30–60 minutes, and shut down. Treat every Azure session like a taxi meter that's running.</p>
+</blockquote>
+<hr />
+<h2 id="-learn-10-min-where-the-money-goes">📖 Learn (10 min): where the money goes<a class="anchor" href="#-learn-10-min-where-the-money-goes" title="Permanent link">#</a></h2>
+<h3 id="1-what-you-actually-pay-for">1. What you actually pay for<a class="anchor" href="#1-what-you-actually-pay-for" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Cost</th>
+<th>When it's charged</th>
+<th>Where you see it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DBUs</strong> (Databricks Units)</td>
+<td>While compute runs. Rate depends on compute type: Jobs compute is cheapest, All-Purpose costs about 2× more per DBU, serverless costs more per DBU but includes the VMs</td>
+<td>Databricks: <code>system.billing.usage</code>; Azure: the Databricks line in Cost Management</td>
+</tr>
+<tr>
+<td><strong>Azure VMs</strong> (classic compute only)</td>
+<td>Every minute a cluster's machines exist</td>
+<td>Azure Cost Management, under the workspace's <strong>managed resource group</strong> (<code>databricks-rg-…</code>)</td>
+</tr>
+<tr>
+<td><strong>Managed disks + public IPs</strong></td>
+<td>While cluster VMs exist</td>
+<td>Same managed resource group</td>
+</tr>
+<tr>
+<td><strong>Storage</strong> (ADLS / blob)</td>
+<td>Per GB stored + transactions</td>
+<td>Your storage account (pennies at learning scale)</td>
+</tr>
+<tr>
+<td><strong>Always-on services</strong></td>
+<td>Every hour they're provisioned, <strong>even when idle</strong>: SQL warehouses, Vector Search endpoints, Model Serving endpoints without scale-to-zero, continuous pipelines, Event Hubs namespaces</td>
+<td>Their own lines in Cost Management</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two consequences:</strong>
+1. A cluster's cost is <strong>DBU cost + VM cost</strong>. The Databricks DBU price alone understates it.
+2. The dangerous items are the <strong>always-on</strong> ones. A forgotten endpoint or warehouse can burn a month's budget in a day or two. Most of this course keeps them on Free Edition for that reason.</p>
+<h3 id="2-your-budget-plan-10--month">2. Your budget plan ($10 / month)<a class="anchor" href="#2-your-budget-plan-10--month" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Weeks</th>
+<th>Azure labs</th>
+<th>Planned spend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1–4</td>
+<td>A0 setup, A1 Spark UI (2 sessions)</td>
+<td>~$2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5–8</td>
+<td>A2 ADLS + Unity Catalog, A3 Event Hubs streaming</td>
+<td>~$2–3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9–13</td>
+<td>A4 ADF + Key Vault, A5 CI/CD, A6 governance, A7 cost dashboard</td>
+<td>~$3–4</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>14–22</td>
+<td>A8 AI Gateway with an external model</td>
+<td>~$1–2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>23–26</td>
+<td>A9 portfolio run of Project 1</td>
+<td>~$2</td>
+</tr>
+</tbody>
+</table>
+<p>Every month leaves headroom. Use it to repeat a lab you found hard, never to leave things running.</p>
+<hr />
+<h2 id="-setup-25-min">🛠️ Setup (25 min)<a class="anchor" href="#-setup-25-min" title="Permanent link">#</a></h2>
+<h3 id="step-1--check-or-create-the-workspace-5-min">Step 1 — Check or create the workspace (5 min)<a class="anchor" href="#step-1--check-or-create-the-workspace-5-min" title="Permanent link">#</a></h3>
+<p>In the Azure portal:
+1. Find your <strong>Azure Databricks</strong> workspace. Note its <strong>pricing tier</strong> (it should be <strong>Premium</strong>) and its <strong>region</strong>. Prices differ by region, so check the Azure pricing page for yours.
+2. Note the <strong>managed resource group</strong> name (on the workspace's Overview page, e.g. <code>databricks-rg-&lt;name&gt;-&lt;id&gt;</code>). Cluster VMs, disks and IPs appear there, not in your own resource group.</p>
+<p>If you need to create one: <strong>Create a resource → Azure Databricks →</strong> your resource group, a workspace name, a nearby region, <strong>Premium</strong> tier, default networking. New workspaces come with Unity Catalog enabled.</p>
+<h3 id="step-2--tag-everything-2-min">Step 2 — Tag everything (2 min)<a class="anchor" href="#step-2--tag-everything-2-min" title="Permanent link">#</a></h3>
+<p>On your resource group (and the workspace), add tags:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project</code></td>
+<td><code>de-ai-learning</code></td>
+</tr>
+<tr>
+<td><code>owner</code></td>
+<td><code>amit</code></td>
+</tr>
+</tbody>
+</table>
+<p>Tags let you filter Cost Management by project. In the cluster policy below, the same tags are forced onto every cluster's VMs.</p>
+<h3 id="step-3--create-the-10-budget-with-alerts-5-min">Step 3 — Create the $10 budget with alerts (5 min)<a class="anchor" href="#step-3--create-the-10-budget-with-alerts-5-min" title="Permanent link">#</a></h3>
+<p>Azure portal → <strong>Cost Management → Budgets → + Add</strong>:
+- <strong>Scope:</strong> your subscription (or the resource group, if the workspace and its managed RG are both covered. Subscription scope is safest, because the managed RG is separate.)
+- <strong>Amount:</strong> $10, reset <strong>monthly</strong>.
+- <strong>Alert conditions:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>% of budget</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actual</td>
+<td>50% ($5)</td>
+<td>Halfway: review what you've used</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td>80% ($8)</td>
+<td>Stop optional labs this month</td>
+</tr>
+<tr>
+<td>Actual</td>
+<td>100% ($10)</td>
+<td>Stop all Azure labs; investigate</td>
+</tr>
+<tr>
+<td>Forecasted</td>
+<td>100%</td>
+<td>Azure predicts you'll exceed $10 at the current rate</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Alert recipients:</strong> your email.</li>
+</ul>
+<blockquote>
+<p><strong>Important:</strong> Azure budgets <strong>alert</strong>; they don't <strong>stop</strong> spending, and cost data can lag by several hours. The guardrails in steps 4–6 are what actually prevent overspending.</p>
+</blockquote>
+<h3 id="step-4--create-a-cost-safe-cluster-policy-8-min">Step 4 — Create a cost-safe cluster policy (8 min)<a class="anchor" href="#step-4--create-a-cost-safe-cluster-policy-8-min" title="Permanent link">#</a></h3>
+<p>Databricks workspace → <strong>Compute → Policies → Create policy</strong>. Name it <code>learning-single-node</code>, and paste:</p>
+<pre><code class="language-json">{
+  &quot;spark_conf.spark.databricks.cluster.profile&quot;: { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: &quot;singleNode&quot;, &quot;hidden&quot;: true },
+  &quot;spark_conf.spark.master&quot;:                     { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: &quot;local[*, 4]&quot;, &quot;hidden&quot;: true },
+  &quot;custom_tags.ResourceClass&quot;:                   { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: &quot;SingleNode&quot;, &quot;hidden&quot;: true },
+  &quot;num_workers&quot;:                                 { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: 0, &quot;hidden&quot;: true },
+  &quot;node_type_id&quot;: {
+    &quot;type&quot;: &quot;allowlist&quot;,
+    &quot;values&quot;: [&quot;Standard_D4ds_v5&quot;, &quot;Standard_DS3_v2&quot;],
+    &quot;defaultValue&quot;: &quot;Standard_D4ds_v5&quot;
+  },
+  &quot;autotermination_minutes&quot;:                     { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: 10 },
+  &quot;runtime_engine&quot;:                              { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: &quot;STANDARD&quot; },
+  &quot;custom_tags.project&quot;:                         { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: &quot;de-ai-learning&quot; },
+  &quot;custom_tags.owner&quot;:                           { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: &quot;amit&quot; }
+}
+</code></pre>
+<p>What each line does:
+- <strong>Single node</strong> (<code>num_workers = 0</code> + singleNode profile): one VM acts as both driver and executor. Plenty for learning-sized data, and the cheapest shape.
+- <strong>Node allowlist:</strong> only small 4-core machines. If these node types aren't offered in your region, pick the smallest general-purpose type shown in the cluster UI.
+- <strong>Auto-termination 10 min, fixed:</strong> a forgotten cluster stops itself after 10 idle minutes.
+- <strong><code>runtime_engine: STANDARD</code>:</strong> Photon off. Photon increases the DBU rate; you'll compare it deliberately in one lab, not by accident.
+- <strong>Tags:</strong> every VM carries <code>project</code> and <code>owner</code>, so it shows up in Cost Management filters.</p>
+<p><strong>Optional (saves more, slightly riskier):</strong> spot VMs, where Azure can reclaim the machine mid-lab:</p>
+<pre><code class="language-json">&quot;azure_attributes.availability&quot;:   { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: &quot;SPOT_WITH_FALLBACK_AZURE&quot; },
+&quot;azure_attributes.first_on_demand&quot;: { &quot;type&quot;: &quot;fixed&quot;, &quot;value&quot;: 0 }
+</code></pre>
+<p>Then: <strong>Compute → Create compute →</strong> policy <code>learning-single-node</code> → the latest <strong>LTS</strong> runtime → access mode <strong>Dedicated (single user)</strong>. Before creating it, note the <strong>DBU/hour</strong> estimate the form shows.</p>
+<h3 id="step-5--test-it-one-short-run-3-min-010030">Step 5 — Test it: one short run (3 min, ~$0.10–0.30)<a class="anchor" href="#step-5--test-it-one-short-run-3-min-010030" title="Permanent link">#</a></h3>
+<ol>
+<li>Start the cluster. Attach a new notebook and run:
+   <code>python
+   spark.range(0, 10_000_000).selectExpr("id % 10 AS k").groupBy("k").count().show()</code></li>
+<li>Click the cluster → <strong>Spark UI</strong>. Find the job, its 2 stages and the shuffle. (This is what Free Edition can't show you; you'll use it properly in lab A1.)</li>
+<li><strong>Terminate the cluster.</strong> Don't wait for auto-termination.</li>
+</ol>
+<h3 id="step-6--your-spend-dashboard-query-2-min">Step 6 — Your spend dashboard query (2 min)<a class="anchor" href="#step-6--your-spend-dashboard-query-2-min" title="Permanent link">#</a></h3>
+<p>In a SQL editor (it can use a serverless SQL warehouse; set <strong>auto-stop to the minimum</strong> and stop it when done, or run it from the notebook on the cluster):</p>
+<pre><code class="language-sql">-- DBUs and estimated list cost this month, by day and product
+SELECT u.usage_date,
+       u.sku_name,
+       ROUND(SUM(u.usage_quantity), 3)                         AS dbus,
+       ROUND(SUM(u.usage_quantity * lp.pricing.default), 2)    AS est_list_cost_usd
+FROM system.billing.usage u
+JOIN system.billing.list_prices lp
+  ON u.sku_name = lp.sku_name
+ AND u.usage_start_time &gt;= lp.price_start_time
+ AND (lp.price_end_time IS NULL OR u.usage_start_time &lt; lp.price_end_time)
+WHERE u.usage_date &gt;= date_trunc('month', current_date())
+GROUP BY ALL
+ORDER BY u.usage_date, u.sku_name;
+</code></pre>
+<ul>
+<li>Billing data appears with a delay (hours), so check today's test tomorrow.</li>
+<li>This shows <strong>Databricks DBU cost only</strong>. VM, disk and IP costs are in <strong>Azure Cost Management</strong> (filter by tag <code>project = de-ai-learning</code>). Your true cost is both added together.</li>
+<li>If <code>system.billing</code> isn't visible, an account admin must enable that system schema. Use Azure Cost Management meanwhile.</li>
+</ul>
+<hr />
+<h2 id="-teardown-checklist-after-every-azure-lab">✅ Teardown checklist (after every Azure lab)<a class="anchor" href="#-teardown-checklist-after-every-azure-lab" title="Permanent link">#</a></h2>
+<ul>
+<li>[ ] Clusters <strong>terminated</strong> (Compute page shows none running)</li>
+<li>[ ] SQL warehouses <strong>stopped</strong></li>
+<li>[ ] No Model Serving / Vector Search endpoints left provisioned</li>
+<li>[ ] Event Hubs namespace <strong>deleted</strong> (lab A3)</li>
+<li>[ ] Any Azure OpenAI deployment <strong>deleted</strong> (lab A8)</li>
+<li>[ ] Lab logged in the <a href="README.html#cost-log">cost log</a>, with the estimated cost</li>
+</ul>
+<hr />
+<h2 id="-interview-questions-cost-and-platform">🎯 Interview questions (cost and platform)<a class="anchor" href="#-interview-questions-cost-and-platform" title="Permanent link">#</a></h2>
+<h3 id="-easy">🟢 Easy<a class="anchor" href="#-easy" title="Permanent link">#</a></h3>
+<p><strong>E1. What is a DBU?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>A Databricks Unit: a normalised unit of processing capacity per hour, used for billing. Cost = DBUs consumed × the DBU rate for that compute type and tier. On classic compute, the cloud VM cost is billed separately on top; on serverless, the DBU rate includes the infrastructure.</p>
+</details>
+<p><strong>E2. Why use Jobs compute instead of an All-Purpose cluster for scheduled pipelines?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Jobs compute has a much lower DBU rate (roughly half of All-Purpose on Azure Premium), and the cluster exists only for the job's duration, so there's no idle time. All-Purpose clusters are for interactive development.</p>
+</details>
+<h3 id="-medium">🟡 Medium<a class="anchor" href="#-medium" title="Permanent link">#</a></h3>
+<p><strong>M1. How would you stop a team's Databricks costs from running away?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Preventive controls: cluster policies (node type allowlists, max DBU/hour, fixed auto-termination, mandatory tags, Photon only where it pays off); jobs compute for production; serverless or auto-stopping warehouses; scale-to-zero on serving endpoints. Visibility: tags for cost attribution, dashboards on <code>system.billing.usage</code> joined with list prices, and Azure budgets with alerts. Process: weekly cost review of the top 10 jobs, and right-sizing based on actual utilisation. Budgets alert; policies prevent.</p>
+</details>
+<p><strong>M2. Where do Azure Databricks costs show up in Azure?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>DBU charges appear under the Databricks resource. VM, managed disk and public IP charges for classic clusters appear in the workspace's <strong>managed resource group</strong>. Storage appears under the storage accounts. To see the true cost of a workload you combine them, usually by filtering on tags that cluster policies enforce on every VM.</p>
+</details>
+<h3 id="-hard">🔴 Hard<a class="anchor" href="#-hard" title="Permanent link">#</a></h3>
+<p><strong>H1. Serverless or classic compute for a nightly 20-minute job: which is cheaper?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>It depends; measure it. Serverless has a higher DBU rate but includes the VMs, starts in seconds and bills only for actual use. Classic jobs compute has a lower DBU rate plus VM costs, and you pay for cluster start-up time (several minutes) and any idle tail. For short or bursty jobs, serverless often wins because start-up and idle overhead dominate. For long, steady, well-sized jobs, classic jobs compute (possibly with spot workers and reserved capacity) can be cheaper. Compare <code>system.billing.usage</code> plus VM cost for a week on each.</p>
+</details>
+<h3 id="-tricky-scenario">🧩 Tricky scenario<a class="anchor" href="#-tricky-scenario" title="Permanent link">#</a></h3>
+<p><strong>T1. Your monthly bill tripled, but no new jobs were added. Where do you look?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>(1) Group <code>system.billing.usage</code> by SKU, workspace, job/cluster and day to find which product grew, and when. (2) Common culprits: an All-Purpose cluster left running or with auto-termination disabled; a SQL warehouse with high auto-stop minutes, kept awake by a dashboard refreshing every minute; a serving or Vector Search endpoint left provisioned; a continuous pipeline that should be triggered; Photon enabled on a cluster that doesn't benefit; a job that slowed down because data grew or a broadcast join was lost, so it now runs 3× longer. (3) Check the managed resource group for VM/disk growth (many nodes from autoscaling). (4) Fix and prevent: policies, auto-stop, alerts on daily spend anomalies, and an owner tag on every resource.</p>
+</details>
+<hr />
+<p><strong>Next Azure lab:</strong> A1 Spark UI (Week 3, days 16 and 20). Back to the <a href="README.html">Azure labs overview</a>.</p>
+<div class="foot">Generated from <a href="../../../curriculum/azure-labs/A0-azure-setup-and-budget-guardrails.md">curriculum/azure-labs/A0-azure-setup-and-budget-guardrails.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>
