@@ -374,6 +374,91 @@ To catch it on day one: (1) check **inferred types**, since a numeric column inf
 
 ---
 
+## 🎯 Interview drill+ (extra practice)
+**How to use:** in today's 10-minute interview slot, do the questions above plus **any 3** from here. Finish the rest on Day 7 or in the Week 14 interview sprint. Say each answer out loud before opening it. In a real interview, *how you reason* scores as much as the final answer.
+
+**What interviewers are really testing today:** whether you understand *where data lives and who controls it* (storage vs metadata vs compute), and whether you notice silent data problems instead of trusting 'no errors'.
+
+### 🧩 Tricky scenarios
+**S1. Someone dropped a production table 2 hours ago. What happens to the data, and how do you recover? Does it matter whether it was managed or external?**
+<details markdown="1"><summary>Model answer</summary>
+
+**Managed table (Unity Catalog):** the data is removed with the table, but UC keeps dropped managed tables recoverable for a limited window (7 days): run `UNDROP TABLE catalog.schema.table` (`SHOW TABLES DROPPED IN schema` lists candidates). After that window the files are purged.
+**External table:** `DROP` removes only the metadata; the files remain at the external location, so you recreate the table over the same path (`CREATE TABLE … LOCATION '…'`) and the Delta log brings back its full history.
+**Interview bonus:** prevention: restrict `MANAGE`/ownership on prod schemas, run prod changes via CI/CD under a service principal, not personal accounts.
+
+</details>
+
+**S2. An analyst can see a table in Catalog Explorer but `SELECT` fails with PERMISSION_DENIED. Why?**
+<details markdown="1"><summary>Model answer</summary>
+
+Reading needs privileges on the **whole path**: `USE CATALOG` on the catalog, `USE SCHEMA` on the schema, and `SELECT` on the table. Seeing the name only requires metadata visibility (e.g. `BROWSE`). The usual miss is a `SELECT` grant without `USE SCHEMA`/`USE CATALOG`. Best practice: grant to **groups**, not individuals, and grant at schema level where appropriate (privileges inherit downwards).
+
+</details>
+
+**S3. A notebook query `SELECT * FROM default.wines` works for you but fails in a scheduled job with TABLE_OR_VIEW_NOT_FOUND. Same table, same code. What's going on?**
+<details markdown="1"><summary>Model answer</summary>
+
+Two-level names resolve against the **current catalog**, which can differ between your interactive session and the job (workspace default catalog, the job's settings, or a `USE CATALOG` run earlier in your notebook). Fix: **always use three-level names** (`workspace.default.wines`) in pipeline code, or set the catalog explicitly at the start of the job. Also check the job's run-as identity has the grants.
+
+</details>
+
+**S4. Raw files from a vendor arrive in a cloud storage path that dozens of people can read directly with storage keys. Security asks you to govern access. What do you propose?**
+<details markdown="1"><summary>Model answer</summary>
+
+Bring the path under Unity Catalog: create a **storage credential** (e.g. an Azure managed identity via an access connector) and an **external location** or a **volume** on that path, grant `READ VOLUME`/`READ FILES` to the groups that need it, then **remove direct storage access** (rotate keys, remove broad IAM roles). Now access is granted, audited (`system.access.audit`) and visible in lineage. Governance that can be bypassed at the storage layer isn't governance.
+
+</details>
+
+### 🔍 Predict the output / spot the problem
+**P1. Which of these creates a managed table and which an external one? `CREATE TABLE a AS SELECT …` and `CREATE TABLE b (…) LOCATION 'abfss://raw@acct.dfs.core.windows.net/b'`**
+<details markdown="1"><summary>Model answer</summary>
+
+`a` is **managed**: UC chooses and owns the storage location; dropping it deletes the data (after the recovery window). `b` is **external**: you specified the location; dropping it leaves the files. Databricks recommends managed tables by default (UC can optimise them automatically); external when other systems must own or read those files.
+
+</details>
+
+**P2. Spot the problem: `spark.read.csv('/Volumes/workspace/default/raw/wine-prices.csv', header=True, inferSchema=True)` on a file whose notes contain text like `""crisp"" finish`.**
+<details markdown="1"><summary>Model answer</summary>
+
+The file uses **RFC 4180 doubled quotes** to escape quotes inside fields, but Spark's CSV reader defaults to backslash as the escape character. Rows with doubled quotes get split in the wrong places and **columns shift**: `price` ends up holding text, so it's inferred as STRING or becomes NULL under an explicit schema. Fix: `.option("escape", '"')`. Second issue: `inferSchema=True` reads the data an extra time and guesses types; production loads should use an explicit schema.
+
+</details>
+
+**P3. A colleague says: "I'll just upload the CSVs to DBFS root, it's simpler." What do you say?**
+<details markdown="1"><summary>Model answer</summary>
+
+Storing data in the DBFS root isn't recommended: it isn't governed by Unity Catalog grants, so anyone in the workspace can typically reach it, and it isn't auditable per object. Use a **UC volume** for files (`/Volumes/catalog/schema/volume/…`): same simplicity, plus permissions, lineage and audit.
+
+</details>
+
+### 🔗 Follow-up chain (an interviewer keeps digging)
+**F1. Level 1: "Where is your data physically stored in Databricks?" → Level 2: "So who can read those files without going through Databricks?" → Level 3: "How would you prove who read a sensitive table last month?"**
+<details markdown="1"><summary>Model answer</summary>
+
+**L1:** in cloud object storage in *your* cloud account (ADLS Gen2 on Azure), as Parquet data files plus the Delta transaction log. Databricks compute reads and writes it; the control plane holds metadata, not your table data.
+**L2:** anyone with storage-level permissions (account keys, SAS tokens, broad RBAC roles) can bypass UC. So you lock storage down to the UC access connector's managed identity and route all access through UC.
+**L3:** query the audit system table (`system.access.audit`) for actions on that table, filtered by date, and use lineage (`system.access.table_lineage`) to see which jobs/notebooks read it. This works only because access was forced through UC in L2.
+
+</details>
+
+### ⚡ Rapid-fire (answer in one breath, then click)
+
+**R1. What's the top-level container in Unity Catalog?**
+<details markdown="1"><summary>Answer</summary>The **metastore** (one per region per account), then catalog → schema → table/view/volume/function/model.</details>
+
+**R2. Delta vs plain Parquet in one line?**
+<details markdown="1"><summary>Answer</summary>Delta = Parquet files + a transaction log that adds ACID commits, versioning, schema enforcement and MERGE/UPDATE/DELETE.</details>
+
+**R3. Why separate catalogs per environment (dev/test/prod)?**
+<details markdown="1"><summary>Answer</summary>Isolation and simple permissions: the same code points at a different catalog per environment; prod grants stay tight.</details>
+
+**R4. Volume vs external location?**
+<details markdown="1"><summary>Answer</summary>An external location authorises a storage path for UC; a volume is a governed object inside a schema that exposes files under `/Volumes/…` paths. Volumes are what users usually read and write.</details>
+
+**R5. What does 'serverless' mean in Databricks?**
+<details markdown="1"><summary>Answer</summary>Databricks manages the compute in its account; it starts in seconds, scales automatically and bills per use. No cluster to configure.</details>
+
 ## 🏗️ System design (10 min): SD-01 part 1
 Read **Monday — WHY: the business problem** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-monday--why-the-business-problem-10-min). Guess first, then read.
 

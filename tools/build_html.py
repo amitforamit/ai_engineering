@@ -14,7 +14,10 @@ from __future__ import annotations
 
 import html as htmllib
 import os
+import csv
 import re
+import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -30,8 +33,8 @@ EXCLUDE_DIRS = {".git", ".venv", "venv", "node_modules", "html", "__pycache__",
 
 # Sidebar order: (section title, [paths relative to ROOT])
 NAV = [
-    ("Start here", ["README.md", "ROADMAP.md", "PROGRESS.md"]),
-    ("Curriculum", ["curriculum/README.md", "curriculum/SYLLABUS.md", "curriculum/interview-question-log.md"]),
+    ("Start here", ["README.md", "ROADMAP.md", "PROGRESS.md", "CLAUDE.md"]),
+    ("Curriculum", ["curriculum/MY-PROGRESS.md", "curriculum/README.md", "curriculum/SYLLABUS.md", "curriculum/interview-question-log.md", "curriculum/AUTHORING_GUIDE.md"]),
     ("🏗️ Weekly system design", "curriculum/system-design/*.md"),
     ("☁️ Azure labs ($10/month)", "curriculum/azure-labs/*.md"),
     ("__WEEKS__", "curriculum/phase-*/week-*"),
@@ -97,6 +100,43 @@ def title_of(md: Path) -> str:
         if line.startswith("# "):
             return re.sub(r"[*`]", "", line[2:]).strip()
     return md.stem
+
+
+SESSION_PATTERNS = [(re.compile(r"^(day-\d{3})"), "day"), (re.compile(r"^(SD-\d{2})"), "sd"), (re.compile(r"^(A\d{1,2})-"), "lab")]
+
+
+def session_of(md: Path):
+    """(session_id, kind) for pages that are trackable sessions, else None."""
+    for rx, kind in SESSION_PATTERNS:
+        m = rx.match(md.stem)
+        if m:
+            return m.group(1), kind
+    return None
+
+
+def build_manifest(md_files: list[Path]) -> list[dict]:
+    """Every trackable session for the My progress page: 182 days, SD-01..26, Azure labs."""
+    pages = {}
+    for md in md_files:
+        so = session_of(md)
+        if so:
+            pages[so[0]] = (md, out_path(md).relative_to(OUT).as_posix())
+    out = []
+    with open(ROOT / "curriculum/progress.csv", encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            sid = f"day-{int(r['day']):03d}"
+            out.append({"id": sid, "kind": "day", "title": r["topic"],
+                        "group": f"Week {r['week']} · {r['week_theme']}", "url": pages.get(sid, (None, None))[1]})
+    sd = (ROOT / "curriculum/system-design/README.md").read_text(encoding="utf-8")
+    for m in re.finditer(r"^\| \[?(SD-\d{2})\]?(?:\([^)]*\))? \| (\d+) \| ([^|]+?) \|", sd, re.M):
+        out.append({"id": m.group(1), "kind": "sd", "title": m.group(3), "group": f"Week {m.group(2)}",
+                    "url": pages.get(m.group(1), (None, None))[1]})
+    az = (ROOT / "curriculum/azure-labs/README.md").read_text(encoding="utf-8")
+    for m in re.finditer(r"^\| \[?\*\*(A\d{1,2})\*\*\]?(?:\([^)]*\))? \| ([^|]+?) \| ([^|]+?) \|", az, re.M):
+        title = re.sub(r"[*`]", "", m.group(3)).split(":")[0].strip()
+        out.append({"id": m.group(1), "kind": "lab", "title": title, "group": m.group(2),
+                    "url": pages.get(m.group(1), (None, None))[1]})
+    return out
 
 
 def rel_url(target: Path, from_file: Path) -> str:
@@ -168,6 +208,26 @@ nav.side .navtools button{flex:1;font-size:12px;padding:4px 6px;border:1px solid
 nav.side{padding-top:52px}
 body.navhidden nav.side{display:none}
 body.navhidden main{padding-left:64px}
+nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6px;background:var(--accent);color:var(--fg);font-weight:600;font-size:13px}
+.session-tracker{border:1px solid var(--border);border-radius:10px;background:var(--side);padding:10px 14px;margin:0 0 22px;font-size:14px}
+.st-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.st-badge{padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid var(--border)}
+.st-not_started{color:var(--muted)}.st-started{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.st-partial{background:#fef3c7;color:#78350f;border-color:#fcd34d}.st-completed{background:#dcfce7;color:#14532d;border-color:#86efac}
+.st-dates{color:var(--muted);font-size:13px}
+.st-btn{padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:13px}
+.st-btn:hover{border-color:var(--link)}.st-btn.st-active{outline:2px solid var(--link);font-weight:600}
+.st-date,.st-note,.pg-filters select,.pg-filters input,.pg-table select{padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:13px}
+.st-note{flex:1;min-width:220px}
+.st-mode{font-size:12px;color:var(--muted);margin-top:4px}.st-mode.st-local{color:#b45309}
+.pg-cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pg-card{flex:1;min-width:180px;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--side)}
+.pg-k{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}.pg-v{font-size:24px;font-weight:700}
+.pg-bar{height:6px;background:var(--border);border-radius:3px;margin:6px 0;overflow:hidden}.pg-bar span{display:block;height:100%;background:#16a34a}
+.pg-s{font-size:12px;color:var(--muted)}.pg-next{font-size:15px}
+.pg-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pg-table{font-size:13.5px}.pg-d,.pg-n{color:var(--muted);font-size:12.5px}
+@media (prefers-color-scheme:dark){.st-started{background:#1e3a8a;color:#dbeafe}.st-partial{background:#78350f;color:#fef3c7}.st-completed{background:#14532d;color:#dcfce7}}
 @media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
 """
 
@@ -178,7 +238,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
 <style>{css}</style></head>
 <body><button id="navtoggle" title="Show / hide navigation" aria-label="Toggle navigation">&#9776;</button><div class="layout">
-<nav class="side"><a class="brand" href="{home}">AI &amp; Data Engineering</a>
+<nav class="side"><a class="brand" href="{home}">AI &amp; Data Engineering</a><a class="myprog" href="{progress}">📊 My progress</a>
 <input id="q" placeholder="Filter pages…">
 <div class="navtools"><button type="button" id="expandall">Expand all</button><button type="button" id="collapseall">Collapse all</button></div>
 {nav}</nav>
@@ -216,6 +276,7 @@ PAGE = """<!DOCTYPE html>
     const h=document.body.classList.toggle('navhidden'); lstore.set(HKEY,h?'1':'0'); }};
 }})();
 </script>
+<script src="{assets}sessions.js"></script><script src="{assets}tracker.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <script>document.querySelectorAll('pre code').forEach(el=>{{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)}});</script>
 <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
@@ -255,6 +316,10 @@ def convert(md: Path, md_set: set[Path], sections) -> tuple[str, list[tuple[str,
         return f'{attr}="{htmllib.escape(new + ("#" + frag if frag else ""))}"'
 
     body = HREF_RE.sub(fix, body)
+    so = session_of(md)
+    if so:
+        body = (f'<div class="session-tracker" data-session="{so[0]}" data-kind="{so[1]}" '
+                f'data-title="{htmllib.escape(title_of(md))}"></div>\n' + body)
 
     nav_html = []
     for title, paths in sections:
@@ -269,7 +334,8 @@ def convert(md: Path, md_set: set[Path], sections) -> tuple[str, list[tuple[str,
     rel = md.relative_to(ROOT).as_posix()
     page = PAGE.format(title=htmllib.escape(title_of(md)), css=CSS, home=rel_url(OUT / "index.html", me),
                        nav="".join(nav_html), crumb=htmllib.escape(rel), body=body,
-                       src=rel_url(md, me), src_name=htmllib.escape(rel))
+                       src=rel_url(md, me), src_name=htmllib.escape(rel),
+                       assets=rel_url(OUT / "assets", me) + "/", progress=rel_url(OUT / "curriculum/MY-PROGRESS.html", me))
     return page, links
 
 
@@ -277,6 +343,10 @@ def main() -> int:
     md_files = find_md()
     md_set = set(md_files)
     sections = nav_entries(md_set)
+    (OUT / "assets").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "tools/assets/tracker.js", OUT / "assets/tracker.js")
+    manifest = build_manifest(md_files)
+    (OUT / "assets/sessions.js").write_text("window.COURSE_SESSIONS = " + json.dumps(manifest, ensure_ascii=False, indent=0) + ";\n", encoding="utf-8")
     all_links = []
     for md in md_files:
         page, links = convert(md, md_set, sections)

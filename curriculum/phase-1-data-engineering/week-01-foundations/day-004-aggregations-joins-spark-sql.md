@@ -304,6 +304,82 @@ Write the "top 5 countries by number of wines" query in SQL against a temp view 
 
 ---
 
+## 🎯 Interview drill+ (extra practice)
+**How to use:** in today's 10-minute interview slot, do the questions above plus **any 3** from here. Finish the rest on Day 7 or in the Week 14 interview sprint. Say each answer out loud before opening it. In a real interview, *how you reason* scores as much as the final answer.
+
+**What interviewers are really testing today:** join and aggregation correctness: row multiplication, NULL semantics, left-join traps, and knowing what Spark does physically (shuffle vs broadcast).
+
+### 🧩 Tricky scenarios
+**S1. After adding `LEFT JOIN promotions p ON o.order_id = p.order_id WHERE p.channel = 'app'`, the order count dropped by 60%. A left join can't drop rows, so what happened?**
+<details markdown="1"><summary>Model answer</summary>
+
+The `WHERE` filter on the **right-side** column runs after the join; for orders with no promotion `p.channel` is NULL, and `NULL = 'app'` isn't true, so those rows are removed. The left join silently became an **inner join**. Move the condition into the join: `LEFT JOIN promotions p ON o.order_id = p.order_id AND p.channel = 'app'`.
+
+</details>
+
+**S2. Customer orders don't match customers even though the IDs 'look the same'. Where do you look?**
+<details markdown="1"><summary>Model answer</summary>
+
+Key hygiene: trailing/leading spaces, case differences, leading zeros (`00123` vs `123`), different types (string vs int), invisible characters. Find orphans with a **left anti join**, inspect `length(key)` and `hex(key)`, then normalise keys once in Silver (trim, upper, consistent type) so every downstream join uses the same form.
+
+</details>
+
+**S3. Some orders have a NULL `customer_id`. After an inner join to customers, total revenue is lower than the orders table total. Explain and fix.**
+<details markdown="1"><summary>Model answer</summary>
+
+`NULL = NULL` is not true in SQL, so NULL keys never match and those orders disappear from an inner join. Decide the business rule: keep them with a left join and an 'unknown customer' row, or map NULL to a surrogate 'unknown' key in Silver. Use `<=>` / `eqNullSafe` only if NULL should genuinely match NULL. Always reconcile totals before/after a join.
+
+</details>
+
+### 🔍 Predict the output
+**P1. Left table keys: `1, 2, 2`. Right table keys: `2, 2, 3`. How many rows for inner, left, left semi and left anti joins on the key?**
+<details markdown="1"><summary>Model answer</summary>
+
+**Inner: 4** (each of the 2 left `2`s matches 2 right `2`s). **Left: 5** (the 4 matches + key `1` with NULLs). **Left semi: 2** (left rows that have at least one match; no multiplication). **Left anti: 1** (key `1`). Duplicates on both sides multiply: always check key uniqueness before joining.
+
+</details>
+
+**P2. A column `discount` has 1,000 rows, 300 of them NULL. What do `count('*')`, `count('discount')` and `avg('discount')` use?**
+<details markdown="1"><summary>Model answer</summary>
+
+`count('*')` = **1,000** (all rows). `count('discount')` = **700** (non-NULL only). `avg` = sum of the 700 / **700**, not / 1,000. If NULL means 'no discount = 0', you must `coalesce(discount, 0)` first, or the average is overstated.
+
+</details>
+
+**P3. Spot the problem: `orders.join(F.broadcast(transactions_5gb), 'id')`**
+<details markdown="1"><summary>Model answer</summary>
+
+Broadcasting copies the whole table to every executor (and builds it via the driver): with 5 GB you'll hit driver/executor memory limits or broadcast timeouts. Broadcast only genuinely small tables, or remove the hint and let AQE choose based on actual sizes.
+
+</details>
+
+### 🔗 Follow-up chain
+**F1. L1: "How does a broadcast join work?" → L2: "When does Spark pick it on its own?" → L3: "The 'small' dimension grows from 20 MB to 2 GB next year. What breaks, and how do you design for it?"**
+<details markdown="1"><summary>Model answer</summary>
+
+**L1:** the small table is sent whole to every executor; each partition of the big table joins locally, so the big table is **not shuffled**.
+**L2:** when the planner estimates a side is below `spark.sql.autoBroadcastJoinThreshold` (10 MB by default), or at runtime via AQE using actual shuffle sizes; also when you hint it.
+**L3:** hard-coded broadcast hints start failing (memory, timeouts) or slow everything. Design: avoid hints unless measured, rely on AQE, keep table statistics current, monitor join strategy and run time, and test with production-sized data. If needed, switch to a sort-merge join with good file layout.
+
+</details>
+
+### ⚡ Rapid-fire (answer in one breath, then click)
+
+**R1. `union` vs `unionByName`?**
+<details markdown="1"><summary>Answer</summary>`union` matches columns by **position**; `unionByName` by **name** (with `allowMissingColumns=True` for differing schemas). Position-based unions silently mix columns.</details>
+
+**R2. WHERE vs HAVING?**
+<details markdown="1"><summary>Answer</summary>WHERE filters rows before aggregation; HAVING filters groups after.</details>
+
+**R3. Default relative error of `approx_count_distinct`?**
+<details markdown="1"><summary>Answer</summary>5% (rsd = 0.05), adjustable.</details>
+
+**R4. What does a cross join produce?**
+<details markdown="1"><summary>Answer</summary>Every combination: rows(left) × rows(right). Usually a bug unless intended.</details>
+
+**R5. How to check a join didn't multiply rows?**
+<details markdown="1"><summary>Answer</summary>Compare row counts and key uniqueness (`groupBy(key).count().filter('count > 1')`) on the side expected to be unique.</details>
+
 ## 🏗️ System design (10 min): SD-01 part 4
 Read **Thursday — NUANCES: the tricky details** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-thursday--nuances-the-tricky-details-10-min). Guess first, then read.
 

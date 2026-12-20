@@ -231,6 +231,82 @@ Document: sources; each table and its grain; quality rules; how reruns are safe;
 
 ---
 
+## 🎯 Interview drill+ (extra practice)
+**How to use:** in today's 10-minute interview slot, do the questions above plus **any 3** from here. Finish the rest on Day 7 or in the Week 14 interview sprint. Say each answer out loud before opening it. In a real interview, *how you reason* scores as much as the final answer.
+
+**What interviewers are really testing today:** pipeline design judgement: idempotency, backfills, data quality, testing and operations, not just whether you know the layer names.
+
+### 🧩 Tricky scenarios
+**S1. Finance changes a business rule and wants **6 months** of Silver and Gold recomputed. How do you do it safely?**
+<details markdown="1"><summary>Model answer</summary>
+
+Rebuild from **Bronze** (that's why it exists), in date-range chunks (e.g. one week at a time) using slice replaces (`replaceWhere` on the date range) so each chunk is idempotent and restartable. Version the rule in code, run on a copy or compare old vs new outputs (row counts, totals per day) before switching, notify consumers, and use Delta history to roll back if needed. Use jobs compute and run it off-peak.
+
+</details>
+
+**S2. Two dashboards show different 'monthly revenue' for the same month, and both teams say theirs is right. What do you do?**
+<details markdown="1"><summary>Model answer</summary>
+
+Usually not a bug but **two definitions** (gross vs net of returns, order date vs ship date, including tax or not). Get the definitions written down, agree one with the business owner, implement it **once** in a Gold table or a governed metric definition, and have both dashboards read that. In interviews, this shows you know data engineering is also about semantics, not just pipelines.
+
+</details>
+
+**S3. A vendor re-uploads a corrected file with the **same file name**. Your incremental loader skips it. Why, and what should happen?**
+<details markdown="1"><summary>Model answer</summary>
+
+Loaders that track processed files by **path** (including Auto Loader by default, where `cloudFiles.allowOverwrites` is false) treat a same-named file as already processed. Decide the contract: either the vendor uses new names/versions per upload (best), or you track files by path + modification time/checksum and **replace** the affected slice when a new version arrives (see SD-01).
+
+</details>
+
+**S4. Bronze has grown to 40 TB and the storage bill keeps climbing. Can you just delete old Bronze?**
+<details markdown="1"><summary>Model answer</summary>
+
+Not 'just'. Bronze is your replay source and may be needed for audits. Agree a **retention policy** with data owners and compliance (e.g. keep 13 months hot, archive older raw files to a cool/archive tier, delete beyond the legal requirement), then implement it with scheduled deletes + VACUUM. Also check for duplicated copies and compression (Delta vs raw CSV).
+
+</details>
+
+### 🔍 Spot the problem
+**P1. Silver deduplicates with `df.dropDuplicates(['name'])`. Rerunning sometimes changes which price is kept. Why?**
+<details markdown="1"><summary>Model answer</summary>
+
+`dropDuplicates` keeps an **arbitrary** row per key; which one depends on partitioning and timing, so results aren't deterministic. Use a window with an explicit order: `row_number() OVER (PARTITION BY name ORDER BY rating DESC, price DESC, _ingested_at DESC)` and keep `rn = 1`. Deterministic tiebreakers = reproducible pipelines.
+
+</details>
+
+**P2. Quarantine rule: `price IS NULL OR price <= 0` after `try_cast(price AS DECIMAL(10,2))`. Suddenly 30% of rows are quarantined after a source change. The prices look fine in the raw file, e.g. `1,200.00`. What happened?**
+<details markdown="1"><summary>Model answer</summary>
+
+The source started formatting numbers with **thousands separators**; `try_cast('1,200.00' AS DECIMAL)` returns NULL, so valid rows hit the NULL rule. The quarantine did its job (nothing wrong reached Gold). Fix the parsing (strip separators per the agreed format, or use a locale-aware parse) and **reprocess the quarantined rows**.
+
+</details>
+
+### 🔗 Follow-up chain
+**F1. L1: "How do you test a pipeline like this?" → L2: "What's the difference between unit tests and data quality checks?" → L3: "How would you prove idempotency automatically?"**
+<details markdown="1"><summary>Model answer</summary>
+
+**L1:** unit tests for transformation functions on small fixture DataFrames; integration tests running the pipeline end to end on a fixture dataset; data quality checks on every production run.
+**L2:** unit tests check **your code** with known inputs before deployment (CI). Data quality checks check **the data** at runtime (nulls, ranges, uniqueness, reconciliation), because inputs change even when code doesn't.
+**L3:** in CI, run the pipeline twice on the same fixture and assert the output tables are identical (row counts, per-key checksums, or `EXCEPT ALL` both ways returns nothing). Also run with one input duplicated to prove deduplication.
+
+</details>
+
+### ⚡ Rapid-fire (answer in one breath, then click)
+
+**R1. Why keep Bronze as strings?**
+<details markdown="1"><summary>Answer</summary>So no row is lost to a type error; typing and validation happen in Silver.</details>
+
+**R2. Where should deduplication happen?**
+<details markdown="1"><summary>Answer</summary>In Silver, with deterministic ordering, by the business key.</details>
+
+**R3. Who is Gold for?**
+<details markdown="1"><summary>Answer</summary>Consumers: BI, analysts, ML features, apps. Shaped for their questions, with agreed metric definitions.</details>
+
+**R4. What is `_metadata.file_path`?**
+<details markdown="1"><summary>Answer</summary>A hidden file-metadata column available when reading files; record it for lineage.</details>
+
+**R5. Append-only Bronze + rerun: duplicates?**
+<details markdown="1"><summary>Answer</summary>Yes, unless loads replace per file/slice or Silver deduplicates. That's why every layer needs an idempotency story.</details>
+
 ## 🏗️ System design (10 min): SD-01 part 6
 Read **Saturday — BUILD A SLICE (~20 min)** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-saturday--build-a-slice-20-min-free-edition). Guess first, then read.
 

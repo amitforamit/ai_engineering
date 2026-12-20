@@ -4,7 +4,7 @@ Amit's personal learning repository: a **6-month, 1-hour-a-day curriculum** to b
 
 > **Start here → [curriculum/README.md](curriculum/README.md)** (how each day works) · **Today's lesson:** [Day 1](curriculum/phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.md) · **Full day-by-day plan:** [SYLLABUS.md](curriculum/SYLLABUS.md) · **Where you are:** [PROGRESS.md](PROGRESS.md)
 >
-> **Read in a browser:** open `html\index.html`: every page with a sidebar, search filter, highlighted code and diagrams. After editing any `.md` file, rebuild with `pip install markdown` then `python tools/build_html.py`.
+> **Read in a browser and track progress:** run `python tools\course_server.py` (it opens the site at http://127.0.0.1:8765). Every lesson has **Started / Partly done / Completed** buttons with a date and a note, saved to the course database `curriculum/course.db`; [📊 My progress](curriculum/MY-PROGRESS.md) shows everything. You can also just open `html\index.html` (progress is then kept in that browser until you next use the server). After editing any `.md` file, rebuild with `pip install markdown` then `python tools/build_html.py`.
 
 ## Structure
 
@@ -36,7 +36,9 @@ ai_engineering/
 │   └── AI_Engineering_30_Day_Roadmap.xlsx
 │
 ├── html/                     ← browsable HTML of every page
-└── tools/build_html.py       ← regenerates html/
+├── CLAUDE.md                 ← project memory: how all material is written (details: curriculum/AUTHORING_GUIDE.md)
+├── tools/build_html.py       ← regenerates html/
+└── tools/course_server.py    ← serves html/ and saves session progress to curriculum/course.db
 ```
 
 ## How to study
@@ -50,6 +52,7 @@ ai_engineering/
 cd I:\Learning\ai_engineering
 pip install "duckdb>=1.4" markdown
 python tools\build_html.py                                              # build the HTML site
+python tools\course_server.py                                           # open the site + progress tracking
 python 01-data-engineering\interview-prep\drills\01_sql_patterns.py     # SQL drill, no cloud account needed
 ```
 Hands-on work uses **Databricks Free Edition** (set up on Day 1). Spark-UI labs in Week 3 use local PySpark.

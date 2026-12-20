@@ -307,6 +307,82 @@ Note `numFiles`, and the version-related details. Compare `numFiles` before and 
 
 ---
 
+## 🎯 Interview drill+ (extra practice)
+**How to use:** in today's 10-minute interview slot, do the questions above plus **any 3** from here. Finish the rest on Day 7 or in the Week 14 interview sprint. Say each answer out loud before opening it. In a real interview, *how you reason* scores as much as the final answer.
+
+**What interviewers are really testing today:** Delta internals and operations: what the log does, what time travel and VACUUM really do to storage, and how you'd recover or handle concurrency in production.
+
+### 🧩 Tricky scenarios
+**S1. A table that gets small appends every 5 minutes has become slow to query after 3 months. Why, and what do you do?**
+<details markdown="1"><summary>Model answer</summary>
+
+**Small files**: every append writes new files, so there are now tens of thousands of tiny files; reads spend their time listing/opening files and the log grows. Fix: `OPTIMIZE` (compaction), enable **auto compaction** and **optimized writes**, consider liquid clustering for data skipping, and schedule maintenance. Predictive optimisation can run this automatically for UC managed tables.
+
+</details>
+
+**S2. Someone ran `VACUUM t RETAIN 0 HOURS` to save storage. What can go wrong?**
+<details markdown="1"><summary>Model answer</summary>
+
+VACUUM deletes data files no longer referenced by recent versions. With 0 hours: **time travel to older versions breaks**, and long-running readers or writers using an older snapshot can fail because their files vanish. That's why Delta blocks retention below the default safety threshold (7 days) unless you disable `retentionDurationCheck`. Keep the default unless you have a concrete reason.
+
+</details>
+
+**S3. A downstream team wants only the rows that *changed* in your Silver table each day, including deletes. How do you give it to them?**
+<details markdown="1"><summary>Model answer</summary>
+
+Enable **Change Data Feed** on the table (`delta.enableChangeDataFeed = true`). Consumers read changes between versions or timestamps with `table_changes('t', start)` or `readChangeFeed`, getting `_change_type` (insert, update_preimage, update_postimage, delete) plus commit version/timestamp. Much cheaper and more correct than diffing full snapshots.
+
+</details>
+
+### 🔍 Predict the output / spot the problem
+**P1. A table is at version 4. You run `RESTORE TABLE t TO VERSION AS OF 2`. What is the version number now, and can you still read version 4?**
+<details markdown="1"><summary>Model answer</summary>
+
+The restore is itself a new commit, **version 5**, whose content equals version 2. History isn't rewritten, so you can still time travel to version 4 (until VACUUM removes its files). That's why RESTORE is safe to 'undo'.
+
+</details>
+
+**P2. Spot the problem: a new DataFrame with one extra column, written with `df.write.mode('overwrite').saveAsTable('orders')`.**
+<details markdown="1"><summary>Model answer</summary>
+
+Delta's **schema enforcement** rejects the write because the schema differs from the table's, even in overwrite mode. Options: `.option('mergeSchema', 'true')` to add the new column, or `.option('overwriteSchema', 'true')` to replace the schema intentionally. Make that choice explicit; silent schema changes break consumers.
+
+</details>
+
+**P3. After `DELETE FROM events WHERE year = 2020` removed 40% of rows, does storage drop?**
+<details markdown="1"><summary>Model answer</summary>
+
+Not immediately. The delete commits a new version (rewriting files, or marking rows with **deletion vectors**), but the old files stay for time travel until `VACUUM` removes them after the retention period. Storage drops only after VACUUM (and after OPTIMIZE purges deletion vectors).
+
+</details>
+
+### 🔗 Follow-up chain
+**F1. L1: "What's in `_delta_log`?" → L2: "With 100,000 commits, how does a reader find the current state fast?" → L3: "Two writers both try to commit version 11 at once. What happens?"**
+<details markdown="1"><summary>Model answer</summary>
+
+**L1:** ordered JSON commit files (`00000000000000000010.json`…), each listing actions: files added/removed, metadata/schema changes, commit info.
+**L2:** periodic **checkpoint** files (Parquet) summarise the full table state; a reader loads the latest checkpoint and replays only the JSON commits after it.
+**L3:** **optimistic concurrency**: both write their data files, then try to create commit 11; only one succeeds (the storage guarantees put-if-absent / mutual exclusion). The loser checks whether the winner's changes conflict with what it read. If not (e.g. two blind appends), it retries as version 12; if they conflict (e.g. both updated the same files), it fails with a concurrent-modification error and the job must retry.
+
+</details>
+
+### ⚡ Rapid-fire (answer in one breath, then click)
+
+**R1. What are deletion vectors?**
+<details markdown="1"><summary>Answer</summary>A way to mark rows as deleted without rewriting whole files; files are rewritten later (e.g. by OPTIMIZE).</details>
+
+**R2. What does OPTIMIZE do?**
+<details markdown="1"><summary>Answer</summary>Compacts small files into larger ones (and clusters data if liquid clustering/Z-order is used).</details>
+
+**R3. Liquid clustering vs Z-order, in one line?**
+<details markdown="1"><summary>Answer</summary>Liquid clustering is the newer, incremental, changeable clustering for Delta tables; Z-order is a one-off layout applied during OPTIMIZE.</details>
+
+**R4. Time-travel syntax?**
+<details markdown="1"><summary>Answer</summary>`SELECT … FROM t VERSION AS OF 3` or `TIMESTAMP AS OF '2026-01-05'`.</details>
+
+**R5. Does MERGE need unique source keys?**
+<details markdown="1"><summary>Answer</summary>Yes: if several source rows match one target row, MERGE fails. Deduplicate the source first.</details>
+
 ## 🏗️ System design (10 min): SD-01 part 5
 Read **Friday — FAILURE MODES, TRADE-OFFS, COST** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-friday--failure-modes-trade-offs-cost-10-min). Guess first, then read.
 

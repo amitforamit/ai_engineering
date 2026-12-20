@@ -295,6 +295,82 @@ It fails with an "unresolved column" error naming `nmae` and suggesting `name`. 
 
 ---
 
+## 🎯 Interview drill+ (extra practice)
+**How to use:** in today's 10-minute interview slot, do the questions above plus **any 3** from here. Finish the rest on Day 7 or in the Week 14 interview sprint. Say each answer out loud before opening it. In a real interview, *how you reason* scores as much as the final answer.
+
+**What interviewers are really testing today:** whether you can predict what Spark will do (jobs, stages, shuffles, memory) from a piece of code, and diagnose slowness or crashes from symptoms.
+
+### 🧩 Tricky scenarios
+**S1. A job works on a dev sample but the **driver** runs out of memory in production. Executors look fine. Most likely causes?**
+<details markdown="1"><summary>Model answer</summary>
+
+Something is pulling data **to the driver**: `collect()`, `toPandas()`, `display()` on a huge result, a Python loop over rows, or broadcasting a table that turned out to be large (the broadcast is built via the driver). Fix: keep work distributed (write results to a table instead of collecting), aggregate before collecting, use `limit`, remove broadcast hints on tables that grew. Driver OOM ≠ 'add more executors'.
+
+</details>
+
+**S2. A small daily aggregate (~50 MB) is written as hundreds of tiny files. Why, and how do you fix it?**
+<details markdown="1"><summary>Model answer</summary>
+
+The final stage after a shuffle had many partitions (classic default `spark.sql.shuffle.partitions = 200`), and each partition writes at least one file. On Databricks, **Adaptive Query Execution** usually coalesces small shuffle partitions automatically and optimized writes help; if you still see it: `coalesce(n)` before writing a small result, enable optimized writes / auto compaction, or `OPTIMIZE` the table. Small files hurt every future read.
+
+</details>
+
+**S3. A stage has 200 tasks: 199 finish in about a minute; one runs for 40 minutes. What is it and what do you do?**
+<details markdown="1"><summary>Model answer</summary>
+
+**Data skew**: one partition (one key, e.g. `country = 'US'` or `customer_id = NULL`) has far more rows than the rest. Confirm with task metrics (input size/records per task) in the Spark UI or the query profile. Fixes: AQE's skew-join handling (on by default on Databricks), filter or separately handle NULL/'unknown' keys, broadcast the smaller side, or **salt** the hot key (add a random suffix, aggregate twice). More executors won't help, since one task does all the work.
+
+</details>
+
+### 🔍 Predict the output / spot the problem
+**P1. With an explicit schema: `df = spark.read.schema(s).csv(path)`, `df2 = df.filter('price > 50').select('name')`. How many Spark jobs have run so far? What about after `df2.count()`?**
+<details markdown="1"><summary>Model answer</summary>
+
+**Zero** so far: reading with an explicit schema and applying transformations only builds a plan (with `inferSchema=True`, the read itself would trigger a job to sample the data). `df2.count()` is an action, so it triggers execution (one job, possibly several stages depending on the plan).
+
+</details>
+
+**P2. Spot the problem: `for c in df.columns: df = df.withColumn(c, F.trim(F.col(c)))` on a 300-column table.**
+<details markdown="1"><summary>Model answer</summary>
+
+Each `withColumn` adds a projection to the logical plan; 300 of them create a very deep plan that is slow to analyse and can even hit stack/planning limits. Build all expressions in **one** `select` (or `withColumns` with a dict): `df.select([F.trim(F.col(c)).alias(c) for c in df.columns])`.
+
+</details>
+
+**P3. Spot the problem: `for d in dates: print(d, df.filter(F.col('date') == d).count())` over 60 dates.**
+<details markdown="1"><summary>Model answer</summary>
+
+60 separate actions = the source is scanned up to 60 times. Do it in one pass: `df.filter(F.col('date').isin(dates)).groupBy('date').count()`. (Caching could help in classic compute, but one aggregation is the real fix and works on serverless too.)
+
+</details>
+
+### 🔗 Follow-up chain
+**F1. L1: "What is a stage?" → L2: "What decides where one stage ends and the next begins?" → L3: "A pipeline does `groupBy(customer_id)` and then joins on `customer_id`. Can you avoid one of the shuffles?"**
+<details markdown="1"><summary>Model answer</summary>
+
+**L1:** a set of tasks that run the same narrow operations on different partitions, with no data movement between them.
+**L2:** a **shuffle** (wide dependency): `groupBy`, `join` (non-broadcast), `distinct`, `orderBy`, `repartition`. Data must be redistributed by key, so a new stage starts.
+**L3:** yes, often. If both sides end up hash-partitioned by `customer_id` with compatible partitioning, Spark can reuse it and skip an exchange; check `explain()` for `Exchange` nodes. Other options: broadcast the smaller side (no shuffle of the big side), or aggregate *before* joining so less data moves. Always verify in the plan rather than assuming.
+
+</details>
+
+### ⚡ Rapid-fire (answer in one breath, then click)
+
+**R1. How many tasks does a stage have?**
+<details markdown="1"><summary>Answer</summary>One task per partition of the data that stage processes.</details>
+
+**R2. What is AQE?**
+<details markdown="1"><summary>Answer</summary>Adaptive Query Execution: re-optimises at runtime using actual shuffle statistics: coalesces partitions, switches to broadcast joins, splits skewed partitions.</details>
+
+**R3. repartition vs coalesce?**
+<details markdown="1"><summary>Answer</summary>`repartition(n)` does a full shuffle to exactly n balanced partitions (can increase); `coalesce(n)` merges partitions without a full shuffle (decrease only, can be unbalanced).</details>
+
+**R4. Is `cache()` immediate?**
+<details markdown="1"><summary>Answer</summary>No, it's lazy: data is cached when the next action computes it. (Restricted on serverless.)</details>
+
+**R5. Why do errors in Spark Connect sometimes appear late?**
+<details markdown="1"><summary>Answer</summary>The plan is sent to the server and analysed/executed lazily, so some errors only surface at the action.</details>
+
 ## 🏗️ System design (10 min): SD-01 part 2
 Read **Tuesday — WHAT: requirements and numbers** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-tuesday--what-requirements-and-numbers-10-min). Guess first, then read.
 

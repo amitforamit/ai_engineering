@@ -115,6 +115,31 @@ Interview framing: "contain → diagnose → fix → prevent".
 
 ---
 
+## Part 2b — Extra cross-topic scenarios (do any time this week, or in Week 14)
+These mix several days' topics, which is how real interviews ask.
+
+**X1. "Our daily load finishes in 10 minutes but the dashboard sometimes shows yesterday's numbers until noon." Where could the delay be, end to end?**
+<details markdown="1"><summary>Model answer</summary>
+
+Walk the chain: (1) source files arriving late (check arrival times vs the schedule); (2) the job triggered by time, not by data arrival, so it ran before files were complete; (3) Gold refresh depends on a different schedule; (4) the BI tool caches results or refreshes on its own schedule; (5) the dashboard reads a different table than the one you load. Fix: data-driven triggers (file arrival / table update triggers), a freshness column shown on the dashboard, and an alert when Gold's latest date is stale.
+
+</details>
+
+**X2. A MERGE that took 5 minutes now takes 50 minutes. Data volume grew only 20%. Give your top hypotheses.**
+<details markdown="1"><summary>Model answer</summary>
+
+(1) **Small files** in the target, so MERGE scans/rewrites far more files: OPTIMIZE / auto compaction. (2) The MERGE condition doesn't let Delta prune files (no date or clustering-key predicate), so it rewrites the whole table: add a partition/cluster filter on the target. (3) **Duplicate keys** in the source causing larger rewrites, or failures and retries. (4) Skew on a hot key. (5) A broadcast that no longer fits, so the plan changed: compare `explain`/query profiles before vs after. Measure: files read/rewritten in `DESCRIBE HISTORY` operation metrics.
+
+</details>
+
+**X3. You're asked in an interview: "Design the first version of a data platform for a 50-person startup on Databricks." What do you say in 2 minutes?**
+<details markdown="1"><summary>Model answer</summary>
+
+Start from users and questions, then keep it simple: Unity Catalog with `dev` and `prod` catalogs; ingestion into Bronze (Auto Loader for files, a managed connector for SaaS sources), Silver with quality rules and quarantine, Gold for the 5–10 core metrics agreed with the business; jobs on serverless compute, orchestrated with Lakeflow Jobs; code in Git with CI deploying Asset Bundles; dashboards in Databricks SQL; budgets/tags for cost; group-based grants. Explicitly *not* yet: streaming, complex frameworks, many tools. Say what would trigger each upgrade (latency needs, team growth, data volume).
+
+</details>
+
+
 ## Part 3 — Mock interview (20 min)
 
 **Rules:** set a timer. Answer each question **aloud** in at most 2 minutes, ideally recording yourself on your phone. Then reveal the model answer and score yourself with the rubric.

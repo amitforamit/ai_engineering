@@ -15,6 +15,10 @@ credentials*.txt
 
 # Local data and OS files
 *.duckdb
+# Course progress DB (rebuilt from curriculum/session-progress.csv)
+curriculum/course.db
+curriculum/course.db-journal
+curriculum/*.tmp
 *.duckdb.wal
 .DS_Store
 Thumbs.db

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>✍️ Authoring guide: how every piece of study material is made</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:290px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:14px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 48px 80px;max-width:1000px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:13.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+nav.side details.navsec{border:0;padding:0;margin:2px 0;background:none;border-radius:0}
+nav.side details.navsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+nav.side details.navsec>summary::-webkit-details-marker{display:none}
+nav.side details.navsec>summary::before{content:"";flex-shrink:0;width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor;transition:transform .15s}
+nav.side details.navsec[open]>summary::before{transform:rotate(90deg)}
+nav.side details.navsec>summary:hover{background:var(--accent);color:var(--fg)}
+nav.side details.navsec.has-current>summary{color:var(--link)}
+nav.side details.navsec>summary .count{margin-left:auto;font-weight:400;font-size:11px;opacity:.7}
+nav.side details.navsec ul{padding-left:12px;margin:2px 0 8px}
+nav.side details.navsec ul.scroll{max-height:196px;overflow-y:auto;border-left:2px solid var(--border);padding-right:4px;scrollbar-width:thin}
+nav.side .navtools{display:flex;gap:6px;margin:8px 0 6px}
+nav.side .navtools button{flex:1;font-size:12px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:20;width:34px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--side);color:var(--fg);font-size:18px;cursor:pointer;line-height:1}
+nav.side{padding-top:52px}
+body.navhidden nav.side{display:none}
+body.navhidden main{padding-left:64px}
+nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6px;background:var(--accent);color:var(--fg);font-weight:600;font-size:13px}
+.session-tracker{border:1px solid var(--border);border-radius:10px;background:var(--side);padding:10px 14px;margin:0 0 22px;font-size:14px}
+.st-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.st-badge{padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid var(--border)}
+.st-not_started{color:var(--muted)}.st-started{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.st-partial{background:#fef3c7;color:#78350f;border-color:#fcd34d}.st-completed{background:#dcfce7;color:#14532d;border-color:#86efac}
+.st-dates{color:var(--muted);font-size:13px}
+.st-btn{padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:13px}
+.st-btn:hover{border-color:var(--link)}.st-btn.st-active{outline:2px solid var(--link);font-weight:600}
+.st-date,.st-note,.pg-filters select,.pg-filters input,.pg-table select{padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:13px}
+.st-note{flex:1;min-width:220px}
+.st-mode{font-size:12px;color:var(--muted);margin-top:4px}.st-mode.st-local{color:#b45309}
+.pg-cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pg-card{flex:1;min-width:180px;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--side)}
+.pg-k{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}.pg-v{font-size:24px;font-weight:700}
+.pg-bar{height:6px;background:var(--border);border-radius:3px;margin:6px 0;overflow:hidden}.pg-bar span{display:block;height:100%;background:#16a34a}
+.pg-s{font-size:12px;color:var(--muted)}.pg-next{font-size:15px}
+.pg-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pg-table{font-size:13.5px}.pg-d,.pg-n{color:var(--muted);font-size:12.5px}
+@media (prefers-color-scheme:dark){.st-started{background:#1e3a8a;color:#dbeafe}.st-partial{background:#78350f;color:#fef3c7}.st-completed{background:#14532d;color:#dcfce7}}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><button id="navtoggle" title="Show / hide navigation" aria-label="Toggle navigation">&#9776;</button><div class="layout">
+<nav class="side"><a class="brand" href="../index.html">AI &amp; Data Engineering</a><a class="myprog" href="MY-PROGRESS.html">📊 My progress</a>
+<input id="q" placeholder="Filter pages…">
+<div class="navtools"><button type="button" id="expandall">Expand all</button><button type="button" id="collapseall">Collapse all</button></div>
+<details class="navsec" data-sec="Start here"><summary>Start here<span class="count">4</span></summary><ul><li><a href="../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../PROGRESS.html">Progress Dashboard</a></li><li><a href="../CLAUDE.html">Project memory: ai_engineering (Amit&#x27;s learning repo)</a></li></ul></details><details class="navsec has-current" data-sec="Curriculum"><summary>Curriculum<span class="count">5</span></summary><ul><li><a href="MY-PROGRESS.html">📊 My progress</a></li><li><a href="README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="interview-question-log.html">Real Interview Question Log</a></li><li><a class="current" href="AUTHORING_GUIDE.html">✍️ Authoring guide: how every piece of study material is made</a></li></ul></details><details class="navsec" data-sec="🏗️ Weekly system design"><summary>🏗️ Weekly system design<span class="count">2</span></summary><ul><li><a href="system-design/README.html">🏗️ Weekly System Design: end-to-end data pipelines</a></li><li><a href="system-design/SD-01-retail-pos-nightly-batch.html">🏗️ SD-01 — Retail chain: nightly sales from 400 stores into a lakehouse</a></li></ul></details><details class="navsec" data-sec="☁️ Azure labs ($10/month)"><summary>☁️ Azure labs ($10/month)<span class="count">2</span></summary><ul><li><a href="azure-labs/A0-azure-setup-and-budget-guardrails.html">☁️ Azure Lab A0 — Workspace setup and budget guardrails</a></li><li><a href="azure-labs/README.html">☁️ Azure Labs ($10 / month)</a></li></ul></details><details class="navsec" data-sec="Week 1 · Foundations"><summary>Week 1 · Foundations<span class="count">7</span></summary><ul><li><a href="phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul></details><details class="navsec" data-sec="Reference: interview prep"><summary>Reference: interview prep<span class="count">12</span></summary><ul class="scroll"><li><a href="../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul></details><details class="navsec" data-sec="Reference: question bank answers"><summary>Reference: question bank answers<span class="count">15</span></summary><ul class="scroll"><li><a href="../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul></details><details class="navsec" data-sec="Reference: Databricks course"><summary>Reference: Databricks course<span class="count">10</span></summary><ul class="scroll"><li><a href="../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul></details><details class="navsec" data-sec="Reference: other"><summary>Reference: other<span class="count">4</span></summary><ul><li><a href="../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul></details><details class="navsec" data-sec="Reference: original tracks"><summary>Reference: original tracks<span class="count">14</span></summary><ul class="scroll"><li><a href="../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul></details><details class="navsec" data-sec="Other pages"><summary>Other pages<span class="count">4</span></summary><ul><li><a href="../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></details></nav>
+<main><div class="crumb">curriculum/AUTHORING_GUIDE.md</div>
+<h1 id="-authoring-guide-how-every-piece-of-study-material-is-made">✍️ Authoring guide: how every piece of study material is made<a class="anchor" href="#-authoring-guide-how-every-piece-of-study-material-is-made" title="Permanent link">#</a></h1>
+<p>This is the <strong>project memory</strong> for the curriculum: the standard every new lesson, case study and lab follows, so Week 2 (and every later week and course) is built the same way as Week 1. Anyone writing material, whether you, Claude, or another assistant, reads this first.</p>
+<p><strong>Reference implementations (copy their shape):</strong>
+- Daily lesson: <a href="phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1</a> (concepts) and <a href="phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6</a> (mini-project)
+- Weekly review: <a href="phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7</a>
+- System design: <a href="system-design/SD-01-retail-pos-nightly-batch.html">SD-01</a>
+- Azure lab: <a href="azure-labs/A0-azure-setup-and-budget-guardrails.html">A0</a>
+- Templates: <code>tools/templates/</code> (day, day-7 review, system design, Azure lab)</p>
+<hr />
+<h2 id="1-who-the-learner-is-design-every-lesson-for-this">1. Who the learner is (design every lesson for this)<a class="anchor" href="#1-who-the-learner-is-design-every-lesson-for-this" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Learner</strong></td>
+<td>Amit, Pune. Comfortable with SQL and Python; new-ish to Spark</td>
+</tr>
+<tr>
+<td><strong>Goal</strong></td>
+<td>Interview-ready for <strong>Databricks data engineering + AI engineering</strong> roles; real-world projects, tricky scenarios, tricky concepts</td>
+</tr>
+<tr>
+<td><strong>Pace</strong></td>
+<td><strong>1 hour a day, 26 weeks (182 days)</strong>, plus ~10 min/day system design</td>
+</tr>
+<tr>
+<td><strong>Environments</strong></td>
+<td><strong>Databricks Free Edition</strong> daily (serverless, Spark Connect). <strong>Paid Azure Databricks with a $10/month budget</strong> only for ☁️ labs. Local Python/DuckDB/PySpark for drills</td>
+</tr>
+<tr>
+<td><strong>Focus</strong></td>
+<td>Databricks platform first; structured AI engineering in Phase 2</td>
+</tr>
+<tr>
+<td><strong>Context</strong></td>
+<td>Indian companies and examples welcome (₹, IST, UPI, Indian retail/telecom); he runs a WhatsApp Business API venture (Dev Hero), useful for streaming/messaging examples</td>
+</tr>
+<tr>
+<td><strong>Working style</strong></td>
+<td>Ask when something is genuinely unclear. Deliver <strong>one week at a time</strong>, after he's had a chance to give feedback on the previous week. Real interview questions he shares get answered and mapped into lessons</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-repository-layout-and-naming">2. Repository layout and naming<a class="anchor" href="#2-repository-layout-and-naming" title="Permanent link">#</a></h2>
+<pre><code>curriculum/
+├── SYLLABUS.md                      182 days; one row per day; ☁️ and 🏗️ markers
+├── progress.csv                     one row per day (mirror of the course DB)
+├── session-progress.csv             every session (mirror of the course DB)
+├── MY-PROGRESS.md                   dashboard page
+├── interview-question-log.md        RQ-### real interview questions
+├── AUTHORING_GUIDE.md               this file
+├── phase-1-data-engineering/week-NN-&lt;slug&gt;/day-NNN-&lt;slug&gt;.md
+├── phase-2-ai-engineering/week-NN-&lt;slug&gt;/day-NNN-&lt;slug&gt;.md
+├── phase-3-interview-readiness/week-NN-&lt;slug&gt;/day-NNN-&lt;slug&gt;.md
+├── system-design/SD-NN-&lt;slug&gt;.md    one per week (catalog in system-design/README.md)
+└── azure-labs/A&lt;N&gt;-&lt;slug&gt;.md        ☁️ labs (schedule in azure-labs/README.md)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day file names</td>
+<td><code>day-NNN-</code> with <strong>3-digit global day number</strong> (Day 8 = <code>day-008-…</code>), lowercase hyphenated slug. Week folders <code>week-NN-&lt;slug&gt;</code></td>
+</tr>
+<tr>
+<td>Session IDs</td>
+<td>Derived from file names, <strong>don't change the prefixes</strong>: <code>day-NNN</code>, <code>SD-NN</code>, <code>A&lt;N&gt;</code>. The progress buttons, course DB and My progress page depend on them</td>
+</tr>
+<tr>
+<td>Titles</td>
+<td>First line <code># Day N — Title</code> / <code># 🏗️ SD-NN — Title</code> / <code># ☁️ Azure Lab A&lt;N&gt; — Title</code> (em dash)</td>
+</tr>
+<tr>
+<td>Links</td>
+<td>Relative Markdown links between <code>.md</code> files. Anchors are GitHub-style slugs; a heading starting with an emoji gets a leading <code>-</code> (e.g. <code>#-monday--why-the-business-problem-10-min</code>). The HTML build checks every link and anchor</td>
+</tr>
+<tr>
+<td>Hidden answers</td>
+<td><code>&lt;details markdown="1"&gt;&lt;summary&gt;Model answer&lt;/summary&gt; … &lt;/details&gt;</code>; always <code>markdown="1"</code> so Markdown renders inside</td>
+</tr>
+<tr>
+<td>Diagrams</td>
+<td>Mermaid code blocks (rendered in HTML)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-the-daily-lesson-days-16-of-each-week">3. The daily lesson (Days 1–6 of each week)<a class="anchor" href="#3-the-daily-lesson-days-16-of-each-week" title="Permanent link">#</a></h2>
+<p><strong>Time budget (60 min):</strong> 🔁 Warm-up 5 · 📖 Learn 20 · 🛠️ Hands-on 25 · 🎯 Interview 10. Wrap-up is part of the last minutes. Plus 🏗️ System design 10 min (extra block). A mini-project day (usually Day 6) can be Learn 10 / Build 35.</p>
+<p><strong>Sections, in this order:</strong></p>
+<ol>
+<li><strong>Header table:</strong> Phase · Week; Time split; You'll need; By the end you can. Then nav: <code>[← Curriculum home](../../README.md) · [Syllabus](../../SYLLABUS.md) · [Next: Day N+1 →](…)</code>.</li>
+<li><strong>🔁 Warm-up (5 min):</strong> 2–3 recall questions on <strong>earlier days</strong> (spaced repetition), answers hidden.</li>
+<li><strong>📖 Learn (20 min):</strong> 3–5 numbered subsections. Each concept: plain-English explanation → <em>why it exists / what problem it solves</em> → a concrete example (code or table) → common misconception. Tables for comparisons. Mermaid when a picture helps.</li>
+<li><strong>🛠️ Hands-on (25 min):</strong> numbered steps with time estimates; complete code; <strong>expected output after each step</strong> (real numbers, verified); a "find the bug / investigate" step whenever possible; a <strong>Challenge</strong> with hidden solution.</li>
+<li><strong>🎯 Interview questions (10 min):</strong> 🟢 Easy ×3 · 🟡 Medium ×3 · 🔴 Hard ×2 · 🧩 Tricky scenario ×1, labelled E1–E3, M1–M3, H1–H2, T1. Full model answers.</li>
+<li><strong>🎯 Interview drill+ (extra practice):</strong> about <strong>15 more items</strong> (see §4).</li>
+<li><strong>🏗️ System design (10 min): SD-NN part N:</strong> one line pointing to that weekday's part of the week's case study (Mon why · Tue what · Wed how · Thu nuances · Fri failure &amp; trade-offs · Sat build a slice).</li>
+<li><strong>📌 Key takeaways:</strong> 4–6 bullets.</li>
+<li><strong>✅ Checklist:</strong> what he can now do (checkboxes).</li>
+<li><strong>🔗 Go deeper:</strong> docs + <strong>his own course folders</strong> in <code>I:\Learning\…</code> (see <code>01-data-engineering/interview-prep/09-my-resources.md</code>) + course labs. End with <code>**Tomorrow:** … [Day N+1 →](…)</code>.</li>
+</ol>
+<p>(The <strong>progress buttons</strong> are added automatically by the HTML build at the top of every day/SD/lab page; don't write them in Markdown.)</p>
+<hr />
+<h2 id="4-interview-depth-standard-every-daily-lesson">4. Interview depth standard (every daily lesson)<a class="anchor" href="#4-interview-depth-standard-every-daily-lesson" title="Permanent link">#</a></h2>
+<p>Core block (§3.5) <strong>plus</strong> the 🎯 Interview drill+ block:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Count</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intro</td>
+<td>—</td>
+<td>"How to use" line + <strong>What interviewers are really testing today:</strong> one sentence</td>
+</tr>
+<tr>
+<td>🧩 Tricky scenarios</td>
+<td>3–4 (S1…)</td>
+<td>Production situations: silent data bugs, failures, performance, governance, "it worked yesterday"</td>
+</tr>
+<tr>
+<td>🔍 Predict the output / spot the problem</td>
+<td>2–3 (P1…)</td>
+<td>Short code/SQL; ask for output, row counts, or the bug. Use exact numbers</td>
+</tr>
+<tr>
+<td>🔗 Follow-up chain</td>
+<td>1 (F1)</td>
+<td>One topic, <strong>3 levels deep</strong> (L1 → L2 → L3), the way real interviewers dig</td>
+</tr>
+<tr>
+<td>⚡ Rapid-fire</td>
+<td>5 (R1–R5)</td>
+<td>One-breath answers</td>
+</tr>
+</tbody>
+</table>
+<p>Rules: every answer hidden; answers explain <strong>why</strong>, give the fix <strong>and</strong> the prevention; mention trade-offs; no vague "it depends" without saying on what. Avoid repeating questions from earlier days (check them). Day 7 adds <strong>Part 2b — Extra cross-topic scenarios</strong> (3, X1–X3) mixing the week's days.</p>
+<hr />
+<h2 id="5-day-7-weekly-review-and-mock">5. Day 7: weekly review and mock<a class="anchor" href="#5-day-7-weekly-review-and-mock" title="Permanent link">#</a></h2>
+<p>Header table (Quiz 15 · Tricky scenarios 15 · Mock interview 20 · Reflection 10), "How to use today: no notes first, mark ✅🟡❌".
+- <strong>Part 1:</strong> rapid quiz, 15 questions across the week.
+- <strong>Part 2:</strong> 2 tricky scenarios (multi-step, with model walkthroughs).
+- <strong>Part 2b:</strong> 3 extra cross-topic scenarios.
+- <strong>Part 3:</strong> mock interview, 10 questions with a 0–2 rubric each.
+- <strong>Part 4:</strong> reflection: weak-spots table, real interview questions this week (link RQ-###), week log, 🏗️ <strong>defend this week's SD</strong> (link to its Sunday section), any ☁️ lab due this week, "Looking ahead" to next week.</p>
+<hr />
+<h2 id="6-weekly-system-design-sd-nn">6. Weekly system design (SD-NN)<a class="anchor" href="#6-weekly-system-design-sd-nn" title="Permanent link">#</a></h2>
+<p>One per week, <strong>matched to the week's topic</strong> (catalog in <code>system-design/README.md</code>), data-engineering perspective, real industry scenario. Sections (headings exactly like SD-01, each with 📅 and time):</p>
+<ol>
+<li>Header table: Week, Industry, Pipeline type, <strong>The nuance this week teaches</strong>, Time</li>
+<li>📅 <strong>Monday — WHY:</strong> company, stakeholder/SLA table (who, needs, by when, cost of wrong/late), why it's hard, the one sentence to remember, interview habit</li>
+<li>📅 <strong>Tuesday — WHAT:</strong> functional + non-functional requirements (table), <strong>back-of-the-envelope sizing with arithmetic</strong>, what the numbers imply</li>
+<li>📅 <strong>Wednesday — HOW:</strong> Mermaid architecture, component table (what + why this choice), one file/event's journey in words</li>
+<li>📅 <strong>Thursday — NUANCES:</strong> 4–6 tricky details, each with the bug it prevents and the fix</li>
+<li>📅 <strong>Friday — FAILURE MODES, TRADE-OFFS, COST:</strong> failure table (failure, symptom, defence), trade-off table (A vs B, which and why), rough cost</li>
+<li>📅 <strong>Saturday — BUILD A SLICE (~20 min):</strong> runnable cells on Free Edition (or Azure on ☁️ weeks), small synthetic data, <strong>expected outputs</strong>, a deliberate "wrong way first" where possible</li>
+<li>📅 <strong>Sunday — DEFEND IT:</strong> timed prompt, interviewer follow-ups table (what a strong answer includes), 0–2 × 5 self-score rubric</li>
+<li>🎯 Interview questions 🟢🟡🔴🧩, then "Patterns you now own" + link to next week</li>
+</ol>
+<p>After writing: mark ✅ in the catalog, add its patterns to "Patterns you'll collect", link it from that week's SYLLABUS line and Days 1–7.</p>
+<hr />
+<h2 id="7--azure-labs">7. ☁️ Azure labs<a class="anchor" href="#7--azure-labs" title="Permanent link">#</a></h2>
+<p>Only for what Free Edition can't do (schedule in <code>azure-labs/README.md</code>). Header table: When, <strong>Cost estimate</strong>, You'll need, By the end you have. Always: cost-safe compute (<code>learning-single-node</code> policy, jobs compute, auto-terminate), a <strong>✅ Teardown checklist</strong>, a line to log the cost in the cost log, interview questions on the topic. Keep every lab ≤ ~$1–2 and every month under $10. Never leave always-on services (endpoints, warehouses, Event Hubs, Vector Search) running.</p>
+<hr />
+<h2 id="8-technical-correctness-rules">8. Technical correctness rules<a class="anchor" href="#8-technical-correctness-rules" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Free Edition limits:</strong> serverless only, Spark Connect: no RDD API, no <code>spark.sparkContext</code>, no Spark UI (query profile instead), ANSI mode on by default, streaming triggers <code>availableNow</code>/once only, caching restricted, small quotas (one pipeline per type, one Vector Search endpoint). Write code that runs there, or mark it ☁️ / local.</li>
+<li><strong>Paths and names:</strong> Unity Catalog three-level names (<code>workspace.&lt;schema&gt;.&lt;table&gt;</code>); files in volumes <code>/Volumes/workspace/default/raw/…</code>. Money is <code>DECIMAL</code>, never DOUBLE.</li>
+<li><strong>Datasets:</strong> prefer data in the repo (<code>01-data-engineering/databricks-course/data/</code>, e.g. <code>wine-prices.csv</code>: 32,780 rows; needs <code>escape='"'</code>) or small synthetic data created in the notebook. Known-good numbers are in the Week 1 lessons; reuse them consistently.</li>
+<li><strong>Verify before publishing:</strong> run every SQL/Python example you can (DuckDB, local PySpark 4.x, Python) and put the <strong>real</strong> output in the lesson. For Databricks-only features (Delta history metrics, <code>read_files</code>, UC), describe outputs structurally and say what to look for; don't invent exact numbers.</li>
+<li><strong>Current terminology:</strong> Lakeflow Spark Declarative Pipelines (formerly DLT), Lakeflow Jobs, Unity Catalog, liquid clustering, MLflow 3, Mosaic AI Agent Framework. Search docs when unsure; product facts change.</li>
+<li><strong>Honesty:</strong> when an example story is illustrative (e.g. behavioural STAR answers), say so.</li>
+</ul>
+<hr />
+<h2 id="9-writing-style">9. Writing style<a class="anchor" href="#9-writing-style" title="Permanent link">#</a></h2>
+<p>Plain English, short sentences, active voice. Explain <strong>why</strong> before <strong>how</strong>. Every concept gets a concrete example. Use tables for comparisons, numbered steps for procedures, real numbers instead of "some". Indian context where natural. No filler, no hype. Headings with the emoji conventions above (🔁 📖 🛠️ 🎯 🏗️ ☁️ 📌 ✅ 🔗 📅).</p>
+<hr />
+<h2 id="10-when-a-new-week-is-written-checklist">10. When a new week is written: checklist<a class="anchor" href="#10-when-a-new-week-is-written-checklist" title="Permanent link">#</a></h2>
+<ol>
+<li>Folder <code>phase-X-…/week-NN-&lt;slug&gt;/</code> with <code>day-NNN-….md</code> × 7, following §3–§5 (check the SYLLABUS rows for that week; keep topics consistent, or update SYLLABUS if they change).</li>
+<li>SD-NN case study (§6); Azure lab(s) due that week (§7).</li>
+<li>Update: SYLLABUS (links), <code>system-design/README.md</code> status, <code>azure-labs/README.md</code> status, <code>interview-question-log.md</code> if real questions map to the week, previous Day 7's "Looking ahead" and the previous day's "Tomorrow" link.</li>
+<li>Verify code (§8); then <code>python tools/build_html.py</code> → <strong>must report <code>broken: 0</code></strong>.</li>
+<li>Check a page in a browser: sidebar, progress buttons, hidden answers, Mermaid.</li>
+<li>Commit locally (the Cowork environment cannot push; Amit pushes): stage with <code>git update-index --add --stdin</code> from a file list (avoids slow <code>git add -A</code> on the LLM course folder), then <code>git -c user.name=amitforamit -c user.email=amitforamit@gmail.com commit</code>. Never commit <code>.env</code>, credentials or <code>curriculum/course.db</code>.</li>
+</ol>
+<hr />
+<h2 id="11-tools">11. Tools<a class="anchor" href="#11-tools" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python tools/build_html.py</code></td>
+<td>Builds <code>html/</code> from every <code>.md</code>: collapsible sidebar (collapsed by default, scrollable over 7 items), filter, progress widgets on session pages, <code>assets/sessions.js</code> manifest for My progress, link + anchor checker</td>
+</tr>
+<tr>
+<td><code>python tools/course_server.py</code></td>
+<td>Serves the site at http://127.0.0.1:8765; stores progress in <code>curriculum/course.db</code> (SQLite: <code>sessions</code>, <code>events</code>); mirrors to <code>progress.csv</code> and <code>session-progress.csv</code>; rebuilds the DB from <code>session-progress.csv</code> on a new machine</td>
+</tr>
+<tr>
+<td><code>tools/assets/tracker.js</code></td>
+<td>Progress buttons + My progress dashboard (falls back to browser storage when the server isn't running, then syncs)</td>
+</tr>
+<tr>
+<td><code>tools/templates/</code></td>
+<td>Starting skeletons for day, Day 7, SD and Azure lab files</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Other courses:</strong> the same standard applies to any new course or track added to this repo: same lesson skeleton, interview depth, verification and build/commit steps. Give its sessions their own ID prefix only after updating <code>SESSION_PATTERNS</code> in <code>build_html.py</code>, <code>ID_RE</code> in <code>course_server.py</code> and the manifest builder.</p>
+<div class="foot">Generated from <a href="../../curriculum/AUTHORING_GUIDE.md">curriculum/AUTHORING_GUIDE.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script>
+(function(){
+  const KEY='navOpen', HKEY='navHidden';
+  const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+  const lstore={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const secs=[...document.querySelectorAll('nav.side details.navsec')];
+  // Collapsed by default; sections you open stay open while you browse in this tab.
+  let open=[]; try{open=JSON.parse(store.get(KEY)||'[]')}catch(e){}
+  secs.forEach(d=>{ if(open.includes(d.dataset.sec)) d.open=true;
+    d.addEventListener('toggle',()=>{ if(q.value) return;
+      store.set(KEY,JSON.stringify(secs.filter(x=>x.open).map(x=>x.dataset.sec))); }); });
+  document.getElementById('expandall').onclick=()=>secs.forEach(d=>d.open=true);
+  document.getElementById('collapseall').onclick=()=>secs.forEach(d=>d.open=false);
+  // Filter: show matching pages and open their sections; clearing restores the previous state.
+  const q=document.getElementById('q'); let saved=null;
+  q.addEventListener('input',()=>{
+    const v=q.value.toLowerCase().trim();
+    if(v && !saved) saved=secs.map(d=>d.open);
+    secs.forEach((d,i)=>{ let hit=0;
+      d.querySelectorAll('li').forEach(li=>{const m=!v||li.textContent.toLowerCase().includes(v)||d.dataset.sec.toLowerCase().includes(v); li.style.display=m?'':'none'; if(m)hit++;});
+      d.style.display=(!v||hit)?'':'none';
+      if(v) d.open=hit>0; else if(saved) d.open=saved[i]; });
+    if(!v) saved=null; });
+  document.querySelectorAll('nav.side ul.scroll a.current').forEach(a=>{const u=a.closest('ul');u.scrollTop=a.offsetTop-u.offsetTop-60;});
+  // Hide / show the whole panel (remembered across pages).
+  if(lstore.get(HKEY)==='1') document.body.classList.add('navhidden');
+  document.getElementById('navtoggle').onclick=()=>{
+    const h=document.body.classList.toggle('navhidden'); lstore.set(HKEY,h?'1':'0'); };
+})();
+</script>
+<script src="../assets/sessions.js"></script><script src="../assets/tracker.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:true,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});</script>
+</body></html>

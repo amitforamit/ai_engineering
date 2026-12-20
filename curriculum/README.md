@@ -58,9 +58,11 @@ Every lesson file uses the same structure:
 | 📖 **Learn** | 20 min | Read the concepts. Each one: *what it is → why it exists → how it works → example → common mistakes*. "Deep dive" boxes are optional extra reading |
 | 🛠️ **Hands-on** | 25 min | Do the exercise step by step on Databricks Free Edition (or locally). Expected output is given; the full solution is hidden until you've tried |
 | 🎯 **Interview** | 10 min | Answer the questions aloud: 🟢 Easy · 🟡 Medium · 🔴 Hard · 🧩 Tricky scenario. Model answers are hidden; reveal and compare |
-| ✅ **Wrap-up** | — | Tick the checklist and log the day in [progress.csv](progress.csv) |
+| ✅ **Wrap-up** | — | Click **✓ Completed** (or **◐ Partly done**) at the top of the lesson page, add a note; it's saved to the course DB and mirrored to [progress.csv](progress.csv). Overview: [📊 My progress](MY-PROGRESS.md) |
 | 🏗️ **System design** | +10 min | One part of the week's end-to-end pipeline case study (Mon why → Sun defend). [Weekly system design](system-design/README.md) |
 | ☁️ **Azure lab** (some days) | within the 25 min | On marked days, part of the hands-on runs in your paid Azure workspace. Always finish with the teardown checklist |
+
+**Interview depth every day:** each lesson ends with 🟢🟡🔴🧩 questions *plus* an **🎯 Interview drill+** block of about 15 more: tricky production scenarios, predict-the-output / spot-the-bug code, a 3-level follow-up chain (how real interviewers dig), and rapid-fire one-liners. Do the core questions plus any 3 drill items in the 10-minute slot; keep the rest for Day 7 and the Week 14 sprint.
 
 **Day 7 of every week** is a review and mock-interview day: a mixed quiz on the week, a tricky scenario, a 10-question mock interview, and space for the real interview questions you've shared that week.
 

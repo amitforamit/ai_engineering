@@ -327,6 +327,82 @@ display(spark.sql("SELECT country, COUNT(*) AS wines FROM workspace.default.wine
 
 ---
 
+## 🎯 Interview drill+ (extra practice)
+**How to use:** in today's 10-minute interview slot, do the questions above plus **any 3** from here. Finish the rest on Day 7 or in the Week 14 interview sprint. Say each answer out loud before opening it. In a real interview, *how you reason* scores as much as the final answer.
+
+**What interviewers are really testing today:** defensive ingestion: do you assume files are clean, or do you expect drift, bad types and silent NULLs, and know how to catch them?
+
+### 🧩 Tricky scenarios
+**S1. A partner silently switched their CSV delimiter from `,` to `;`. Your PERMISSIVE load succeeded. What does the data look like, and how should you have caught it?**
+<details markdown="1"><summary>Model answer</summary>
+
+Each whole line lands in the **first column** and every other column is NULL (or the malformed-record column is filled), with the row count unchanged, so nothing fails. Catch it with cheap checks after every load: expected column count, **null rate per column** vs history (e.g. `price` NULL rate jumped from 0% to 100%), and a failing threshold. Auto Loader's `_rescued_data` column also surfaces data that doesn't fit the schema.
+
+</details>
+
+**S2. A new column `discount` was added in the *middle* of a vendor's CSV. Your job reads with `header=True` and an explicit schema. No errors. What happened?**
+<details markdown="1"><summary>Model answer</summary>
+
+By default Spark's CSV reader applies your schema **by position** (`enforceSchema` is true, so header names don't remap columns). Everything after the new column shifted one place: `discount` values landed in your `price` column and so on, often 'successfully' cast. Fixes: validate the header against expected names before loading (or set `enforceSchema=false` so header/schema mismatches are flagged), keep Bronze as strings with the header captured, and agree a data contract with the vendor. This is one of the nastiest silent bugs in ingestion.
+
+</details>
+
+**S3. Order dates arrive as `05/01/2026`. Half your users say January, half say May. How do you handle it?**
+<details markdown="1"><summary>Model answer</summary>
+
+Never let Spark guess. Agree the format in the **data contract** (ideally ISO `yyyy-MM-dd`), parse with an explicit pattern (`to_date(col, 'dd/MM/yyyy')`), and add a check: with ANSI mode a wrong pattern on values like `25/01/2026` fails loudly, and `try_to_timestamp`-style parsing + a NULL-rate check catches bad rows. If history mixes formats, detect by source/version, not by guessing per row.
+
+</details>
+
+### 🔍 Predict the output / spot the problem
+**P1. Under ANSI mode, what do `try_cast('12,50' AS DECIMAL(10,2))` and `CAST('12,50' AS DECIMAL(10,2))` return?**
+<details markdown="1"><summary>Model answer</summary>
+
+`try_cast` returns **NULL** (the comma isn't a valid decimal separator). Plain `CAST` raises a **CAST_INVALID_INPUT** error under ANSI mode. Use `try_cast` in Silver with a quality check on the resulting NULLs, so bad values are quarantined, not silently lost.
+
+</details>
+
+**P2. Spot the problem: `df.withColumn('band', F.when(F.col('price') > 100, 'premium').otherwise('standard'))`**
+<details markdown="1"><summary>Model answer</summary>
+
+Rows with **NULL price** fall into `otherwise` and are labelled `standard`, which is wrong and invisible. Handle NULL explicitly: `F.when(F.col('price').isNull(), 'unknown').when(F.col('price') > 100, 'premium').otherwise('standard')`.
+
+</details>
+
+**P3. `df.select('region').distinct().count()` returns 406 but `df.select(F.countDistinct('region'))` returns 405. Which is right?**
+<details markdown="1"><summary>Model answer</summary>
+
+Both: they answer different questions. `distinct()` treats **NULL as a value** (one extra 'NULL region' row); `countDistinct` **ignores NULLs**. In an interview, say which semantics the business wants, and state it in the metric definition.
+
+</details>
+
+### 🔗 Follow-up chain
+**F1. L1: "How do you handle bad records?" → L2: "Where do they go and who finds out?" → L3: "When should bad records fail the pipeline instead?"**
+<details markdown="1"><summary>Model answer</summary>
+
+**L1:** read permissively in Bronze (strings, nothing lost), cast with `try_cast` in Silver, apply named quality rules.
+**L2:** failing rows go to a **quarantine table** with the reason and source file; a metric (count/% per rule, per load) is published and alerts the owning team or source owner. Quarantined rows are reprocessed after a fix.
+**L3:** define an **error budget**: e.g. fail if more than 1% of rows fail, or if *any* row fails a critical rule (missing primary key, negative quantity without a return flag), because publishing partial data would be worse than publishing late. Thresholds come from the business cost of a wrong number.
+
+</details>
+
+### ⚡ Rapid-fire (answer in one breath, then click)
+
+**R1. Cost of `inferSchema=True`?**
+<details markdown="1"><summary>Answer</summary>An extra pass over (a sample of) the data, plus type guesses that can change between files.</details>
+
+**R2. What is `_corrupt_record`?**
+<details markdown="1"><summary>Answer</summary>With PERMISSIVE mode and that column in the schema, Spark stores the raw text of rows it couldn't parse there.</details>
+
+**R3. `F.lit` is for…?**
+<details markdown="1"><summary>Answer</summary>Turning a Python constant into a column expression.</details>
+
+**R4. `F.coalesce(a, b)` vs `df.coalesce(n)`?**
+<details markdown="1"><summary>Answer</summary>The function returns the first non-NULL value; the DataFrame method reduces the number of partitions. Same name, unrelated.</details>
+
+**R5. Why DECIMAL for money?**
+<details markdown="1"><summary>Answer</summary>DOUBLE can't represent many decimal values exactly, so sums drift; DECIMAL is exact.</details>
+
 ## 🏗️ System design (10 min): SD-01 part 3
 Read **Wednesday — HOW: the architecture** of [SD-01: nightly sales from 400 stores](../../system-design/SD-01-retail-pos-nightly-batch.md#-wednesday--how-the-architecture-10-min). Guess first, then read.
 
