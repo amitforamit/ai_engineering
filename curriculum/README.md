@@ -35,7 +35,7 @@ gantt
 | Phase | Weeks | You'll be able to… |
 |---|---|---|
 | **1 · Data engineering on Databricks** | 1–14 | Build and tune production pipelines on Databricks (Spark, Delta, Auto Loader, streaming, Lakeflow pipelines, Jobs, Unity Catalog, CI/CD), model data, and answer Spark/Delta internals and design questions |
-| **2 · AI engineering on Databricks** | 15–24 | Build LLM features, RAG systems and agents on Databricks (Foundation Model APIs, AI Functions, Vector Search, Agent Framework, MLflow 3 evaluation and tracing, Model Serving, AI Gateway, Apps) |
+| **2 · AI engineering on Databricks** | 15–24 | Build LLM features, RAG systems and agents on Databricks (Foundation Model APIs, AI Functions, AI Search (formerly Vector Search), Agent Framework, MLflow 3 evaluation and tracing, Model Serving, Unity Gateway (formerly AI Gateway), Apps) |
 | **3 · Interview readiness** | 25–26 | Present a polished portfolio, pass both Databricks certifications, and perform in full mock interview loops |
 
 ### The four projects (real-world portfolio)
@@ -62,6 +62,8 @@ Every lesson file uses the same structure:
 | 🏗️ **System design** | +10 min | One part of the week's end-to-end pipeline case study (Mon why → Sun defend). [Weekly system design](system-design/README.md) |
 | ☁️ **Azure lab** (some days) | within the 25 min | On marked days, part of the hands-on runs in your paid Azure workspace. Always finish with the teardown checklist |
 
+**Extra resources:** [📰 field notes from real posts and interview reports](resources/field-notes.md) · [📚 visual guides and repos](resources/external-resources.md) · [🏭 production AI concepts](resources/ai-engineering-production-concepts.md). The syllabus marks which week each belongs to (📚).
+
 **Interview depth every day:** each lesson ends with 🟢🟡🔴🧩 questions *plus* an **🎯 Interview drill+** block of about 15 more: tricky production scenarios, predict-the-output / spot-the-bug code, a 3-level follow-up chain (how real interviewers dig), and rapid-fire one-liners. Do the core questions plus any 3 drill items in the 10-minute slot; keep the rest for Day 7 and the Week 14 sprint.
 
 **Day 7 of every week** is a review and mock-interview day: a mixed quiz on the week, a tricky scenario, a 10-question mock interview, and space for the real interview questions you've shared that week.
@@ -83,7 +85,7 @@ Every lesson file uses the same structure:
 | Tool | Used for | Setup |
 |---|---|---|
 | **Databricks Free Edition** | Most hands-on work (notebooks, SQL, Delta, Auto Loader, pipelines, Jobs, Unity Catalog, AI features) | [databricks.com/learn/free-edition](https://www.databricks.com/learn/free-edition), set up on Day 1 |
-| **Azure Databricks (paid, $10/month)** | ~10 short ☁️ labs: Spark UI, ADLS + Unity Catalog, Event Hubs, ADF + Key Vault, CI/CD, governance, cost, AI Gateway | [Lab A0](azure-labs/A0-azure-setup-and-budget-guardrails.md) in Week 1: budget alerts, cluster policy, teardown checklist. Overview: [azure-labs/](azure-labs/README.md) |
+| **Azure Databricks (paid, $10/month)** | ~10 short ☁️ labs: Spark UI, ADLS + Unity Catalog, Event Hubs, ADF + Key Vault, CI/CD, governance, cost, Unity Gateway | [Lab A0](azure-labs/A0-azure-setup-and-budget-guardrails.md) in Week 1: budget alerts, cluster policy, teardown checklist. Overview: [azure-labs/](azure-labs/README.md) |
 | **Local Python + PySpark** | Unit tests, offline practice, free fallback for the Spark UI labs | Week 3 setup: `setup_env.bat spark` (installs PySpark into the project `.venv`; needs Java 17+) |
 | **DuckDB** | Fast SQL drills on your laptop | Already used in `01-data-engineering/interview-prep/drills/` |
 | **GitHub** | Portfolio, CI/CD (week 10) | Your `amitforamit/ai_engineering` repo |
@@ -93,7 +95,7 @@ Every lesson file uses the same structure:
 - Serverless uses **Spark Connect**, so RDD APIs and `spark.sparkContext` aren't available. Lessons use DataFrame and SQL APIs only, which is also what modern interviews expect.
 - There's **no Spark UI**; Databricks' *query profile* replaces it. For labs that need the Spark UI, we run Spark locally.
 - **Streaming** runs with `trigger(availableNow=True)` (process what's new, then stop).
-- Quotas: one active Lakeflow pipeline of each type, one Vector Search endpoint, limited model-serving endpoints. Each lesson notes any workaround.
+- Quotas: one active Lakeflow pipeline of each type, one AI Search endpoint, limited model-serving endpoints. Each lesson notes any workaround.
 
 ---
 

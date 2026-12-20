@@ -19,5 +19,8 @@ Read **[curriculum/AUTHORING_GUIDE.md](curriculum/AUTHORING_GUIDE.md)** before w
 - On Amit's Windows PC everything runs from the project venv `.venv` (repo root): create/update with `setup_env.bat` (`spark` / `ai` / `all` extras), run with `course <command>` (`build`, `serve`, `start`, `drills`, `lint`, `test`, `python`, `pip`, `shell`, `info`). Write instructions in lessons that way, e.g. `course python file.py`, `course pip install x`; add new packages to `requirements.txt`.
 - Automated or remote runs in a Linux shell can't use the Windows `.venv`: use `python3` (install `requirements.txt` into a throwaway venv outside the repo if packages are missing). Never create a venv inside the repo from Linux.
 
+## Extra material
+`curriculum/resources/` (field notes from real posts, visual guides and repos, production AI concepts) and `curriculum/interview-question-log.md` must be woven into the weeks they're mapped to (see the 📚 lines in SYLLABUS and guide §12). Use the 2026 Databricks product names (guide §12).
+
 ## Templates
 `tools/templates/day.md`, `day-7-review.md`, `system-design.md`, `azure-lab.md`.

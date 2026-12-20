@@ -135,7 +135,7 @@ Walk the chain: (1) source files arriving late (check arrival times vs the sched
 **X3. You're asked in an interview: "Design the first version of a data platform for a 50-person startup on Databricks." What do you say in 2 minutes?**
 <details markdown="1"><summary>Model answer</summary>
 
-Start from users and questions, then keep it simple: Unity Catalog with `dev` and `prod` catalogs; ingestion into Bronze (Auto Loader for files, a managed connector for SaaS sources), Silver with quality rules and quarantine, Gold for the 5–10 core metrics agreed with the business; jobs on serverless compute, orchestrated with Lakeflow Jobs; code in Git with CI deploying Asset Bundles; dashboards in Databricks SQL; budgets/tags for cost; group-based grants. Explicitly *not* yet: streaming, complex frameworks, many tools. Say what would trigger each upgrade (latency needs, team growth, data volume).
+Start from users and questions, then keep it simple: Unity Catalog with `dev` and `prod` catalogs; ingestion into Bronze (Auto Loader for files, a managed connector for SaaS sources), Silver with quality rules and quarantine, Gold for the 5–10 core metrics agreed with the business; jobs on serverless compute, orchestrated with Lakeflow Jobs; code in Git with CI deploying Declarative Automation Bundles (formerly Asset Bundles); dashboards in Databricks SQL; budgets/tags for cost; group-based grants. Explicitly *not* yet: streaming, complex frameworks, many tools. Say what would trigger each upgrade (latency needs, team growth, data volume).
 
 </details>
 

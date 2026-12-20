@@ -39,6 +39,25 @@ CREATE OR REPLACE TABLE customers AS SELECT * FROM (VALUES
   (1,'Acme'), (2,'Globex'), (3,'Initech'), (4,'Umbrella')
 ) t(customer_id, name);
 
+-- 1.15: the NOT IN trap (from a real interview post)
+CREATE OR REPLACE TABLE customers_np AS SELECT * FROM (VALUES (1,'Asha'), (2,'Ravi'), (3,'Meera')) t(id, name);
+CREATE OR REPLACE TABLE orders_np AS SELECT * FROM (VALUES (101, 1), (102, NULL)) t(order_id, customer_id);
+
+-- 1.16: review an AI-generated query
+CREATE OR REPLACE TABLE sales AS SELECT * FROM (VALUES (1, 1, 100.0), (2, 1, 100.0), (3, 2, 50.0)) t(order_id, customer_id, amount);
+CREATE OR REPLACE TABLE customer_addresses AS SELECT * FROM (VALUES
+  (1, 'Acme', 'Pune'), (1, 'Acme', 'Mumbai'), (2, 'Globex', 'Delhi')) t(customer_id, name, city);
+
+-- 1.17: latest record per customer, with ties and NULLs
+CREATE OR REPLACE TABLE customer_updates AS SELECT * FROM (VALUES
+  (1, 101, 'Pune',    DATE '2026-12-10'),
+  (2, 101, 'Mumbai',  DATE '2026-12-15'),
+  (3, 102, 'Delhi',   DATE '2026-12-12'),
+  (4, 102, 'Chennai', DATE '2026-12-12'),
+  (5, 103, 'Kochi',   NULL),
+  (6, 103, 'Goa',     DATE '2026-12-01')
+) t(record_id, customer_id, city, updated_at);
+
 CREATE OR REPLACE TABLE weekly AS SELECT * FROM (VALUES
   ('u1', DATE '2026-01-05'), ('u1', DATE '2026-01-12'), ('u1', DATE '2026-01-19'),
   ('u1', DATE '2026-01-26'), ('u2', DATE '2026-01-05'), ('u2', DATE '2026-01-19'),
@@ -181,6 +200,38 @@ GROUP BY dept HAVING AVG(salary) > (SELECT AVG(salary) FROM emp)""",
             "explain": "The company average is 173,750; only Eng (217,500) is above it.",
             "takeaway": "Average of averages ≠ overall average when groups differ in size; be explicit about which one the business wants.",
         },
+        "1.15": {
+            "title": "The NOT IN trap: customers who never ordered (name)",
+            "prompt": "Tables `customers_np` (Asha, Ravi, Meera) and `orders_np` (order 101 → customer 1, order 102 → customer **NULL**). First run `SELECT name FROM customers_np WHERE id NOT IN (SELECT customer_id FROM orders_np)` in a free `%%sql` cell and see what comes back. Then write a query that returns the right answer.",
+            "hints": ["`id NOT IN (1, NULL)` means `id <> 1 AND id <> NULL`. What is `2 <> NULL`?",
+                      "Use NOT EXISTS with a correlated subquery, or filter NULLs out of the subquery."],
+            "solution": """SELECT name FROM customers_np c
+WHERE NOT EXISTS (SELECT 1 FROM orders_np o WHERE o.customer_id = c.id)""",
+            "explain": "Comparing with NULL gives UNKNOWN, not TRUE, so with one NULL in the list `NOT IN` filters out every row and returns nothing, with no error. NOT EXISTS only looks for matching rows, so the NULL order simply matches nobody. Ravi and Meera never ordered.",
+            "takeaway": "A real interview question. Default to NOT EXISTS (or a left anti join) for 'not in the other table'.",
+        },
+        "1.16": {
+            "title": "Review AI-generated SQL: fix revenue per customer (name, revenue)",
+            "prompt": "An AI assistant wrote this for 'revenue per customer':\n\n```sql\nSELECT c.name, SUM(DISTINCT s.amount) AS revenue\nFROM sales s JOIN customer_addresses c USING (customer_id)\nGROUP BY c.name\n```\n\nIt 'fixed' duplicate rows with `SUM(DISTINCT …)`. Run it, explain what's wrong, and write a correct query. (Acme has two addresses and two separate orders of 100.)",
+            "hints": ["Why were there duplicates in the first place? Look at customer_addresses.",
+                      "SUM(DISTINCT) removes duplicate *values*: two genuine orders of 100 become one.",
+                      "Aggregate sales per customer first, then join to one row per customer."],
+            "solution": """WITH s AS (SELECT customer_id, SUM(amount) AS revenue FROM sales GROUP BY customer_id)
+SELECT c.name, s.revenue
+FROM s JOIN (SELECT DISTINCT customer_id, name FROM customer_addresses) c USING (customer_id)""",
+            "explain": "The join fans out because Acme has two address rows, so a plain SUM gives 400. SUM(DISTINCT) hides that by de-duplicating amounts, which wrongly merges two different 100 orders into 100. The fix is at the grain: aggregate sales to one row per customer, and join to one row per customer. Acme 200, Globex 50.",
+            "takeaway": "'Fix the join, not the result.' In AI-era interviews you're asked to review generated SQL; DISTINCT added to hide duplicates is the classic smell.",
+        },
+        "1.17": {
+            "title": "Latest record per customer with ties and NULLs (customer_id, record_id, city)",
+            "prompt": "Table `customer_updates`. Rules: the latest `updated_at` wins; if two records share the timestamp, the higher `record_id` wins; a NULL `updated_at` counts as the oldest. Return exactly one row per customer.",
+            "hints": ["ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY …) = 1",
+                      "Order by updated_at DESC NULLS LAST, then record_id DESC as the tie-breaker."],
+            "solution": """SELECT customer_id, record_id, city FROM customer_updates
+QUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC NULLS LAST, record_id DESC) = 1""",
+            "explain": "ROW_NUMBER guarantees exactly one row per customer. The explicit tie-breaker (record_id) makes the choice deterministic for 102 (Delhi and Chennai share 12 Dec → record 4, Chennai), and NULLS LAST makes Kochi's unknown date lose to Goa. A MAX(updated_at) join-back would return both 102 rows.",
+            "takeaway": "Interviewers follow up with: ties? NULLs? MAX + join instead? Keep all tied rows? (Then DENSE_RANK or RANK = 1.)",
+        },
         "1.14": {
             "title": "Challenge: every employee with their manager's name, NULL if none (employee, manager)",
             "hints": ["Same self-join as 1.3, but don't lose employees without a manager.", "Use a LEFT JOIN."],
@@ -212,9 +263,27 @@ _D02_DUPED = _D02_CRASHED + """
 INSERT INTO fact_orders SELECT * FROM source_orders WHERE order_date = DATE '2026-01-15';
 """
 
+# Incremental load with a watermark and control table (a real interview question, RQ-007)
+_D02_INCR = """
+CREATE OR REPLACE TABLE source_customers AS SELECT * FROM (VALUES
+  (1, 'Asha',  'Pune',   TIMESTAMP '2026-01-05 08:00', FALSE),
+  (2, 'Ravi',  'Noida',  TIMESTAMP '2026-01-10 10:00', FALSE),
+  (3, 'Meera', 'Mumbai', TIMESTAMP '2026-01-11 09:00', TRUE),
+  (4, 'Karan', 'Patna',  TIMESTAMP '2026-01-11 12:00', FALSE),
+  (5, 'Neha',  'Gaya',   TIMESTAMP '2026-01-09 20:00', FALSE)
+) t(id, name, city, last_updated, is_deleted);
+CREATE OR REPLACE TABLE dim_customers (id INT, name TEXT, city TEXT, is_deleted BOOLEAN, last_updated TIMESTAMP);
+INSERT INTO dim_customers VALUES
+  (1, 'Asha',  'Pune',   FALSE, TIMESTAMP '2026-01-05 08:00'),
+  (2, 'Ravi',  'Delhi',  FALSE, TIMESTAMP '2026-01-06 09:00'),
+  (3, 'Meera', 'Mumbai', FALSE, TIMESTAMP '2026-01-08 11:00');
+CREATE OR REPLACE TABLE etl_control (table_name TEXT, watermark TIMESTAMP);
+INSERT INTO etl_control VALUES ('customers', TIMESTAMP '2026-01-10 00:00');
+"""
+
 D02 = {
     "title": "Idempotency",
-    "setup": _D02_SETUP,
+    "setup": _D02_SETUP + _D02_INCR,
     "tasks": {
         "2.1": {
             "title": "Load day 2026-01-15 idempotently with MERGE (graded after running it twice)",
@@ -250,6 +319,29 @@ COMMIT;""",
             "solution": "SELECT order_id, COUNT(*) AS n FROM fact_orders GROUP BY order_id HAVING COUNT(*) > 1",
             "explain": "Orders 1, 3, 5 and 7 appear twice: the 4 rows written before the crash plus the full rerun.",
             "takeaway": "A uniqueness test after every load would have failed the pipeline before finance saw +40%.",
+        },
+        "2.5": {
+            "title": "Incremental load: watermark + 1-day lookback + MERGE + soft deletes + control table (graded after 2 runs)",
+            "kind": "state", "setup": _D02_INCR, "repeat": 2,
+            "prompt": "Last successful load: watermark **2026-01-10 00:00** in `etl_control`. Since then in `source_customers`: Ravi moved (Noida), Meera was **deleted** in the source (`is_deleted`), Karan is new, and Neha's row arrived **late** with a timestamp *before* the watermark (2026-01-09 20:00). Write one transaction that (1) reads changed rows with a **1-day lookback** before the watermark, (2) MERGEs them into `dim_customers` (insert new, update changed, keep deletes as soft deletes), and (3) only then moves the watermark to the newest `last_updated` loaded.",
+            "verify": """SELECT CAST(id AS TEXT) AS k, name, city, CAST(is_deleted AS TEXT) AS deleted FROM dim_customers
+UNION ALL
+SELECT 'watermark', NULL, CAST(watermark AS TEXT), NULL FROM etl_control
+ORDER BY k""",
+            "hints": ["Filter: last_updated > (SELECT watermark FROM etl_control WHERE table_name = 'customers') - INTERVAL 1 DAY",
+                      "MERGE INTO dim_customers t USING (…) s ON t.id = s.id WHEN MATCHED THEN UPDATE SET … WHEN NOT MATCHED THEN INSERT VALUES (…)",
+                      "Wrap MERGE + UPDATE etl_control in BEGIN; … COMMIT; so the watermark never moves unless the load committed."],
+            "solution": """BEGIN;
+MERGE INTO dim_customers t
+USING (SELECT * FROM source_customers
+       WHERE last_updated > (SELECT watermark FROM etl_control WHERE table_name = 'customers') - INTERVAL 1 DAY) s
+ON t.id = s.id
+WHEN MATCHED THEN UPDATE SET name = s.name, city = s.city, is_deleted = s.is_deleted, last_updated = s.last_updated
+WHEN NOT MATCHED THEN INSERT VALUES (s.id, s.name, s.city, s.is_deleted, s.last_updated);
+UPDATE etl_control SET watermark = (SELECT MAX(last_updated) FROM dim_customers) WHERE table_name = 'customers';
+COMMIT;""",
+            "explain": "Without the lookback, Neha (late, stamped 2026-01-09 20:00) would be missed forever. The MERGE makes reruns safe: the second run re-reads the last day and changes nothing. Meera stays in the table flagged is_deleted = true, so reports can exclude her and history is kept. Moving the watermark in the same transaction, after the MERGE, means a failed load never advances it. Result: 5 customers, watermark 2026-01-11 12:00.",
+            "takeaway": "Interview answer in one breath: reliable change column → watermark in a control table → lookback for late rows → MERGE (idempotent) → handle deletes → advance the watermark only after success → monitor inserted/updated counts. Small tables? Just full-load them.",
         },
         "2.4": {
             "title": "Reconcile with the source: days whose totals differ (order_date, source_total, fact_total, diff)",

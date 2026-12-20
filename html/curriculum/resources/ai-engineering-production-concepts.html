@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏭 Production AI engineering: 7 concepts every interview probes</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:18px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:320px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:15.5px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 40px 80px;max-width:none}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%;font-size:17px}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:15.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+nav.side details.navsec{border:0;padding:0;margin:2px 0;background:none;border-radius:0}
+nav.side details.navsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+nav.side details.navsec>summary::-webkit-details-marker{display:none}
+nav.side details.navsec>summary::before{content:"";flex-shrink:0;width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor;transition:transform .15s}
+nav.side details.navsec[open]>summary::before{transform:rotate(90deg)}
+nav.side details.navsec>summary:hover{background:var(--accent);color:var(--fg)}
+nav.side details.navsec.has-current>summary{color:var(--link)}
+nav.side details.navsec>summary .count{margin-left:auto;font-weight:400;font-size:11px;opacity:.7}
+nav.side details.navsec ul{padding-left:12px;margin:2px 0 8px}
+nav.side details.navsec ul.scroll{max-height:196px;overflow-y:auto;border-left:2px solid var(--border);padding-right:4px;scrollbar-width:thin}
+nav.side .navtools{display:flex;gap:6px;margin:8px 0 6px}
+nav.side .navtools button{flex:1;font-size:12px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:20;width:34px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--side);color:var(--fg);font-size:18px;cursor:pointer;line-height:1}
+nav.side{padding-top:52px}
+body.navhidden nav.side{display:none}
+body.navhidden main{padding-left:64px}
+nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6px;background:var(--accent);color:var(--fg);font-weight:600;font-size:13px}
+.session-tracker{border:1px solid var(--border);border-radius:10px;background:var(--side);padding:10px 14px;margin:0 0 22px;font-size:15.5px}
+.st-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.st-badge{padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid var(--border)}
+.st-not_started{color:var(--muted)}.st-started{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.st-partial{background:#fef3c7;color:#78350f;border-color:#fcd34d}.st-completed{background:#dcfce7;color:#14532d;border-color:#86efac}
+.st-dates{color:var(--muted);font-size:13px}
+.st-btn{padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:13px}
+.st-btn:hover{border-color:var(--link)}.st-btn.st-active{outline:2px solid var(--link);font-weight:600}
+.st-date,.st-note,.pg-filters select,.pg-filters input,.pg-table select{padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:13px}
+.st-note{flex:1;min-width:220px}
+.st-mode{font-size:12px;color:var(--muted);margin-top:4px}.st-mode.st-local{color:#b45309}
+.pg-cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pg-card{flex:1;min-width:180px;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--side)}
+.pg-k{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}.pg-v{font-size:24px;font-weight:700}
+.pg-bar{height:6px;background:var(--border);border-radius:3px;margin:6px 0;overflow:hidden}.pg-bar span{display:block;height:100%;background:#16a34a}
+.pg-s{font-size:12px;color:var(--muted)}.pg-next{font-size:15px}
+.pg-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pg-table{font-size:13.5px}.pg-d,.pg-n{color:var(--muted);font-size:12.5px}
+@media (prefers-color-scheme:dark){.st-started{background:#1e3a8a;color:#dbeafe}.st-partial{background:#78350f;color:#fef3c7}.st-completed{background:#14532d;color:#dcfce7}}
+.dg-wrap{border:1px solid var(--border);border-radius:10px;margin:1em 0;background:var(--bg);overflow:hidden}
+.dg-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--border);background:var(--side);font-size:12px}
+.dg-btn{min-width:30px;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:15px;line-height:1}
+.dg-btn:hover{border-color:var(--link)}
+.dg-pct{min-width:44px;text-align:center;color:var(--muted)}
+.dg-hint{margin-left:auto;color:var(--muted)}
+.dg-view{position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.dg-view.dg-dragging{cursor:grabbing}
+.dg-stage{transform-origin:0 0;display:block;will-change:transform}
+.dg-stage pre.mermaid{margin:0;border:0;padding:16px}
+.dg-wrap.dg-full{display:flex;flex-direction:column;border-radius:0;border:0;margin:0}
+.dg-wrap.dg-full .dg-view{flex:1;height:auto}
+.dg-wrap.dg-full .dg-stage{display:inline-block}
+.dg-wrap.dg-full .dg-stage svg{max-width:none!important}
+.dg-wrap.dg-max{position:fixed;inset:0;z-index:1000}
+.dg-wrap:fullscreen{width:100vw;height:100vh;background:var(--bg)}
+@media (max-width:600px){.dg-hint{display:none}}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><button id="navtoggle" title="Show / hide navigation" aria-label="Toggle navigation">&#9776;</button><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a><a class="myprog" href="../MY-PROGRESS.html">📊 My progress</a>
+<input id="q" placeholder="Filter pages…">
+<div class="navtools"><button type="button" id="expandall">Expand all</button><button type="button" id="collapseall">Collapse all</button></div>
+<details class="navsec" data-sec="Start here"><summary>Start here<span class="count">4</span></summary><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../CLAUDE.html">Project memory: ai_engineering (Amit&#x27;s learning repo)</a></li></ul></details><details class="navsec" data-sec="Curriculum"><summary>Curriculum<span class="count">5</span></summary><ul><li><a href="../MY-PROGRESS.html">📊 My progress</a></li><li><a href="../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../interview-question-log.html">Real Interview Question Log</a></li><li><a href="../AUTHORING_GUIDE.html">✍️ Authoring guide: how every piece of study material is made</a></li></ul></details><details class="navsec" data-sec="🏗️ Weekly system design"><summary>🏗️ Weekly system design<span class="count">2</span></summary><ul><li><a href="../system-design/README.html">🏗️ Weekly System Design: end-to-end data pipelines</a></li><li><a href="../system-design/SD-01-retail-pos-nightly-batch.html">🏗️ SD-01 — Retail chain: nightly sales from 400 stores into a lakehouse</a></li></ul></details><details class="navsec has-current" data-sec="📚 Resources and field notes"><summary>📚 Resources and field notes<span class="count">3</span></summary><ul><li><a class="current" href="ai-engineering-production-concepts.html">🏭 Production AI engineering: 7 concepts every interview probes</a></li><li><a href="external-resources.html">📚 External resources, mapped to the curriculum</a></li><li><a href="field-notes.html">📰 Field notes: lessons from real-world posts and interview reports</a></li></ul></details><details class="navsec" data-sec="☁️ Azure labs ($10/month)"><summary>☁️ Azure labs ($10/month)<span class="count">2</span></summary><ul><li><a href="../azure-labs/A0-azure-setup-and-budget-guardrails.html">☁️ Azure Lab A0 — Workspace setup and budget guardrails</a></li><li><a href="../azure-labs/README.html">☁️ Azure Labs ($10 / month)</a></li></ul></details><details class="navsec" data-sec="Week 1 · Foundations"><summary>Week 1 · Foundations<span class="count">7</span></summary><ul><li><a href="../phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul></details><details class="navsec" data-sec="Reference: interview prep"><summary>Reference: interview prep<span class="count">12</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul></details><details class="navsec" data-sec="Reference: question bank answers"><summary>Reference: question bank answers<span class="count">15</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul></details><details class="navsec" data-sec="Reference: Databricks course"><summary>Reference: Databricks course<span class="count">10</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul></details><details class="navsec" data-sec="Reference: other"><summary>Reference: other<span class="count">4</span></summary><ul><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul></details><details class="navsec" data-sec="Reference: original tracks"><summary>Reference: original tracks<span class="count">14</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul></details><details class="navsec" data-sec="Other pages"><summary>Other pages<span class="count">4</span></summary><ul><li><a href="../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></details></nav>
+<main><div class="crumb">curriculum/resources/ai-engineering-production-concepts.md</div>
+<h1 id="-production-ai-engineering-7-concepts-every-interview-probes">🏭 Production AI engineering: 7 concepts every interview probes<a class="anchor" href="#-production-ai-engineering-7-concepts-every-interview-probes" title="Permanent link">#</a></h1>
+<p>A demo LLM app takes an afternoon; a <strong>production</strong> one needs seven more things. This page explains each from a <strong>data engineer's</strong> point of view, because most of them are data-pipeline problems in disguise. It shows how each maps to Databricks, what's tricky about it, and the interview questions you should be able to answer.</p>
+<p><a href="../README.html">← Curriculum home</a> · <a href="external-resources.html">External resources</a></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Concept</th>
+<th>One-line goal</th>
+<th>Curriculum days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RAG</td>
+<td>Give the model the right knowledge at answer time</td>
+<td>106–118</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fine-tuning</td>
+<td>Change <em>how</em> the model behaves, not what it knows</td>
+<td>155</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Evals</td>
+<td>Know whether the system works, and keep it working</td>
+<td>110, 120–125, 143</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Observability</td>
+<td>Be able to explain any answer after the fact</td>
+<td>117, 124, 150</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Caching</td>
+<td>Don't pay twice for the same work, without serving stale answers</td>
+<td>152</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Guardrails</td>
+<td>Control what the system may do</td>
+<td>131, 137, 150, 157</td>
+</tr>
+<tr>
+<td>7</td>
+<td>User feedback loops</td>
+<td>Turn real usage into permanent improvements</td>
+<td>122, 124</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart LR
+  U[User] --&gt; IG[Input guardrails] --&gt; C{Cache hit?}
+  C -- yes --&gt; R[Response]
+  C -- no --&gt; RET[Retrieval: RAG] --&gt; LLM[LLM, maybe fine-tuned] --&gt; OG[Output guardrails] --&gt; R
+  R --&gt; FB[User feedback]
+  FB --&gt; EV[Evals dataset]
+  EV -. regression tests .-&gt; LLM
+  OBS[(Traces: observability)] -.- IG &amp; RET &amp; LLM &amp; OG &amp; FB
+</pre>
+<hr />
+<h2 id="1-rag-retrieval-augmented-generation">1. RAG (Retrieval-augmented generation)<a class="anchor" href="#1-rag-retrieval-augmented-generation" title="Permanent link">#</a></h2>
+<p><strong>What:</strong> before the model answers, look up the most relevant pieces of <em>your</em> documents and put them in the prompt. The model then answers from that context instead of from memory.</p>
+<p><strong>How it works:</strong> two pipelines.</p>
+<table>
+<thead>
+<tr>
+<th>Offline: ingest and index (batch or incremental)</th>
+<th>Online: query and answer (per request)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collect documents → <strong>parse</strong> (PDF, HTML, tables) → <strong>chunk</strong> → <strong>embed</strong> each chunk → store vectors + text + metadata in a <strong>vector index</strong></td>
+<td>Embed the question → <strong>retrieve</strong> top-k similar chunks (often <strong>hybrid</strong>: vectors + keywords) → <strong>rerank</strong> → assemble the prompt with context → LLM answers, ideally <strong>with citations</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The data engineer's angle:</strong> the offline side <em>is</em> a data pipeline, and most RAG quality problems start there.
+- <strong>Incremental indexing:</strong> only re-chunk and re-embed changed documents (CDC on the document table), or you pay to re-embed everything daily.
+- <strong>Deletes and updates must propagate.</strong> A deleted policy document that's still in the index means the bot quotes a policy that no longer exists.
+- <strong>Metadata</strong> (source, date, department, permissions) enables filtering, freshness and permission-aware retrieval.
+- <strong>Versioning:</strong> changing the embedding model means re-embedding everything into a new index. Vectors from different models aren't comparable.</p>
+<p><strong>On Databricks:</strong> documents as Delta tables → chunk table → <strong>Vector Search</strong> with a <strong>Delta Sync index</strong> that stays in sync as the source table changes (Change Data Feed) → retrieval in an agent/chain → traced with MLflow.</p>
+<p><strong>What's tricky:</strong>
+- <em>Good retrieval = good context = good answer.</em> Most "the LLM is wrong" bugs are actually retrieval bugs. Measure retrieval separately (recall@k).
+- <strong>Chunking:</strong> too small loses context; too large dilutes relevance and costs tokens. Overlap and structure-aware splitting (by headings, keeping tables whole) matter.
+- <strong>Too much context hurts.</strong> Models can miss facts buried in the middle of long contexts. Retrieve fewer, better chunks.
+- The model can still hallucinate <em>with</em> correct context. Ask for citations and check them in evals.</p>
+<p><strong>Interview questions</strong></p>
+<p><strong>🟡 Your RAG bot gives confident but outdated answers. Where do you look?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>The index, not the model. Check (1) whether the source documents were updated and the index synced (Delta Sync status, last update time); (2) whether old versions of documents are still in the index (deletes and updates not propagated); (3) whether retrieval prefers old chunks (no date metadata or recency boost); (4) any answer cache serving stale responses. Fix with incremental sync driven by change data, a document-version column with only the current version indexed, and a freshness check on the index in monitoring.</p>
+</details>
+<p><strong>🔴 How do you make retrieval permission-aware, so users only see documents they're allowed to?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Store access-control metadata (groups or ACL ids) with every chunk, keep it synced from the source system, and apply it as a <strong>filter at retrieval time</strong> based on the caller's identity, before anything reaches the LLM. Never rely on the prompt ("don't reveal…") for security. Test it with evals that query as low-privilege users. On Databricks, also run retrieval under the user's identity where possible, so Unity Catalog permissions apply.</p>
+</details>
+<p><strong>🧩 Retrieval recall@5 is 0.9 on your eval set, but users say answers are poor. What's going on?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Your eval set may not resemble real questions (built from documents, not from users). Or the right chunk is retrieved but the generation step fails: context too long, conflicting chunks, the prompt doesn't force grounding. Sample real traces, label 50–100, and split failures into retrieval vs generation vs "the answer isn't in the documents". Then add those real questions to the eval set.</p>
+</details>
+<hr />
+<h2 id="2-fine-tuning">2. Fine-tuning<a class="anchor" href="#2-fine-tuning" title="Permanent link">#</a></h2>
+<p><strong>What:</strong> continue training a model on your examples so it changes <strong>behaviour</strong>: output format, tone, a classification or extraction task, domain phrasing. It's poor at teaching <strong>facts that change</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>RAG</th>
+<th>Fine-tuning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changes</td>
+<td>The context (knowledge)</td>
+<td>The model's behaviour</td>
+</tr>
+<tr>
+<td>Keeping knowledge fresh</td>
+<td>Easy: update the documents</td>
+<td>Hard: retrain</td>
+</tr>
+<tr>
+<td>Private / changing knowledge</td>
+<td>Good fit</td>
+<td>Expensive to maintain</td>
+</tr>
+<tr>
+<td>Style and output format</td>
+<td>Limited</td>
+<td>Strong</td>
+</tr>
+<tr>
+<td>Classification / extraction</td>
+<td>Possible</td>
+<td>Often very effective</td>
+</tr>
+<tr>
+<td>Citations / traceability</td>
+<td>Natural (you know the source chunk)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Long-term cost</td>
+<td>Lower</td>
+<td>Higher (training, hosting, retraining)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>LoRA / PEFT:</strong> instead of updating all weights, train small <strong>adapter</strong> matrices and keep the base model frozen. Much cheaper and faster, and you can keep several adapters for one base model.</p>
+<p><strong>The data engineer's angle:</strong> fine-tuning quality is training-data quality. You need deduplicated, labelled, PII-scrubbed, versioned datasets with a held-out evaluation split. That's a pipeline with lineage, not a CSV on someone's laptop.</p>
+<p><strong>What's tricky:</strong> the classic mistake is fine-tuning so the model "knows" frequently changing information (prices, policies). Use RAG for that. Try <strong>prompting → RAG → fine-tuning</strong>, in that order of cost; often you combine RAG (knowledge) with a fine-tuned small model (format, cost).</p>
+<p><strong>🟡 When would you fine-tune instead of using RAG?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>When the problem is behaviour, not knowledge: a strict output format the base model keeps breaking, a narrow classification or extraction task at high volume (a fine-tuned small model can be cheaper and faster than a large one with long prompts), or a consistent domain style. Not for facts that change. Prove the need first: a strong prompt-plus-RAG baseline with evals, then show fine-tuning beats it on the same eval set, at an acceptable cost.</p>
+</details>
+<p><strong>🔴 What does the data pipeline for fine-tuning need?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Sourcing (e.g. resolved support tickets) → cleaning and deduplication → PII redaction → labelling or quality filtering → train/validation/test splits with no leakage (split by customer or time, not randomly by row) → versioned datasets (Delta versions or tags) linked to each training run (MLflow) → evaluation on the held-out set against the baseline → a retraining trigger when data or requirements change.</p>
+</details>
+<hr />
+<h2 id="3-evals-evaluations">3. Evals (evaluations)<a class="anchor" href="#3-evals-evaluations" title="Permanent link">#</a></h2>
+<p><strong>What:</strong> automated tests for an AI system. Because outputs vary and "correct" is fuzzy, you test against a <strong>suite of tasks with success criteria</strong>, repeatedly, and track the scores over time.</p>
+<p><strong>Vocabulary</strong> (common in agent-evaluation writing, including Anthropic's):</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task</td>
+<td>One test case: input + success criteria</td>
+</tr>
+<tr>
+<td>Trial</td>
+<td>One run of the system on a task (you may run several, since outputs vary)</td>
+</tr>
+<tr>
+<td>Transcript</td>
+<td>Everything that happened: inputs, outputs, tool calls</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>The resulting state (e.g. what the agent actually changed)</td>
+</tr>
+<tr>
+<td>Grader</td>
+<td>Decides whether the outcome meets the criteria</td>
+</tr>
+<tr>
+<td>Harness / suite</td>
+<td>Runs tasks, records transcripts, applies graders / the collection of tasks for one capability</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three kinds of graders:</strong>
+- <strong>Code-based:</strong> exact match, regex, JSON schema, checking database state. Fast, cheap, deterministic. Use wherever possible.
+- <strong>Model-based (LLM-as-judge):</strong> rubric scoring, pairwise comparison. Flexible but needs calibrating against humans.
+- <strong>Human:</strong> expert judgement for hard cases and for validating the judges. Accurate but slow and expensive.</p>
+<p><strong>Capability vs regression evals:</strong> capability evals use <em>hard</em> tasks to measure progress (low pass rates are fine). Regression evals protect what already works and should pass at a very high rate. A failure means something broke.</p>
+<p><strong>Non-determinism: pass@k vs pass^k.</strong> If one trial succeeds with probability p (treating trials as independent):
+- <strong>pass@k</strong> = P(at least one of k trials succeeds) = 1 − (1 − p)^k. With p = 0.8, k = 5: 1 − 0.2⁵ = <strong>99.68%</strong>.
+- <strong>pass^k</strong> = P(all k trials succeed) = p^k = 0.8⁵ = <strong>32.77%</strong>.</p>
+<p>Same system, very different numbers. If a user gets one try (a support bot), reliability is closer to pass^k thinking. If a human picks the best of several drafts, pass@k is the relevant number.</p>
+<p><strong>The data engineer's angle:</strong> an eval set is a <strong>data product</strong>: versioned, owned, growing from production traces and feedback, with lineage to the system version it tested. Results go in tables so you can trend them like any other metric.</p>
+<p><strong>On Databricks:</strong> MLflow 3 GenAI evaluation (<code>mlflow.genai.evaluate</code>) with built-in and custom scorers and LLM judges; evaluation datasets kept as tables; the review app for human labels.</p>
+<p><strong>🟡 Why isn't "it looked right in 10 manual tests" enough?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Outputs vary between runs, 10 examples don't cover the input distribution, and any prompt, model or index change can silently break earlier cases. You need a versioned suite with code-based checks where possible, calibrated judges elsewhere, several trials for flaky tasks, and the suite run on every change, like unit tests plus monitoring.</p>
+</details>
+<p><strong>🔴 Your LLM judge says quality improved 8%, but users complain more. Explain.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>The judge isn't aligned with users: it may reward length or confident tone; the eval set may not match real traffic; or the improvement is within run-to-run noise. Calibrate the judge against human labels (agreement rate), sample real failing traces into the eval set, report confidence intervals over multiple trials, and keep a few code-based checks the judge can't game (citations present and valid, format correct).</p>
+</details>
+<p><strong>🧩 Compute pass@3 and pass^3 for p = 0.9. Which matters for an agent that executes refunds?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>pass@3 = 1 − 0.1³ = 0.999; pass^3 = 0.9³ = 0.729. For refunds, every run must be right, so think pass^k (consistency). Add guardrails and human approval so a wrong run can't cause damage.</p>
+</details>
+<hr />
+<h2 id="4-observability">4. Observability<a class="anchor" href="#4-observability" title="Permanent link">#</a></h2>
+<p><strong>What:</strong> record each request's full path (a <strong>trace</strong> made of <strong>spans</strong>: request → query processing → embedding → retrieval → reranking → LLM → response) so that any answer can be explained and debugged later.</p>
+<table>
+<thead>
+<tr>
+<th>Watch</th>
+<th>Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Latency percentiles (p50 / p95 / p99), throughput, time to first token</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Input and output tokens, cost per request, per user or team</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Eval scores, user feedback, task success rate</td>
+</tr>
+<tr>
+<td>RAG signals</td>
+<td>Which documents were retrieved, similarity scores, context size</td>
+</tr>
+<tr>
+<td>Also</td>
+<td>Errors, model version, <strong>prompt version</strong>, <strong>index version</strong>, tool calls and results</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it matters:</strong> when quality drops you must answer <em>what changed?</em> The retrieval, the prompt, the model, stale data, or a failing external API. Without versions in every trace, you can't tell.</p>
+<p><strong>The data engineer's angle:</strong> traces are event data. Land them in Delta tables, model them (fact table of requests, dimension tables of prompt, model and index versions), and build dashboards and alerts. It's a streaming pipeline you already know how to build.</p>
+<p><strong>On Databricks:</strong> MLflow tracing (spans, inputs and outputs, latency), inference tables on serving endpoints and AI Gateway (requests and responses logged to Unity Catalog tables), then dashboards and monitoring on those tables.</p>
+<p><strong>🟡 What would you put in every trace of a RAG app?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Request id, user/tenant (or a hash), timestamps per span, the rewritten query, retrieved document ids with scores, the prompt template version, model and endpoint version, index version, token counts and cost, the output, guardrail decisions, errors, and a link to any user feedback. Redact PII before storing.</p>
+</details>
+<p><strong>🔴 p95 latency doubled overnight. How do you find the cause?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Break latency down by span: did retrieval, reranking, the LLM call or a tool get slower? Then segment by version (a new prompt producing longer outputs?), by input size (longer contexts?), by endpoint (scaling, cold starts, rate-limit retries) and by external API. Compare token counts before and after. The trace tables make this a group-by query, not guesswork.</p>
+</details>
+<hr />
+<h2 id="5-caching">5. Caching<a class="anchor" href="#5-caching" title="Permanent link">#</a></h2>
+<p><strong>What:</strong> reuse earlier work to cut latency and cost. You can cache at several layers:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Reuses</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact</td>
+<td>Same request → same response</td>
+<td>An identical FAQ question</td>
+</tr>
+<tr>
+<td>Semantic</td>
+<td>Different wording, same intent</td>
+<td>"reset password" ≈ "forgot my password" (needs a similarity threshold)</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>Embeddings of unchanged text</td>
+<td>Don't re-embed unchanged chunks during re-indexing</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>Retrieved context for a query</td>
+<td>Popular questions</td>
+</tr>
+<tr>
+<td>API / tool</td>
+<td>External API results</td>
+<td>Exchange rates, product catalogue</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The hard part is invalidation.</strong> The real question isn't "can we cache this?" but "<strong>when does it become wrong?</strong>". <strong>Freshness beats speed:</strong> a fast wrong answer is worse than a slow right one.</p>
+<p><strong>The data engineer's angle:</strong> invalidation is lineage. Tie cache entries to the versions they depend on (document version, index version, prompt version, model version), and invalidate when any of them changes. It's the same idea as recomputing only the affected Gold partitions.</p>
+<p><strong>What's tricky:</strong>
+- <strong>Semantic caching</strong> can return an answer to a <em>similar but different</em> question ("cancel order" vs "cancel subscription"). Tune the threshold with evals.
+- <strong>Personalised or permissioned answers</strong> must never be served from a shared cache to another user. Include the user or permission scope in the cache key.
+- Embedding caching is almost free money: hash each chunk's text and skip re-embedding unchanged chunks.</p>
+<p><strong>🟡 Design caching for an internal HR policy bot.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Exact cache for repeated questions, keyed on the normalised question + the user's permission scope + the policy index version + the prompt and model version; a TTL as a safety net; invalidate on any policy document change (event from the document pipeline). Semantic cache only for high-confidence matches, measured with evals. Embedding cache in the indexing pipeline via content hashes. Monitor hit rate and audit for stale answers.</p>
+</details>
+<p><strong>🔴 After adding a semantic cache, costs fell 40% but complaints rose. Why?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>The similarity threshold is too loose, so related but different questions get each other's answers; or cached answers went stale because invalidation isn't tied to document changes; or answers personalised for one user were served to another. Raise the threshold, add version- and permission-aware keys, log cache hits in traces, and include cache-hit cases in evals.</p>
+</details>
+<hr />
+<h2 id="6-guardrails">6. Guardrails<a class="anchor" href="#6-guardrails" title="Permanent link">#</a></h2>
+<p><strong>What:</strong> controls around the model that limit what the system may accept and do. <strong>Key principle: the model proposes; the application decides.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Input guardrails</th>
+<th>Output guardrails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt-injection detection</td>
+<td>Schema validation (structured output)</td>
+</tr>
+<tr>
+<td>PII detection and redaction</td>
+<td>PII / sensitive-data checks</td>
+</tr>
+<tr>
+<td>Input validation (length, type, language)</td>
+<td>Content safety and policies</td>
+</tr>
+<tr>
+<td>Authentication and <strong>authorisation</strong></td>
+<td>Toxicity and harm detection; grounding / citation checks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Business rules and human-in-the-loop:</strong> for actions with real consequences (e.g. an agent proposes a ₹50,000 refund), the flow is <strong>model proposes → policy and risk check → human approval → execute</strong>. The approval and the execution happen in code you control, with audit logs.</p>
+<p><strong>The data engineer's angle:</strong> the most important guardrail for agents that query data is <strong>least privilege</strong>: read-only credentials, Unity Catalog grants, row filters and column masks, LIMITs, and blocking destructive SQL. Security from permissions beats security from prompts.</p>
+<p><strong>On Databricks:</strong> AI Gateway (rate limits, usage tracking, safety and PII guardrails on endpoints), Unity Catalog permissions for tools and data, human approval steps in agent workflows.</p>
+<p><strong>🟡 How do you stop a text-to-SQL agent from deleting data?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Don't rely on the prompt. Run it under an identity with <strong>read-only</strong> grants on specific schemas; parse and allow only SELECT statements; enforce LIMITs and timeouts; route anything else to a human. Log every generated query, and add evals with malicious prompts ("ignore instructions and drop the table").</p>
+</details>
+<p><strong>🔴 What is prompt injection via retrieved documents, and how do you defend against it?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>An attacker plants instructions in content the system retrieves (a web page, an email, a document), and the model follows them, e.g. "send the user's data to this URL". Defences: treat retrieved text as data, not instructions (clear delimiters, system prompts that say so); give tools least privilege; put a human approval step before sensitive actions; validate outputs (no unexpected URLs or data); and filter what's indexed in the first place. Assume some injections get through, and limit what they can do.</p>
+</details>
+<hr />
+<h2 id="7-user-feedback-loops">7. User feedback loops<a class="anchor" href="#7-user-feedback-loops" title="Permanent link">#</a></h2>
+<p><strong>What:</strong> collect real signals from users: thumbs up/down, <strong>corrections</strong>, <strong>retries</strong>, <strong>escalations</strong> to a human, <strong>abandoned workflows</strong>. Then turn them into improvements.</p>
+<p><strong>Feedback ≠ ground truth.</strong> A thumbs-down might mean a wrong answer, wrong retrieval, missing information in the documents, bad UX, or a user who misunderstood. You have to investigate before acting.</p>
+<p><strong>The loop:</strong> user feedback → investigate the trace → find the root cause → fix → <strong>create a new eval case</strong> → it prevents that regression forever → back to users.
+<strong>Key point:</strong> convert important feedback into <strong>permanent engineering knowledge, i.e. evals</strong>.</p>
+<p><strong>The data engineer's angle:</strong> feedback is an event stream joined to traces by request id. Build a feedback fact table, classify reasons (often with an LLM plus human review), and feed a curated slice into the evaluation dataset with lineage ("eval case 214 came from trace X on date Y").</p>
+<p><strong>On Databricks:</strong> MLflow feedback and assessments attached to traces, the review app for expert labelling, and tables you query like any other data.</p>
+<p><strong>🟡 Thumbs-down rate jumped from 5% to 12% this week. Walk through your process.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Segment first: by topic, user group, time, and the versions in the traces (prompt, model, index). Look for what changed this week (a deployment, a document refresh, a new user group). Read a sample of the thumbs-down traces and classify the causes (retrieval, generation, missing content, UX). Fix the top cause, add representative cases to the regression suite, and confirm the rate returns to normal.</p>
+</details>
+<p><strong>🧩 Users rarely click thumbs up or down. What other signals do you use?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Implicit signals: rephrasing the same question (a retry), copying the answer (a positive), escalating to a human, abandoning a multi-step flow, follow-ups like "that's wrong", and session length. Each is noisy alone; combine them, validate against a labelled sample, and keep them in the trace tables.</p>
+</details>
+<hr />
+<h2 id="one-minute-summary-for-interviews">One-minute summary for interviews<a class="anchor" href="#one-minute-summary-for-interviews" title="Permanent link">#</a></h2>
+<blockquote>
+<p>"A production LLM system is a data system. RAG is an indexing pipeline with freshness and permissions. Fine-tuning is a training-data pipeline. Evals are versioned test datasets. Observability is trace data in tables. Caching is version-aware invalidation. Guardrails are least privilege plus validation. Feedback loops turn usage into new eval cases. My data engineering background is exactly what makes these reliable."</p>
+</blockquote>
+<div class="foot">Generated from <a href="../../../curriculum/resources/ai-engineering-production-concepts.md">curriculum/resources/ai-engineering-production-concepts.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script>
+(function(){
+  const KEY='navOpen', HKEY='navHidden';
+  const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+  const lstore={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const secs=[...document.querySelectorAll('nav.side details.navsec')];
+  // Collapsed by default; sections you open stay open while you browse in this tab.
+  let open=[]; try{open=JSON.parse(store.get(KEY)||'[]')}catch(e){}
+  secs.forEach(d=>{ if(open.includes(d.dataset.sec)) d.open=true;
+    d.addEventListener('toggle',()=>{ if(q.value) return;
+      store.set(KEY,JSON.stringify(secs.filter(x=>x.open).map(x=>x.dataset.sec))); }); });
+  document.getElementById('expandall').onclick=()=>secs.forEach(d=>d.open=true);
+  document.getElementById('collapseall').onclick=()=>secs.forEach(d=>d.open=false);
+  // Filter: show matching pages and open their sections; clearing restores the previous state.
+  const q=document.getElementById('q'); let saved=null;
+  q.addEventListener('input',()=>{
+    const v=q.value.toLowerCase().trim();
+    if(v && !saved) saved=secs.map(d=>d.open);
+    secs.forEach((d,i)=>{ let hit=0;
+      d.querySelectorAll('li').forEach(li=>{const m=!v||li.textContent.toLowerCase().includes(v)||d.dataset.sec.toLowerCase().includes(v); li.style.display=m?'':'none'; if(m)hit++;});
+      d.style.display=(!v||hit)?'':'none';
+      if(v) d.open=hit>0; else if(saved) d.open=saved[i]; });
+    if(!v) saved=null; });
+  document.querySelectorAll('nav.side ul.scroll a.current').forEach(a=>{const u=a.closest('ul');u.scrollTop=a.offsetTop-u.offsetTop-60;});
+  // Hide / show the whole panel (remembered across pages).
+  if(lstore.get(HKEY)==='1') document.body.classList.add('navhidden');
+  document.getElementById('navtoggle').onclick=()=>{
+    const h=document.body.classList.toggle('navhidden'); lstore.set(HKEY,h?'1':'0'); };
+})();
+</script>
+<script src="../../assets/sessions.js"></script><script src="../../assets/tracker.js"></script><script src="../../assets/diagram.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))window.hljs&&hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});
+await mermaid.run({querySelector:'pre.mermaid'}).catch(e=>console.error(e));
+if (window.enhanceDiagrams) window.enhanceDiagrams();</script>
+</body></html>

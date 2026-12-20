@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📰 Field notes: lessons from real-world posts and interview reports</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:18px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:320px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:15.5px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 40px 80px;max-width:none}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%;font-size:17px}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:15.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+nav.side details.navsec{border:0;padding:0;margin:2px 0;background:none;border-radius:0}
+nav.side details.navsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+nav.side details.navsec>summary::-webkit-details-marker{display:none}
+nav.side details.navsec>summary::before{content:"";flex-shrink:0;width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor;transition:transform .15s}
+nav.side details.navsec[open]>summary::before{transform:rotate(90deg)}
+nav.side details.navsec>summary:hover{background:var(--accent);color:var(--fg)}
+nav.side details.navsec.has-current>summary{color:var(--link)}
+nav.side details.navsec>summary .count{margin-left:auto;font-weight:400;font-size:11px;opacity:.7}
+nav.side details.navsec ul{padding-left:12px;margin:2px 0 8px}
+nav.side details.navsec ul.scroll{max-height:196px;overflow-y:auto;border-left:2px solid var(--border);padding-right:4px;scrollbar-width:thin}
+nav.side .navtools{display:flex;gap:6px;margin:8px 0 6px}
+nav.side .navtools button{flex:1;font-size:12px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:20;width:34px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--side);color:var(--fg);font-size:18px;cursor:pointer;line-height:1}
+nav.side{padding-top:52px}
+body.navhidden nav.side{display:none}
+body.navhidden main{padding-left:64px}
+nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6px;background:var(--accent);color:var(--fg);font-weight:600;font-size:13px}
+.session-tracker{border:1px solid var(--border);border-radius:10px;background:var(--side);padding:10px 14px;margin:0 0 22px;font-size:15.5px}
+.st-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.st-badge{padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid var(--border)}
+.st-not_started{color:var(--muted)}.st-started{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.st-partial{background:#fef3c7;color:#78350f;border-color:#fcd34d}.st-completed{background:#dcfce7;color:#14532d;border-color:#86efac}
+.st-dates{color:var(--muted);font-size:13px}
+.st-btn{padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:13px}
+.st-btn:hover{border-color:var(--link)}.st-btn.st-active{outline:2px solid var(--link);font-weight:600}
+.st-date,.st-note,.pg-filters select,.pg-filters input,.pg-table select{padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:13px}
+.st-note{flex:1;min-width:220px}
+.st-mode{font-size:12px;color:var(--muted);margin-top:4px}.st-mode.st-local{color:#b45309}
+.pg-cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pg-card{flex:1;min-width:180px;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--side)}
+.pg-k{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}.pg-v{font-size:24px;font-weight:700}
+.pg-bar{height:6px;background:var(--border);border-radius:3px;margin:6px 0;overflow:hidden}.pg-bar span{display:block;height:100%;background:#16a34a}
+.pg-s{font-size:12px;color:var(--muted)}.pg-next{font-size:15px}
+.pg-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pg-table{font-size:13.5px}.pg-d,.pg-n{color:var(--muted);font-size:12.5px}
+@media (prefers-color-scheme:dark){.st-started{background:#1e3a8a;color:#dbeafe}.st-partial{background:#78350f;color:#fef3c7}.st-completed{background:#14532d;color:#dcfce7}}
+.dg-wrap{border:1px solid var(--border);border-radius:10px;margin:1em 0;background:var(--bg);overflow:hidden}
+.dg-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--border);background:var(--side);font-size:12px}
+.dg-btn{min-width:30px;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:15px;line-height:1}
+.dg-btn:hover{border-color:var(--link)}
+.dg-pct{min-width:44px;text-align:center;color:var(--muted)}
+.dg-hint{margin-left:auto;color:var(--muted)}
+.dg-view{position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.dg-view.dg-dragging{cursor:grabbing}
+.dg-stage{transform-origin:0 0;display:block;will-change:transform}
+.dg-stage pre.mermaid{margin:0;border:0;padding:16px}
+.dg-wrap.dg-full{display:flex;flex-direction:column;border-radius:0;border:0;margin:0}
+.dg-wrap.dg-full .dg-view{flex:1;height:auto}
+.dg-wrap.dg-full .dg-stage{display:inline-block}
+.dg-wrap.dg-full .dg-stage svg{max-width:none!important}
+.dg-wrap.dg-max{position:fixed;inset:0;z-index:1000}
+.dg-wrap:fullscreen{width:100vw;height:100vh;background:var(--bg)}
+@media (max-width:600px){.dg-hint{display:none}}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><button id="navtoggle" title="Show / hide navigation" aria-label="Toggle navigation">&#9776;</button><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a><a class="myprog" href="../MY-PROGRESS.html">📊 My progress</a>
+<input id="q" placeholder="Filter pages…">
+<div class="navtools"><button type="button" id="expandall">Expand all</button><button type="button" id="collapseall">Collapse all</button></div>
+<details class="navsec" data-sec="Start here"><summary>Start here<span class="count">4</span></summary><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../CLAUDE.html">Project memory: ai_engineering (Amit&#x27;s learning repo)</a></li></ul></details><details class="navsec" data-sec="Curriculum"><summary>Curriculum<span class="count">5</span></summary><ul><li><a href="../MY-PROGRESS.html">📊 My progress</a></li><li><a href="../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../interview-question-log.html">Real Interview Question Log</a></li><li><a href="../AUTHORING_GUIDE.html">✍️ Authoring guide: how every piece of study material is made</a></li></ul></details><details class="navsec" data-sec="🏗️ Weekly system design"><summary>🏗️ Weekly system design<span class="count">2</span></summary><ul><li><a href="../system-design/README.html">🏗️ Weekly System Design: end-to-end data pipelines</a></li><li><a href="../system-design/SD-01-retail-pos-nightly-batch.html">🏗️ SD-01 — Retail chain: nightly sales from 400 stores into a lakehouse</a></li></ul></details><details class="navsec has-current" data-sec="📚 Resources and field notes"><summary>📚 Resources and field notes<span class="count">3</span></summary><ul><li><a href="ai-engineering-production-concepts.html">🏭 Production AI engineering: 7 concepts every interview probes</a></li><li><a href="external-resources.html">📚 External resources, mapped to the curriculum</a></li><li><a class="current" href="field-notes.html">📰 Field notes: lessons from real-world posts and interview reports</a></li></ul></details><details class="navsec" data-sec="☁️ Azure labs ($10/month)"><summary>☁️ Azure labs ($10/month)<span class="count">2</span></summary><ul><li><a href="../azure-labs/A0-azure-setup-and-budget-guardrails.html">☁️ Azure Lab A0 — Workspace setup and budget guardrails</a></li><li><a href="../azure-labs/README.html">☁️ Azure Labs ($10 / month)</a></li></ul></details><details class="navsec" data-sec="Week 1 · Foundations"><summary>Week 1 · Foundations<span class="count">7</span></summary><ul><li><a href="../phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul></details><details class="navsec" data-sec="Reference: interview prep"><summary>Reference: interview prep<span class="count">12</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul></details><details class="navsec" data-sec="Reference: question bank answers"><summary>Reference: question bank answers<span class="count">15</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul></details><details class="navsec" data-sec="Reference: Databricks course"><summary>Reference: Databricks course<span class="count">10</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul></details><details class="navsec" data-sec="Reference: other"><summary>Reference: other<span class="count">4</span></summary><ul><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul></details><details class="navsec" data-sec="Reference: original tracks"><summary>Reference: original tracks<span class="count">14</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul></details><details class="navsec" data-sec="Other pages"><summary>Other pages<span class="count">4</span></summary><ul><li><a href="../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></details></nav>
+<main><div class="crumb">curriculum/resources/field-notes.md</div>
+<h1 id="-field-notes-lessons-from-real-world-posts-and-interview-reports">📰 Field notes: lessons from real-world posts and interview reports<a class="anchor" href="#-field-notes-lessons-from-real-world-posts-and-interview-reports" title="Permanent link">#</a></h1>
+<p>Distilled from the LinkedIn and Instagram posts you shared (December 2026): practitioners' war stories, interview reports, job posts and platform news. Each lesson says <strong>what it means</strong>, <strong>where it lives in the curriculum</strong>, and how to <strong>practise</strong> it. Claims that were checked against official docs say so; claims that couldn't be checked are marked <em>as reported</em>.</p>
+<p><a href="../README.html">← Curriculum home</a> · <a href="ai-engineering-production-concepts.html">Production AI concepts</a> · <a href="external-resources.html">External resources</a> · <a href="../interview-question-log.html">Real interview question log</a></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Lesson</th>
+<th>Weeks</th>
+<th>Practise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Databricks product names in 2026</td>
+<td>all</td>
+<td>Use the new names in answers</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Incremental loads done right</td>
+<td>5–6</td>
+<td>Drill 2.5, RQ-007</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Late data: three techniques, three problems</td>
+<td>6–7</td>
+<td>Drill 04</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SQL correctness traps</td>
+<td>1–2</td>
+<td>Drills 1.15–1.17</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Performance: fix the layout before the compute</td>
+<td>3–4</td>
+<td>Week 4 labs</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Production debugging and operations</td>
+<td>3–4, 10</td>
+<td>RQ-010, Azure lab A1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Self-healing pipelines and agentic data platforms</td>
+<td>21</td>
+<td>Project 3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Interviews in the AI era</td>
+<td>14, 26</td>
+<td>Drill 1.16, RQ-011</td>
+</tr>
+<tr>
+<td>9</td>
+<td>The architecture landscape</td>
+<td>8, 12, 23</td>
+<td>System-design weeks</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Market signals and your portfolio</td>
+<td>14, 25</td>
+<td>Portfolio week</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Startup ideas that fit your skills</td>
+<td>—</td>
+<td>Optional</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-databricks-product-names-in-2026">1. Databricks product names in 2026<a class="anchor" href="#1-databricks-product-names-in-2026" title="Permanent link">#</a></h2>
+<p>Databricks renamed several products in 2026. <strong>Checked against Databricks' official "Renamed and deprecated product names" page and release notes.</strong> Old names still appear in older docs, code, APIs and in many interviewers' questions, so know both and answer with the current one.</p>
+<table>
+<thead>
+<tr>
+<th>Current name</th>
+<th>Former name(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declarative Automation Bundles</td>
+<td>Databricks Asset Bundles (CLI and config unchanged)</td>
+</tr>
+<tr>
+<td>Databricks AI Search</td>
+<td>Vector Search, Mosaic AI Vector Search</td>
+</tr>
+<tr>
+<td>Unity Gateway</td>
+<td>AI Gateway, Mosaic AI Gateway</td>
+</tr>
+<tr>
+<td>OpenSharing</td>
+<td>Delta Sharing</td>
+</tr>
+<tr>
+<td>Genie Agents</td>
+<td>Genie spaces</td>
+</tr>
+<tr>
+<td>Genie Code</td>
+<td>Databricks Assistant</td>
+</tr>
+<tr>
+<td>Genie One</td>
+<td>Databricks One</td>
+</tr>
+<tr>
+<td>Lakeflow Jobs</td>
+<td>Databricks Workflows</td>
+</tr>
+<tr>
+<td>Lakeflow Spark Declarative Pipelines</td>
+<td>Delta Live Tables (DLT), Lakeflow Declarative Pipelines</td>
+</tr>
+<tr>
+<td>AUTO CDC</td>
+<td>APPLY CHANGES</td>
+</tr>
+<tr>
+<td>Git folders</td>
+<td>Databricks Repos</td>
+</tr>
+<tr>
+<td>Data + AI Platform</td>
+<td>Data Intelligence Platform, Lakehouse Platform</td>
+</tr>
+<tr>
+<td>Data profiling</td>
+<td>Lakehouse Monitoring</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Interview tip:</strong> "In Delta Live Tables, now Lakeflow Spark Declarative Pipelines, I'd…" shows you're current without confusing an interviewer who learned the old names. A rename is usually not a breaking change.</p>
+</blockquote>
+<hr />
+<h2 id="2-incremental-loads-done-right">2. Incremental loads done right<a class="anchor" href="#2-incremental-loads-done-right" title="Permanent link">#</a></h2>
+<p>A very common design question (logged as <strong>RQ-007</strong>): <em>"Load only new and changed records daily from a source with millions of rows. How do you detect changes, and what if the pipeline fails halfway?"</em></p>
+<p><strong>The answer, as a sequence:</strong>
+1. <strong>Find a reliable change signal:</strong> a <code>last_updated</code> timestamp, an increasing ID, or (best) the source's change data capture feed. Ask whether the timestamp is set by the database or by the app (apps forget to update it).
+2. <strong>Keep a watermark in a control table:</strong> the last successfully processed value, per table.
+3. <strong>Read with a lookback:</strong> <code>last_updated &gt; watermark - 1 day</code>, so records committed late with older timestamps aren't missed forever.
+4. <strong>Apply with MERGE (upsert) on the business key,</strong> so re-reading the lookback window creates no duplicates: idempotent.
+5. <strong>Handle deletes:</strong> hard deletes are invisible to a timestamp filter. Use CDC, or periodic full key comparisons, and keep them as <strong>soft deletes</strong> (<code>is_deleted = true</code>) so reports can exclude them and history survives.
+6. <strong>Advance the watermark only after the load commits,</strong> ideally in the same transaction. Never before.
+7. <strong>Monitor</strong> inserted/updated/deleted counts per run and alert on anomalies.</p>
+<p><strong>Full load vs incremental:</strong> don't over-engineer. A small dimension table that reloads in under a minute should simply be fully reloaded (truncate-and-load, or an atomic overwrite): simpler, and never stale. Incremental is for large, growing fact tables.</p>
+<p><strong>On Databricks:</strong> Auto Loader or Lakeflow Connect for ingestion, <code>MERGE INTO</code> on Delta, <strong>AUTO CDC</strong> in Lakeflow pipelines for change feeds, Change Data Feed for downstream consumers.</p>
+<p><strong>Practise:</strong> <a href="../../01-data-engineering/interview-prep/drills/README.html">drill 2.5</a> (watermark + lookback + MERGE + soft delete + control table, graded after two runs) and RQ-002 / drill 2.1–2.4 (idempotency).</p>
+<p><strong>🟡 Why must the watermark move only after a successful load?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>If the watermark advances first and the load then fails, the next run starts after records that were never loaded, so they're silently lost. Updating it in the same transaction as the load (or strictly after a confirmed commit) means a failure leaves the old watermark, and the rerun simply reprocesses the window. MERGE makes that reprocessing safe.</p>
+</details>
+<p><strong>🧩 Your incremental job uses <code>updated_at &gt; watermark</code>. Finance says some records changed in the source never reached the warehouse. Possible causes?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>(1) Late commits: a transaction started before the watermark time committed after the run, with an older <code>updated_at</code>, so add a lookback window. (2) The app updated rows without touching <code>updated_at</code>. (3) Hard deletes, which a timestamp can't see. (4) Clock or time zone differences between source and pipeline. (5) The watermark was taken from the run time instead of the max loaded value. Fix with a lookback + MERGE, CDC where possible, and a periodic reconciliation of counts/sums by key range.</p>
+</details>
+<hr />
+<h2 id="3-late-data-three-techniques-three-problems">3. Late data: three techniques, three problems<a class="anchor" href="#3-late-data-three-techniques-three-problems" title="Permanent link">#</a></h2>
+<p>They're complementary, not interchangeable:</p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Answers</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Watermark + allowed lateness</strong> (streaming)</td>
+<td>"When is this window complete, and how long do we accept corrections?"</td>
+<td>Week 7, <code>withWatermark</code></td>
+</tr>
+<tr>
+<td><strong>Rolling lookback</strong> (batch)</td>
+<td>"Repair the last N days on every run" (needs idempotent writes)</td>
+<td><a href="../../01-data-engineering/interview-prep/drills/README.html">Drill 04</a>, exercise 4.3</td>
+</tr>
+<tr>
+<td><strong>Bitemporal model</strong></td>
+<td>"What do we know <em>now</em> was true on Monday?" vs "What did we <em>believe</em> on Monday?"</td>
+<td>Exercise 4.4; Delta time travel helps</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-sql-correctness-traps">4. SQL correctness traps<a class="anchor" href="#4-sql-correctness-traps" title="Permanent link">#</a></h2>
+<p>Interviewers love queries that run without errors and return the wrong answer.</p>
+<ul>
+<li><strong><code>NOT IN</code> with a NULL</strong> returns nothing: <code>id NOT IN (1, NULL)</code> means <code>id &lt;&gt; 1 AND id &lt;&gt; NULL</code>, and the second part is UNKNOWN. Use <code>NOT EXISTS</code> or a left anti join. (<strong>RQ-008</strong>, drill <strong>1.15</strong>)</li>
+<li><strong>Latest record per key</strong> (<strong>RQ-009</strong>, drill <strong>1.17</strong>): ROW_NUMBER over <code>ORDER BY updated_at DESC</code> is only half the answer. Expect follow-ups: ties (add a deterministic tie-breaker such as a record ID or sequence number), NULL timestamps (decide and write <code>NULLS LAST</code>), "why not MAX + join back?" (it returns every tied row), and "keep all rows sharing the latest timestamp" (RANK or DENSE_RANK = 1).</li>
+<li><strong>DISTINCT to hide duplicates</strong> (drill <strong>1.16</strong>): <code>SELECT DISTINCT</code> or <code>SUM(DISTINCT …)</code> after a join usually hides a grain problem and can drop genuine rows. Fix the join: aggregate to the right grain first.</li>
+</ul>
+<hr />
+<h2 id="5-performance-fix-the-layout-before-the-compute">5. Performance: fix the layout before the compute<a class="anchor" href="#5-performance-fix-the-layout-before-the-compute" title="Permanent link">#</a></h2>
+<p>A theme across many posts: <strong>most slow queries are storage-layout problems, not cluster-size problems.</strong> Turning on Photon or a bigger cluster just makes bad layout more expensive.</p>
+<p><strong>What to check, in order:</strong>
+1. <strong>File count and size.</strong> Thousands of tiny files mean slow metadata listing and task overhead, and can even cause out-of-memory errors at planning time. One reported case: ~300,000 files of ~25 KB in an unpartitioned Hive table; selecting fewer columns and adding LIMIT didn't help; rewriting into ~1,600 files did. On Delta: <code>OPTIMIZE</code>, auto compaction and optimized writes, or predictive optimization.
+2. <strong>Data skipping.</strong> In the query profile, compare files pruned vs total files. If few are pruned, the layout doesn't match the filter. Use <strong>liquid clustering</strong> on the columns you filter by (<code>ALTER TABLE … CLUSTER BY (event_time)</code> then <code>OPTIMIZE</code>). Delta collects min/max statistics on the first 32 columns by default (<code>delta.dataSkippingNumIndexedCols</code>), so a filter column outside them can't skip.
+3. <strong>Sargable filters.</strong> Don't wrap the filtered column in a function: <code>WHERE DATE(created_at) = '2026-12-01'</code> can't use statistics as well as <code>created_at &gt;= '2026-12-01' AND created_at &lt; '2026-12-02'</code>. Pass native TIMESTAMP parameters, not strings cast at query time.
+4. <strong>Legacy partitioning</strong> that doesn't match today's filters, and <strong>MERGE without a boundary</strong> (a merge condition with no date/cluster predicate rewrites far more files than needed).
+5. <strong>Then</strong> the query: read only needed columns (no <code>SELECT *</code> on wide tables), <code>UNION ALL</code> when duplicates are impossible (UNION adds a dedupe), aggregate before joining, <code>approx_count_distinct</code> for dashboards on billions of rows.</p>
+<p><strong>The habit to build:</strong> read the plan or query profile before guessing (<code>EXPLAIN</code>, <code>df.explain("formatted")</code>).</p>
+<p><strong>🔴 A selective query on a billion-row Delta table takes minutes to return 10 rows. Walk through it.</strong> (RQ-003)</p>
+<details>
+<summary>Model answer</summary>
+<p>Open the query profile: files read vs files pruned. If most files are read, it's layout: check file count/size (compaction), whether the filter column is clustered (liquid clustering + OPTIMIZE) and within the stats-collected columns, and whether the filter is sargable (no CAST or function on the column, native typed parameters). Only if pruning is good and it's still slow, look at compute (skew, spills). A bigger cluster doesn't fix reading 10,000 unnecessary files.</p>
+</details>
+<hr />
+<h2 id="6-production-debugging-and-operations">6. Production debugging and operations<a class="anchor" href="#6-production-debugging-and-operations" title="Permanent link">#</a></h2>
+<p><strong>"The pipeline failed (or has been running for 2 hours) at 2 AM. What do you check first?"</strong> (<strong>RQ-010</strong>). Don't start by resizing the cluster. Be systematic:
+1. <strong>Locate it:</strong> job run details: which task and stage, driver and executor logs, what changed since the last good run (code, data volume, schema, config).
+2. <strong>Read the plan:</strong> <code>explain("formatted")</code> and the query profile / Spark UI: unexpected shuffles, a lost broadcast, an exploding join.
+3. <strong>Check for skew:</strong> <code>groupBy(key).count()</code> ordered descending; in the Spark UI, uneven task durations, spill to disk, GC time, failed executors.
+4. <strong>Protect the data before rerunning:</strong> did the failed run partially write? Is the write idempotent? Check the Delta history (<code>DESCRIBE HISTORY</code>).
+5. <strong>Recover safely:</strong> fix the root cause, rerun from the right stage, reconcile the outputs.
+6. <strong>Prevent:</strong> add the check or alert that would have caught it earlier.</p>
+<p>A production failure often isn't a compute problem at all: duplicate source records, a bad join, a missing input file, or an orchestration issue.</p>
+<p><strong>Deeper memory problems</strong> (from a Databricks performance post): platform logs are transient, so set up <strong>cluster log delivery</strong> to storage; driver swapping and long GC pauses may need heap and thread dumps to diagnose; precise evidence (growth rates, dumps) gets support tickets resolved.</p>
+<p><strong>Autoscaling vs auto-termination</strong> (<em>as reported</em> in a post; check current docs for numbers): autoscaling changes worker count during a run (scale-down waits are shorter for jobs compute than for all-purpose compute); auto-termination shuts down an idle cluster. The post advises not combining Spark's own <code>spark.dynamicAllocation.enabled</code> with Databricks autoscaling, since two mechanisms then manage the same workers.</p>
+<hr />
+<h2 id="7-self-healing-pipelines-and-agentic-data-platforms">7. Self-healing pipelines and agentic data platforms<a class="anchor" href="#7-self-healing-pipelines-and-agentic-data-platforms" title="Permanent link">#</a></h2>
+<p>Two posts describe where data operations are heading, and they map directly onto <strong>Project 3 (data incident agent, Week 21)</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What the platform does</th>
+<th>In your Project 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detect</td>
+<td>Spot failures, anomalies, reconciliation mismatches</td>
+<td>Quality results, freshness/volume checks on system tables</td>
+</tr>
+<tr>
+<td>Diagnose</td>
+<td>Find root causes from logs, metadata, lineage, past incidents</td>
+<td>Agent tools over job runs, lineage, query history</td>
+</tr>
+<tr>
+<td>Assess</td>
+<td>Work out downstream impact</td>
+<td>Lineage-based blast radius</td>
+</tr>
+<tr>
+<td>Resolve</td>
+<td>Run predefined or AI-recommended fixes</td>
+<td>Proposes actions; <strong>human approves</strong> (guardrails)</td>
+</tr>
+<tr>
+<td>Validate</td>
+<td>Re-check quality and source-to-target reconciliation</td>
+<td>Reconciliation queries</td>
+</tr>
+<tr>
+<td>Learn</td>
+<td>Capture resolution patterns</td>
+<td>Incident history becomes eval cases</td>
+</tr>
+</tbody>
+</table>
+<p>Another practitioner built an "agentic data platform" in public: Olist data → dlt → DuckDB → dbt (60 tests) → Dagster. An <strong>independent Python reconciliation caught a time zone bug</strong> that all 60 dbt tests missed. Their roadmap (inject incidents → compare rule-based diagnostics with an AI agent → move to Databricks → evaluate cost and business impact) is almost exactly Projects 1 and 3 of this curriculum. That's a good sign your portfolio story matches what the market finds interesting. Start with recurring, high-impact issues; the goal is less firefighting, not replacing engineers.</p>
+<hr />
+<h2 id="8-interviews-in-the-ai-era">8. Interviews in the AI era<a class="anchor" href="#8-interviews-in-the-ai-era" title="Permanent link">#</a></h2>
+<p>Reported interview patterns:
+- <strong>"Solve it another way."</strong> Then cross-questioning to check you understand rather than recite (or use an AI tool live).
+- <strong>"Are you sure?"</strong> after you call a query correct. They're testing whether you can defend your reasoning <em>and</em> spot what you missed. Re-check edge cases out loud: NULLs, duplicates, ties, empty input, time zones.
+- <strong>Review AI-generated code.</strong> AI writes plausible SQL that misses edge cases, misreads business rules, or is inefficient. You're expected to find that.</p>
+<p>Generating SQL is easy; generating SQL that respects <strong>years of business logic</strong> is the hard part. That's why documentation, metric definitions (semantic layers) and clean code matter more, not less, once AI writes code.</p>
+<p><strong>Practise (RQ-011):</strong> drill <strong>1.16</strong>. Then make it a weekly habit: ask an AI tool to solve one drill, and critique its answer before checking it. Write down the flaw you found.</p>
+<p><strong>🟡 "AI can write SQL now. Why should we hire a data engineer?"</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Writing code was never the hardest part. The value is in designing reliable architectures, encoding business rules correctly, guaranteeing data quality and consistency, controlling performance and cost, and debugging production failures, plus knowing when generated code is subtly wrong. AI makes good engineers faster; it raises the bar on judgement and review.</p>
+</details>
+<hr />
+<h2 id="9-the-architecture-landscape">9. The architecture landscape<a class="anchor" href="#9-the-architecture-landscape" title="Permanent link">#</a></h2>
+<p><strong>dbt</strong> (the T in ELT): SQL models + YAML sources/tests + macros. <code>ref()</code> and <code>source()</code> build the dependency graph; dbt compiles Jinja to SQL and runs it on the warehouse (Databricks, Snowflake, BigQuery, Postgres…). <code>dbt build</code> runs models <em>and</em> tests in order: if a test fails (e.g. duplicate <code>order_id</code> in <code>stg_orders</code>), downstream models like <code>fct_orders</code> are skipped. Why teams use it: Git history, lineage, tests, reusable SQL. dbt runs well on Databricks, and many job posts ask for it.</p>
+<p><strong>Semantic layers and lock-in.</strong> Define metrics once (dbt metrics, <strong>Cube Core</strong>, Databricks metric views) so every BI tool and AI agent gets the same "revenue". The debate: decoupled semantic layer (portable) vs one vendor's integrated stack (faster to change). The durable point: open storage (Delta / Iceberg / Parquet) + version-controlled semantics make the <strong>compute engine swappable</strong> (heavy jobs on Databricks or Snowflake; ad-hoc queries on DuckDB, which can now also query many external systems through extensions).</p>
+<p><strong>Modelling depends on the engine.</strong> Normalised schemas suit transactional databases; columnar engines such as ClickHouse favour wide, denormalised tables because joins are expensive and scans are cheap. Star schemas sit in between (Week 12).</p>
+<p><strong>Databricks + Microsoft Fabric</strong> are often complementary in Azure shops: heavy PySpark, streaming, ML/GenAI and Unity Catalog governance in Databricks; Power BI-centric analytics in Fabric, reading the same Delta tables through OneLake shortcuts (no copies).</p>
+<p><strong>Same layers, different names</strong>, across platforms (useful for "how would this work on X?"):</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Databricks</th>
+<th>AWS</th>
+<th>Azure / Fabric</th>
+<th>GCP</th>
+<th>Snowflake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Governance</td>
+<td>Unity Catalog</td>
+<td>Lake Formation / SageMaker Catalog</td>
+<td>Purview</td>
+<td>Dataplex</td>
+<td>Horizon</td>
+</tr>
+<tr>
+<td>Open table format</td>
+<td>Delta Lake (+ Iceberg)</td>
+<td>Iceberg</td>
+<td>OneLake (Delta)</td>
+<td>BigLake (Iceberg)</td>
+<td>Iceberg (Open Catalog)</td>
+</tr>
+<tr>
+<td>SQL engine</td>
+<td>Databricks SQL</td>
+<td>Redshift / Athena</td>
+<td>Fabric Warehouse</td>
+<td>BigQuery</td>
+<td>Snowflake</td>
+</tr>
+<tr>
+<td>Spark / Python</td>
+<td>Spark (Photon)</td>
+<td>EMR / Glue</td>
+<td>Fabric Spark</td>
+<td>Dataproc</td>
+<td>Snowpark</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>Lakeflow Jobs / pipelines</td>
+<td>Step Functions / MWAA</td>
+<td>Data Factory</td>
+<td>Composer / Dataform</td>
+<td>Tasks / Dynamic Tables</td>
+</tr>
+<tr>
+<td>AI platform</td>
+<td>Mosaic AI / Agent Bricks</td>
+<td>Bedrock / SageMaker</td>
+<td>Azure AI Foundry</td>
+<td>Vertex AI</td>
+<td>Cortex</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Same problems, new names.</strong> Raw/stage/prod became bronze/silver/gold; validation became observability; documentation became context engineering. The hard problems haven't changed: agreeing what an "active customer" is, finance and sales reporting different revenue, unclear data ownership. Say this in interviews; it shows maturity.</p>
+<p><strong>Other notes:</strong>
+- <strong>Lakeflow Designer</strong> (<em>as reported</em>): Databricks' visual, no-code data prep canvas with Genie Code assistance; it generates governed code engineers can review and schedule. Worth a look in Week 8.
+- <strong>Revolut's stack</strong> (as shared by an employee): Iceberg lakehouse with Trino, auto-generated Airflow DAGs, Jupyter + Metabase, Looker on GCP, self-hosted open-weight LLMs. Before an interview, research the company's stack and ask why they chose it.
+- <strong>Azure Data Factory, beginner lesson:</strong> connect to ADLS with a managed identity (no keys); build dynamic file names in the pipeline and pass them to the data flow as parameters (an expression typed straight into a sink is treated as text; a <code>/</code> in "Asia/Kolkata" even created a folder). Useful in Azure lab A4.
+- <strong>Python tooling</strong> in data engineering, broadly: DuckDB, Polars, PyArrow, PySpark, dbt-core, Airflow/Dagster/Prefect, Pydantic, dlt. Koalas is deprecated (use the pandas API on Spark).</p>
+<hr />
+<h2 id="10-market-signals-and-your-portfolio">10. Market signals and your portfolio<a class="anchor" href="#10-market-signals-and-your-portfolio" title="Permanent link">#</a></h2>
+<p>What December 2026 job posts asked for (Databricks principal engineer, AI-infra data engineering in the EU, dbt/Snowflake finance data lead, NVIDIA GenAI solutions architect, entry-level data engineers in Pune):</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Where the curriculum covers it</th>
+<th>Gap to consider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Databricks: Delta, Unity Catalog, DBSQL, Lakeflow Jobs/pipelines, streaming, OpenSharing</td>
+<td>Weeks 1–14</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Kafka, CDC architectures</td>
+<td>Weeks 6–7, 13; lab A3 (Event Hubs' Kafka endpoint)</td>
+<td>Kafka fundamentals (partitions, consumer groups, lag) beyond Event Hubs</td>
+</tr>
+<tr>
+<td>Vector databases, RAG pipelines over thousands of documents</td>
+<td>Weeks 16–17, Project 4</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CI/CD: GitHub Actions, Azure DevOps; <strong>Terraform</strong>; Docker; Kubernetes</td>
+<td>Week 10 (bundles, GitHub Actions)</td>
+<td>Terraform for Databricks/Azure, Docker basics: optional extras</td>
+</tr>
+<tr>
+<td>Airflow</td>
+<td>—</td>
+<td>Airflow basics (DAGs, operators, scheduling), since many companies orchestrate Databricks from Airflow</td>
+</tr>
+<tr>
+<td>dbt + Snowflake + Power BI</td>
+<td>Week 12 (modelling, semantic layer)</td>
+<td>Optional: dbt on Databricks lab</td>
+</tr>
+<tr>
+<td>Agentic AI, MCP, multimodal, inference optimisation</td>
+<td>Weeks 19–23</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Performance tuning, governance, cost</td>
+<td>Weeks 3–4, 11, labs A1/A7</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Portfolio advice from the posts:</strong>
+- Build the project one EU recruiter described: a pipeline that processes thousands of documents, generates embeddings, and serves them to an LLM through a vector index. That's <strong>Project 4</strong>. In your CV, describe <strong>architecture, technologies and deployment</strong>, so employers can see how your data engineering transfers to AI work.
+- <strong>Don't use Titanic-style datasets.</strong> Use local, real data that recruiters recognise: for India, <a href="https://data.gov.in">data.gov.in</a> (Open Government Data Platform), RBI and state open-data portals. Use AI to explore, but verify every number yourself.</p>
+<hr />
+<h2 id="11-startup-ideas-that-fit-your-skills">11. Startup ideas that fit your skills<a class="anchor" href="#11-startup-ideas-that-fit-your-skills" title="Permanent link">#</a></h2>
+<p>From a widely shared list of 67 ideas Y Combinator says it wants founders to build (as shared in a post). The ones closest to your data engineering, AI engineering and WhatsApp Business API (Dev Hero) experience:</p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Why it fits you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI phone communication; AI-native agencies; AI-native services</td>
+<td>Conversational automation on WhatsApp/voice for SMBs is close to Dev Hero's core</td>
+</tr>
+<tr>
+<td>Organizational knowledge engines</td>
+<td>Exactly Project 4: permission-aware RAG over company documents</td>
+</tr>
+<tr>
+<td>Employee-built AI automation; software for AI agents; multi-agent infrastructure</td>
+<td>Agent tooling, governance and evaluation (Weeks 19–22)</td>
+</tr>
+<tr>
+<td>Offline enterprise AI; company-owned AI models</td>
+<td>Self-hosted models + governed data pipelines (a theme in the Revolut stack too)</td>
+</tr>
+<tr>
+<td>AI compliance; government fraud detection; government automation</td>
+<td>Data quality, lineage, audit and anomaly detection: data-engineering-heavy problems</td>
+</tr>
+<tr>
+<td>Self-maintaining APIs</td>
+<td>Self-healing pipelines (section 7) applied to integrations</td>
+</tr>
+</tbody>
+</table>
+<p>Treat these as idea prompts, not validated markets; any one would also make a strong portfolio project.</p>
+<div class="foot">Generated from <a href="../../../curriculum/resources/field-notes.md">curriculum/resources/field-notes.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script>
+(function(){
+  const KEY='navOpen', HKEY='navHidden';
+  const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+  const lstore={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const secs=[...document.querySelectorAll('nav.side details.navsec')];
+  // Collapsed by default; sections you open stay open while you browse in this tab.
+  let open=[]; try{open=JSON.parse(store.get(KEY)||'[]')}catch(e){}
+  secs.forEach(d=>{ if(open.includes(d.dataset.sec)) d.open=true;
+    d.addEventListener('toggle',()=>{ if(q.value) return;
+      store.set(KEY,JSON.stringify(secs.filter(x=>x.open).map(x=>x.dataset.sec))); }); });
+  document.getElementById('expandall').onclick=()=>secs.forEach(d=>d.open=true);
+  document.getElementById('collapseall').onclick=()=>secs.forEach(d=>d.open=false);
+  // Filter: show matching pages and open their sections; clearing restores the previous state.
+  const q=document.getElementById('q'); let saved=null;
+  q.addEventListener('input',()=>{
+    const v=q.value.toLowerCase().trim();
+    if(v && !saved) saved=secs.map(d=>d.open);
+    secs.forEach((d,i)=>{ let hit=0;
+      d.querySelectorAll('li').forEach(li=>{const m=!v||li.textContent.toLowerCase().includes(v)||d.dataset.sec.toLowerCase().includes(v); li.style.display=m?'':'none'; if(m)hit++;});
+      d.style.display=(!v||hit)?'':'none';
+      if(v) d.open=hit>0; else if(saved) d.open=saved[i]; });
+    if(!v) saved=null; });
+  document.querySelectorAll('nav.side ul.scroll a.current').forEach(a=>{const u=a.closest('ul');u.scrollTop=a.offsetTop-u.offsetTop-60;});
+  // Hide / show the whole panel (remembered across pages).
+  if(lstore.get(HKEY)==='1') document.body.classList.add('navhidden');
+  document.getElementById('navtoggle').onclick=()=>{
+    const h=document.body.classList.toggle('navhidden'); lstore.set(HKEY,h?'1':'0'); };
+})();
+</script>
+<script src="../../assets/sessions.js"></script><script src="../../assets/tracker.js"></script><script src="../../assets/diagram.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))window.hljs&&hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});
+await mermaid.run({querySelector:'pre.mermaid'}).catch(e=>console.error(e));
+if (window.enhanceDiagrams) window.enhanceDiagrams();</script>
+</body></html>

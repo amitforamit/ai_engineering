@@ -168,3 +168,16 @@ Plain English, short sentences, active voice. Explain **why** before **how**. Ev
 | `tools/templates/` | Starting skeletons for day, Day 7, SD and Azure lab files |
 
 **Other courses:** the same standard applies to any new course or track added to this repo: same lesson skeleton, interview depth, verification and build/commit steps. Give its sessions their own ID prefix only after updating `SESSION_PATTERNS` in `build_html.py`, `ID_RE` in `course_server.py` and the manifest builder.
+
+---
+
+## 12. Current Databricks names (2026) and extra resources
+
+Use the **current product names** and mention the former name once per lesson, since interviewers and older docs still use them (verified table in [field notes §1](resources/field-notes.md#1-databricks-product-names-in-2026)): Declarative Automation Bundles (ex-Asset Bundles), Databricks AI Search (ex-Vector Search), Unity Gateway (ex-AI Gateway), OpenSharing (ex-Delta Sharing), Genie Agents (ex-Genie spaces), Genie Code (ex-Databricks Assistant), Lakeflow Jobs (ex-Workflows), Lakeflow Spark Declarative Pipelines (ex-DLT), AUTO CDC (ex-APPLY CHANGES), Git folders (ex-Repos). Re-check the official name-change page when writing each week.
+
+**Extra resources to weave in** (the SYLLABUS 📚 line for each week lists them):
+- [resources/field-notes.md](resources/field-notes.md): lessons from real posts and interview reports. Turn the mapped section into Learn content, scenarios or drill+ questions in that week.
+- [resources/external-resources.md](resources/external-resources.md): visual guides and GitHub repos per week; link them under 🔗 Go deeper.
+- [resources/ai-engineering-production-concepts.md](resources/ai-engineering-production-concepts.md): RAG, fine-tuning, evals, observability, caching, guardrails, feedback loops. Phase 2 lessons go deeper than this page, never shallower.
+- [interview-question-log.md](interview-question-log.md): every RQ and every question in the coverage map must be answerable from the lessons of its mapped week.
+- New screenshots or posts from Amit: verify claims, then add to field notes, the log, drills or the right week. Never copy text; explain in your own words.

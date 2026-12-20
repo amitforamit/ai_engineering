@@ -36,6 +36,7 @@ NAV = [
     ("Start here", ["README.md", "ROADMAP.md", "PROGRESS.md", "CLAUDE.md"]),
     ("Curriculum", ["curriculum/MY-PROGRESS.md", "curriculum/README.md", "curriculum/SYLLABUS.md", "curriculum/interview-question-log.md", "curriculum/AUTHORING_GUIDE.md"]),
     ("🏗️ Weekly system design", "curriculum/system-design/*.md"),
+    ("📚 Resources and field notes", "curriculum/resources/*.md"),
     ("☁️ Azure labs ($10/month)", "curriculum/azure-labs/*.md"),
     ("__WEEKS__", "curriculum/phase-*/week-*"),
     ("Reference: interview prep", [

@@ -29,13 +29,13 @@ flowchart LR
 | 1–4 | Lakehouse, Spark execution, DataFrames, Delta basics, internals, performance | Can explain and tune how Spark runs a job |
 | 5–8 | Delta deep dive, Auto Loader, Structured Streaming, Lakeflow pipelines (course labs) | Can build incremental and streaming pipelines the Databricks way |
 | 9 | **Project 1: Retail lakehouse (Olist)** | Portfolio project #1 |
-| 10–12 | Lakeflow Jobs, testing, CI/CD with Asset Bundles, Unity Catalog governance, dimensional modelling, Databricks SQL | Production-grade engineering skills |
+| 10–12 | Lakeflow Jobs, testing, CI/CD with Declarative Automation Bundles (formerly Asset Bundles), Unity Catalog governance, dimensional modelling, Databricks SQL | Production-grade engineering skills |
 | 13 | **Project 2: Real-time messaging analytics** | Portfolio project #2 |
 | 14 | DE interview sprint + Data Engineer Associate prep | **Ready for data engineering interviews** |
-| 15–17 | LLM foundations, AI Functions, structured outputs, embeddings, Vector Search, RAG | Can build RAG on Databricks |
+| 15–17 | LLM foundations, AI Functions, structured outputs, embeddings, AI Search (formerly Vector Search), RAG | Can build RAG on Databricks |
 | 18–20 | MLflow 3 evaluation and tracing, agents, tools, LangGraph, multi-agent, MCP | Can build and evaluate agents |
 | 21 | **Project 3: Data incident agent** | Portfolio project #3 |
-| 22–23 | Model Serving, AI Gateway, Databricks Apps, cost/latency, security, AI system design | Can ship and operate AI apps |
+| 22–23 | Model Serving, Unity Gateway (formerly AI Gateway), Databricks Apps, cost/latency, security, AI system design | Can ship and operate AI apps |
 | 24 | **Project 4: Enterprise knowledge assistant** | Portfolio project #4 |
 | 25–26 | Portfolio, resume, Generative AI Engineer Associate, full mock loops | **Interview-ready for both tracks** |
 
@@ -48,7 +48,7 @@ flowchart LR
 Every week: one end-to-end data pipeline from a real industry (retail, telecom, banking, ride-hailing, healthcare, fintech, then data pipelines for AI systems), matched to the week's topic. About 10 minutes a day: why → what → how → nuances → failure & trade-offs → build a slice → defend it in a mock. [Catalog of all 26](curriculum/system-design/README.md).
 
 ## Azure labs ($10/month)
-Free Edition is the daily environment. About ten short ☁️ labs in your paid Azure Databricks workspace cover what Free Edition can't: Spark UI (W3), ADLS + Unity Catalog and Event Hubs (W6), ADF + Key Vault and CI/CD (W10), governance and your own cost dashboard (W11), AI Gateway (W22), and a portfolio run (W25). About $8 over 6 months. Setup and guardrails: [Lab A0](curriculum/azure-labs/A0-azure-setup-and-budget-guardrails.md) · [all labs](curriculum/azure-labs/README.md).
+Free Edition is the daily environment. About ten short ☁️ labs in your paid Azure Databricks workspace cover what Free Edition can't: Spark UI (W3), ADLS + Unity Catalog and Event Hubs (W6), ADF + Key Vault and CI/CD (W10), governance and your own cost dashboard (W11), Unity Gateway (W22), and a portfolio run (W25). About $8 over 6 months. Setup and guardrails: [Lab A0](curriculum/azure-labs/A0-azure-setup-and-budget-guardrails.md) · [all labs](curriculum/azure-labs/README.md).
 
 ## Certifications along the way
 | Certification | When | Preparation |

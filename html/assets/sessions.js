@@ -1514,7 +1514,7 @@ window.COURSE_SESSIONS = [
 {
 "id": "A8",
 "kind": "lab",
-"title": "AI Gateway with an external model (Azure OpenAI)",
+"title": "Unity Gateway (formerly AI Gateway) with an external model (Azure OpenAI)",
 "group": "150",
 "url": null
 },

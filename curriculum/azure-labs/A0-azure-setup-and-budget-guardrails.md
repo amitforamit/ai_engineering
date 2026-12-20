@@ -23,7 +23,7 @@
 | **Azure VMs** (classic compute only) | Every minute a cluster's machines exist | Azure Cost Management, under the workspace's **managed resource group** (`databricks-rg-…`) |
 | **Managed disks + public IPs** | While cluster VMs exist | Same managed resource group |
 | **Storage** (ADLS / blob) | Per GB stored + transactions | Your storage account (pennies at learning scale) |
-| **Always-on services** | Every hour they're provisioned, **even when idle**: SQL warehouses, Vector Search endpoints, Model Serving endpoints without scale-to-zero, continuous pipelines, Event Hubs namespaces | Their own lines in Cost Management |
+| **Always-on services** | Every hour they're provisioned, **even when idle**: SQL warehouses, AI Search (formerly Vector Search) endpoints, Model Serving endpoints without scale-to-zero, continuous pipelines, Event Hubs namespaces | Their own lines in Cost Management |
 
 **Two consequences:**
 1. A cluster's cost is **DBU cost + VM cost**. The Databricks DBU price alone understates it.
@@ -36,7 +36,7 @@
 | 1 | 1–4 | A0 setup, A1 Spark UI (2 sessions) | ~$2 |
 | 2 | 5–8 | A2 ADLS + Unity Catalog, A3 Event Hubs streaming | ~$2–3 |
 | 3 | 9–13 | A4 ADF + Key Vault, A5 CI/CD, A6 governance, A7 cost dashboard | ~$3–4 |
-| 4–5 | 14–22 | A8 AI Gateway with an external model | ~$1–2 |
+| 4–5 | 14–22 | A8 Unity Gateway (formerly AI Gateway) with an external model | ~$1–2 |
 | 6 | 23–26 | A9 portfolio run of Project 1 | ~$2 |
 
 Every month leaves headroom. Use it to repeat a lab you found hard, never to leave things running.
@@ -149,7 +149,7 @@ ORDER BY u.usage_date, u.sku_name;
 
 - [ ] Clusters **terminated** (Compute page shows none running)
 - [ ] SQL warehouses **stopped**
-- [ ] No Model Serving / Vector Search endpoints left provisioned
+- [ ] No Model Serving / AI Search endpoints left provisioned
 - [ ] Event Hubs namespace **deleted** (lab A3)
 - [ ] Any Azure OpenAI deployment **deleted** (lab A8)
 - [ ] Lab logged in the [cost log](README.md#cost-log), with the estimated cost
@@ -178,7 +178,7 @@ ORDER BY u.usage_date, u.sku_name;
 
 ### 🧩 Tricky scenario
 **T1. Your monthly bill tripled, but no new jobs were added. Where do you look?**
-<details markdown="1"><summary>Model answer</summary>(1) Group `system.billing.usage` by SKU, workspace, job/cluster and day to find which product grew, and when. (2) Common culprits: an All-Purpose cluster left running or with auto-termination disabled; a SQL warehouse with high auto-stop minutes, kept awake by a dashboard refreshing every minute; a serving or Vector Search endpoint left provisioned; a continuous pipeline that should be triggered; Photon enabled on a cluster that doesn't benefit; a job that slowed down because data grew or a broadcast join was lost, so it now runs 3× longer. (3) Check the managed resource group for VM/disk growth (many nodes from autoscaling). (4) Fix and prevent: policies, auto-stop, alerts on daily spend anomalies, and an owner tag on every resource.</details>
+<details markdown="1"><summary>Model answer</summary>(1) Group `system.billing.usage` by SKU, workspace, job/cluster and day to find which product grew, and when. (2) Common culprits: an All-Purpose cluster left running or with auto-termination disabled; a SQL warehouse with high auto-stop minutes, kept awake by a dashboard refreshing every minute; a serving or AI Search endpoint left provisioned; a continuous pipeline that should be triggered; Photon enabled on a cluster that doesn't benefit; a job that slowed down because data grew or a broadcast join was lost, so it now runs 3× longer. (3) Check the managed resource group for VM/disk growth (many nodes from autoscaling). (4) Fix and prevent: policies, auto-stop, alerts on daily spend anomalies, and an owner tag on every resource.</details>
 
 ---
 

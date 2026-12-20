@@ -3,11 +3,13 @@
     course python tools/make_drill_notebooks.py
 
 Writes 01-data-engineering/interview-prep/drills/<NN>_<name>.ipynb. Existing notebooks are NOT
-overwritten (they may contain your answers) unless you pass --force.
+overwritten (they may contain your answers): new exercises are appended to them instead.
+--force recreates them from scratch (erases answers).
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -116,16 +118,43 @@ Progress is saved in `drill-progress.json`: see `dk.progress()` at the bottom.""
     if did in DEMO:
         cells += [md(DEMO[did][0]), code(DEMO[did][1])]
     for tid, t in d["tasks"].items():
-        kind = "Write a statement that changes the table; it's graded on the table's state afterwards" + \
-               (f", after running it {t['repeat']} times (that's the idempotency test)." if t.get("repeat", 1) > 1 else ".") \
-               if t.get("kind") == "state" else "Write a query; it's graded on its result" + \
-               (" (row order matters)." if t.get("ordered") else " (row order doesn't matter).")
-        cells.append(md(f"## {tid} · {t['title']}\n\n{kind}\n\nStuck? `dk.hint(\"{tid}\")` · Answer: `dk.solution(\"{tid}\")`"))
-        cells.append(code(f"%%sql --check {tid}\n-- write your query here\n"))
+        cells += task_cells(tid, t)
     cells += [md(OUTRO[did]), code("dk.tasks()      # this drill's exercises and status\ndk.progress()   # all drills")]
     return {"cells": cells, "metadata": {
         "kernelspec": {"display_name": "Python (ai_engineering)", "language": "python", "name": "ai-engineering"},
         "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
+
+
+def task_cells(tid: str, t: dict) -> list:
+    if True:
+        kind = "Write a statement that changes the table; it's graded on the table's state afterwards" + \
+               (f", after running it {t['repeat']} times (that's the idempotency test)." if t.get("repeat", 1) > 1 else ".") \
+               if t.get("kind") == "state" else "Write a query; it's graded on its result" + \
+               (" (row order matters)." if t.get("ordered") else " (row order doesn't matter).")
+        prompt = f"\n\n{t['prompt']}" if t.get("prompt") else ""
+        return [md(f"## {tid} · {t['title']}{prompt}\n\n{kind}\n\nStuck? `dk.hint(\"{tid}\")` · Answer: `dk.solution(\"{tid}\")`"),
+                code(f"%%sql --check {tid}\n-- write your query here\n")]
+
+
+def add_missing(path: Path, did: str) -> int:
+    """Append cells for exercises that a notebook doesn't have yet, keeping the user's answers."""
+    nb = json.loads(path.read_text(encoding="utf-8"))
+    have = set()
+    for c in nb["cells"]:
+        m = re.match(r"%%sql --check (\S+)", "".join(c.get("source", [])))
+        if c["cell_type"] == "code" and m:
+            have.add(m.group(1))
+    new = [(tid, t) for tid, t in DRILLS[did]["tasks"].items() if tid not in have]
+    if not new:
+        return 0
+    at = next((i for i, c in enumerate(nb["cells"])
+               if c["cell_type"] == "markdown" and "".join(c["source"]).startswith("## Talking points")), len(nb["cells"]) - 1)
+    cells = [md("## ✨ New exercises")]
+    for tid, t in new:
+        cells += task_cells(tid, t)
+    nb["cells"][at:at] = cells
+    path.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return len(new)
 
 
 def main() -> int:
@@ -133,7 +162,8 @@ def main() -> int:
     for did, name in NAMES.items():
         path = DRILLS_DIR / f"{name}.ipynb"
         if path.exists() and not force:
-            print(f"skip   {path.name} (exists; use --force to overwrite your answers)")
+            n = add_missing(path, did)
+            print(f"update {path.name}: added {n} new exercise(s), your answers kept" if n else f"ok     {path.name} (up to date)")
             continue
         path.write_text(json.dumps(build(did), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"wrote  {path.name}")
