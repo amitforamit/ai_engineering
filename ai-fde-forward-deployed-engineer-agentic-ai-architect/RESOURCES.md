@@ -14,12 +14,15 @@ Links by day come from [Ed Donner's resources page](https://edwarddonner.com/202
 | [Slides](https://drive.google.com/drive/folders/1NQAs5rZOcgYquF74Bvt3HlpjheCSjJ6q?usp=sharing) | Ed's slides (Google Drive) |
 | [Opening Colab](https://colab.research.google.com/drive/1tyDDXRnhdZll3dLpwuo_r3viQL4FzUwo?usp=sharing) | Week 1 Day 1 notebook |
 | [Ed's curriculum](https://edwarddonner.com/curriculum/) | How his courses fit together |
+| [Ed's digital twin](https://edwarddonner.com/avatar/) | Answers common questions about the course |
 | [Sharing work by pull request](https://edwarddonner.com/pr) | Contributing to `community_contributions/` |
+| [Proficient AI Engineer Directory](https://proficientaiengineer.com) | Ed's directory of engineers: [details](https://edwarddonner.com/proficient/) · [submit form](https://proficientaiengineer.com/submit) |
+| Follow Ed | [LinkedIn](https://www.linkedin.com/in/eddonner/) · [YouTube](https://www.youtube.com/@edward.donner) |
 
 ## Week 1: Become an AI Engineer
 
 **Day 1: Path to FDE**
-- [OpenRouter](https://openrouter.ai) · [API keys](https://openrouter.ai/settings/keys) · [privacy settings](https://openrouter.ai/settings/privacy) · [limits](https://openrouter.ai/docs/api_reference/limits)
+- [OpenRouter](https://openrouter.ai) · [API keys](https://openrouter.ai/settings/keys) · [privacy settings](https://openrouter.ai/settings/privacy) · [limits](https://openrouter.ai/docs/api_reference/limits) · [terms](https://openrouter.ai/terms)
 - [Maze demo](https://maze.edwarddonner.com)
 
 **Day 2: Frontier LLMs & Agents**

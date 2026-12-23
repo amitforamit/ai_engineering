@@ -39,7 +39,7 @@ NAV = [
     ("📚 Resources and field notes", "curriculum/resources/*.md"),
     ("☁️ Azure labs ($10/month)", "curriculum/azure-labs/*.md"),
     ("__WEEKS__", "curriculum/phase-*/week-*"),
-    ("🚀 AI FDE sub-project", ["ai-fde-forward-deployed-engineer-agentic-ai-architect/" + n for n in ("README.md", "COURSE-PLAN.md", "RESOURCES.md", "PROGRESS.md")]),
+    ("🚀 AI FDE sub-project", ["ai-fde-forward-deployed-engineer-agentic-ai-architect/" + n for n in ("README.md", "COURSE-PLAN.md", "RESOURCES.md", "TIPS.md", "PROGRESS.md")]),
     ("Reference: interview prep", [
         "01-data-engineering/interview-prep/README.md",
         "01-data-engineering/interview-prep/01-concepts-cheatsheet.md",
