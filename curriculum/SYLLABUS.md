@@ -46,7 +46,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 9 | Semi-structured data | Structs, arrays, maps; explode vs explode_outer; from_json/schema_of_json; VARIANT type | Flatten nested order JSON with items and payments | "Flatten nested JSON in PySpark" |
 | 10 | Dates, timestamps and time zones | Session time zone; UTC storage; to_utc_timestamp / from_utc_timestamp; DST; date_trunc; ANSI cast errors | Reproduce and fix a midnight timezone bug (the "3,639 rows" bug) | "Why are daily totals off near midnight?" |
 | 11 | UDFs vs built-ins | Python UDF vs pandas UDF vs SQL UDF; Arrow; higher-order functions (transform, filter, aggregate) | Replace a slow UDF with built-ins; measure the difference | "Why are Python UDFs slow?" |
-| 12 | File formats and writing data | Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); `read_files`; save modes; partitionBy; output file count | Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files | "CSV vs Parquet vs Delta", "Why so many small files?" |
+| 12 | File formats and writing data | Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); `read_files`; save modes; partitionBy; output file count | Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files | "CSV vs Parquet vs Delta", "Why so many small files?" |
 | 13 | Mini-project: messy order feed → clean Silver | Data profiling; quality counts; quarantine | Clean and flatten a nested feed; quarantine bad rows; report quality metrics | "How do you handle bad data?" |
 | 14 | Review + mock (SQL / PySpark coding round) | | 6 timed coding problems | Coding round |
 
@@ -55,7 +55,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-03:** [Telecom call records, 2B rows/day](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [production debugging](resources/field-notes.md#6-production-debugging-and-operations)
+📚 **Extra:** [production debugging](resources/field-notes.md#6-production-debugging-and-operations) · [Spark UI diagnosis guides](resources/external-resources.md#weeks-34-spark-internals-and-performance) · [the stuck last task](resources/field-notes.md#134-a-learning-order-for-spark-and-the-stuck-last-task)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -72,14 +72,14 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-04:** [Ad-impressions table for 200 analysts](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [layout before compute](resources/field-notes.md#5-performance-fix-the-layout-before-the-compute)
+📚 **Extra:** [layout before compute](resources/field-notes.md#5-performance-fix-the-layout-before-the-compute) · [when not to use Spark](resources/field-notes.md#133-when-not-to-use-spark)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 22 | Data skew | Detecting skew; AQE skew join; NULL keys; salting; two-stage aggregation | Create a skewed join; fix it three ways | "What is skew and how did you handle it?" |
+| 22 | Data skew | Detecting skew; AQE skew join; NULL keys; salting; two-stage aggregation; why `repartition(n)` alone doesn't fix a hot key | Create a skewed join; fix it three ways | "What is skew and how did you handle it?", "Job stuck at 199/200 tasks" |
 | 23 | Small files and OPTIMIZE | Why small files hurt; OPTIMIZE; optimized writes; auto-compaction; target file size | Generate 5,000 tiny files; compact; compare query times | "Too many small files: impact and fix" |
 | 24 | Data skipping and clustering | File statistics; partitioning vs Z-order vs liquid clustering; sargable filters; stats on the first 32 columns | Cluster a table; compare files pruned in the query profile | "Billion-row table, 10 rows, slow" (RQ-003) |
-| 25 | Compute and cost | Serverless vs classic; Photon; DBUs; autoscaling; spot instances; cost attribution | Read billing system tables; estimate a job's cost | "How do you reduce Databricks cost?" |
+| 25 | Compute and cost | Serverless vs classic; Photon; DBUs; autoscaling; spot instances; cost attribution; **when not to use Spark** (DuckDB, Polars, warehouse SQL for data that fits one machine) | Read billing system tables; estimate a job's cost; process a 500 MB CSV with DuckDB and compare with a serverless Spark job | "How do you reduce Databricks cost?", "500 MB CSV every morning" ([RQ-013](interview-question-log.md#rq-013--process-a-500-mb-csv-every-morning-with-pyspark)) |
 | 26 | Writing efficient Spark | Column pruning; predicate pushdown; avoiding collect; loops of withColumn; broadcast variables (concept) | Refactor an inefficient notebook; measure | Code-review style questions |
 | 27 | Tricky scenario lab | Runtime regression, slow MERGE, OOM on collect | Three hands-on investigations with write-ups | Scenario round |
 | 28 | Review + mock | | | Performance round |
@@ -89,12 +89,12 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-05:** [Bank customer master, SCD2 from CDC](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [incremental loads](resources/field-notes.md#2-incremental-loads-done-right) · drill 2.5
+📚 **Extra:** [incremental loads](resources/field-notes.md#2-incremental-loads-done-right) · drill 2.5 · [the 45-minute MERGE](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 29 | Transaction log internals | Commits, checkpoints, optimistic concurrency, isolation levels, conflict exceptions | Read `_delta_log` JSON; cause a write conflict | "How does Delta guarantee ACID?" |
-| 30 | MERGE in depth | Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance | Upserts and deletes; trigger and fix the duplicate-key error | "Write an upsert", "MERGE is slow" |
+| 30 | MERGE in depth | Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance: `operationMetrics` (files rewritten vs rows changed), pruning predicates in the ON clause, deletion vectors, liquid clustering (not ZORDER) | Upserts and deletes; trigger and fix the duplicate-key error; read a MERGE's metrics in `DESCRIBE HISTORY` | "Write an upsert", "MERGE of 500 rows takes 45 minutes" ([field note](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows)) |
 | 31 | SCD Type 1 and 2 by hand | Hash-based change detection; the union trick; point-in-time joins | Build an SCD2 customer dimension; verify a rerun adds nothing | "SCD2 at scale" (RQ-004) |
 | 32 | Schema enforcement and evolution | mergeSchema; column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints | Evolve a table safely; block bad data with constraints | "A producer added a column" |
 | 33 | Time travel, VACUUM, clones, Change Data Feed | Retention; RESTORE; deletion vectors; shallow vs deep clone; CDF | Recover from a bad write; feed a downstream table from CDF | "Recover from a bad write", "What is CDF?" |
@@ -175,7 +175,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
-| 65 | Orchestration patterns | Backfills, for-each and conditional tasks, run-if, SLAs and alerts; **Airflow basics** (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (`DatabricksRunNowOperator`, `DatabricksWorkflowTaskGroup`); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
+| 65 | Orchestration patterns | Backfills, for-each and conditional tasks; **metadata-driven pipelines** (a control table lists sources, a for-each task runs one parameterised notebook per row); run-if, SLAs and alerts; **Airflow basics** (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (`DatabricksRunNowOperator`, `DatabricksWorkflowTaskGroup`); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
 | 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
 | 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests | Unit-test Project 1 transformations | "How do you test PySpark?" |
 | 68 | CI/CD | GitHub Actions; promotion; rollback; secrets | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
@@ -199,14 +199,14 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-12:** [Retail BI semantic layer for Power BI](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [semantic layers, dbt, platform map](resources/field-notes.md#9-the-architecture-landscape)
+📚 **Extra:** [semantic layers, dbt, platform map](resources/field-notes.md#9-the-architecture-landscape) · [Unity Ontology](resources/field-notes.md#131-unity-ontology-the-context-layer-for-agents) · [async report queues](resources/field-notes.md#132-async-report-queues-zerodhas-throwaway-result-tables) · [Databricks → Fabric](resources/field-notes.md#1312-from-databricks-to-microsoft-fabric)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 78 | Dimensional modelling | Grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
 | 79 | Other models | Data Vault, one-big-table vs star: when each fits a lakehouse | Compare query patterns | "Star vs snowflake vs OBT" |
 | 80 | Databricks SQL | Warehouses; query performance; result caching; materialized views | Tune 3 dashboard queries | "Speed up BI queries" |
-| 81 | Semantic layer | Metric views; consistent KPI definitions; AI/BI dashboards; Genie Agents (formerly Genie spaces) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
-| 82 | Serving patterns | BI, reverse ETL, APIs, Lakebase (OLTP) | Serve a gold table to an app | "Serving data to applications" |
+| 81 | Semantic layer | Metric views; consistent KPI definitions; AI/BI dashboards; Genie Agents (formerly Genie spaces); semantic layer vs ontology (Unity Ontology); Fabric equivalents (Direct Lake, semantic models) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
+| 82 | Serving patterns | BI, reverse ETL, APIs, Lakebase (OLTP); async report generation (queue + per-request result tables, as at Zerodha); Postgres for lookups vs columnar files for scans | Serve a gold table to an app | "Serving data to applications" |
 | 83 | Lab | Dashboards + metrics for Project 1 | | |
 | 84 | Review + mock | | | Modelling round |
 
@@ -233,10 +233,10 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 92 | SQL round | 12 patterns timed + NULL / fan-out traps |
 | 93 | PySpark coding round | Dedupe, top-N, sessionization, flatten JSON, timed |
 | 94 | Internals | Spark/Delta/Databricks rapid-fire + scenarios |
-| 95 | System design | Batch design + streaming design, full mocks |
+| 95 | System design | Batch design + streaming design, full mocks; write a one-page design doc for one SD case study |
 | 96 | Behavioral | 6 STAR stories from your real work; fill the [JD-driven prep worksheet](resources/jd-coverage-map.md#jd-driven-interview-prep-worksheet) for one real JD |
 | 97 | Certification | Databricks Data Engineer Associate practice; close gaps |
-| 98 | Full mock loop | Phase 1 retrospective |
+| 98 | Full mock loop | Phase 1 retrospective; draw the end-to-end platform (sources → Bronze → quality/quarantine → Silver → PII masking → Gold, classic vs serverless) from memory |
 
 ---
 
@@ -321,13 +321,13 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-20:** [Agent observability pipeline](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-1920-agents) · [production AI concepts](resources/ai-engineering-production-concepts.md)
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-1920-agents) · [production AI concepts](resources/ai-engineering-production-concepts.md) · [persistent agents](resources/field-notes.md#138-persistent-agents)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 134 | Planning | Plan-and-execute; reflection; multi-step reasoning | Planning agent | "How do agents plan?" |
-| 135 | Memory | Short-term state; long-term memory (Delta/Lakebase); summarisation | Agent with memory | "Agent memory design" |
+| 135 | Memory | Short-term state; long-term memory (Delta/Lakebase); summarisation; memory scopes for multi-user (persistent) agents: user, agent, organisation | Agent with memory | "Agent memory design" |
 | 136 | Multi-agent patterns | Supervisor, router, handoffs; Agent Bricks overview | Supervisor with 2 sub-agents | "When multi-agent?" |
-| 137 | Safety | Human-in-the-loop approvals; guardrails; prompt-injection defence | Approval step + injection tests | "Securing agents" |
+| 137 | Safety | Human-in-the-loop approvals; guardrails enforced outside the prompt; prompt-injection defence; whose credentials an agent uses (on-behalf-of-user vs service identity) | Approval step + injection tests | "Securing agents" |
 | 138 | MCP | Model Context Protocol; managed MCP servers; connecting tools | Connect an MCP tool | "What is MCP?" |
 | 139 | Lab: Project 3 kickoff | Design the data incident agent | | |
 | 140 | Review + mock | | | Agents round |
@@ -351,14 +351,14 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-22:** [LLM token-cost chargeback](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#week-22-llmops-and-deployment) · [production AI concepts](resources/ai-engineering-production-concepts.md)
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#week-22-llmops-and-deployment) · [production AI concepts](resources/ai-engineering-production-concepts.md) · [TOON vs JSON](resources/field-notes.md#137-toon-vs-json-measure-before-you-switch) · [pricing by agents and tokens](resources/field-notes.md#139-pricing-by-agents-and-tokens)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 148 | Packaging and registry | Logging agents to UC; versions; aliases | Register an agent | "Versioning AI apps" |
 | 149 | Model Serving | Endpoints; scaling; latency; Free Edition limits | Deploy an agent endpoint | "Serving LLM apps" |
 | 150 | Unity Gateway | Rate limits; usage tracking; guardrails; fallbacks; inference tables | Put the gateway in front · ☁️ A8: route an external model (Azure OpenAI) through Unity Gateway, pay-per-token | "Governing LLM usage" |
 | 151 | Databricks Apps | Simple UI (Streamlit/Gradio); authentication | Chat UI for RAG | "Shipping an AI app" |
-| 152 | Cost and latency | Caching; smaller models; prompt compression; batching; routing | Cut cost 50% at the same quality | "Reduce LLM cost" |
+| 152 | Cost and latency | Caching; smaller models; prompt compression (and why TOON's savings depend on the baseline); batching; routing; costing an agent workflow (runs × steps × tokens × price) | Cut cost 50% at the same quality; compare token counts of pretty JSON, minified JSON, CSV and TOON for one payload | "Reduce LLM cost" |
 | 153 | Lab | Deploy RAG v2: gateway + app + monitoring | | |
 | 154 | Review + mock | | | LLMOps round |
 

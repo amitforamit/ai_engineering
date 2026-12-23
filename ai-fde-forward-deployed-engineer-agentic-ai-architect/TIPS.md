@@ -34,3 +34,15 @@ The setup traps and corrections most likely to cost you time or money, summarise
 - **Rewinding a checkpoint does not undo the outside world.** Graph state goes back, but a payment stays made. A refund is a separate business action.
 - **Guardrails work in layers.** A model check can miss an injection, so the gateway policy and the app both still refuse payments over $1,000.
 - **Keep a test set the improvement loop never sees.** Over many rounds, even a held-out set starts to influence the configuration.
+
+## From posts you shared
+Posts from December 2026 that fit this course better than the main curriculum. Each is checked in the main course's [field notes §13](../curriculum/resources/field-notes.md#13-from-posts-december-2026-batch-3).
+
+| Post | Where it fits here | The point to take into an FDE interview |
+|---|---|---|
+| **Persistent agents** (LangChain): agents that run for days, have goals and serve many people | W2D2 (memory), W2D3 (durable state), W3D2 (guardrails), W3D4 (sessions) | Scope memory by user, agent and organisation; run each request with the right person's credentials; resume from checkpoints after a crash; enforce limits outside the prompt; evaluate the path, not just the final reply ([field note](../curriculum/resources/field-notes.md#138-persistent-agents)) |
+| **Pricing a deal by agents and tokens** (*as reported*: an IT services firm priced a ~$100M bid from the number of agents, their runs and their tokens) | W1D4 (token cost), W3D1 (solutions architect) | Be able to cost a workflow before you sell it: runs × steps × tokens × price, plus retries, evals and human review ([field note](../curriculum/resources/field-notes.md#139-pricing-by-agents-and-tokens)) |
+| **TOON vs JSON** for token cost | W1D4 (token cost) | Savings are real against pretty JSON on flat data, small or negative against minified JSON on nested data; measure on your own payloads ([field note](../curriculum/resources/field-notes.md#137-toon-vs-json-measure-before-you-switch)) |
+| **Unity Ontology** (Databricks, 16 Dec 2026): a governed context layer agents reach through MCP | W3D3 (enterprise context layer) | The course's glossary-and-dictionary MCP server is the hand-built version of what Unity Ontology offers inside Unity Catalog ([field note](../curriculum/resources/field-notes.md#131-unity-ontology-the-context-layer-for-agents)) |
+| **Palantir Foundry beginner mistakes** (from a Foundry FDE) | W3D1 (picking use cases), W3D3 (context) | Model real business objects, not source tables; build incrementally; check data health early; start from the decision the app supports ([field note](../curriculum/resources/field-notes.md#1314-palantir-foundry-beginner-mistakes)) |
+| **Agents that generate PySpark** | W1D3 (coding agents), W2D4 (agent teams) | A source-to-target spec beats prompt wording; one narrow job per agent (code, orchestration, audit); a person validates before production |

@@ -117,20 +117,20 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 </thead>
 <tbody>
 <tr>
-<td>Spark, PySpark, Spark SQL</td>
-<td>JD-01, JD-03, M</td>
+<td>Spark, PySpark, Spark SQL, performance tuning</td>
+<td>JD-01, JD-03, JD-04, M</td>
 <td>Weeks 1–4</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>Delta Lake, Auto Loader, CDC</td>
-<td>JD-01, M</td>
+<td>JD-01, JD-04, M</td>
 <td>Weeks 5–6, AUTO CDC in Week 8</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>Medallion architecture, Lakeflow Spark Declarative Pipelines (formerly DLT)</td>
-<td>JD-01</td>
+<td>JD-01, JD-04</td>
 <td>Day 6, Week 8, Project 1</td>
 <td>✅</td>
 </tr>
@@ -201,8 +201,8 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>🟡 Qlik ⛔: same ideas as Power BI, no extra lesson</td>
 </tr>
 <tr>
-<td>Cloudera / Snowflake / EMR / Fabric</td>
-<td>JD-03, M</td>
+<td>Cloudera / Snowflake / EMR / Glue / Dataproc / Fabric / BigQuery / Synapse</td>
+<td>JD-03, JD-04, M</td>
 <td><a href="field-notes.html#9-the-architecture-landscape">Platform map</a>, SD-26 (Hadoop exit)</td>
 <td>🟡 Databricks is the deep platform; others at "same layer, different name" level</td>
 </tr>
@@ -211,6 +211,42 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>post, M</td>
 <td><strong>Day 65</strong> (Airflow basics + triggering Databricks)</td>
 <td>➕</td>
+</tr>
+<tr>
+<td>Metadata-driven, reusable, cloud-agnostic pipelines</td>
+<td>JD-04</td>
+<td><strong>Day 65</strong> (control table + for-each task), Day 66 (bundles)</td>
+<td>➕</td>
+</tr>
+<tr>
+<td>Moving PySpark workloads between platforms</td>
+<td>JD-04</td>
+<td>Day 180, SD-26, <a href="field-notes.html#9-the-architecture-landscape">platform map</a>, <a href="field-notes.html#1312-from-databricks-to-microsoft-fabric">Databricks → Fabric</a></td>
+<td>➕ portability rules in Q12</td>
+</tr>
+<tr>
+<td>CI/CD, automated testing, production deployments</td>
+<td>JD-04, M</td>
+<td>Week 10, labs A4–A5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Data modelling, data quality, lineage</td>
+<td>JD-03, JD-04</td>
+<td>Week 12, Day 6, Week 8, Day 73</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Leading teams and owning client delivery</td>
+<td>JD-04</td>
+<td>Day 96, Day 181 (STAR stories), Day 95 (design docs)</td>
+<td>🟡 behavioural practice only</td>
+</tr>
+<tr>
+<td>Kafka</td>
+<td>JD-04, M</td>
+<td>Weeks 6–7, 13, lab A3</td>
+<td>✅ (Kafka internals optional)</td>
 </tr>
 <tr>
 <td>Trusted data for AI agents (quality, lineage, business context)</td>
@@ -280,6 +316,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <li><strong>Skills:</strong> one big-data platform (Cloudera, Databricks, Snowflake, AWS EMR or Microsoft Fabric) · one ETL tool (Pentaho or Informatica BDM) · strong SQL on Oracle and PostgreSQL, stored procedures · a reporting tool (Power BI, Qlik Sense or QlikView) · AI for data engineering (Amazon Bedrock, Google Vertex AI, OpenAI Codex or Claude Code).</li>
 <li><strong>Verdict:</strong> the biggest gap was <strong>migration as a skill</strong>: converting procedural code and <em>proving</em> the result is right. Added as a Day 180 lab next to SD-26, plus reconciliation levels in Day 61.</li>
 </ul>
+<h3 id="jd-04--lead-data-engineering-product-engineering--delivery-recruiter-post-company-not-named">JD-04 · Lead Data Engineering, Product Engineering &amp; Delivery (recruiter post, company not named)<a class="anchor" href="#jd-04--lead-data-engineering-product-engineering--delivery-recruiter-post-company-not-named" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Shared:</strong> 23 Dec 2026 · 10+ years · lead role</li>
+<li><strong>The role:</strong> build ETL/ELT pipelines and lakehouse solutions; create <strong>reusable, metadata-driven, cloud-agnostic pipelines</strong>; <strong>migrate PySpark workloads across data platforms</strong>; lead engineering teams and own client delivery.</li>
+<li><strong>Must have:</strong> Python, PySpark, Spark, SQL and performance tuning · two or more of Azure Databricks, Microsoft Fabric, AWS Glue / EMR, GCP Dataproc / Dataflow · lakehouse and medallion architecture · Delta Lake, data modelling, data quality and lineage · CI/CD, automated testing and production deployments.</li>
+<li><strong>Good to have:</strong> Snowflake, BigQuery, Synapse, Kafka, CDC.</li>
+<li><strong>Verdict:</strong> the technical core is Weeks 1–12. Two gaps closed: <strong>metadata-driven pipelines</strong> (added to Day 65) and <strong>portability across platforms</strong> (Q12 below, Day 180). Leadership and client delivery are practised through STAR stories and design docs; they can't be taught by labs.</li>
+</ul>
 <hr />
 <h2 id="changes-made-to-the-course-from-these-jds">Changes made to the course from these JDs<a class="anchor" href="#changes-made-to-the-course-from-these-jds" title="Permanent link">#</a></h2>
 <table>
@@ -345,6 +389,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td><a href="field-notes.html#12-from-jds-and-posts-december-2026-batch-2">Field notes §12</a></td>
 <td>Parquet vs CSV with real numbers, HDFS → cloud, trusted data for agents, JD-driven prep, Airflow + Snowflake</td>
+</tr>
+<tr>
+<td>Day 65 (JD-04)</td>
+<td>Metadata-driven pipelines: a control table drives a for-each task</td>
+</tr>
+<tr>
+<td>Day 95</td>
+<td>Write a one-page design doc (Senior → Staff skill)</td>
 </tr>
 </tbody>
 </table>
@@ -511,6 +563,17 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 7. <strong>Tokenise, count and pack</strong> into fixed-length sequences; plan the <strong>mixture</strong> (e.g. domain text plus replayed general text to limit forgetting).
 8. <strong>Version it:</strong> each training run points at a Delta table version, so the run can be reproduced and a bad source can be traced and removed later.</p>
 <p>Metrics to report per step: documents and tokens in/out, so you can explain where the 1 TB went.</p>
+</details>
+<p><strong>🔴 Q11. Design a metadata-driven ingestion framework for 200 source tables.</strong> <em>(JD-04, Day 65)</em></p>
+<details>
+<summary>Model answer</summary>
+<p>Instead of 200 notebooks, one <strong>control table</strong> holds a row per source: connection or path, format, load type (full / incremental / CDC), watermark column, primary key, target table, schedule group, quality rules and an <code>enabled</code> flag. A job reads the control table and fans out with a <strong>for-each task</strong> that runs one parameterised notebook (or one pipeline flow) per row; each run writes its outcome, row counts and new watermark to an <strong>audit table</strong>. Adding a source becomes an insert into the control table plus a review, not new code.</p>
+<p>Design points interviewers probe: idempotency (MERGE on the key or replace the slice, so a retry is safe); per-source failure isolation (one bad source doesn't fail the other 199; alert and retry it alone); concurrency limits so sources don't overload a shared database; schema drift handling (rescued data column, alert on new columns); the control table itself in Git and promoted through environments (bundles); and secrets referenced by name, never stored in the table. Trade-off: generic code is harder to debug for one odd source, so allow per-source overrides rather than forking the framework.</p>
+</details>
+<p><strong>🟡 Q12. You must move PySpark jobs from Databricks to AWS Glue or Fabric (or back). What makes code portable?</strong> <em>(JD-04, Day 180)</em></p>
+<details>
+<summary>Model answer</summary>
+<p>Keep business logic in <strong>plain PySpark functions</strong> (DataFrame in, DataFrame out) with unit tests, and push platform specifics to thin edges: reading and writing tables, secrets (<code>dbutils.secrets</code> vs AWS Secrets Manager vs Key Vault), widgets/parameters, file paths and catalog names (three-level Unity Catalog names vs Glue Data Catalog vs OneLake). Put those behind a small config or adapter layer. Avoid platform-only APIs in the core (Databricks <code>dbutils</code>, Glue <code>DynamicFrame</code>, Fabric <code>mssparkutils</code>), and check engine differences: Spark version and ANSI mode, Delta vs Iceberg support, Photon-only behaviour, and features like Auto Loader or AUTO CDC that have no direct equivalent (you rewrite those as plain Structured Streaming or MERGE). Then prove the move like any migration: run old and new side by side on the same input and reconcile the outputs (Q3).</p>
 </details>
 <div class="foot">Generated from <a href="../../../curriculum/resources/jd-coverage-map.md">curriculum/resources/jd-coverage-map.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>

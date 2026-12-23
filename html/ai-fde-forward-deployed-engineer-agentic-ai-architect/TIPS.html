@@ -170,6 +170,49 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <li><strong>Guardrails work in layers.</strong> A model check can miss an injection, so the gateway policy and the app both still refuse payments over $1,000.</li>
 <li><strong>Keep a test set the improvement loop never sees.</strong> Over many rounds, even a held-out set starts to influence the configuration.</li>
 </ul>
+<h2 id="from-posts-you-shared">From posts you shared<a class="anchor" href="#from-posts-you-shared" title="Permanent link">#</a></h2>
+<p>Posts from December 2026 that fit this course better than the main curriculum. Each is checked in the main course's <a href="../curriculum/resources/field-notes.html#13-from-posts-december-2026-batch-3">field notes §13</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th>Where it fits here</th>
+<th>The point to take into an FDE interview</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Persistent agents</strong> (LangChain): agents that run for days, have goals and serve many people</td>
+<td>W2D2 (memory), W2D3 (durable state), W3D2 (guardrails), W3D4 (sessions)</td>
+<td>Scope memory by user, agent and organisation; run each request with the right person's credentials; resume from checkpoints after a crash; enforce limits outside the prompt; evaluate the path, not just the final reply (<a href="../curriculum/resources/field-notes.html#138-persistent-agents">field note</a>)</td>
+</tr>
+<tr>
+<td><strong>Pricing a deal by agents and tokens</strong> (<em>as reported</em>: an IT services firm priced a ~$100M bid from the number of agents, their runs and their tokens)</td>
+<td>W1D4 (token cost), W3D1 (solutions architect)</td>
+<td>Be able to cost a workflow before you sell it: runs × steps × tokens × price, plus retries, evals and human review (<a href="../curriculum/resources/field-notes.html#139-pricing-by-agents-and-tokens">field note</a>)</td>
+</tr>
+<tr>
+<td><strong>TOON vs JSON</strong> for token cost</td>
+<td>W1D4 (token cost)</td>
+<td>Savings are real against pretty JSON on flat data, small or negative against minified JSON on nested data; measure on your own payloads (<a href="../curriculum/resources/field-notes.html#137-toon-vs-json-measure-before-you-switch">field note</a>)</td>
+</tr>
+<tr>
+<td><strong>Unity Ontology</strong> (Databricks, 16 Dec 2026): a governed context layer agents reach through MCP</td>
+<td>W3D3 (enterprise context layer)</td>
+<td>The course's glossary-and-dictionary MCP server is the hand-built version of what Unity Ontology offers inside Unity Catalog (<a href="../curriculum/resources/field-notes.html#131-unity-ontology-the-context-layer-for-agents">field note</a>)</td>
+</tr>
+<tr>
+<td><strong>Palantir Foundry beginner mistakes</strong> (from a Foundry FDE)</td>
+<td>W3D1 (picking use cases), W3D3 (context)</td>
+<td>Model real business objects, not source tables; build incrementally; check data health early; start from the decision the app supports (<a href="../curriculum/resources/field-notes.html#1314-palantir-foundry-beginner-mistakes">field note</a>)</td>
+</tr>
+<tr>
+<td><strong>Agents that generate PySpark</strong></td>
+<td>W1D3 (coding agents), W2D4 (agent teams)</td>
+<td>A source-to-target spec beats prompt wording; one narrow job per agent (code, orchestration, audit); a person validates before production</td>
+</tr>
+</tbody>
+</table>
 <div class="foot">Generated from <a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/TIPS.md">ai-fde-forward-deployed-engineer-agentic-ai-architect/TIPS.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>
 <script>

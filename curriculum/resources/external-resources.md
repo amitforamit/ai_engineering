@@ -43,6 +43,13 @@ Free, high-quality resources (16 interactive visual guides and 5 GitHub reposito
 
 ## By week
 
+### Weeks 3–4: Spark internals and performance
+Official pages for the next time a job is slow (from a post you shared, with its shortened links replaced by the originals). Start at the stage that takes the most time and let its metrics decide which page you open.
+- **[Databricks: Diagnose cost and performance issues using the Spark UI](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide):** the step-by-step method (Days 15–20, lab A1).
+- **[Longest stage](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage) → [skew or spill](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page) → [is it I/O bound?](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-io) → [slow stage with little I/O](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/slow-spark-stage-low-io)** (small files, slow UDFs, inefficient joins): Days 19–22.
+- **[Apache Spark: SQL performance tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html):** AQE, join strategy hints, statistics and partition tuning (Days 17–18).
+- **[Databricks: liquid clustering](https://docs.databricks.com/aws/en/tables/clustering)** and **[deletion vectors](https://docs.databricks.com/aws/en/tables/features/deletion-vectors):** current guidance for layout and fast MERGE (Days 24 and 30).
+
 ### Week 14: Data engineering interview sprint
 - **system-design-primer:** read the sections on caching, asynchronism (queues), and consistency/availability. Data engineering design rounds borrow these ideas.
 - **tech-interview-handbook:** the behavioural-interview and "questions to ask the interviewer" sections; pair them with [07-behavioral.md](../../01-data-engineering/interview-prep/07-behavioral.md).

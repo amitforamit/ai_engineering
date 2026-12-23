@@ -228,6 +228,12 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <p><strong>A word of caution on example repos:</strong> collections like awesome-llm-apps are great for ideas but vary in quality. Read the code critically. Is there evaluation? Error handling? Secrets kept out of code? Spotting those gaps is itself interview practice.</p>
 <hr />
 <h2 id="by-week">By week<a class="anchor" href="#by-week" title="Permanent link">#</a></h2>
+<h3 id="weeks-34-spark-internals-and-performance">Weeks 3–4: Spark internals and performance<a class="anchor" href="#weeks-34-spark-internals-and-performance" title="Permanent link">#</a></h3>
+<p>Official pages for the next time a job is slow (from a post you shared, with its shortened links replaced by the originals). Start at the stage that takes the most time and let its metrics decide which page you open.
+- <strong><a href="https://docs.databricks.com/aws/en/optimizations/spark-ui-guide">Databricks: Diagnose cost and performance issues using the Spark UI</a>:</strong> the step-by-step method (Days 15–20, lab A1).
+- <strong><a href="https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage">Longest stage</a> → <a href="https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page">skew or spill</a> → <a href="https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-io">is it I/O bound?</a> → <a href="https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/slow-spark-stage-low-io">slow stage with little I/O</a></strong> (small files, slow UDFs, inefficient joins): Days 19–22.
+- <strong><a href="https://spark.apache.org/docs/latest/sql-performance-tuning.html">Apache Spark: SQL performance tuning</a>:</strong> AQE, join strategy hints, statistics and partition tuning (Days 17–18).
+- <strong><a href="https://docs.databricks.com/aws/en/tables/clustering">Databricks: liquid clustering</a></strong> and <strong><a href="https://docs.databricks.com/aws/en/tables/features/deletion-vectors">deletion vectors</a>:</strong> current guidance for layout and fast MERGE (Days 24 and 30).</p>
 <h3 id="week-14-data-engineering-interview-sprint">Week 14: Data engineering interview sprint<a class="anchor" href="#week-14-data-engineering-interview-sprint" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>system-design-primer:</strong> read the sections on caching, asynchronism (queues), and consistency/availability. Data engineering design rounds borrow these ideas.</li>

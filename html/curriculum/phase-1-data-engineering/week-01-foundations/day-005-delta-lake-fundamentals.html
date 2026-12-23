@@ -236,7 +236,7 @@ df.write.mode(&quot;ignore&quot;).saveAsTable(&quot;t&quot;)      # do nothing i
 <p><strong>Selective overwrite:</strong> replace only a slice, atomically:</p>
 <pre><code class="language-python">df.write.mode(&quot;overwrite&quot;).option(&quot;replaceWhere&quot;, &quot;load_date = '2026-01-15'&quot;).saveAsTable(&quot;t&quot;)
 </code></pre>
-<p>This is the basis of idempotent daily loads (Day 6, and the "revenue +40%" interview question).</p>
+<p>This is the basis of idempotent daily loads (Day 6, and the "revenue +40%" interview question). Two details interviewers like: without <code>replaceWhere</code>, <code>mode("overwrite")</code> replaces the <strong>whole table</strong> (every other date is gone from the current version, recoverable only by time travel); and every row you write must match the condition. A row for <code>2026-01-16</code> in that DataFrame fails the write with <code>DELTA_REPLACE_WHERE_MISMATCH</code>, which protects other dates from being changed by mistake.</p>
 <blockquote>
 <p><strong>Common mistake:</strong> using <code>append</code> for a daily job. If it reruns after a failure, the day's rows are added twice. <code>overwrite</code> with <code>replaceWhere</code> (or MERGE) makes reruns safe.</p>
 </blockquote>

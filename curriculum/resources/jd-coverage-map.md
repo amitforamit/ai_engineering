@@ -24,9 +24,9 @@ The more JDs ask for a skill, the more practice it deserves. *Asked by* also cou
 
 | Skill area | Asked by | Where the course covers it | Status |
 |---|---|---|---|
-| Spark, PySpark, Spark SQL | JD-01, JD-03, M | Weeks 1–4 | ✅ |
-| Delta Lake, Auto Loader, CDC | JD-01, M | Weeks 5–6, AUTO CDC in Week 8 | ✅ |
-| Medallion architecture, Lakeflow Spark Declarative Pipelines (formerly DLT) | JD-01 | Day 6, Week 8, Project 1 | ✅ |
+| Spark, PySpark, Spark SQL, performance tuning | JD-01, JD-03, JD-04, M | Weeks 1–4 | ✅ |
+| Delta Lake, Auto Loader, CDC | JD-01, JD-04, M | Weeks 5–6, AUTO CDC in Week 8 | ✅ |
+| Medallion architecture, Lakeflow Spark Declarative Pipelines (formerly DLT) | JD-01, JD-04 | Day 6, Week 8, Project 1 | ✅ |
 | Lakehouse architecture and system design | JD-01, M | Weekly SD case studies, Weeks 14, 23, 26 | ✅ |
 | Unity Catalog, governance | JD-01, M | Week 11, labs A2 and A6 | ✅ |
 | Performance tuning and troubleshooting | JD-01, M | Weeks 3–4, lab A1, RQ-010 | ✅ |
@@ -38,8 +38,14 @@ The more JDs ask for a skill, the more practice it deserves. *Asked by* also cou
 | Oracle / PostgreSQL as sources | JD-03 | Day 74 (Lakehouse Federation), Day 180 | ➕ |
 | Informatica / Pentaho ETL | JD-03 | SD-26 (mapping inventory and conversion waves) | 🟡 concepts only: the tools themselves aren't available to practise |
 | Power BI / Qlik | JD-03 | Week 12, SD-12 (Power BI) | 🟡 Qlik ⛔: same ideas as Power BI, no extra lesson |
-| Cloudera / Snowflake / EMR / Fabric | JD-03, M | [Platform map](field-notes.md#9-the-architecture-landscape), SD-26 (Hadoop exit) | 🟡 Databricks is the deep platform; others at "same layer, different name" level |
+| Cloudera / Snowflake / EMR / Glue / Dataproc / Fabric / BigQuery / Synapse | JD-03, JD-04, M | [Platform map](field-notes.md#9-the-architecture-landscape), SD-26 (Hadoop exit) | 🟡 Databricks is the deep platform; others at "same layer, different name" level |
 | Airflow orchestration (incl. Airflow + Snowflake) | post, M | **Day 65** (Airflow basics + triggering Databricks) | ➕ |
+| Metadata-driven, reusable, cloud-agnostic pipelines | JD-04 | **Day 65** (control table + for-each task), Day 66 (bundles) | ➕ |
+| Moving PySpark workloads between platforms | JD-04 | Day 180, SD-26, [platform map](field-notes.md#9-the-architecture-landscape), [Databricks → Fabric](field-notes.md#1312-from-databricks-to-microsoft-fabric) | ➕ portability rules in Q12 |
+| CI/CD, automated testing, production deployments | JD-04, M | Week 10, labs A4–A5 | ✅ |
+| Data modelling, data quality, lineage | JD-03, JD-04 | Week 12, Day 6, Week 8, Day 73 | ✅ |
+| Leading teams and owning client delivery | JD-04 | Day 96, Day 181 (STAR stories), Day 95 (design docs) | 🟡 behavioural practice only |
+| Kafka | JD-04, M | Weeks 6–7, 13, lab A3 | ✅ (Kafka internals optional) |
 | Trusted data for AI agents (quality, lineage, business context) | post | Day 128, SD-19, Week 21 | ➕ |
 | Cloud AI platforms (Bedrock, Vertex AI) | JD-03 | [Platform map](field-notes.md#9-the-architecture-landscape), Day 100 | 🟡 |
 | Continued pre-training (CPT), post-training (SFT, preference tuning), LoRA / QLoRA | JD-02 | Day 155 (decision), **new Week 24** (Days 162–166, hands-on on small models) | ➕ |
@@ -71,6 +77,13 @@ The more JDs ask for a skill, the more practice it deserves. *Asked by* also cou
 - **Skills:** one big-data platform (Cloudera, Databricks, Snowflake, AWS EMR or Microsoft Fabric) · one ETL tool (Pentaho or Informatica BDM) · strong SQL on Oracle and PostgreSQL, stored procedures · a reporting tool (Power BI, Qlik Sense or QlikView) · AI for data engineering (Amazon Bedrock, Google Vertex AI, OpenAI Codex or Claude Code).
 - **Verdict:** the biggest gap was **migration as a skill**: converting procedural code and *proving* the result is right. Added as a Day 180 lab next to SD-26, plus reconciliation levels in Day 61.
 
+### JD-04 · Lead Data Engineering, Product Engineering & Delivery (recruiter post, company not named)
+- **Shared:** 23 Dec 2026 · 10+ years · lead role
+- **The role:** build ETL/ELT pipelines and lakehouse solutions; create **reusable, metadata-driven, cloud-agnostic pipelines**; **migrate PySpark workloads across data platforms**; lead engineering teams and own client delivery.
+- **Must have:** Python, PySpark, Spark, SQL and performance tuning · two or more of Azure Databricks, Microsoft Fabric, AWS Glue / EMR, GCP Dataproc / Dataflow · lakehouse and medallion architecture · Delta Lake, data modelling, data quality and lineage · CI/CD, automated testing and production deployments.
+- **Good to have:** Snowflake, BigQuery, Synapse, Kafka, CDC.
+- **Verdict:** the technical core is Weeks 1–12. Two gaps closed: **metadata-driven pipelines** (added to Day 65) and **portability across platforms** (Q12 below, Day 180). Leadership and client delivery are practised through STAR stories and design docs; they can't be taught by labs.
+
 ---
 
 ## Changes made to the course from these JDs
@@ -91,6 +104,8 @@ The more JDs ask for a skill, the more practice it deserves. *Asked by* also cou
 | Day 180 | **New migration lab:** convert a PL/SQL-style stored procedure to Spark SQL / PySpark with an AI assistant, then reconcile. The Data Engineer Associate refresh it replaced is already Day 97 |
 | SD-26 | Adds Oracle PL/SQL, Lakebridge (analyzer, converters, reconciler) and the Genie Code agentic converter |
 | [Field notes §12](field-notes.md#12-from-jds-and-posts-december-2026-batch-2) | Parquet vs CSV with real numbers, HDFS → cloud, trusted data for agents, JD-driven prep, Airflow + Snowflake |
+| Day 65 (JD-04) | Metadata-driven pipelines: a control table drives a for-each task |
+| Day 95 | Write a one-page design doc (Senior → Staff skill) |
 
 ---
 
@@ -202,4 +217,18 @@ It's a data engineering pipeline with an unusual target:
 8. **Version it:** each training run points at a Delta table version, so the run can be reproduced and a bad source can be traced and removed later.
 
 Metrics to report per step: documents and tokens in/out, so you can explain where the 1 TB went.
+</details>
+
+**🔴 Q11. Design a metadata-driven ingestion framework for 200 source tables.** *(JD-04, Day 65)*
+<details markdown="1"><summary>Model answer</summary>
+
+Instead of 200 notebooks, one **control table** holds a row per source: connection or path, format, load type (full / incremental / CDC), watermark column, primary key, target table, schedule group, quality rules and an `enabled` flag. A job reads the control table and fans out with a **for-each task** that runs one parameterised notebook (or one pipeline flow) per row; each run writes its outcome, row counts and new watermark to an **audit table**. Adding a source becomes an insert into the control table plus a review, not new code.
+
+Design points interviewers probe: idempotency (MERGE on the key or replace the slice, so a retry is safe); per-source failure isolation (one bad source doesn't fail the other 199; alert and retry it alone); concurrency limits so sources don't overload a shared database; schema drift handling (rescued data column, alert on new columns); the control table itself in Git and promoted through environments (bundles); and secrets referenced by name, never stored in the table. Trade-off: generic code is harder to debug for one odd source, so allow per-source overrides rather than forking the framework.
+</details>
+
+**🟡 Q12. You must move PySpark jobs from Databricks to AWS Glue or Fabric (or back). What makes code portable?** *(JD-04, Day 180)*
+<details markdown="1"><summary>Model answer</summary>
+
+Keep business logic in **plain PySpark functions** (DataFrame in, DataFrame out) with unit tests, and push platform specifics to thin edges: reading and writing tables, secrets (`dbutils.secrets` vs AWS Secrets Manager vs Key Vault), widgets/parameters, file paths and catalog names (three-level Unity Catalog names vs Glue Data Catalog vs OneLake). Put those behind a small config or adapter layer. Avoid platform-only APIs in the core (Databricks `dbutils`, Glue `DynamicFrame`, Fabric `mssparkutils`), and check engine differences: Spark version and ANSI mode, Delta vs Iceberg support, Photon-only behaviour, and features like Auto Loader or AUTO CDC that have no direct equivalent (you rewrite those as plain Structured Streaming or MERGE). Then prove the move like any migration: run old and new side by side on the same input and reconcile the outputs (Q3).
 </details>
