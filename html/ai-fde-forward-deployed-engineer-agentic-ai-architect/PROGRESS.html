@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>✅ Progress: AI FDE course</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:18px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:320px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:15.5px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 40px 80px;max-width:none}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%;font-size:17px}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:15.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+nav.side details.navsec{border:0;padding:0;margin:2px 0;background:none;border-radius:0}
+nav.side details.navsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+nav.side details.navsec>summary::-webkit-details-marker{display:none}
+nav.side details.navsec>summary::before{content:"";flex-shrink:0;width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor;transition:transform .15s}
+nav.side details.navsec[open]>summary::before{transform:rotate(90deg)}
+nav.side details.navsec>summary:hover{background:var(--accent);color:var(--fg)}
+nav.side details.navsec.has-current>summary{color:var(--link)}
+nav.side details.navsec>summary .count{margin-left:auto;font-weight:400;font-size:11px;opacity:.7}
+nav.side details.navsec ul{padding-left:12px;margin:2px 0 8px}
+nav.side details.navsec ul.scroll{max-height:196px;overflow-y:auto;border-left:2px solid var(--border);padding-right:4px;scrollbar-width:thin}
+nav.side .navtools{display:flex;gap:6px;margin:8px 0 6px}
+nav.side .navtools button{flex:1;font-size:12px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:20;width:34px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--side);color:var(--fg);font-size:18px;cursor:pointer;line-height:1}
+nav.side{padding-top:52px}
+body.navhidden nav.side{display:none}
+body.navhidden main{padding-left:64px}
+nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6px;background:var(--accent);color:var(--fg);font-weight:600;font-size:13px}
+.session-tracker{border:1px solid var(--border);border-radius:10px;background:var(--side);padding:10px 14px;margin:0 0 22px;font-size:15.5px}
+.st-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.st-badge{padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid var(--border)}
+.st-not_started{color:var(--muted)}.st-started{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.st-partial{background:#fef3c7;color:#78350f;border-color:#fcd34d}.st-completed{background:#dcfce7;color:#14532d;border-color:#86efac}
+.st-dates{color:var(--muted);font-size:13px}
+.st-btn{padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:13px}
+.st-btn:hover{border-color:var(--link)}.st-btn.st-active{outline:2px solid var(--link);font-weight:600}
+.st-date,.st-note,.pg-filters select,.pg-filters input,.pg-table select{padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:13px}
+.st-note{flex:1;min-width:220px}
+.st-mode{font-size:12px;color:var(--muted);margin-top:4px}.st-mode.st-local{color:#b45309}
+.pg-cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pg-card{flex:1;min-width:180px;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--side)}
+.pg-k{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}.pg-v{font-size:24px;font-weight:700}
+.pg-bar{height:6px;background:var(--border);border-radius:3px;margin:6px 0;overflow:hidden}.pg-bar span{display:block;height:100%;background:#16a34a}
+.pg-s{font-size:12px;color:var(--muted)}.pg-next{font-size:15px}
+.pg-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pg-table{font-size:13.5px}.pg-d,.pg-n{color:var(--muted);font-size:12.5px}
+@media (prefers-color-scheme:dark){.st-started{background:#1e3a8a;color:#dbeafe}.st-partial{background:#78350f;color:#fef3c7}.st-completed{background:#14532d;color:#dcfce7}}
+.dg-wrap{border:1px solid var(--border);border-radius:10px;margin:1em 0;background:var(--bg);overflow:hidden}
+.dg-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--border);background:var(--side);font-size:12px}
+.dg-btn{min-width:30px;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:15px;line-height:1}
+.dg-btn:hover{border-color:var(--link)}
+.dg-pct{min-width:44px;text-align:center;color:var(--muted)}
+.dg-hint{margin-left:auto;color:var(--muted)}
+.dg-view{position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.dg-view.dg-dragging{cursor:grabbing}
+.dg-stage{transform-origin:0 0;display:block;will-change:transform}
+.dg-stage pre.mermaid{margin:0;border:0;padding:16px}
+.dg-wrap.dg-full{display:flex;flex-direction:column;border-radius:0;border:0;margin:0}
+.dg-wrap.dg-full .dg-view{flex:1;height:auto}
+.dg-wrap.dg-full .dg-stage{display:inline-block}
+.dg-wrap.dg-full .dg-stage svg{max-width:none!important}
+.dg-wrap.dg-max{position:fixed;inset:0;z-index:1000}
+.dg-wrap:fullscreen{width:100vw;height:100vh;background:var(--bg)}
+@media (max-width:600px){.dg-hint{display:none}}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><button id="navtoggle" title="Show / hide navigation" aria-label="Toggle navigation">&#9776;</button><div class="layout">
+<nav class="side"><a class="brand" href="../index.html">AI &amp; Data Engineering</a><a class="myprog" href="../curriculum/MY-PROGRESS.html">📊 My progress</a>
+<input id="q" placeholder="Filter pages…">
+<div class="navtools"><button type="button" id="expandall">Expand all</button><button type="button" id="collapseall">Collapse all</button></div>
+<details class="navsec" data-sec="Start here"><summary>Start here<span class="count">4</span></summary><ul><li><a href="../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../ROADMAP.html">Roadmap: 6 Months on One Page</a></li><li><a href="../PROGRESS.html">Progress Dashboard</a></li><li><a href="../CLAUDE.html">Project memory: ai_engineering (Amit&#x27;s learning repo)</a></li></ul></details><details class="navsec" data-sec="Curriculum"><summary>Curriculum<span class="count">5</span></summary><ul><li><a href="../curriculum/MY-PROGRESS.html">📊 My progress</a></li><li><a href="../curriculum/README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../curriculum/SYLLABUS.html">Syllabus: 182 Days, Day by Day</a></li><li><a href="../curriculum/interview-question-log.html">Real Interview Question Log</a></li><li><a href="../curriculum/AUTHORING_GUIDE.html">✍️ Authoring guide: how every piece of study material is made</a></li></ul></details><details class="navsec" data-sec="🏗️ Weekly system design"><summary>🏗️ Weekly system design<span class="count">2</span></summary><ul><li><a href="../curriculum/system-design/README.html">🏗️ Weekly System Design: end-to-end data pipelines</a></li><li><a href="../curriculum/system-design/SD-01-retail-pos-nightly-batch.html">🏗️ SD-01 — Retail chain: nightly sales from 400 stores into a lakehouse</a></li></ul></details><details class="navsec" data-sec="📚 Resources and field notes"><summary>📚 Resources and field notes<span class="count">3</span></summary><ul><li><a href="../curriculum/resources/ai-engineering-production-concepts.html">🏭 Production AI engineering: 7 concepts every interview probes</a></li><li><a href="../curriculum/resources/external-resources.html">📚 External resources, mapped to the curriculum</a></li><li><a href="../curriculum/resources/field-notes.html">📰 Field notes: lessons from real-world posts and interview reports</a></li></ul></details><details class="navsec" data-sec="☁️ Azure labs ($10/month)"><summary>☁️ Azure labs ($10/month)<span class="count">2</span></summary><ul><li><a href="../curriculum/azure-labs/A0-azure-setup-and-budget-guardrails.html">☁️ Azure Lab A0 — Workspace setup and budget guardrails</a></li><li><a href="../curriculum/azure-labs/README.html">☁️ Azure Labs ($10 / month)</a></li></ul></details><details class="navsec" data-sec="Week 1 · Foundations"><summary>Week 1 · Foundations<span class="count">7</span></summary><ul><li><a href="../curriculum/phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="../curriculum/phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="../curriculum/phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="../curriculum/phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="../curriculum/phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="../curriculum/phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="../curriculum/phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul></details><details class="navsec has-current" data-sec="🚀 AI FDE sub-project"><summary>🚀 AI FDE sub-project<span class="count">5</span></summary><ul><li><a href="README.html">🚀 AI FDE: Forward Deployed Engineer &amp; Agentic AI Architect</a></li><li><a href="COURSE-PLAN.html">🗺️ Course plan: 3 weeks, 15 days</a></li><li><a href="RESOURCES.html">📚 Resources: AI FDE course</a></li><li><a href="TIPS.html">💡 Tips and corrections: AI FDE course</a></li><li><a class="current" href="PROGRESS.html">✅ Progress: AI FDE course</a></li></ul></details><details class="navsec" data-sec="Reference: interview prep"><summary>Reference: interview prep<span class="count">12</span></summary><ul class="scroll"><li><a href="../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul></details><details class="navsec" data-sec="Reference: question bank answers"><summary>Reference: question bank answers<span class="count">15</span></summary><ul class="scroll"><li><a href="../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul></details><details class="navsec" data-sec="Reference: Databricks course"><summary>Reference: Databricks course<span class="count">10</span></summary><ul class="scroll"><li><a href="../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul></details><details class="navsec" data-sec="Reference: other"><summary>Reference: other<span class="count">4</span></summary><ul><li><a href="../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul></details><details class="navsec" data-sec="Reference: original tracks"><summary>Reference: original tracks<span class="count">14</span></summary><ul class="scroll"><li><a href="../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul></details><details class="navsec" data-sec="Other pages"><summary>Other pages<span class="count">4</span></summary><ul><li><a href="../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></details></nav>
+<main><div class="crumb">ai-fde-forward-deployed-engineer-agentic-ai-architect/PROGRESS.md</div>
+<h1 id="-progress-ai-fde-course">✅ Progress: AI FDE course<a class="anchor" href="#-progress-ai-fde-course" title="Permanent link">#</a></h1>
+<p><a href="README.html">← Sub-project home</a> · <a href="COURSE-PLAN.html">Course plan</a></p>
+<p>Status: ⬜ not started · 🟡 in progress · ✅ done. This log is separate from the main course's progress database.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Topic</th>
+<th>Status</th>
+<th>Date</th>
+<th>Notes / what I'd say in an interview</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1D1</td>
+<td>Path to FDE</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W1D2</td>
+<td>Frontier LLMs &amp; Agents</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W1D3</td>
+<td>Coding Agents &amp; ADLC</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W1D4</td>
+<td>Open-Source, Local, Token Cost</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W1D5</td>
+<td>Harness Engineering</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W2D1</td>
+<td>Agent Architecture, Evals, Observability</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W2D2</td>
+<td>Agentic RAG, MCP, Memory</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W2D3</td>
+<td>Durable State &amp; Human in the Loop</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W2D4</td>
+<td>Agent Teams, Swarms, Fleet</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W2D5</td>
+<td>Self-Improvement, RSI</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W3D1</td>
+<td>AI Solutions Architect</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W3D2</td>
+<td>Security, Guardrails, API Gateways</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W3D3</td>
+<td>Enterprise Context Layer &amp; Integrations</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W3D4</td>
+<td>Production Deployment</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>W3D5</td>
+<td>Capstone</td>
+<td>⬜</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="foot">Generated from <a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/PROGRESS.md">ai-fde-forward-deployed-engineer-agentic-ai-architect/PROGRESS.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script>
+(function(){
+  const KEY='navOpen', HKEY='navHidden';
+  const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+  const lstore={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const secs=[...document.querySelectorAll('nav.side details.navsec')];
+  // Collapsed by default; sections you open stay open while you browse in this tab.
+  let open=[]; try{open=JSON.parse(store.get(KEY)||'[]')}catch(e){}
+  secs.forEach(d=>{ if(open.includes(d.dataset.sec)) d.open=true;
+    d.addEventListener('toggle',()=>{ if(q.value) return;
+      store.set(KEY,JSON.stringify(secs.filter(x=>x.open).map(x=>x.dataset.sec))); }); });
+  document.getElementById('expandall').onclick=()=>secs.forEach(d=>d.open=true);
+  document.getElementById('collapseall').onclick=()=>secs.forEach(d=>d.open=false);
+  // Filter: show matching pages and open their sections; clearing restores the previous state.
+  const q=document.getElementById('q'); let saved=null;
+  q.addEventListener('input',()=>{
+    const v=q.value.toLowerCase().trim();
+    if(v && !saved) saved=secs.map(d=>d.open);
+    secs.forEach((d,i)=>{ let hit=0;
+      d.querySelectorAll('li').forEach(li=>{const m=!v||li.textContent.toLowerCase().includes(v)||d.dataset.sec.toLowerCase().includes(v); li.style.display=m?'':'none'; if(m)hit++;});
+      d.style.display=(!v||hit)?'':'none';
+      if(v) d.open=hit>0; else if(saved) d.open=saved[i]; });
+    if(!v) saved=null; });
+  document.querySelectorAll('nav.side ul.scroll a.current').forEach(a=>{const u=a.closest('ul');u.scrollTop=a.offsetTop-u.offsetTop-60;});
+  // Hide / show the whole panel (remembered across pages).
+  if(lstore.get(HKEY)==='1') document.body.classList.add('navhidden');
+  document.getElementById('navtoggle').onclick=()=>{
+    const h=document.body.classList.toggle('navhidden'); lstore.set(HKEY,h?'1':'0'); };
+})();
+</script>
+<script src="../assets/sessions.js"></script><script src="../assets/tracker.js"></script><script src="../assets/diagram.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))window.hljs&&hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});
+await mermaid.run({querySelector:'pre.mermaid'}).catch(e=>console.error(e));
+if (window.enhanceDiagrams) window.enhanceDiagrams();</script>
+</body></html>

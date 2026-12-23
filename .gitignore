@@ -22,3 +22,6 @@ curriculum/*.tmp
 *.duckdb.wal
 .DS_Store
 Thumbs.db
+
+# AI FDE sub-project: local clone of the course repo (cloned by get_course_repo)
+ai-fde-forward-deployed-engineer-agentic-ai-architect/course-repo/
