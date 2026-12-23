@@ -67,18 +67,19 @@ Every week you study **one real-world pipeline end to end**, from the data engin
 | SD-21 | 21 | Detecting data incidents across 500 tables | Platform | Freshness/volume anomalies from system tables, lineage-based blast radius | ⏳ |
 | SD-22 | 22 | LLM token-cost chargeback | Platform | Gateway logs → billing Gold, attribution by team, budgets ☁️ | ⏳ |
 | SD-23 | 23 | Real-time personalisation feature store | Media / e-commerce | Online/offline consistency, point-in-time joins, training-serving skew | ⏳ |
-| SD-24 | 24 | Data plane for an enterprise knowledge assistant | Enterprise | Multi-source connectors, permission sync, incremental refresh | ⏳ |
+| SD-24 | 24 | Training-data pipeline for a domain LLM (Indian legal judgments, English + Hindi) | Legal-tech | Licensing and lineage of training data, near-duplicate removal at scale (MinHash), PII scrubbing, decontamination against eval sets, reproducible dataset versions, token budgets | ⏳ |
+| SD-25 | 25 | Data plane for an enterprise knowledge assistant | Enterprise | Multi-source connectors, permission sync, incremental refresh | ⏳ |
 
 ### Phase 3: Capstones
 | # | Week | Case study | Industry | Main nuance it teaches | Status |
 |---|---|---|---|---|---|
-| SD-25 | 25 | Migrating on-prem Hadoop/Informatica to Azure Databricks | Services / migration | Migration waves, parallel runs, data validation, cut-over ☁️ | ⏳ |
-| SD-26 | 26 | Global logistics shipment tracking | Logistics | Everything combined: batch + streaming, multi-region, SLAs, cost, governance | ⏳ |
+| SD-26 | 26 | Migrating on-prem Hadoop/Informatica and Oracle PL/SQL to Azure Databricks | Services / public-sector migration | Migration waves, AI-assisted code conversion (Lakebridge, Genie Code), reconciliation in levels, parallel runs, cut-over ☁️ | ⏳ |
+| SD-27 | 27 | Global logistics shipment tracking | Logistics | Everything combined: batch + streaming, multi-region, SLAs, cost, governance | ⏳ |
 
 ---
 
 ## Patterns you'll collect
-As you go, keep a one-line note of each reusable pattern in your own words. By week 26 this list is your design-interview cheat sheet.
+As you go, keep a one-line note of each reusable pattern in your own words. By week 27 this list is your design-interview cheat sheet.
 
 | Pattern | Learned in |
 |---|---|

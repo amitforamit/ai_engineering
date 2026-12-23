@@ -15,14 +15,14 @@ ai_engineering/
 ├── PROGRESS.md               ← where you are, plus the weekly log
 ├── MENTORING_GUIDE.md        ← teaching standard for all lessons and mentoring sessions
 │
-├── curriculum/               ← ★ THE MAIN PATH: 182 daily lessons (1 hr each)
+├── curriculum/               ← ★ THE MAIN PATH: 189 daily lessons (1 hr each)
 │   ├── README.md                    how a day works (warm-up → learn → hands-on → interview)
-│   ├── SYLLABUS.md                  all 26 weeks, day by day
+│   ├── SYLLABUS.md                  all 27 weeks, day by day
 │   ├── progress.csv                 tick off each day (open in Excel)
 │   ├── interview-question-log.md    real interview questions you share, answered and mapped to days
 │   ├── phase-1-data-engineering/    weeks 1–14 (week 1 written; later weeks added as you progress)
-│   ├── phase-2-ai-engineering/      weeks 15–24 (to be added)
-│   └── phase-3-interview-readiness/ weeks 25–26 (to be added)
+│   ├── phase-2-ai-engineering/      weeks 15–25 (to be added)
+│   └── phase-3-interview-readiness/ weeks 26–27 (to be added)
 │
 ├── 01-data-engineering/      ← reference material used by the lessons
 │   ├── interview-prep/              concepts, 80+ questions with detailed answers, SQL, Spark/Delta, scenarios, design, drills

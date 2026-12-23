@@ -1,6 +1,6 @@
-# Roadmap: 6 Months on One Page
+# Roadmap: about 6 Months on One Page
 
-**26 weeks · 182 days · 1 hour a day.** Detailed day-by-day plan: [curriculum/SYLLABUS.md](curriculum/SYLLABUS.md). How each day works: [curriculum/README.md](curriculum/README.md).
+**27 weeks · 189 days · 1 hour a day.** Detailed day-by-day plan: [curriculum/SYLLABUS.md](curriculum/SYLLABUS.md). How each day works: [curriculum/README.md](curriculum/README.md).
 
 ```mermaid
 flowchart LR
@@ -11,14 +11,15 @@ flowchart LR
       D --> E[W13<br/>★ Project 2<br/>Real-time streaming]
       E --> F[W14<br/>DE interview sprint]
     end
-    subgraph P2["Phase 2 · AI engineering on Databricks · W15–24"]
+    subgraph P2["Phase 2 · AI engineering on Databricks · W15–25"]
       G[W15–17<br/>LLMs, embeddings,<br/>RAG] --> H[W18–20<br/>Evaluation,<br/>agents]
       H --> I[W21<br/>★ Project 3<br/>Data incident agent]
       I --> J[W22–23<br/>LLMOps,<br/>AI system design]
-      J --> K[W24<br/>★ Project 4<br/>Knowledge assistant]
+      J --> T[W24<br/>Model training:<br/>CPT, SFT, multimodal]
+      T --> K[W25<br/>★ Project 4<br/>Knowledge assistant]
     end
-    subgraph P3["Phase 3 · Interview readiness · W25–26"]
-      L[W25<br/>Portfolio +<br/>certifications] --> M[W26<br/>Final mock loops]
+    subgraph P3["Phase 3 · Interview readiness · W26–27"]
+      L[W26<br/>Portfolio +<br/>certifications] --> M[W27<br/>Final mock loops]
     end
     F --> G
     K --> L
@@ -36,8 +37,9 @@ flowchart LR
 | 18–20 | MLflow 3 evaluation and tracing, agents, tools, LangGraph, multi-agent, MCP | Can build and evaluate agents |
 | 21 | **Project 3: Data incident agent** | Portfolio project #3 |
 | 22–23 | Model Serving, Unity Gateway (formerly AI Gateway), Databricks Apps, cost/latency, security, AI system design | Can ship and operate AI apps |
-| 24 | **Project 4: Enterprise knowledge assistant** | Portfolio project #4 |
-| 25–26 | Portfolio, resume, Generative AI Engineer Associate, full mock loops | **Interview-ready for both tracks** |
+| 24 | Model training: continued pre-training, SFT with LoRA, preference tuning (DPO), multimodal architectures, model evaluation; training-data pipelines | Can explain and run model adaptation, and build its data pipeline |
+| 25 | **Project 4: Enterprise knowledge assistant** | Portfolio project #4 |
+| 26–27 | Portfolio, resume, legacy migration lab, Generative AI Engineer Associate, full mock loops | **Interview-ready for both tracks** |
 
 ## Weekly rhythm
 - **Days 1–6:** one lesson a day (warm-up → learn → hands-on → interview questions).
@@ -45,13 +47,13 @@ flowchart LR
 - **Sunday, 10 minutes:** update [PROGRESS.md](PROGRESS.md), and share any real interview questions you've seen.
 
 ## Weekly system design
-Every week: one end-to-end data pipeline from a real industry (retail, telecom, banking, ride-hailing, healthcare, fintech, then data pipelines for AI systems), matched to the week's topic. About 10 minutes a day: why → what → how → nuances → failure & trade-offs → build a slice → defend it in a mock. [Catalog of all 26](curriculum/system-design/README.md).
+Every week: one end-to-end data pipeline from a real industry (retail, telecom, banking, ride-hailing, healthcare, fintech, then data pipelines for AI systems), matched to the week's topic. About 10 minutes a day: why → what → how → nuances → failure & trade-offs → build a slice → defend it in a mock. [Catalog of all 27](curriculum/system-design/README.md).
 
 ## Azure labs ($10/month)
-Free Edition is the daily environment. About ten short ☁️ labs in your paid Azure Databricks workspace cover what Free Edition can't: Spark UI (W3), ADLS + Unity Catalog and Event Hubs (W6), ADF + Key Vault and CI/CD (W10), governance and your own cost dashboard (W11), Unity Gateway (W22), and a portfolio run (W25). About $8 over 6 months. Setup and guardrails: [Lab A0](curriculum/azure-labs/A0-azure-setup-and-budget-guardrails.md) · [all labs](curriculum/azure-labs/README.md).
+Free Edition is the daily environment. About ten short ☁️ labs in your paid Azure Databricks workspace cover what Free Edition can't: Spark UI (W3), ADLS + Unity Catalog and Event Hubs (W6), ADF + Key Vault and CI/CD (W10), governance and your own cost dashboard (W11), Unity Gateway (W22), and a portfolio run (W26). About $8 over 6 months. Setup and guardrails: [Lab A0](curriculum/azure-labs/A0-azure-setup-and-budget-guardrails.md) · [all labs](curriculum/azure-labs/README.md).
 
 ## Certifications along the way
 | Certification | When | Preparation |
 |---|---|---|
 | Databricks Certified Data Engineer Associate | After week 14 | Weeks 1–14 + your `Databricks-Certified-Data-Engineer-Associate` course folder |
-| Databricks Certified Generative AI Engineer Associate | Week 25 | Weeks 15–24 + your `synechron_databricks_gen_ai_engineeer_associate` notes |
+| Databricks Certified Generative AI Engineer Associate | Week 26 | Weeks 15–25 + your `synechron_databricks_gen_ai_engineeer_associate` notes |

@@ -4,7 +4,7 @@ Read **[curriculum/AUTHORING_GUIDE.md](curriculum/AUTHORING_GUIDE.md)** before w
 
 ## Essentials
 - Learner: Amit (Pune). SQL + Python comfortable, new-ish to Spark. Goal: interview-ready for Databricks data engineering + AI engineering.
-- Curriculum: 26 weeks × 7 days × 1 hour (`curriculum/SYLLABUS.md`), plus a weekly system-design case study (~10 min/day) and ☁️ Azure labs ($10/month budget).
+- Curriculum: 27 weeks × 7 days × 1 hour (`curriculum/SYLLABUS.md`), plus a weekly system-design case study (~10 min/day) and ☁️ Azure labs ($10/month budget).
 - Environments: Databricks Free Edition (serverless, Spark Connect: no RDD, no Spark UI, ANSI on) daily; paid Azure Databricks only for labs.
 - Write one week at a time; ask Amit when something is genuinely unclear; map real interview questions he shares into `curriculum/interview-question-log.md` and the matching day.
 

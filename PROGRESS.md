@@ -8,14 +8,14 @@ The single place to see where you are. Tick each day in [curriculum/progress.csv
 | Phase | 1: Data engineering on Databricks |
 | Current day | Day 1, not started |
 | Start date | |
-| Target first interviews | after Week 14 (data engineering) · after Week 26 (both tracks) |
+| Target first interviews | after Week 14 (data engineering) · after Week 27 (both tracks) |
 
 ## Phase progress
 | Phase | Weeks | Days done | Status |
 |---|---|---|---|
 | 1 · Data engineering | 1–14 | 0 / 98 | Not started |
-| 2 · AI engineering | 15–24 | 0 / 70 | — |
-| 3 · Interview readiness | 25–26 | 0 / 14 | — |
+| 2 · AI engineering | 15–25 | 0 / 77 | — |
+| 3 · Interview readiness | 26–27 | 0 / 14 | — |
 
 ## Projects
 | Project | Week | Status | Link |
@@ -23,7 +23,7 @@ The single place to see where you are. Tick each day in [curriculum/progress.csv
 | 1 · Retail lakehouse (Olist) | 9 | — | |
 | 2 · Real-time messaging analytics | 13 | — | |
 | 3 · Data incident agent | 21 | — | |
-| 4 · Enterprise knowledge assistant | 24 | — | |
+| 4 · Enterprise knowledge assistant | 25 | — | |
 
 ## Weekly log
 | Week | Days done | Quiz score (/15) | Mock score (/60) | Weak spots | Real interview questions added |

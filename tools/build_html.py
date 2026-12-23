@@ -117,7 +117,7 @@ def session_of(md: Path):
 
 
 def build_manifest(md_files: list[Path]) -> list[dict]:
-    """Every trackable session for the My progress page: 182 days, SD-01..26, Azure labs."""
+    """Every trackable session for the My progress page: 189 days, SD-01..27, Azure labs."""
     pages = {}
     for md in md_files:
         so = session_of(md)

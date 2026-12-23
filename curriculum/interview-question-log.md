@@ -61,7 +61,7 @@ Full question lists shared in posts (NTT DATA rounds, "Microsoft keeps asking", 
 | Batch vs streaming · Kafka vs Kinesis vs Pub/Sub · delayed Kafka messages | [W6](SYLLABUS.md#week-6--incremental-ingestion-and-structured-streaming-basics), [W7](SYLLABUS.md#week-7--streaming-deep-dive), lab A3 |
 | Near-real-time ingestion of millions of events per minute · real-time financial transactions | [W7](SYLLABUS.md#week-7--streaming-deep-dive), [W13](SYLLABUS.md#week-13--project-2-real-time-messaging-analytics), SD-07, SD-14 |
 | Data consistency across distributed systems | [W5](SYLLABUS.md#week-5--delta-lake-deep-dive) (Delta ACID), [W14](SYLLABUS.md#week-14--data-engineering-interview-sprint) |
-| Migrate an on-prem warehouse to the cloud | SD-25, [W25](SYLLABUS.md#week-25--portfolio-and-certifications) |
+| Migrate an on-prem warehouse to the cloud · convert stored procedures · prove migrated data is right | SD-26, [W26](SYLLABUS.md#week-26--portfolio-and-certifications) (Day 180 migration lab), [JD coverage map Q2–Q3](resources/jd-coverage-map.md#likely-interview-questions-from-these-jds) |
 | PII protection, compliance, row-level access control · multi-cloud secure access | [W11](SYLLABUS.md#week-11--governance-and-security-unity-catalog), lab A6, OpenSharing / federation (Day 74) |
 | Monitoring for pipelines · pipeline fails at peak hours · backfill without affecting production | [W10](SYLLABUS.md#week-10--orchestration-testing-and-cicd), [W11](SYLLABUS.md#week-11--governance-and-security-unity-catalog), RQ-010, SD-21 |
 | Ingest PDFs and images and make them queryable | [W16](SYLLABUS.md#week-16--embeddings-and-retrieval) (Day 108), Day 102 (`ai_parse_document`), RQ-012 |

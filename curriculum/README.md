@@ -1,6 +1,6 @@
 # 6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering
 
-**One hour a day for 26 weeks (182 days).** Each day is a complete lesson: concepts explained in depth, a hands-on exercise with a full solution, tricky scenarios, and interview questions at three difficulty levels with model answers. The goal is to be **interview-ready** for Databricks data engineering and AI engineering roles, with four real-world projects to show for it.
+**One hour a day for 27 weeks (189 days).** Each day is a complete lesson: concepts explained in depth, a hands-on exercise with a full solution, tricky scenarios, and interview questions at three difficulty levels with model answers. The goal is to be **interview-ready** for Databricks data engineering and AI engineering roles, with four real-world projects to show for it.
 
 > **Start here →** [Day 1](phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.md) · Full plan: [SYLLABUS.md](SYLLABUS.md) · Your shared questions: [interview-question-log.md](interview-question-log.md)
 
@@ -10,7 +10,7 @@
 
 ```mermaid
 gantt
-    title 26-week plan (1 hr/day)
+    title 27-week plan (1 hr/day)
     dateFormat  X
     axisFormat  W%s
     section Phase 1 · Data engineering on Databricks
@@ -26,17 +26,18 @@ gantt
     Evaluation, agents (W18–20)         :17, 20
     Project 3 Data incident agent (W21) :crit, 20, 21
     LLMOps, AI system design (W22–23)   :21, 23
-    Project 4 Knowledge assistant (W24) :crit, 23, 24
+    Model training: CPT, SFT, multimodal (W24) :23, 24
+    Project 4 Knowledge assistant (W25) :crit, 24, 25
     section Phase 3 · Interview readiness
-    Portfolio & certifications (W25)    :24, 25
-    Final mock-interview sprint (W26)   :25, 26
+    Portfolio & certifications (W26)    :25, 26
+    Final mock-interview sprint (W27)   :26, 27
 ```
 
 | Phase | Weeks | You'll be able to… |
 |---|---|---|
 | **1 · Data engineering on Databricks** | 1–14 | Build and tune production pipelines on Databricks (Spark, Delta, Auto Loader, streaming, Lakeflow pipelines, Jobs, Unity Catalog, CI/CD), model data, and answer Spark/Delta internals and design questions |
-| **2 · AI engineering on Databricks** | 15–24 | Build LLM features, RAG systems and agents on Databricks (Foundation Model APIs, AI Functions, AI Search (formerly Vector Search), Agent Framework, MLflow 3 evaluation and tracing, Model Serving, Unity Gateway (formerly AI Gateway), Apps) |
-| **3 · Interview readiness** | 25–26 | Present a polished portfolio, pass both Databricks certifications, and perform in full mock interview loops |
+| **2 · AI engineering on Databricks** | 15–25 | Build LLM features, RAG systems and agents on Databricks (Foundation Model APIs, AI Functions, AI Search (formerly Vector Search), Agent Framework, MLflow 3 evaluation and tracing, Model Serving, Unity Gateway (formerly AI Gateway), Apps), and explain and run model adaptation (CPT, SFT with LoRA, DPO, multimodal) |
+| **3 · Interview readiness** | 26–27 | Present a polished portfolio, pass both Databricks certifications, and perform in full mock interview loops |
 
 ### The four projects (real-world portfolio)
 | # | Project | Week | What it proves |
@@ -62,7 +63,7 @@ Every lesson file uses the same structure:
 | 🏗️ **System design** | +10 min | One part of the week's end-to-end pipeline case study (Mon why → Sun defend). [Weekly system design](system-design/README.md) |
 | ☁️ **Azure lab** (some days) | within the 25 min | On marked days, part of the hands-on runs in your paid Azure workspace. Always finish with the teardown checklist |
 
-**Extra resources:** [📰 field notes from real posts and interview reports](resources/field-notes.md) · [📚 visual guides and repos](resources/external-resources.md) · [🏭 production AI concepts](resources/ai-engineering-production-concepts.md). The syllabus marks which week each belongs to (📚).
+**Extra resources:** [📰 field notes from real posts and interview reports](resources/field-notes.md) · [📚 visual guides and repos](resources/external-resources.md) · [🏭 production AI concepts](resources/ai-engineering-production-concepts.md) · [🧭 job-description coverage map](resources/jd-coverage-map.md). The syllabus marks which week each belongs to (📚).
 
 **Interview depth every day:** each lesson ends with 🟢🟡🔴🧩 questions *plus* an **🎯 Interview drill+** block of about 15 more: tricky production scenarios, predict-the-output / spot-the-bug code, a 3-level follow-up chain (how real interviewers dig), and rapid-fire one-liners. Do the core questions plus any 3 drill items in the 10-minute slot; keep the rest for Day 7 and the Week 14 sprint.
 
@@ -107,7 +108,7 @@ Every lesson file uses the same structure:
 | [`01-data-engineering/interview-prep/`](../01-data-engineering/interview-prep/README.md) | **Reference library**: lessons link to its concept guides, question bank and drills |
 | [`01-data-engineering/databricks-course/`](../01-data-engineering/databricks-course/README.md) | Its 6 labs are done inside Week 8 (Lakeflow pipelines) |
 | [`01-data-engineering/tracks/`](../01-data-engineering/tracks/) | Content absorbed into the daily lessons (Python → weeks 1–2 and 10; PySpark → weeks 1–8; architecture → weeks 12, 14, 23) |
-| [`02-ai-engineering/`](../02-ai-engineering/README.md) | LLM course and agentic bootcamp material used in weeks 15–24 |
+| [`02-ai-engineering/`](../02-ai-engineering/README.md) | LLM course and agentic bootcamp material used in weeks 15–25 |
 
 ## Sharing real interview questions
 Whenever you get a real interview question, share it in chat (paste it, or send a screenshot). It goes into [interview-question-log.md](interview-question-log.md) with a model answer, a difficulty level, and the curriculum day it belongs to. It's then added to that day's interview section, and to the next weekly review, so you practise it.

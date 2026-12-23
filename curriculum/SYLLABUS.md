@@ -1,4 +1,4 @@
-# Syllabus: 182 Days, Day by Day
+# Syllabus: 189 Days, Day by Day
 
 One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock interview. Lessons that are already written are linked; the rest are written week by week, in this order.
 
@@ -6,11 +6,11 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 **🏗️ = weekly system design.** Each week has one end-to-end pipeline case study read in ~10-minute parts (Mon why · Tue what · Wed how · Thu nuances · Fri failure & trade-offs · Sat build a slice · Sun defend). [All case studies](system-design/README.md).
 
-**📚 = extra resources** for that week: [field notes from real posts](resources/field-notes.md), [visual guides and repos](resources/external-resources.md), [production AI concepts](resources/ai-engineering-production-concepts.md).
+**📚 = extra resources** for that week: [field notes from real posts](resources/field-notes.md), [visual guides and repos](resources/external-resources.md), [production AI concepts](resources/ai-engineering-production-concepts.md). Job descriptions you share are mapped in the [JD coverage map](resources/jd-coverage-map.md); rows changed because of a JD say so there.
 
 **☁️ = Azure lab day.** About ten short labs use your paid Azure Databricks workspace ($10/month budget) for things Free Edition can't do: Spark UI, ADLS + Unity Catalog, Event Hubs, ADF + Key Vault, CI/CD, governance, cost, Unity Gateway (formerly AI Gateway). Each one replaces part of that day's hands-on. Schedule, budget and cost log: [azure-labs/README.md](azure-labs/README.md).
 
-**Contents:** [Phase 1: Data engineering](#phase-1--data-engineering-on-databricks-weeks-114) (weeks 1–14) · [Phase 2: AI engineering](#phase-2--ai-engineering-on-databricks-weeks-1524) (weeks 15–24) · [Phase 3: Interview readiness](#phase-3--interview-readiness-weeks-2526) (weeks 25–26)
+**Contents:** [Phase 1: Data engineering](#phase-1--data-engineering-on-databricks-weeks-114) (weeks 1–14) · [Phase 2: AI engineering](#phase-2--ai-engineering-on-databricks-weeks-1525) (weeks 15–25) · [Phase 3: Interview readiness](#phase-3--interview-readiness-weeks-2627) (weeks 26–27)
 
 ---
 
@@ -21,7 +21,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-01:** [Nightly sales from 400 stores into a lakehouse (retail)](system-design/SD-01-retail-pos-nightly-batch.md) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [2026 Databricks names](resources/field-notes.md#1-databricks-product-names-in-2026)
+📚 **Extra:** [2026 Databricks names](resources/field-notes.md#1-databricks-product-names-in-2026) · [from HDFS and self-managed Spark to cloud storage and Databricks](resources/field-notes.md#122-from-hdfs-and-self-managed-spark-to-cloud-storage-and-databricks)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-02:** [Food-delivery clickstream, nested JSON](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [SQL correctness traps](resources/field-notes.md#4-sql-correctness-traps) · drills 1.15–1.17
+📚 **Extra:** [SQL correctness traps](resources/field-notes.md#4-sql-correctness-traps) · drills 1.15–1.17 · [Parquet vs CSV, with real numbers](resources/field-notes.md#121-why-parquet-beats-csv-with-real-numbers)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 9 | Semi-structured data | Structs, arrays, maps; explode vs explode_outer; from_json/schema_of_json; VARIANT type | Flatten nested order JSON with items and payments | "Flatten nested JSON in PySpark" |
 | 10 | Dates, timestamps and time zones | Session time zone; UTC storage; to_utc_timestamp / from_utc_timestamp; DST; date_trunc; ANSI cast errors | Reproduce and fix a midnight timezone bug (the "3,639 rows" bug) | "Why are daily totals off near midnight?" |
 | 11 | UDFs vs built-ins | Python UDF vs pandas UDF vs SQL UDF; Arrow; higher-order functions (transform, filter, aggregate) | Replace a slow UDF with built-ins; measure the difference | "Why are Python UDFs slow?" |
-| 12 | File formats and writing data | CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); `read_files`; save modes; partitionBy; output file count | Read messy files; write partitioned output; inspect the files | "CSV vs Parquet vs Delta", "Why so many small files?" |
+| 12 | File formats and writing data | Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); `read_files`; save modes; partitionBy; output file count | Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files | "CSV vs Parquet vs Delta", "Why so many small files?" |
 | 13 | Mini-project: messy order feed → clean Silver | Data profiling; quality counts; quarantine | Clean and flatten a nested feed; quarantine bad rows; report quality metrics | "How do you handle bad data?" |
 | 14 | Review + mock (SQL / PySpark coding round) | | 6 timed coding problems | Coding round |
 
@@ -163,7 +163,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 58 | Bronze | Ingest 9 CSVs with Auto Loader; metadata columns |
 | 59 | Silver | Types, dedupe, timezone handling done once, quality rules, quarantine |
 | 60 | Gold | Star schema (fct_orders, dim_customer SCD2, dim_product), KPIs |
-| 61 | Reliability | Idempotent reruns; inject late data; independent reconciliation job |
+| 61 | Reliability | Idempotent reruns; inject late data; independent reconciliation job in levels (schema → counts → aggregates → row hashes), results stored per run |
 | 62 | Documentation | README, diagram, results, LinkedIn post draft |
 | 63 | Review + project defence | Explain it in 5 and in 20 minutes; answer probing questions |
 
@@ -171,11 +171,11 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-10:** [Month-end finance close across 6 systems](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [production debugging](resources/field-notes.md#6-production-debugging-and-operations)
+📚 **Extra:** [production debugging](resources/field-notes.md#6-production-debugging-and-operations) · [Airflow + Snowflake](resources/field-notes.md#125-airflow-and-snowflake)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
-| 65 | Orchestration patterns | Backfills, for-each and conditional tasks, run-if, SLAs and alerts; Airflow comparison | Backfill 30 days safely · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production" |
+| 65 | Orchestration patterns | Backfills, for-each and conditional tasks, run-if, SLAs and alerts; **Airflow basics** (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (`DatabricksRunNowOperator`, `DatabricksWorkflowTaskGroup`); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
 | 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
 | 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests | Unit-test Project 1 transformations | "How do you test PySpark?" |
 | 68 | CI/CD | GitHub Actions; promotion; rollback; secrets | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
@@ -190,7 +190,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 71 | Unity Catalog deep dive | Securables, privileges and inheritance, ownership, external locations, storage credentials | Design a catalog layout for dev/prod | "How does UC security work?" |
 | 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification | ☁️ A6: external locations, storage credentials, row filters + masks on real Unity Catalog | "Row-level security" |
 | 73 | Lineage, audit, system tables | Lineage; audit logs; billing, job and pipeline system tables | ☁️ A7: dashboard of your own Azure spend from `system.billing` tables + Cost Management | "Who changed this table?" |
-| 74 | Sharing and federation | OpenSharing (formerly Delta Sharing); Lakehouse Federation; clean rooms (concept) | Share a table; federate a query | "Multi-cloud data access" |
+| 74 | Sharing and federation | OpenSharing (formerly Delta Sharing); Lakehouse Federation (PostgreSQL, Oracle, Snowflake as sources); clean rooms (concept) | Share a table; federate a query against a PostgreSQL source | "Multi-cloud data access" |
 | 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets | Right-to-be-forgotten runbook | "Securing PII" |
 | 76 | Lab | Governance pack for Project 1 | | |
 | 77 | Review + mock | | | Governance round |
@@ -227,20 +227,20 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-14:** [UPI fraud features, batch + streaming](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [AI-era interviews](resources/field-notes.md#8-interviews-in-the-ai-era) · [market signals](resources/field-notes.md#10-market-signals-and-your-portfolio) · [resources](resources/external-resources.md#week-14-data-engineering-interview-sprint)
+📚 **Extra:** [AI-era interviews](resources/field-notes.md#8-interviews-in-the-ai-era) · [market signals](resources/field-notes.md#10-market-signals-and-your-portfolio) · [resources](resources/external-resources.md#week-14-data-engineering-interview-sprint) · [JD coverage map](resources/jd-coverage-map.md)
 | Day | Topic | Hands-on |
 |---|---|---|
 | 92 | SQL round | 12 patterns timed + NULL / fan-out traps |
 | 93 | PySpark coding round | Dedupe, top-N, sessionization, flatten JSON, timed |
 | 94 | Internals | Spark/Delta/Databricks rapid-fire + scenarios |
 | 95 | System design | Batch design + streaming design, full mocks |
-| 96 | Behavioral | 6 STAR stories from your real work |
+| 96 | Behavioral | 6 STAR stories from your real work; fill the [JD-driven prep worksheet](resources/jd-coverage-map.md#jd-driven-interview-prep-worksheet) for one real JD |
 | 97 | Certification | Databricks Data Engineer Associate practice; close gaps |
 | 98 | Full mock loop | Phase 1 retrospective |
 
 ---
 
-# Phase 2 — AI engineering on Databricks (weeks 15–24)
+# Phase 2 — AI engineering on Databricks (weeks 15–25)
 
 ## Week 15 — LLM foundations for engineers
 
@@ -294,7 +294,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 📚 **Extra:** [visual guides and repos](resources/external-resources.md#week-18-evaluation-and-quality) · [production AI concepts](resources/ai-engineering-production-concepts.md)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 120 | Why evaluation is hard | Golden datasets; synthetic evaluation data | Build a 50-question eval set | "How do you evaluate an LLM app?" |
+| 120 | Why evaluation is hard | Golden datasets; synthetic evaluation data; model evaluation (benchmarks, perplexity) vs application evaluation | Build a 50-question eval set | "How do you evaluate an LLM app?" |
 | 121 | MLflow 3 GenAI evaluation | `mlflow.genai.evaluate`; built-in LLM judges; custom scorers | Evaluate RAG v1 | "LLM-as-judge pros and cons" |
 | 122 | Human feedback | Review app; labelling; aligning judges with humans | Collect and use feedback | "Human vs automatic evaluation" |
 | 123 | Optimisation | Prompt and model iteration; quality vs cost vs latency; A/B tests | Measured improvement v1 → v2 | "Choosing a model" |
@@ -306,11 +306,11 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-19:** [Governed data tools for an agent](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-1920-agents) · [production AI concepts](resources/ai-engineering-production-concepts.md)
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-1920-agents) · [production AI concepts](resources/ai-engineering-production-concepts.md) · [trusted data for agents](resources/field-notes.md#123-trusted-data-for-ai-agents)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 127 | What is an agent? | Tool calling; ReAct loop; workflows vs agents (when *not* to use agents) | Minimal tool-calling loop | "Agent vs workflow" |
-| 128 | Tools | Unity Catalog functions as tools; tool design (descriptions, schemas, idempotency, safety) | Three UC tools | "Designing tools for agents" |
+| 128 | Tools | Unity Catalog functions as tools; tool design (descriptions, schemas, idempotency, safety); trusted data for agents (freshness and quality status in tool results, metric views for business definitions, table/column comments) | Three UC tools, one returning a data-freshness flag | "Designing tools for agents" |
 | 129 | Agent Framework | Authoring interfaces; LangGraph agents; logging with MLflow | First Databricks agent | "Building agents on Databricks" |
 | 130 | LangGraph deep dive | State, nodes, edges, conditional routing, checkpoints | Graph agent (uses your bootcamp folder) | LangGraph questions |
 | 131 | Text-to-SQL agents | Schema grounding; read-only guardrails; LIMIT; blocking destructive SQL; Genie comparison | Safe SQL tool | "Risks of text-to-SQL" |
@@ -369,59 +369,78 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 📚 **Extra:** [visual guides and repos](resources/external-resources.md#week-23-advanced-topics-and-ai-system-design) · [production AI concepts](resources/ai-engineering-production-concepts.md)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 155 | Fine-tune vs RAG vs prompt | Decision framework; LoRA concept; data preparation | Decide for 4 scenarios | "When to fine-tune?" |
+| 155 | Fine-tune vs RAG vs prompt | Decision framework: prompt → RAG → SFT → CPT; cost and freshness trade-offs (Week 24 goes hands-on) | Decide for 4 scenarios | "When to fine-tune?" |
 | 156 | Batch inference at scale | `ai_query` on large tables; throughput; errors; cost | Enrich 100k rows reliably | "LLMs on millions of rows" |
 | 157 | AI security and governance | Prompt injection; data exfiltration; PII redaction; permission-aware retrieval; audit | Red-team your RAG | "Secure an enterprise RAG" |
-| 158 | Multimodal and documents | Images, tables, OCR pipelines | Parse invoices | "Make PDFs queryable" |
+| 158 | Multimodal and documents | Images, tables, OCR pipelines; parse-then-text vs sending page images to a vision model | Parse invoices | "Make PDFs queryable" |
 | 159 | AI system design 1 | Framework; enterprise RAG over 10k documents with permissions | Full design | Design round |
 | 160 | AI system design 2 | Support agent at scale; LLM batch enrichment pipeline | Two designs | Design round |
 | 161 | Review + mock | | | AI design round |
 
-## Week 24 — Project 4: Enterprise knowledge assistant
+## Week 24 — Model training: CPT, post-training and multimodal LLMs
+**Goal:** know how models are adapted after pre-training (continued pre-training, supervised fine-tuning, preference tuning), how multimodal models are built, and how to prove a trained model got better. Build the **training-data pipeline** as a data engineer would, and train small models yourself. *Added in December 2026 from a JD asking for multimodal LLM architectures, CPT, post-training and evaluation ([JD-02](resources/jd-coverage-map.md#jd-02--multimodal-llms-cpt-post-training-and-evaluation-company-not-named)).*
 
-🏗️ **System design SD-24:** [Data plane for an enterprise knowledge assistant](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+**Where it runs:** Databricks Free Edition has no GPUs, and GPU time doesn't fit the $10/month Azure budget. Data preparation runs on Free Edition; training runs on **small open models (about 100–500M parameters) in a free GPU notebook (Kaggle or Google Colab free tier; check their current quotas)**, with CPU fallbacks for the smallest steps. Databricks' managed option, **Foundation Model Fine-tuning** (formerly Foundation Model Training) under **Databricks Model Training** (formerly Mosaic AI Model Training), is covered as concepts and API walkthrough.
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2426-project-4-portfolio-mock-sprint)
+🏗️ **System design SD-24:** [Training-data pipeline for a domain LLM (legal-tech)](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+
+📚 **Extra:** [JD coverage map](resources/jd-coverage-map.md) · [visual guides and repos](resources/external-resources.md#week-24-model-training-cpt-post-training-and-multimodal-llms) · [production AI concepts: fine-tuning](resources/ai-engineering-production-concepts.md#2-fine-tuning)
+
+| Day | Topic | Concepts | Hands-on | Interview focus |
+|---|---|---|---|---|
+| 162 | The training stack, end to end | Pre-training → continued pre-training (CPT) → supervised fine-tuning (SFT) → preference tuning; what each changes; compute rule of thumb (≈ 6 × parameters × tokens FLOPs); GPU memory for full fine-tuning vs LoRA vs QLoRA; when *not* to train | Compute-and-memory calculator for 0.5B, 8B and 70B models; set up a free GPU notebook and run a 135M-parameter model | "Walk me through how an LLM is trained", "How much GPU for fine-tuning an 8B model?" |
+| 163 | Training data pipelines (the DE part) | Sourcing and licensing; exact and near-duplicate removal (MinHash); quality filters; PII scrubbing; decontamination against eval sets; tokenisation and sequence packing; data mixtures and replay; dataset versioning | Build a CPT corpus in Spark + Delta from this repo's docs: dedup, filter, scrub, token counts, versioned with time travel | "Prepare 1 TB of text for training", "What is data contamination?" |
+| 164 | Continued pre-training | Next-token objective on domain text; learning-rate warm-up and re-warming; replay of general data against catastrophic forgetting; perplexity | CPT a small model on the Day 163 corpus; perplexity before/after on held-out domain text **and** general text | "When is CPT worth it?", "Your model forgot general skills" |
+| 165 | Supervised fine-tuning with LoRA / QLoRA | Instruction data; chat templates; loss only on answer tokens; LoRA rank, alpha, target modules; QLoRA; merging adapters; overfitting signs | LoRA-SFT a small model to return strict JSON for an extraction task; compare with few-shot prompting of the base model | "Explain LoRA", "SFT vs prompting" |
+| 166 | Preference tuning and serving a tuned model | RLHF (reward model + PPO) vs DPO vs RL with verifiable rewards (e.g. GRPO); preference data; reward hacking; Foundation Model Fine-tuning on Databricks; registering a tuned model in Unity Catalog and serving it | DPO on a small preference set; log the run and model with MLflow | "RLHF vs DPO", "How would you fine-tune on Databricks?" |
+| 167 | Multimodal architectures and model evaluation | Vision encoder (ViT) + projector + LLM; CLIP contrastive training; early vs late fusion; image token cost; model evals: perplexity, benchmarks, regression suites, LLM judges, contamination checks; model eval vs application eval (Week 18) | CLIP zero-shot classification on a few images (CPU); an eval harness comparing base vs CPT vs SFT models from Days 164–165 | "How does a vision-language model work?", "Prove your tuned model is better" |
+| 168 | Review + mock | | 15-question quiz, 2 scenarios, 10-question mock (model-training round) | Mixed |
+
+## Week 25 — Project 4: Enterprise knowledge assistant
+
+🏗️ **System design SD-25:** [Data plane for an enterprise knowledge assistant](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2527-project-4-portfolio-mock-sprint)
 | Day | Topic | Hands-on |
 |---|---|---|
-| 162 | Design | Permission-aware ingestion, hybrid retrieval, agent tools (docs + data), evaluation, serving |
-| 163 | Ingestion + index | Incremental updates and deletes |
-| 164 | Agent | Retrieval + SQL tool, tracing |
-| 165 | Evaluation | Iterate with measurements |
-| 166 | Deploy | Serving, gateway, app, monitoring |
-| 167 | Documentation | README, demo script, post |
-| 168 | Review + project defence | |
+| 169 | Design | Permission-aware ingestion, hybrid retrieval, agent tools (docs + data), evaluation, serving |
+| 170 | Ingestion + index | Incremental updates and deletes |
+| 171 | Agent | Retrieval + SQL tool, tracing |
+| 172 | Evaluation | Iterate with measurements |
+| 173 | Deploy | Serving, gateway, app, monitoring |
+| 174 | Documentation | README, demo script, post |
+| 175 | Review + project defence | |
 
 ---
 
-# Phase 3 — Interview readiness (weeks 25–26)
+# Phase 3 — Interview readiness (weeks 26–27)
 
-## Week 25 — Portfolio and certifications
+## Week 26 — Portfolio and certifications
 
-🏗️ **System design SD-25:** [Migrating Hadoop/Informatica to Azure Databricks](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+🏗️ **System design SD-26:** [Migrating Hadoop/Informatica and Oracle PL/SQL to Azure Databricks](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2426-project-4-portfolio-mock-sprint) · [portfolio advice](resources/field-notes.md#10-market-signals-and-your-portfolio)
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2527-project-4-portfolio-mock-sprint) · [portfolio advice](resources/field-notes.md#10-market-signals-and-your-portfolio) · [JD coverage map and prep worksheet](resources/jd-coverage-map.md) · [prepare to demonstrate, not just answer](resources/field-notes.md#124-prepare-to-demonstrate-not-just-to-answer)
 | Day | Topic | Hands-on |
 |---|---|---|
-| 169 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |
-| 170 | Resume and LinkedIn | Quantified bullets; profile |
-| 171 | Generative AI Engineer Associate | Exam guide domains; find gaps |
-| 172 | Generative AI Engineer Associate | Practice set; weak areas |
-| 173 | Data Engineer Associate | Refresh (if not yet taken) |
-| 174 | Story bank | 8 STAR stories mapped to projects |
-| 175 | Review + mock | |
+| 176 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |
+| 177 | Resume and LinkedIn | Quantified bullets; profile; every claim survives two follow-ups ([JD-driven prep](resources/jd-coverage-map.md#jd-driven-interview-prep-worksheet)) |
+| 178 | Generative AI Engineer Associate | Exam guide domains; find gaps |
+| 179 | Generative AI Engineer Associate | Practice set; weak areas |
+| 180 | Legacy migration lab (with SD-26) | Convert an Oracle PL/SQL-style stored procedure (cursor loop + per-row updates) to set-based Spark SQL / PySpark with an AI assistant (Genie Code or Claude Code); review it; prove it with a reconciliation report. Tooling tour: Lakebridge analyzer, converters and reconciler. *(The Data Engineer Associate refresh is Day 97; redo its practice set on Day 188 if needed)* |
+| 181 | Story bank | 8 STAR stories mapped to projects; one example per skill for each JD you're applying to |
+| 182 | Review + mock | |
 
-## Week 26 — Final mock-interview sprint
+## Week 27 — Final mock-interview sprint
 
-🏗️ **System design SD-26:** [Global logistics shipment tracking](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
+🏗️ **System design SD-27:** [Global logistics shipment tracking](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2426-project-4-portfolio-mock-sprint) · [AI-era interviews](resources/field-notes.md#8-interviews-in-the-ai-era)
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2527-project-4-portfolio-mock-sprint) · [AI-era interviews](resources/field-notes.md#8-interviews-in-the-ai-era)
 | Day | Topic |
 |---|---|
-| 176 | Mock: SQL + PySpark coding |
-| 177 | Mock: Spark / Delta / Databricks deep dive |
-| 178 | Mock: data system design |
-| 179 | Mock: AI engineering + AI system design |
-| 180 | Mock: behavioral + project deep dive |
-| 181 | Weak-area repair day |
-| 182 | Retrospective + next 6-month plan |
+| 183 | Mock: SQL + PySpark coding |
+| 184 | Mock: Spark / Delta / Databricks deep dive |
+| 185 | Mock: data system design |
+| 186 | Mock: AI engineering + AI system design |
+| 187 | Mock: behavioral + project deep dive |
+| 188 | Weak-area repair day |
+| 189 | Retrospective + next 6-month plan |
