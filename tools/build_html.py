@@ -29,7 +29,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "html"
 EXCLUDE_DIRS = {".git", ".venv", "venv", "node_modules", "html", "__pycache__",
-                "llm-engineering", "coursera-assets", ".github", ".vscode", "tools"}
+                "llm-engineering", "coursera-assets", "course-repo", ".github", ".vscode", "tools"}
 
 # Sidebar order: (section title, [paths relative to ROOT])
 NAV = [
@@ -39,6 +39,7 @@ NAV = [
     ("📚 Resources and field notes", "curriculum/resources/*.md"),
     ("☁️ Azure labs ($10/month)", "curriculum/azure-labs/*.md"),
     ("__WEEKS__", "curriculum/phase-*/week-*"),
+    ("🚀 AI FDE sub-project", ["ai-fde-forward-deployed-engineer-agentic-ai-architect/" + n for n in ("README.md", "COURSE-PLAN.md", "RESOURCES.md", "PROGRESS.md")]),
     ("Reference: interview prep", [
         "01-data-engineering/interview-prep/README.md",
         "01-data-engineering/interview-prep/01-concepts-cheatsheet.md",

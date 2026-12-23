@@ -35,6 +35,9 @@ ai_engineering/
 │   ├── agentic-ai-bootcamp/         LangGraph / LangChain bootcamp
 │   └── AI_Engineering_30_Day_Roadmap.xlsx
 │
+├── ai-fde-forward-deployed-engineer-agentic-ai-architect/
+│                             ← 🚀 separate sub-project: AI FDE course plan, resources, progress
+│
 ├── html/                     ← browsable HTML of every page
 ├── CLAUDE.md                 ← project memory: how all material is written (details: curriculum/AUTHORING_GUIDE.md)
 ├── tools/build_html.py       ← regenerates html/
