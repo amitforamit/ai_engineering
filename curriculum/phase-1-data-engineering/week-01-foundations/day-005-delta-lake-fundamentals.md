@@ -92,7 +92,7 @@ SQL equivalents: `INSERT INTO` (append), `INSERT OVERWRITE` / `CREATE OR REPLACE
 ```python
 df.write.mode("overwrite").option("replaceWhere", "load_date = '2026-01-15'").saveAsTable("t")
 ```
-This is the basis of idempotent daily loads (Day 6, and the "revenue +40%" interview question).
+This is the basis of idempotent daily loads (Day 6, and the "revenue +40%" interview question). Two details interviewers like: without `replaceWhere`, `mode("overwrite")` replaces the **whole table** (every other date is gone from the current version, recoverable only by time travel); and every row you write must match the condition. A row for `2026-01-16` in that DataFrame fails the write with `DELTA_REPLACE_WHERE_MISMATCH`, which protects other dates from being changed by mistake.
 
 > **Common mistake:** using `append` for a daily job. If it reruns after a failure, the day's rows are added twice. `overwrite` with `replaceWhere` (or MERGE) makes reruns safe.
 

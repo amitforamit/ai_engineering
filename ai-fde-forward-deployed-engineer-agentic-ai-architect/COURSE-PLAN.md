@@ -41,7 +41,7 @@ The course deploys on AWS. For Databricks interviews, be ready to name the match
 |---|---|
 | Langfuse tracing, experiments, judges | MLflow 3 tracing and evaluation |
 | Qdrant retrieval | Databricks AI Search |
-| Enterprise context layer (glossary, dictionary, provenance) | Unity Catalog comments, tags and lineage |
+| Enterprise context layer (glossary, dictionary, provenance) | Unity Catalog comments, tags and lineage; Unity Ontology (governed business context for agents, through MCP) |
 | AgentCore Gateway and Cedar policies | Unity Gateway and Unity Catalog permissions |
-| AgentCore Runtime | Mosaic AI Agent Framework on Model Serving |
+| AgentCore Runtime | Agent Framework on Model Serving (formerly Mosaic AI Model Serving) |
 | Supabase state and checkpoints | Lakebase (managed Postgres) |

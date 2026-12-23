@@ -211,7 +211,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>12</td>
 <td>File formats and writing data</td>
-<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
+<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
 <td>Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files</td>
 <td>"CSV vs Parquet vs Delta", "Why so many small files?"</td>
 </tr>
@@ -234,7 +234,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h2 id="week-3--spark-internals-how-your-code-actually-runs">Week 3 — Spark internals: how your code actually runs<a class="anchor" href="#week-3--spark-internals-how-your-code-actually-runs" title="Permanent link">#</a></h2>
 <p><strong>Goal:</strong> read a query plan and explain where time goes. <em>Spark UI labs run on a small Azure cluster (☁️ A1); local PySpark is the free fallback.</em></p>
 <p>🏗️ <strong>System design SD-03:</strong> <a href="system-design/README.html#catalog">Telecom call records, 2B rows/day</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#6-production-debugging-and-operations">production debugging</a></p>
+<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#6-production-debugging-and-operations">production debugging</a> · <a href="resources/external-resources.html#weeks-34-spark-internals-and-performance">Spark UI diagnosis guides</a> · <a href="resources/field-notes.html#134-a-learning-order-for-spark-and-the-stuck-last-task">the stuck last task</a></p>
 <table>
 <thead>
 <tr>
@@ -300,7 +300,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h2 id="week-4--performance-tuning-and-data-layout">Week 4 — Performance tuning and data layout<a class="anchor" href="#week-4--performance-tuning-and-data-layout" title="Permanent link">#</a></h2>
 <p><strong>Goal:</strong> fix slowness at its root, which is usually data layout and skew.</p>
 <p>🏗️ <strong>System design SD-04:</strong> <a href="system-design/README.html#catalog">Ad-impressions table for 200 analysts</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#5-performance-fix-the-layout-before-the-compute">layout before compute</a></p>
+<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#5-performance-fix-the-layout-before-the-compute">layout before compute</a> · <a href="resources/field-notes.html#133-when-not-to-use-spark">when not to use Spark</a></p>
 <table>
 <thead>
 <tr>
@@ -315,9 +315,9 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>22</td>
 <td>Data skew</td>
-<td>Detecting skew; AQE skew join; NULL keys; salting; two-stage aggregation</td>
+<td>Detecting skew; AQE skew join; NULL keys; salting; two-stage aggregation; why <code>repartition(n)</code> alone doesn't fix a hot key</td>
 <td>Create a skewed join; fix it three ways</td>
-<td>"What is skew and how did you handle it?"</td>
+<td>"What is skew and how did you handle it?", "Job stuck at 199/200 tasks"</td>
 </tr>
 <tr>
 <td>23</td>
@@ -336,9 +336,9 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>25</td>
 <td>Compute and cost</td>
-<td>Serverless vs classic; Photon; DBUs; autoscaling; spot instances; cost attribution</td>
-<td>Read billing system tables; estimate a job's cost</td>
-<td>"How do you reduce Databricks cost?"</td>
+<td>Serverless vs classic; Photon; DBUs; autoscaling; spot instances; cost attribution; <strong>when not to use Spark</strong> (DuckDB, Polars, warehouse SQL for data that fits one machine)</td>
+<td>Read billing system tables; estimate a job's cost; process a 500 MB CSV with DuckDB and compare with a serverless Spark job</td>
+<td>"How do you reduce Databricks cost?", "500 MB CSV every morning" (<a href="interview-question-log.html#rq-013--process-a-500-mb-csv-every-morning-with-pyspark">RQ-013</a>)</td>
 </tr>
 <tr>
 <td>26</td>
@@ -366,7 +366,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h2 id="week-5--delta-lake-deep-dive">Week 5 — Delta Lake deep dive<a class="anchor" href="#week-5--delta-lake-deep-dive" title="Permanent link">#</a></h2>
 <p><strong>Goal:</strong> master MERGE, SCD and Delta internals, the most-asked Databricks topics.</p>
 <p>🏗️ <strong>System design SD-05:</strong> <a href="system-design/README.html#catalog">Bank customer master, SCD2 from CDC</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#2-incremental-loads-done-right">incremental loads</a> · drill 2.5</p>
+<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#2-incremental-loads-done-right">incremental loads</a> · drill 2.5 · <a href="resources/field-notes.html#1310-the-45-minute-merge-that-changed-500-rows">the 45-minute MERGE</a></p>
 <table>
 <thead>
 <tr>
@@ -388,9 +388,9 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>30</td>
 <td>MERGE in depth</td>
-<td>Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance</td>
-<td>Upserts and deletes; trigger and fix the duplicate-key error</td>
-<td>"Write an upsert", "MERGE is slow"</td>
+<td>Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance: <code>operationMetrics</code> (files rewritten vs rows changed), pruning predicates in the ON clause, deletion vectors, liquid clustering (not ZORDER)</td>
+<td>Upserts and deletes; trigger and fix the duplicate-key error; read a MERGE's metrics in <code>DESCRIBE HISTORY</code></td>
+<td>"Write an upsert", "MERGE of 500 rows takes 45 minutes" (<a href="resources/field-notes.html#1310-the-45-minute-merge-that-changed-500-rows">field note</a>)</td>
 </tr>
 <tr>
 <td>31</td>
@@ -682,7 +682,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
-| 65 | Orchestration patterns | Backfills, for-each and conditional tasks, run-if, SLAs and alerts; <strong>Airflow basics</strong> (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (<code>DatabricksRunNowOperator</code>, <code>DatabricksWorkflowTaskGroup</code>); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
+| 65 | Orchestration patterns | Backfills, for-each and conditional tasks; <strong>metadata-driven pipelines</strong> (a control table lists sources, a for-each task runs one parameterised notebook per row); run-if, SLAs and alerts; <strong>Airflow basics</strong> (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (<code>DatabricksRunNowOperator</code>, <code>DatabricksWorkflowTaskGroup</code>); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
 | 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
 | 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests | Unit-test Project 1 transformations | "How do you test PySpark?" |
 | 68 | CI/CD | GitHub Actions; promotion; rollback; secrets | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
@@ -701,14 +701,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 77 | Review + mock | | | Governance round |</p>
 <h2 id="week-12--data-modelling-and-serving">Week 12 — Data modelling and serving<a class="anchor" href="#week-12--data-modelling-and-serving" title="Permanent link">#</a></h2>
 <p>🏗️ <strong>System design SD-12:</strong> <a href="system-design/README.html#catalog">Retail BI semantic layer for Power BI</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#9-the-architecture-landscape">semantic layers, dbt, platform map</a>
+<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#9-the-architecture-landscape">semantic layers, dbt, platform map</a> · <a href="resources/field-notes.html#131-unity-ontology-the-context-layer-for-agents">Unity Ontology</a> · <a href="resources/field-notes.html#132-async-report-queues-zerodhas-throwaway-result-tables">async report queues</a> · <a href="resources/field-notes.html#1312-from-databricks-to-microsoft-fabric">Databricks → Fabric</a>
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 78 | Dimensional modelling | Grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
 | 79 | Other models | Data Vault, one-big-table vs star: when each fits a lakehouse | Compare query patterns | "Star vs snowflake vs OBT" |
 | 80 | Databricks SQL | Warehouses; query performance; result caching; materialized views | Tune 3 dashboard queries | "Speed up BI queries" |
-| 81 | Semantic layer | Metric views; consistent KPI definitions; AI/BI dashboards; Genie Agents (formerly Genie spaces) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
-| 82 | Serving patterns | BI, reverse ETL, APIs, Lakebase (OLTP) | Serve a gold table to an app | "Serving data to applications" |
+| 81 | Semantic layer | Metric views; consistent KPI definitions; AI/BI dashboards; Genie Agents (formerly Genie spaces); semantic layer vs ontology (Unity Ontology); Fabric equivalents (Direct Lake, semantic models) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
+| 82 | Serving patterns | BI, reverse ETL, APIs, Lakebase (OLTP); async report generation (queue + per-request result tables, as at Zerodha); Postgres for lookups vs columnar files for scans | Serve a gold table to an app | "Serving data to applications" |
 | 83 | Lab | Dashboards + metrics for Project 1 | | |
 | 84 | Review + mock | | | Modelling round |</p>
 <h2 id="week-13--project-2-real-time-messaging-analytics">Week 13 — Project 2: Real-time messaging analytics<a class="anchor" href="#week-13--project-2-real-time-messaging-analytics" title="Permanent link">#</a></h2>
@@ -730,10 +730,10 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 92 | SQL round | 12 patterns timed + NULL / fan-out traps |
 | 93 | PySpark coding round | Dedupe, top-N, sessionization, flatten JSON, timed |
 | 94 | Internals | Spark/Delta/Databricks rapid-fire + scenarios |
-| 95 | System design | Batch design + streaming design, full mocks |
+| 95 | System design | Batch design + streaming design, full mocks; write a one-page design doc for one SD case study |
 | 96 | Behavioral | 6 STAR stories from your real work; fill the <a href="resources/jd-coverage-map.html#jd-driven-interview-prep-worksheet">JD-driven prep worksheet</a> for one real JD |
 | 97 | Certification | Databricks Data Engineer Associate practice; close gaps |
-| 98 | Full mock loop | Phase 1 retrospective |</p>
+| 98 | Full mock loop | Phase 1 retrospective; draw the end-to-end platform (sources → Bronze → quality/quarantine → Silver → PII masking → Gold, classic vs serverless) from memory |</p>
 <hr />
 <h1 id="phase-2--ai-engineering-on-databricks-weeks-1525">Phase 2 — AI engineering on Databricks (weeks 15–25)<a class="anchor" href="#phase-2--ai-engineering-on-databricks-weeks-1525" title="Permanent link">#</a></h1>
 <h2 id="week-15--llm-foundations-for-engineers">Week 15 — LLM foundations for engineers<a class="anchor" href="#week-15--llm-foundations-for-engineers" title="Permanent link">#</a></h2>
@@ -798,13 +798,13 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 133 | Review + mock | | | Agents round |</p>
 <h2 id="week-20--agents-ii">Week 20 — Agents II<a class="anchor" href="#week-20--agents-ii" title="Permanent link">#</a></h2>
 <p>🏗️ <strong>System design SD-20:</strong> <a href="system-design/README.html#catalog">Agent observability pipeline</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-1920-agents">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a>
+<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-1920-agents">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a> · <a href="resources/field-notes.html#138-persistent-agents">persistent agents</a>
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 134 | Planning | Plan-and-execute; reflection; multi-step reasoning | Planning agent | "How do agents plan?" |
-| 135 | Memory | Short-term state; long-term memory (Delta/Lakebase); summarisation | Agent with memory | "Agent memory design" |
+| 135 | Memory | Short-term state; long-term memory (Delta/Lakebase); summarisation; memory scopes for multi-user (persistent) agents: user, agent, organisation | Agent with memory | "Agent memory design" |
 | 136 | Multi-agent patterns | Supervisor, router, handoffs; Agent Bricks overview | Supervisor with 2 sub-agents | "When multi-agent?" |
-| 137 | Safety | Human-in-the-loop approvals; guardrails; prompt-injection defence | Approval step + injection tests | "Securing agents" |
+| 137 | Safety | Human-in-the-loop approvals; guardrails enforced outside the prompt; prompt-injection defence; whose credentials an agent uses (on-behalf-of-user vs service identity) | Approval step + injection tests | "Securing agents" |
 | 138 | MCP | Model Context Protocol; managed MCP servers; connecting tools | Connect an MCP tool | "What is MCP?" |
 | 139 | Lab: Project 3 kickoff | Design the data incident agent | | |
 | 140 | Review + mock | | | Agents round |</p>
@@ -822,14 +822,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 147 | Review + project defence | |</p>
 <h2 id="week-22--llmops-and-deployment">Week 22 — LLMOps and deployment<a class="anchor" href="#week-22--llmops-and-deployment" title="Permanent link">#</a></h2>
 <p>🏗️ <strong>System design SD-22:</strong> <a href="system-design/README.html#catalog">LLM token-cost chargeback</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#week-22-llmops-and-deployment">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a>
+<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#week-22-llmops-and-deployment">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a> · <a href="resources/field-notes.html#137-toon-vs-json-measure-before-you-switch">TOON vs JSON</a> · <a href="resources/field-notes.html#139-pricing-by-agents-and-tokens">pricing by agents and tokens</a>
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 148 | Packaging and registry | Logging agents to UC; versions; aliases | Register an agent | "Versioning AI apps" |
 | 149 | Model Serving | Endpoints; scaling; latency; Free Edition limits | Deploy an agent endpoint | "Serving LLM apps" |
 | 150 | Unity Gateway | Rate limits; usage tracking; guardrails; fallbacks; inference tables | Put the gateway in front · ☁️ A8: route an external model (Azure OpenAI) through Unity Gateway, pay-per-token | "Governing LLM usage" |
 | 151 | Databricks Apps | Simple UI (Streamlit/Gradio); authentication | Chat UI for RAG | "Shipping an AI app" |
-| 152 | Cost and latency | Caching; smaller models; prompt compression; batching; routing | Cut cost 50% at the same quality | "Reduce LLM cost" |
+| 152 | Cost and latency | Caching; smaller models; prompt compression (and why TOON's savings depend on the baseline); batching; routing; costing an agent workflow (runs × steps × tokens × price) | Cut cost 50% at the same quality; compare token counts of pretty JSON, minified JSON, CSV and TOON for one payload | "Reduce LLM cost" |
 | 153 | Lab | Deploy RAG v2: gateway + app + monitoring | | |
 | 154 | Review + mock | | | LLMOps round |</p>
 <h2 id="week-23--advanced-topics-and-ai-system-design">Week 23 — Advanced topics and AI system design<a class="anchor" href="#week-23--advanced-topics-and-ai-system-design" title="Permanent link">#</a></h2>

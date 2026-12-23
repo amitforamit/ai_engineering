@@ -18,6 +18,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 10 | Market signals and your portfolio | 14, 25 | Portfolio week |
 | 11 | Startup ideas that fit your skills | — | Optional |
 | 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
+| 13 | From posts (December 2026, batch 3): Unity Ontology, async report queues, when not to use Spark (DuckDB), the stuck last task, replaceWhere, what not to hand to AI, TOON, persistent agents, pricing by tokens, the slow MERGE, Databricks → Fabric, career signals, Palantir Foundry | 1, 3–5, 12, 19–22 | RQ-013, Days 5, 22, 25, 30, 82, 135, 152 |
 
 ---
 
@@ -326,3 +327,157 @@ Interview question with model answer: [JD coverage map Q9](jd-coverage-map.md#li
 - **Airflow + Databricks:** the Databricks provider's `DatabricksRunNowOperator` triggers an existing Lakeflow job; `DatabricksWorkflowTaskGroup` defines a Databricks job from inside the DAG ([provider docs](https://airflow.apache.org/docs/apache-airflow-providers-databricks/stable/operators/workflow.html)). Rule: let Airflow orchestrate across systems and Databricks do the compute, and don't stack retries in both.
 - **Snowflake:** a cloud warehouse with separate storage and virtual warehouses (compute); see the [platform map](#9-the-architecture-landscape) for its equivalent of each Databricks layer. Many JDs accept "Databricks **or** Snowflake": answer with the shared ideas (separation of storage and compute, columnar storage, clustering, governance) and then the differences.
 - **Optional weekend project:** run Airflow locally (Docker) with one DAG that loads a CSV to Snowflake's free trial and triggers a Databricks job, and compare it with doing the same in Lakeflow Jobs.
+
+---
+
+## 13. From posts (December 2026, batch 3)
+
+Two batches of posts you shared on 23 December 2026 (the job description in them is logged in the [JD coverage map](jd-coverage-map.md) as JD-04). Each one was checked against a primary source where one exists; numbers that couldn't be checked are marked *as reported*.
+
+### 13.1 Unity Ontology: the context layer for agents
+
+**The post:** an architect asks what's new about Databricks' Unity Ontology (announced 16 December), using a consumer-goods question: *"Which promotions drove incremental sales for my brand across Walmart last quarter?"* Data engineering joins product, retailer, sales and promotion data; an **ontology** says how products, brands, retailers and promotions relate; the **semantic layer** gives governed metric definitions; an analytical model estimates sales without the promotion; an agent puts it together.
+
+**Checked against Databricks' [announcement blog](https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai) (16 Dec 2026):**
+- Unity Ontology grew out of Genie Ontology and is described as an open, governed **context layer** for enterprise AI, built into Unity Catalog: it inherits Unity Catalog's domains, tags and permissions.
+- It combines knowledge **learned** from data and documents with **governed** definitions: Domains, Pages and **Metric Views** (so the semantic layer of Day 81 is one input to it).
+- **Ontology Manager** (generally available) is the control plane; agents read and contribute through MCP tools and APIs; agent-drafted Pages go to a steward's review queue before they're published.
+- Import and export with RDF and OWL (the classic ontology standards); an initial open-source implementation sits in Unity Catalog OSS.
+
+**Where the semantic layer ends and the ontology begins (interview answer):** a semantic layer answers *how is this number calculated?* (revenue = net of refunds, in INR, by order date). An ontology answers *what things exist and how are they related?* (a brand owns products; a promotion runs at a retailer for a period) plus business knowledge that isn't a metric (what "incremental" means here, who owns the definition). Your dimensional model is still the foundation: dimensions become entities, foreign keys become relationships. A dedicated graph database is still worth it for deep multi-hop graph queries (fraud rings, supply-chain paths) or formal reasoning; for an agent's business context, a governed catalog-level layer is usually enough.
+
+**In the course:** Day 81 (semantic layer, metric views), Day 128 and SD-19 (context for agent tools), AI FDE Week 3 Day 3 (enterprise context layer).
+
+### 13.2 Async report queues: Zerodha's throwaway result tables
+
+**The post:** Zerodha (an Indian stockbroker) creates millions of PostgreSQL tables a day and throws them away at night. Report requests go into a queue; a small Go service runs each query when there is capacity; each result is saved as its own table in a separate Postgres; users sort and filter that small table; at night the results database is stopped, its disk swapped for an empty one, and restarted.
+
+**Checked against Zerodha CTO Kailash Nadh's [IndiaFOSS 2024 talk slides](https://nadh.in/files/indiafoss-2024-dungbeetle.pdf):** the middleware is the open-source **DungBeetle** (formerly sql-jobber, about 1,700 lines of Go). Users download millions of reports a day and thousands can arrive at the same instant; source databases hold hundreds of billions of rows; queries take from 10 ms to 10 s or more. Named queues cap concurrency per job type (e.g. a "heavy" queue with 10 workers). Results go to a new table per job; on "a random day" the results database held **~7 million tables**, ~1 TB on disk with ~60 GB of catalog metadata, and it's wiped every night by swapping the volume. The post's "Redis was considered and rejected" is *as reported*; the slides don't mention it.
+
+**The patterns to take away:**
+- **A queue in front of an expensive database** turns a traffic spike into a wait instead of an outage (backpressure).
+- **Materialise the result once, then let users slice it**: re-sorting a 5,000-row result is cheap; re-running a 10 s query for every click isn't.
+- **Throwaway by design:** the results store is a cache, so wiping it nightly is cheaper than managing millions of tables (no VACUUM, no index bloat).
+- **Fix the query first:** indexes, a rewritten query and pagination solve most products' problems before any of this is needed.
+
+**In the course:** Day 82 (serving patterns), Week 12 Day 7 mock (design: "users download heavy reports on demand"). The same idea on Databricks: a job writes per-request results to a small table or Lakebase, and the app reads from there instead of hitting a SQL warehouse per click.
+
+### 13.3 When not to use Spark
+
+**The post (a real interview, as reported):** for a ₹32 LPA data engineering role, a candidate was asked how they'd process a **500 MB CSV every morning with PySpark**. They asked about transformations, growth and deadline (dedupe, validate a few columns, load to a warehouse before 9 AM), then said they probably wouldn't use PySpark: load it into a staging table and transform with SQL. The interviewer was testing judgement, not Spark syntax.
+
+**Checked with real numbers:** a 519.5 MB CSV (8 million rows, 9 columns, ~1.3% duplicate keys, some NULL prices) generated and processed with DuckDB 2.0 on a 4-core VM: read, filter invalid rows, keep one row per `order_id` with a window function, and write Parquet took **2.6 seconds** (8,000,000 → 7,899,210 rows). A Spark cluster would spend longer than that starting up.
+
+**How to answer:** ask the same questions the candidate did (size today and in a year, transformations, SLA, where it lands, what the team already runs). Under a few GB on one machine: warehouse `COPY INTO` + SQL, DuckDB or Polars. Choose Spark when data is tens of GB and growing, joins with big tables, or the platform is already Databricks, where a small serverless job or `COPY INTO` is cheap and keeps one stack. Saying "it depends" is fine only if you then say *on what*.
+
+**More posts on the same theme, same day:**
+- **DuckDB vs Spark** (an infographic): DuckDB for up to a few hundred GB on one machine (in-process, no cluster, reads Parquet, Iceberg and Delta directly), Spark for multi-TB joins, fault tolerance and streaming. Rule of thumb: *use DuckDB when one machine is enough, Spark when it truly isn't*. Two claims checked: "distributed DuckDB on Athena" is real: DuckLabs announced **DuckDB Scales**, an extension that spreads one query across machines, debuting in a public preview of Amazon Athena powered by DuckDB ([DuckLabs, 1 Dec 2026](https://ducklabs.com/press/ducklabs-introduces-duckdb-scales/)); the "EMR and Redshift in 2027" line is *as reported* in press coverage, not in the announcement. "50M rows in 0.1 s" depends entirely on the query and hardware; the 2.6 s measurement above includes parsing a 519 MB CSV. A Databricks employee's reply was "just use Databricks SQL": on a platform you already pay for, a serverless warehouse is the same judgement call.
+- **"Postgres is slow" was really N+1 at batch scale:** a nightly job asked Postgres "what did these users do last month?" batch by batch: thousands of queries, millions of random disk reads. The fix was to export history to Parquet on object storage once a day and let one DuckDB query build every user's history; workers read precomputed slices (the author reports seconds → milliseconds per batch). The lesson: **Postgres for lookups, columnar files + a columnar engine for scans**, which is the OLTP vs OLAP split of Week 12.
+- **DuckDB straight on Azure Blob Storage:** DuckDB's `azure` extension reads Parquet and CSV from Blob/ADLS without loading them anywhere first, and a consultant paired it with an LLM to generate HTML reports. Cheap, fast exploration; but it isn't governed like Unity Catalog, so keep it to exploration and small internal reports.
+
+Logged as [RQ-013](../interview-question-log.md#rq-013--process-a-500-mb-csv-every-morning-with-pyspark); practise on **Day 25**.
+
+### 13.4 A learning order for Spark, and the stuck last task
+
+**The post:** learn Databricks in this order: distributed computing basics → Spark architecture (driver, executors, cluster manager) → how Spark executes code (transformations vs actions, DAG, jobs/stages/tasks, shuffle) → map it to the SQL you know → optimisation by reading plans. Classic example: a job sits at **199/200 tasks** for minutes; 200 is the default `spark.sql.shuffle.partitions`, and one task is stuck because one join key has far more rows (skew). Fixes: AQE skew handling, repartition before a heavy join, coalesce before writing.
+
+**Verdict:** the course already follows this order (Days 1–4, then Weeks 3–4). Two corrections worth making in an interview: `repartition(n)` alone doesn't fix skew, because all rows of the hot key still hash to the same partition; you need AQE's skew join, salting the key, or broadcasting the small side (Day 22). And on Databricks, AQE coalesces and splits shuffle partitions at runtime, and serverless manages partition counts, so "200" shows up mostly on classic clusters and local Spark. The 199/200 scenario is added to **Day 22**.
+
+**Slow-job resources** (from another post; its shortened links are replaced with the official pages): Databricks' [Spark UI diagnosis guide](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide) walks jobs timeline → [longest stage](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage) → [skew or spill](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page) → [is it I/O bound?](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-io) → [slow stage with little I/O](https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/slow-spark-stage-low-io), plus Apache Spark's [SQL performance tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html) page (AQE, join strategies, partition tuning). The method is the one in Week 3: start at the stage that takes the most time and let its metrics tell you which page to open. Listed in [external resources](external-resources.md#weeks-34-spark-internals-and-performance) for Weeks 3–4 and lab A1.
+
+### 13.5 replaceWhere: reload one date safely
+
+**The post:** reloading one date with `mode("overwrite")` wiped the table's history; use `.option("replaceWhere", "order_date = '2026-12-19'")`, and make sure every incoming row matches the condition.
+
+**Verdict:** correct, and already taught on **Day 5** (selective overwrite) and Day 6 (idempotent reruns). Added on Day 5: rows that don't match the condition fail the write with `DELTA_REPLACE_WHERE_MISMATCH` ([Databricks error reference](https://docs.databricks.com/aws/en/error-messages/delta-replace-where-mismatch-error-class.md)), and the overwritten data is still reachable by time travel until VACUUM.
+
+### 13.6 What not to hand over to AI
+
+**The post:** a data engineer uses Claude and GitHub Copilot daily for first drafts of PySpark, pytest cases, explaining stack traces and writing runbooks, but never hands over **business rules** (which records finance counts as "active"), **data correctness** (reconciliation of counts, sums and balances), **performance on real volumes** (clean-looking code can cause a huge shuffle) or **sensitive data** (approved tools only, never pasted production data). The skill that matters is knowing what correct looks like and checking it.
+
+**Verdict:** this matches [§8](#8-interviews-in-the-ai-era) and the Day 180 migration lab, where AI converts the code and you prove it with reconciliation. Use the four items as a ready answer to "How do you use AI in your work?"
+
+**Two more posts, same message:**
+- **Agents that generate PySpark** (a senior data engineer building them): *specs matter more than prompts*: a clean source-to-target mapping improves the output more than clever wording; *split the work*: separate agents for code, orchestration and audit checks, each with one narrow job, drift less than one agent doing everything; *keep humans on validation*. Time moves from writing boilerplate to reviewing design. This is the same idea as the Day 180 lab and Week 20's multi-agent patterns.
+- **"Is AI killing data engineering jobs?"** (14 years in data): AI took the first draft of a PySpark transform (reported as about 2 hours → 8 minutes), digging through a broken pipeline at night, and boilerplate documentation. It can't take deciding what "revenue" means when finance and sales disagree, owning the 3 AM failure, designing a platform that lasts, or earning the trust of the people who use the numbers. What to invest in: business context, data modelling and semantic layers, quality, governance and cost control, and using AI daily. The course maps to all four (Weeks 11–12, Day 81, Day 25, every week's AI-assisted practice).
+
+### 13.7 TOON vs JSON: measure before you switch
+
+**The post:** TOON (Token-Oriented Object Notation) cuts 30–60% of the tokens you send to an LLM compared with JSON, by declaring field names once (`products[3]{id,name,price}:` then one row per line). Use it for flat, tabular agent data; keep JSON for deeply nested or mixed structures.
+
+**Checked against the [TOON README's own benchmark](https://cdn.jsdelivr.net/npm/@toon-format/toon@2.3.0/README.md)** (o200k_base tokenizer):
+
+| Comparison | Flat tables | Mixed structures |
+|---|---|---|
+| TOON vs pretty JSON | −58.8% | −21.9% |
+| TOON vs **compact** JSON | −35.3% | **+14.7%** (TOON larger) |
+| TOON vs CSV | **+5.9%** (CSV smaller) | — |
+
+On 209 retrieval questions across 4 models, TOON scored 76.4% vs 75.0% for pretty JSON and 73.7% for compact JSON, with large differences between models, and it did worse than JSON on semi-uniform event logs.
+
+**So:** the 30–60% figure is against *pretty-printed* JSON on *flat* data. The fair baseline is minified JSON, and for a flat table CSV is already smaller (one of the post's own commenters said so). Real savings: send only the columns the model needs, and measure tokens **and** answer quality on your own eval set before changing formats. Models are also trained mostly on JSON, so structured *output* should stay JSON with schema validation (Day 103). Practise on **Day 152**.
+
+### 13.8 Persistent agents
+
+**The post:** "2024 agents, 2025 evals, 2026 AI security, 2027 memory." LangChain calls the next step *persistent agents*: they run for days, have goals rather than tasks, and serve many people. The hard parts: what one user teaches the agent should help the next without leaking one person's preferences to a teammate; whose credentials the agent uses per request; restoring state after a crash when compaction is itself an LLM call; token limits, permissions and escalation; evaluating long multi-user, multi-agent runs.
+
+**Checked against LangChain's [Building persistent agents](https://www.langchain.com/blog/building-persistent-agents) (8 Dec 2026).** Its answers map well onto interview questions:
+
+| Problem | Design answer |
+|---|---|
+| Shared learning without leaks | Memory **scoped** by user (private), agent (shared) and organisation (read-only policy); permissions checked per request |
+| Whose credentials | Agent-owned connections for shared tools, **user-owned** for personal data; each run acts as the person who triggered it |
+| Crashes | Durable execution with checkpoints so another worker resumes; capped retries; idempotent steps (see [AI FDE tips](../../ai-fde-forward-deployed-engineer-agentic-ai-architect/TIPS.md)) |
+| Context growth | Summarise near the limit; offload large tool outputs to files and keep pointers |
+| Guardrails | Enforced **outside** the prompt: gateway spend caps, tool approval, audit log, kill switch |
+| Evals | Offline evals on saved production failures plus online scoring of live traces, judging the path, not just the final reply |
+
+**In the course:** Day 135 (memory scopes), Day 137 (safety, credentials), Day 124 (online evaluation); AI FDE Week 2 Days 2–3. On Databricks: Lakebase for agent state, Unity Catalog permissions with on-behalf-of-user auth, Unity Gateway for limits.
+
+### 13.9 Pricing by agents and tokens
+
+**The post** (*as reported*: a Moneycontrol story about Chennai-based KaarTech that I couldn't find to check): a ~3,000-person IT services firm priced a ~$100 million outsourcing bid by estimating it would need about 40 AI agents, modelling how often they'd run and how many tokens they'd use. The same post cites Mint on Indian IT firms absorbing AI-driven price cuts at renewals (*as reported*). The point: "how many developers at what rate" is turning into "what outcome, how fast, and what will the agents cost to run".
+
+**Why it matters for you:** cost modelling is now an engineering skill. You should be able to estimate an agent workflow's monthly cost: runs per day × steps per run × (input + output tokens) × price per token, plus retries, evaluation and human review, then cut it with caching, smaller models and routing. That's **Day 152** and **SD-22** (token-cost chargeback), and the AI FDE course's Week 3 Day 1 (solutions architect).
+
+### 13.10 The 45-minute MERGE that changed 500 rows
+
+**The post:** an hourly MERGE of 500 changed rows into an 800-million-row transactions table takes 45 minutes; the team wants a bigger cluster. Instead: (1) read `DESCRIBE HISTORY` and the MERGE's `operationMetrics`: 500 rows updated but ~1,280 files removed and added means the cost is **file rewriting**, not row count; (2) check the join key is unique and the source has no duplicate keys; (3) `OPTIMIZE`, and `ZORDER BY (transaction_id)` if lookups use that key.
+
+**What holds and what to update:**
+- ✅ Steps 1–2 are exactly right, and a good interview answer starts there. Duplicate source keys aren't just slower: if two source rows match one target row, MERGE **fails** (Day 30).
+- ⚠️ **ZORDER is the old advice.** Databricks now says liquid clustering *replaces* partitioning and ZORDER, recommends it for all new tables, and notes that clustering and ZORDER can't be combined; existing ZORDER columns become clustering keys ([liquid clustering docs](https://docs.databricks.com/aws/en/tables/clustering)). Clustering by `transaction_id` also only helps if the 500 changed ids are close together; random ids still touch files everywhere.
+- ➕ **Missing from the post:** (a) **narrow the search** by adding a condition the files can be pruned on, e.g. `AND target.txn_date >= current_date() - 3` when changes only arrive for recent dates (with clustering or partitions on that date); (b) **deletion vectors** let MERGE mark changed rows instead of rewriting whole files (with exceptions for some MERGEs on partitioned tables) ([deletion vectors docs](https://docs.databricks.com/aws/en/tables/features/deletion-vectors)); (c) small files from 24 hourly MERGEs a day are why auto-compaction and predictive optimization exist (Day 23).
+
+Practise on **Day 30** (MERGE in depth) and **Day 27** (slow MERGE investigation).
+
+### 13.11 Interview question lists: Tiger Analytics and "18 Databricks questions"
+
+Two posts list questions: Tiger Analytics' Senior Data Engineer rounds (as reported: SQL duplicates, joins, window functions, NULLs, normalisation, indexing, JSON in Python, GROUP BY vs HAVING; ETL design, late data, partitioning, Spark tuning, batch vs real-time, data quality, top-K; project, production issue, stakeholders, "why us") and 18 Databricks questions grouped into Delta, Spark on Databricks, and platform and jobs. Both are mapped question by question in the [interview question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026), so you can check each one has a lesson behind it. The second post's advice is worth keeping: *learn how things break and how you'd fix them, not every setting*.
+
+### 13.12 From Databricks to Microsoft Fabric
+
+**The post:** six things that change for a Databricks engineer moving to Fabric. In your own words, with what to say in an interview:
+
+| On Databricks | In Fabric | Watch out for |
+|---|---|---|
+| Delta tables in Unity Catalog | Lakehouse tables (Delta in OneLake) | Same format; writes and table maintenance (OPTIMIZE, V-Order) work differently |
+| Databricks SQL warehouses | SQL analytics endpoint | Read-only T-SQL over Lakehouse tables; its metadata syncs from the Delta log, so new data can show up with a delay |
+| External locations | OneLake shortcuts | Read ADLS (or other clouds) in place without copying |
+| Power BI Import / DirectQuery | Direct Lake | Power BI reads Delta files directly; falls back to DirectQuery in some cases |
+| DBUs and cluster sizing | Capacity units (CUs) | One shared capacity: a heavy job can throttle everyone's reports |
+| Git folders and Declarative Automation Bundles | Git integration + deployment pipelines | Different promotion model from dev to prod |
+
+Fabric appears in two of your JDs (JD-03, JD-04). Many Azure shops run both: heavy engineering on Databricks, Power BI-centric analytics in Fabric over the same Delta data ([§9](#9-the-architecture-landscape)). Covered at "same layer, different name" level in **Week 12** (SD-12 serves Power BI).
+
+### 13.13 Career and market signals
+
+- **Elad Gil's "AI 10× acceleration in 2027"** (an investor's predictions, which he says are often wrong, summarised by a Fabric engineer): capability grows exponentially but adoption linearly; an AI-native minority pulls ahead; agent swarms become the default; cyber risk jumps and agent governance becomes its own category; more fields "suddenly work". The data engineer's takeaway in the post is the useful part: all of it runs on governed, well-modelled data. Predictions are cheap; trusted data isn't.
+- **An 8-week "AI-era data engineering" programme** (an advert; useful only as a topic checklist): pipelines for AI search, chatbots and agents (RAG, vector stores, quality); lakehouse at scale (Delta/Iceberg, dbt, Airflow); streaming trade-offs; data system design; Senior → Staff (scope, influence, design docs). The course covers every item; the one it under-weighted was **writing design docs**, now added to Day 95 (a one-page design doc for one SD case study).
+- **An end-to-end Databricks diagram** (connector contract → landing files → Bronze with all versions → quality rules and quarantine → Silver → PII masking → Gold, on classic or serverless compute) is a good one-picture summary of Weeks 1–11. Try drawing it from memory on Day 98.
+
+### 13.14 Palantir Foundry beginner mistakes
+
+**The post** (a Foundry forward-deployed engineer): modelling objects after source tables instead of real business things (Customer, Order, Machine); treating Foundry like a data lake and ignoring the Ontology; rebuilding full datasets when incremental would do; skipping data health checks until a dashboard breaks; building apps before asking what decision they support. "Foundry is a decision platform, not just a data tool."
+
+Most of this is platform-independent: incremental over full rebuilds (Weeks 5–6), quality checks before dashboards (Day 6, Week 8), and modelling business entities is exactly what Unity Ontology ([13.1](#131-unity-ontology-the-context-layer-for-agents)) brings to Databricks. Foundry itself isn't in the course; the FDE angle is in the [AI FDE tips](../../ai-fde-forward-deployed-engineer-agentic-ai-architect/TIPS.md#from-posts-you-shared).

@@ -29,6 +29,7 @@ Real questions from interviews you or your network attend go here. Each one gets
 | RQ-010 | Production pipeline failed / stuck at 2 AM: what do you check first? | Senior DE, Bank of America (LinkedIn post) | Debugging / operations | 🧩 | [W3](SYLLABUS.md#week-3--spark-internals-how-your-code-actually-runs) |
 | RQ-011 | "Are you sure?": review a SQL snippet; solve it another way | Analytics startup interview (LinkedIn post) | AI-era code review | 🧩 | [W14](SYLLABUS.md#week-14--data-engineering-interview-sprint) · drill 1.16 |
 | RQ-012 | Ingest PDF and image files and make them queryable: design it | DE round 2 (LinkedIn post) | Unstructured ingestion | 🔴 | [W16](SYLLABUS.md#week-16--embeddings-and-retrieval) |
+| RQ-013 | Process a 500 MB CSV every morning with PySpark (dedupe, validate, load by 9 AM) | ₹32 LPA DE interview (LinkedIn post) | Engine choice / judgement | 🧩 | [25](SYLLABUS.md#week-4--performance-tuning-and-data-layout) |
 
 Earlier questions from your LinkedIn screenshots (80+) are already answered in the [question bank](../01-data-engineering/interview-prep/02-question-bank.md), and each lesson links the relevant ones.
 
@@ -67,6 +68,13 @@ Full question lists shared in posts (NTT DATA rounds, "Microsoft keeps asking", 
 | Ingest PDFs and images and make them queryable | [W16](SYLLABUS.md#week-16--embeddings-and-retrieval) (Day 108), Day 102 (`ai_parse_document`), RQ-012 |
 | Medallion layers and why | Day 6 |
 | Behavioural: production issue under pressure, conflicting stakeholders, explaining to non-technical people, unrealistic deadlines, "why us?" | [W14](SYLLABUS.md#week-14--data-engineering-interview-sprint), [07-behavioral.md](../01-data-engineering/interview-prep/07-behavioral.md) |
+| **Tiger Analytics, Senior DE (Dec 2026 post):** duplicates in SQL · INNER/LEFT/FULL joins · ROW_NUMBER/RANK · NULLs · normalisation vs denormalisation · indexing · GROUP BY vs HAVING | Day 4, drills 1.1–1.4, 1.14–1.15, [W2](SYLLABUS.md#week-2--spark-sql-semi-structured-data-and-tricky-types), [W4](SYLLABUS.md#week-4--performance-tuning-and-data-layout) (indexing ↔ data skipping), [W12](SYLLABUS.md#week-12--data-modelling-and-serving) |
+| **Tiger Analytics:** read and transform JSON in Python · top-K frequent elements | Day 9, Python track; top-K: `collections.Counter.most_common(k)` or a heap, then the same in SQL with a window |
+| **Tiger Analytics:** design a large-scale ETL pipeline · late-arriving data · Spark partitioning · optimise Spark jobs · batch vs real-time · data quality and validation | [SD-01](system-design/SD-01-retail-pos-nightly-batch.md), [W3](SYLLABUS.md#week-3--spark-internals-how-your-code-actually-runs), [W4](SYLLABUS.md#week-4--performance-tuning-and-data-layout), [W6](SYLLABUS.md#week-6--incremental-ingestion-and-structured-streaming-basics), [W7](SYLLABUS.md#week-7--streaming-deep-dive), Day 6, drill 05 |
+| **Tiger Analytics, hiring manager:** end-to-end project · hardest production issue · changing stakeholder needs · why us | Projects 1–2, [JD-driven prep worksheet](resources/jd-coverage-map.md#jd-driven-interview-prep-worksheet), [W14](SYLLABUS.md#week-14--data-engineering-interview-sprint) Day 96 |
+| **18 Databricks questions (Dec 2026 post), Delta:** ACID on cloud storage · OPTIMIZE vs VACUUM · undo a bad write · schema enforcement vs evolution · slow MERGE · liquid clustering vs partitioning | Days 5, 29, 23, 33, 32, 30, 24 ([W4](SYLLABUS.md#week-4--performance-tuning-and-data-layout), [W5](SYLLABUS.md#week-5--delta-lake-deep-dive)); [slow MERGE field note](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows) |
+| **18 Databricks questions, Spark:** what AQE changes at runtime · skew in a join · when caching makes a job slower · when a broadcast join fails · watermarks · how Auto Loader knows which files are new | Days 18, 22, 19, 17 ([W3](SYLLABUS.md#week-3--spark-internals-how-your-code-actually-runs), [W4](SYLLABUS.md#week-4--performance-tuning-and-data-layout)); [W7](SYLLABUS.md#week-7--streaming-deep-dive); Day 37 ([W6](SYLLABUS.md#week-6--incremental-ingestion-and-structured-streaming-basics)) |
+| **18 Databricks questions, platform and jobs:** Unity Catalog vs Hive metastore · streaming table or materialized view · start a job when a file arrives · rerun only failed tasks · where to store a database password · job vs all-purpose compute | Day 71 ([W11](SYLLABUS.md#week-11--governance-and-security-unity-catalog)); [W8](SYLLABUS.md#week-8--lakeflow-declarative-pipelines-the-course-labs); Days 64–65 ([W10](SYLLABUS.md#week-10--orchestration-testing-and-cicd): file-arrival trigger, repair run); Day 75 + lab A4 (secret scopes / Key Vault); Day 25 |
 
 ---
 
@@ -83,6 +91,15 @@ Full question lists shared in posts (NTT DATA rounds, "Microsoft keeps asking", 
 
 **Follow-ups they may ask:** <list>
 -->
+
+### RQ-013 · Process a 500 MB CSV every morning with PySpark
+- **Source:** LinkedIn post by an engineering leader about a mentee's ₹32 LPA data engineering interview (Dec 2026), after the coding round
+- **Level / topic / day:** 🧩 Tricky · Engine choice / judgement · Day 25 (also Day 2, Week 14)
+- **Question:** "How would you process a 500 MB CSV file every morning using PySpark?" (They need to remove duplicates, validate a few columns and load it into a warehouse before 9 AM.)
+
+**Model answer:** ask first: how big will it get, what transformations, what deadline, where does it land, what does the team already run? With these answers, Spark isn't needed: 500 MB fits in one machine's memory. Load it with the warehouse's bulk load (`COPY INTO`) into a staging table and dedupe/validate in SQL, or use DuckDB/Polars in a small job. Measured: DuckDB read, validated, deduplicated and wrote a 519.5 MB, 8-million-row CSV to Parquet in 2.6 s on 4 cores ([field note](resources/field-notes.md#133-when-not-to-use-spark)). If the company already runs Databricks, a small serverless job or `COPY INTO` into a Delta table is also reasonable, because it keeps one platform, but don't build a cluster for it. Switch to Spark when volume grows to tens of GB, joins with big tables appear, or many such feeds share one platform.
+
+**Follow-ups:** "What if it grows 100×?" (that's when Spark or a distributed warehouse pays off; keep the SQL portable) · "How do you make the load safe to rerun?" (replace that day's slice or MERGE on the key; Day 6) · "How do you validate?" (row counts, schema, NULL and range checks; quarantine bad rows; Day 13).
 
 ### RQ-002 · Rerun after a partial failure inflated revenue by 40%
 - **Source:** LinkedIn post by a principal data engineer (Dec 2026)

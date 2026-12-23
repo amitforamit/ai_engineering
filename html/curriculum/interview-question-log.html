@@ -229,6 +229,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>🔴</td>
 <td><a href="SYLLABUS.html#week-16--embeddings-and-retrieval">W16</a></td>
 </tr>
+<tr>
+<td>RQ-013</td>
+<td>Process a 500 MB CSV every morning with PySpark (dedupe, validate, load by 9 AM)</td>
+<td>₹32 LPA DE interview (LinkedIn post)</td>
+<td>Engine choice / judgement</td>
+<td>🧩</td>
+<td><a href="SYLLABUS.html#week-4--performance-tuning-and-data-layout">25</a></td>
+</tr>
 </tbody>
 </table>
 <p>Earlier questions from your LinkedIn screenshots (80+) are already answered in the <a href="../01-data-engineering/interview-prep/02-question-bank.html">question bank</a>, and each lesson links the relevant ones.</p>
@@ -351,6 +359,34 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>Behavioural: production issue under pressure, conflicting stakeholders, explaining to non-technical people, unrealistic deadlines, "why us?"</td>
 <td><a href="SYLLABUS.html#week-14--data-engineering-interview-sprint">W14</a>, <a href="../01-data-engineering/interview-prep/07-behavioral.html">07-behavioral.md</a></td>
 </tr>
+<tr>
+<td><strong>Tiger Analytics, Senior DE (Dec 2026 post):</strong> duplicates in SQL · INNER/LEFT/FULL joins · ROW_NUMBER/RANK · NULLs · normalisation vs denormalisation · indexing · GROUP BY vs HAVING</td>
+<td>Day 4, drills 1.1–1.4, 1.14–1.15, <a href="SYLLABUS.html#week-2--spark-sql-semi-structured-data-and-tricky-types">W2</a>, <a href="SYLLABUS.html#week-4--performance-tuning-and-data-layout">W4</a> (indexing ↔ data skipping), <a href="SYLLABUS.html#week-12--data-modelling-and-serving">W12</a></td>
+</tr>
+<tr>
+<td><strong>Tiger Analytics:</strong> read and transform JSON in Python · top-K frequent elements</td>
+<td>Day 9, Python track; top-K: <code>collections.Counter.most_common(k)</code> or a heap, then the same in SQL with a window</td>
+</tr>
+<tr>
+<td><strong>Tiger Analytics:</strong> design a large-scale ETL pipeline · late-arriving data · Spark partitioning · optimise Spark jobs · batch vs real-time · data quality and validation</td>
+<td><a href="system-design/SD-01-retail-pos-nightly-batch.html">SD-01</a>, <a href="SYLLABUS.html#week-3--spark-internals-how-your-code-actually-runs">W3</a>, <a href="SYLLABUS.html#week-4--performance-tuning-and-data-layout">W4</a>, <a href="SYLLABUS.html#week-6--incremental-ingestion-and-structured-streaming-basics">W6</a>, <a href="SYLLABUS.html#week-7--streaming-deep-dive">W7</a>, Day 6, drill 05</td>
+</tr>
+<tr>
+<td><strong>Tiger Analytics, hiring manager:</strong> end-to-end project · hardest production issue · changing stakeholder needs · why us</td>
+<td>Projects 1–2, <a href="resources/jd-coverage-map.html#jd-driven-interview-prep-worksheet">JD-driven prep worksheet</a>, <a href="SYLLABUS.html#week-14--data-engineering-interview-sprint">W14</a> Day 96</td>
+</tr>
+<tr>
+<td><strong>18 Databricks questions (Dec 2026 post), Delta:</strong> ACID on cloud storage · OPTIMIZE vs VACUUM · undo a bad write · schema enforcement vs evolution · slow MERGE · liquid clustering vs partitioning</td>
+<td>Days 5, 29, 23, 33, 32, 30, 24 (<a href="SYLLABUS.html#week-4--performance-tuning-and-data-layout">W4</a>, <a href="SYLLABUS.html#week-5--delta-lake-deep-dive">W5</a>); <a href="resources/field-notes.html#1310-the-45-minute-merge-that-changed-500-rows">slow MERGE field note</a></td>
+</tr>
+<tr>
+<td><strong>18 Databricks questions, Spark:</strong> what AQE changes at runtime · skew in a join · when caching makes a job slower · when a broadcast join fails · watermarks · how Auto Loader knows which files are new</td>
+<td>Days 18, 22, 19, 17 (<a href="SYLLABUS.html#week-3--spark-internals-how-your-code-actually-runs">W3</a>, <a href="SYLLABUS.html#week-4--performance-tuning-and-data-layout">W4</a>); <a href="SYLLABUS.html#week-7--streaming-deep-dive">W7</a>; Day 37 (<a href="SYLLABUS.html#week-6--incremental-ingestion-and-structured-streaming-basics">W6</a>)</td>
+</tr>
+<tr>
+<td><strong>18 Databricks questions, platform and jobs:</strong> Unity Catalog vs Hive metastore · streaming table or materialized view · start a job when a file arrives · rerun only failed tasks · where to store a database password · job vs all-purpose compute</td>
+<td>Day 71 (<a href="SYLLABUS.html#week-11--governance-and-security-unity-catalog">W11</a>); <a href="SYLLABUS.html#week-8--lakeflow-declarative-pipelines-the-course-labs">W8</a>; Days 64–65 (<a href="SYLLABUS.html#week-10--orchestration-testing-and-cicd">W10</a>: file-arrival trigger, repair run); Day 75 + lab A4 (secret scopes / Key Vault); Day 25</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -367,6 +403,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 **Follow-ups they may ask:** <list>
 -->
 
+<h3 id="rq-013--process-a-500-mb-csv-every-morning-with-pyspark">RQ-013 · Process a 500 MB CSV every morning with PySpark<a class="anchor" href="#rq-013--process-a-500-mb-csv-every-morning-with-pyspark" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Source:</strong> LinkedIn post by an engineering leader about a mentee's ₹32 LPA data engineering interview (Dec 2026), after the coding round</li>
+<li><strong>Level / topic / day:</strong> 🧩 Tricky · Engine choice / judgement · Day 25 (also Day 2, Week 14)</li>
+<li><strong>Question:</strong> "How would you process a 500 MB CSV file every morning using PySpark?" (They need to remove duplicates, validate a few columns and load it into a warehouse before 9 AM.)</li>
+</ul>
+<p><strong>Model answer:</strong> ask first: how big will it get, what transformations, what deadline, where does it land, what does the team already run? With these answers, Spark isn't needed: 500 MB fits in one machine's memory. Load it with the warehouse's bulk load (<code>COPY INTO</code>) into a staging table and dedupe/validate in SQL, or use DuckDB/Polars in a small job. Measured: DuckDB read, validated, deduplicated and wrote a 519.5 MB, 8-million-row CSV to Parquet in 2.6 s on 4 cores (<a href="resources/field-notes.html#133-when-not-to-use-spark">field note</a>). If the company already runs Databricks, a small serverless job or <code>COPY INTO</code> into a Delta table is also reasonable, because it keeps one platform, but don't build a cluster for it. Switch to Spark when volume grows to tens of GB, joins with big tables appear, or many such feeds share one platform.</p>
+<p><strong>Follow-ups:</strong> "What if it grows 100×?" (that's when Spark or a distributed warehouse pays off; keep the SQL portable) · "How do you make the load safe to rerun?" (replace that day's slice or MERGE on the key; Day 6) · "How do you validate?" (row counts, schema, NULL and range checks; quarantine bad rows; Day 13).</p>
 <h3 id="rq-002--rerun-after-a-partial-failure-inflated-revenue-by-40">RQ-002 · Rerun after a partial failure inflated revenue by 40%<a class="anchor" href="#rq-002--rerun-after-a-partial-failure-inflated-revenue-by-40" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>Source:</strong> LinkedIn post by a principal data engineer (Dec 2026)</li>
