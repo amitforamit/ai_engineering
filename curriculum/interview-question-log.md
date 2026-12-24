@@ -30,6 +30,8 @@ Real questions from interviews you or your network attend go here. Each one gets
 | RQ-011 | "Are you sure?": review a SQL snippet; solve it another way | Analytics startup interview (LinkedIn post) | AI-era code review | 🧩 | [W14](SYLLABUS.md#week-14--data-engineering-interview-sprint) · drill 1.16 |
 | RQ-012 | Ingest PDF and image files and make them queryable: design it | DE round 2 (LinkedIn post) | Unstructured ingestion | 🔴 | [W16](SYLLABUS.md#week-16--embeddings-and-retrieval) |
 | RQ-013 | Process a 500 MB CSV every morning with PySpark (dedupe, validate, load by 9 AM) | ₹32 LPA DE interview (LinkedIn post) | Engine choice / judgement | 🧩 | [25](SYLLABUS.md#week-4--performance-tuning-and-data-layout) |
+| RQ-014 | Top 3 customers by monthly transaction value | HSBC DE, 4 yrs, round 1 (LinkedIn post) | Window functions | 🟡 | [W2](SYLLABUS.md#week-2--spark-sql-semi-structured-data-and-tricky-types) · Day 8 |
+| RQ-015 | Why can increasing Spark partitions sometimes make a job slower? | HSBC DE follow-up (LinkedIn post) | Partition sizing | 🧩 | [W3](SYLLABUS.md#week-3--spark-internals-how-your-code-actually-runs) · Day 16 |
 
 Earlier questions from your LinkedIn screenshots (80+) are already answered in the [question bank](../01-data-engineering/interview-prep/02-question-bank.md), and each lesson links the relevant ones.
 
@@ -75,6 +77,15 @@ Full question lists shared in posts (NTT DATA rounds, "Microsoft keeps asking", 
 | **18 Databricks questions (Dec 2026 post), Delta:** ACID on cloud storage · OPTIMIZE vs VACUUM · undo a bad write · schema enforcement vs evolution · slow MERGE · liquid clustering vs partitioning | Days 5, 29, 23, 33, 32, 30, 24 ([W4](SYLLABUS.md#week-4--performance-tuning-and-data-layout), [W5](SYLLABUS.md#week-5--delta-lake-deep-dive)); [slow MERGE field note](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows) |
 | **18 Databricks questions, Spark:** what AQE changes at runtime · skew in a join · when caching makes a job slower · when a broadcast join fails · watermarks · how Auto Loader knows which files are new | Days 18, 22, 19, 17 ([W3](SYLLABUS.md#week-3--spark-internals-how-your-code-actually-runs), [W4](SYLLABUS.md#week-4--performance-tuning-and-data-layout)); [W7](SYLLABUS.md#week-7--streaming-deep-dive); Day 37 ([W6](SYLLABUS.md#week-6--incremental-ingestion-and-structured-streaming-basics)) |
 | **18 Databricks questions, platform and jobs:** Unity Catalog vs Hive metastore · streaming table or materialized view · start a job when a file arrives · rerun only failed tasks · where to store a database password · job vs all-purpose compute | Day 71 ([W11](SYLLABUS.md#week-11--governance-and-security-unity-catalog)); [W8](SYLLABUS.md#week-8--lakeflow-declarative-pipelines-the-course-labs); Days 64–65 ([W10](SYLLABUS.md#week-10--orchestration-testing-and-cicd): file-arrival trigger, repair run); Day 75 + lab A4 (secret scopes / Key Vault); Day 25 |
+| **Databricks Interview Q&A deck, 100 Qs (Dec 2026 post), platform and cost, Q1–10:** lakehouse vs lake vs warehouse · control vs compute plane · account / workspace / metastore · 2026 renames · which compute for which job · standard vs dedicated access · Photon · DBUs · bill jumped 40% | Day 1, Day 25, Day 73 (`system.billing`), [field note 1](resources/field-notes.md#1-databricks-product-names-in-2026), [W1](SYLLABUS.md#week-1--foundations-lakehouse-spark-and-delta-basics), [W4](SYLLABUS.md#week-4--performance-tuning-and-data-layout) |
+| **Same deck, Spark and joins, Q11–20:** action → job → stages → tasks · laziness · narrow vs wide · repartition vs coalesce · reading the Spark UI · join strategies · AQE · a 60% hot key · spill · when to cache | Days 2, 15–19, 22 ([W3](SYLLABUS.md#week-3--spark-internals-how-your-code-actually-runs), [W4](SYLLABUS.md#week-4--performance-tuning-and-data-layout)); [stuck last task](resources/field-notes.md#134-a-learning-order-for-spark-and-the-stuck-last-task) |
+| **Same deck, Delta and MERGE, Q21–42:** the table on disk · ACID on object storage · time travel and retention · UPDATE never edits Parquet · enforcement vs evolution · managed vs external · upsert that ignores late old records · "multiple source rows matched" · deletion vectors · slow MERGE · idempotent loads · small files · OPTIMIZE vs VACUUM · 0-hour VACUUM · FULL vs LITE · predictive optimization · ANALYZE · liquid clustering, keys, data skipping, when to still partition | Days 5, 12, 23, 24, 29, 30, 32, 33, 34 ([W4](SYLLABUS.md#week-4--performance-tuning-and-data-layout), [W5](SYLLABUS.md#week-5--delta-lake-deep-dive)); [slow MERGE](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows), [replaceWhere](resources/field-notes.md#135-replacewhere-reload-one-date-safely) |
+| **Same deck, medallion and ingestion, Q43–53:** what each layer does and who reads it · why keep bronze · is medallion compulsory · reconcile counts per hop · right count, wrong revenue · Auto Loader, COPY INTO, evolution modes, listing vs file events, `_rescued_data` | Days 6, 13, 36, 37, 59, 61 ([W6](SYLLABUS.md#week-6--incremental-ingestion-and-structured-streaming-basics)); [reconciliation levels](resources/jd-coverage-map.md) |
+| **Same deck, streaming and pipelines, Q54–69:** crash recovery · watermarks · triggers incl. real-time mode · output modes · upsert from a stream (the `dropDuplicates` trap) · deleting a checkpoint · Lakeflow pipelines, ST vs MV vs view, expectations, triggered vs continuous, when not to use one, an expectation suddenly drops 30% · CDC vs CDF · SCD1 vs SCD2 · AUTO CDC · fact-to-SCD2 join | Days 38, 39, 43, 47 ([W6](SYLLABUS.md#week-6--incremental-ingestion-and-structured-streaming-basics), [W7](SYLLABUS.md#week-7--streaming-deep-dive)); Days 50–53 ([W8](SYLLABUS.md#week-8--lakeflow-declarative-pipelines-the-course-labs)); Days 31, 33 |
+| **Same deck, governance and jobs, Q70–80:** UC object model · SELECT but still denied · hide PII per team (masks, row filters, ABAC) · credential vs external location · lineage · what Jobs do beyond cron · repair run · Jobs or Airflow · bundles · a UI edit wiped by deploy · what to test before merge | Days 64–68 ([W10](SYLLABUS.md#week-10--orchestration-testing-and-cicd)); Days 71–73 ([W11](SYLLABUS.md#week-11--governance-and-security-unity-catalog)); [Airflow + Snowflake](resources/field-notes.md#125-airflow-and-snowflake) |
+| **Same deck, coding, scenarios and rapid fire, Q81–100:** latest version per key (QUALIFY / `row_number`) · running total (ROWS vs RANGE) · `explode_outer` · 40 min → 3 h job · bad data in gold at 9 AM · concurrent-write conflicts · 5-minute files, hourly SLA · 40,000 tiny partitions · 500 Hive tables to UC · one-liners (shuffle partitions, clones, UDFs, generated columns, secrets, federation, UniForm, UNDROP) | Days 8, 9, 11, 27, 29, 33, 71, 74, 75; drills 1.1–1.4; [field note 14.2](resources/field-notes.md#142-a-100-question-databricks-interview-deck) |
+| **HSBC Data Engineer, 4 yrs, 3 rounds (Dec 2026 post):** top 3 customers per month (RQ-014) · RANK vs DENSE_RANK vs ROW_NUMBER · SCD2 · repartition vs coalesce · ETL for millions of banking transactions · skewed joins · Delta ACID and time travel · incremental CDC with duplicates · your project end to end · a hard production issue · data quality in production · CTC and notice period | Days 8, 16, 22, 5, 29, 31, 36, 53; [SD-05](system-design/README.md#catalog) (bank SCD2 from CDC); [W14](SYLLABUS.md#week-14--data-engineering-interview-sprint) for the managerial round |
+| **HSBC follow-ups:** a key with 80% of rows · the same CDC event processed twice · more partitions, slower job (RQ-015) · late records in SCD2 · slow MERGE on a big table · retries, backfills and recovery | Day 22; Days 30, 53 (sequence key + MERGE condition); Day 16; Days 31, 46; Day 30 + [slow MERGE](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows); Days 64–65 |
 
 ---
 
@@ -91,6 +102,37 @@ Full question lists shared in posts (NTT DATA rounds, "Microsoft keeps asking", 
 
 **Follow-ups they may ask:** <list>
 -->
+
+### RQ-015 · Why can more Spark partitions make a job slower?
+- **Source:** follow-up list in a LinkedIn post about an HSBC data engineer interview (Dec 2026)
+- **Level / topic / day:** 🧩 Tricky · Partition sizing · Day 16 (also Days 18, 23)
+- **Question:** "Why can increasing Spark partitions sometimes reduce job performance?"
+
+**Model answer:** every partition is a task, and every task has a fixed cost: scheduling, serialising the task, opening files, and for a shuffle, one block per map task per reduce partition, so shuffle files grow as *maps × reducers*. Past the point where all cores are busy, more partitions add only that overhead. Tiny partitions also mean tiny output files, which slow every later read (Day 23). So aim for partitions of roughly 100–200 MB, about two to three times the core count for small jobs, and let AQE coalesce small shuffle partitions at runtime (Day 18). More partitions do help when partitions spill or one task is far bigger than the median, which is the case to name.
+
+**Follow-ups:** "How do you pick the number?" (input size ÷ target partition size, then check the Spark UI's task time distribution) · "repartition or coalesce to reduce?" (coalesce avoids a full shuffle but can leave uneven partitions; Day 16) · "What does AQE change here?" (it merges small shuffle partitions after seeing real sizes).
+
+### RQ-014 · Top 3 customers by monthly transaction value
+- **Source:** LinkedIn post about an HSBC data engineer interview, 4 years' experience, round 1 (Dec 2026)
+- **Level / topic / day:** 🟡 Medium · Window functions · Day 8
+- **Question:** "Write a SQL query to find the top 3 customers by monthly transaction value."
+
+**Model answer:** ask first whether ties count (a joint second place) and what "month" means (calendar month, in which time zone). Then aggregate first, rank second:
+
+```sql
+WITH monthly AS (
+  SELECT date_trunc('month', txn_date) AS txn_month, customer_id, SUM(amount) AS total_value
+  FROM txn GROUP BY 1, 2),
+ranked AS (
+  SELECT *, DENSE_RANK() OVER (PARTITION BY txn_month ORDER BY total_value DESC) AS rnk
+  FROM monthly)
+SELECT txn_month, customer_id, total_value, rnk FROM ranked WHERE rnk <= 3
+ORDER BY txn_month, rnk, customer_id;
+```
+
+Run on ten sample transactions (DuckDB 2.0.1), November returned four rows: C1 950 (rank 1), C2 and C3 900 (both rank 2), C4 300 (rank 3). `DENSE_RANK` keeps both tied customers *and* still shows a third value; `RANK` would skip 3 and stop at the tie; `ROW_NUMBER` returns exactly three rows but drops one tied customer arbitrarily. Say which one the business wants. On Databricks, `QUALIFY rnk <= 3` removes the outer query.
+
+**Follow-ups:** "Explain RANK vs DENSE_RANK vs ROW_NUMBER" (the tie behaviour above) · "Months with fewer than three customers?" (they return fewer rows; that's correct) · "Refunds?" (decide whether negative amounts net off before ranking) · "500M rows?" (filter the date range first so files are pruned; aggregate before the window so the shuffle is small).
 
 ### RQ-013 · Process a 500 MB CSV every morning with PySpark
 - **Source:** LinkedIn post by an engineering leader about a mentee's ₹32 LPA data engineering interview (Dec 2026), after the coding round

@@ -36,7 +36,7 @@ The setup traps and corrections most likely to cost you time or money, summarise
 - **Keep a test set the improvement loop never sees.** Over many rounds, even a held-out set starts to influence the configuration.
 
 ## From posts you shared
-Posts from December 2026 that fit this course better than the main curriculum. Each is checked in the main course's [field notes §13](../curriculum/resources/field-notes.md#13-from-posts-december-2026-batch-3).
+Posts from December 2026 that fit this course better than the main curriculum. Each is checked in the main course's field notes ([§13](../curriculum/resources/field-notes.md#13-from-posts-december-2026-batch-3), [§14](../curriculum/resources/field-notes.md#14-from-posts-december-2026-batch-4)).
 
 | Post | Where it fits here | The point to take into an FDE interview |
 |---|---|---|
@@ -46,3 +46,4 @@ Posts from December 2026 that fit this course better than the main curriculum. E
 | **Unity Ontology** (Databricks, 16 Dec 2026): a governed context layer agents reach through MCP | W3D3 (enterprise context layer) | The course's glossary-and-dictionary MCP server is the hand-built version of what Unity Ontology offers inside Unity Catalog ([field note](../curriculum/resources/field-notes.md#131-unity-ontology-the-context-layer-for-agents)) |
 | **Palantir Foundry beginner mistakes** (from a Foundry FDE) | W3D1 (picking use cases), W3D3 (context) | Model real business objects, not source tables; build incrementally; check data health early; start from the decision the app supports ([field note](../curriculum/resources/field-notes.md#1314-palantir-foundry-beginner-mistakes)) |
 | **Agents that generate PySpark** | W1D3 (coding agents), W2D4 (agent teams) | A source-to-target spec beats prompt wording; one narrow job per agent (code, orchestration, audit); a person validates before production |
+| **Six Stanford CS329Z agent lectures** (RAG, tools and MCP, ReAct/CodeAct, multi-agent, LLM-as-a-judge, safety) | W1D3, W2D4, evals and guardrails days | Know when *not* to add an agent: the multi-agent lecture is the one to quote when a customer asks for five agents and one would do ([field note 14.6](../curriculum/resources/field-notes.md#146-six-stanford-lectures-on-agents)) |

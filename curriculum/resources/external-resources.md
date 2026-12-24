@@ -84,6 +84,7 @@ Official pages for the next time a job is slow (from a post you shared, with its
 
 ### Weeks 19–20: Agents
 - **[Production concepts: Guardrails](ai-engineering-production-concepts.md#6-guardrails)** (Days 131, 137): "the model proposes, the application decides".
+- **Stanford CS329Z lectures** ([field note 14.6](field-notes.md#146-six-stanford-lectures-on-agents)): tools and MCP, agent design patterns (ReAct, CodeAct), multi-agent systems, agent safety. RAG (Weeks 16–17) and LLM-as-a-judge (Week 18) lectures are in the same note.
 - **awesome-llm-apps:** read two agent examples; sketch their tool schemas and where a human approval step belongs.
 
 ### Week 21: Project 3 (data incident agent)

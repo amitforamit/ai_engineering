@@ -117,7 +117,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td><a href="phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">1</a></td>
 <td>The lakehouse and the Databricks platform</td>
-<td>Warehouse vs lake vs lakehouse; control vs compute plane; serverless; Unity Catalog's catalog.schema.table; volumes; managed vs external</td>
+<td>Warehouse vs lake vs lakehouse; control vs compute plane; account vs workspace vs metastore; serverless; Unity Catalog's catalog.schema.table; volumes; managed vs external</td>
 <td>Set up Free Edition; create schema + volume; upload a CSV; query it with SQL; create your first table</td>
 <td>"What is a lakehouse?", "Where does my data physically live?"</td>
 </tr>
@@ -168,7 +168,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h2 id="week-2--spark-sql-semi-structured-data-and-tricky-types">Week 2 — Spark SQL, semi-structured data and tricky types<a class="anchor" href="#week-2--spark-sql-semi-structured-data-and-tricky-types" title="Permanent link">#</a></h2>
 <p><strong>Goal:</strong> be fluent in the transformations that appear in every coding round, and the data types that cause production bugs.</p>
 <p>🏗️ <strong>System design SD-02:</strong> <a href="system-design/README.html#catalog">Food-delivery clickstream, nested JSON</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#4-sql-correctness-traps">SQL correctness traps</a> · drills 1.15–1.17 · <a href="resources/field-notes.html#121-why-parquet-beats-csv-with-real-numbers">Parquet vs CSV, with real numbers</a></p>
+<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#4-sql-correctness-traps">SQL correctness traps</a> · <a href="resources/field-notes.html#141-fifteen-fundamentals-that-ai-coding-doesnt-replace">fundamentals checklist</a> · drills 1.15–1.17 · <a href="resources/field-notes.html#121-why-parquet-beats-csv-with-real-numbers">Parquet vs CSV, with real numbers</a></p>
 <table>
 <thead>
 <tr>
@@ -183,7 +183,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>8</td>
 <td>Window functions in Spark</td>
-<td>Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE)</td>
+<td>Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key</td>
 <td>Top-N per group, latest record per key, running revenue, in SQL and PySpark</td>
 <td>Top-N, dedupe, "second-highest salary" (RQ-001)</td>
 </tr>
@@ -211,7 +211,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>12</td>
 <td>File formats and writing data</td>
-<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
+<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); object storage underneath (S3 and flat-namespace Blob: immutable objects, a "rename" is a copy; ADLS Gen2 with hierarchical namespace: atomic metadata rename; replication LRS/ZRS/GRS); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
 <td>Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files</td>
 <td>"CSV vs Parquet vs Delta", "Why so many small files?"</td>
 </tr>
@@ -277,7 +277,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>19</td>
 <td>Memory, spill and caching</td>
-<td>Executor memory regions; spill; cache/persist (classic vs serverless); lineage and checkpointing</td>
+<td>Executor memory regions; spill; cache/persist (classic vs serverless); the disk cache, which already keeps remote Parquet on local SSD; lineage and checkpointing</td>
 <td>Cause and fix a spill locally; cache vs no cache</td>
 <td>"Your job spills to disk: what now?"</td>
 </tr>
@@ -322,7 +322,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>23</td>
 <td>Small files and OPTIMIZE</td>
-<td>Why small files hurt; OPTIMIZE; optimized writes; auto-compaction; target file size</td>
+<td>Why small files hurt; OPTIMIZE; optimized writes; auto-compaction; target file size; predictive optimization (OPTIMIZE, VACUUM and ANALYZE run for you on Unity Catalog managed tables); when you still run ANALYZE TABLE</td>
 <td>Generate 5,000 tiny files; compact; compare query times</td>
 <td>"Too many small files: impact and fix"</td>
 </tr>
@@ -336,7 +336,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>25</td>
 <td>Compute and cost</td>
-<td>Serverless vs classic; Photon; DBUs; autoscaling; spot instances; cost attribution; <strong>when not to use Spark</strong> (DuckDB, Polars, warehouse SQL for data that fits one machine)</td>
+<td>Serverless vs classic; all-purpose vs jobs compute vs SQL warehouse; standard vs dedicated access mode; Photon; DBUs; autoscaling; spot instances; cost attribution; <strong>when not to use Spark</strong> (DuckDB, Polars, warehouse SQL for data that fits one machine)</td>
 <td>Read billing system tables; estimate a job's cost; process a 500 MB CSV with DuckDB and compare with a serverless Spark job</td>
 <td>"How do you reduce Databricks cost?", "500 MB CSV every morning" (<a href="interview-question-log.html#rq-013--process-a-500-mb-csv-every-morning-with-pyspark">RQ-013</a>)</td>
 </tr>
@@ -381,7 +381,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>29</td>
 <td>Transaction log internals</td>
-<td>Commits, checkpoints, optimistic concurrency, isolation levels, conflict exceptions</td>
+<td>Commits, checkpoints, optimistic concurrency, isolation levels, conflict exceptions; row-level concurrency (deletion vectors + row tracking)</td>
 <td>Read <code>_delta_log</code> JSON; cause a write conflict</td>
 <td>"How does Delta guarantee ACID?"</td>
 </tr>
@@ -409,7 +409,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>33</td>
 <td>Time travel, VACUUM, clones, Change Data Feed</td>
-<td>Retention; RESTORE; deletion vectors; shallow vs deep clone; CDF</td>
+<td>Retention; RESTORE; deletion vectors (and <code>REORG TABLE … APPLY (PURGE)</code>); VACUUM FULL vs LITE and why 0-hour retention is dangerous; UNDROP TABLE; shallow vs deep clone; CDF</td>
 <td>Recover from a bad write; feed a downstream table from CDF</td>
 <td>"Recover from a bad write", "What is CDF?"</td>
 </tr>
@@ -447,7 +447,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>36</td>
 <td>Ingestion patterns</td>
-<td>Full vs incremental vs CDC; watermark tables; COPY INTO; idempotency</td>
+<td>Full vs incremental vs CDC; watermark tables; COPY INTO; Lakeflow Connect managed connectors vs Auto Loader; on-premises SQL Server or Oracle: ADF with a self-hosted integration runtime, Spark JDBC over VPN/ExpressRoute, or Lakeflow Connect's database connectors; CDC's load on the source (a stalled replication slot keeps WAL growing until the source database fills up, as at Hex); idempotency</td>
 <td>Watermark-based incremental load with MERGE</td>
 <td>"Full vs incremental load"</td>
 </tr>
@@ -513,7 +513,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>43</td>
 <td>Event time, windows, watermarks</td>
-<td>Event vs processing time; tumbling, sliding and session windows; watermark semantics</td>
+<td>Event vs processing time; tumbling, sliding and session windows; watermark semantics; Spark micro-batch vs Flink record-at-a-time, and Structured Streaming real-time mode</td>
 <td>Windowed aggregation with late events</td>
 <td>"What is a watermark?"</td>
 </tr>
@@ -541,7 +541,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>47</td>
 <td>Streaming reliability</td>
-<td>Restart and recovery; checkpoint problems; reprocessing; monitoring query progress</td>
+<td>Restart and recovery; checkpoint problems; reprocessing; monitoring query progress; overload protection and back-pressure (Cloudflare's lost logs)</td>
 <td>Kill and restart a stream; verify no loss or duplication</td>
 <td>"A stream failed overnight: recovery?"</td>
 </tr>
@@ -600,7 +600,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>53</td>
 <td>Auto CDC (apply_changes)</td>
-<td>SCD1/SCD2; <code>sequence_by</code>; deletes; out-of-order events</td>
+<td>SCD1/SCD2; <code>sequence_by</code>; deletes; out-of-order events; AUTO CDC FROM SNAPSHOT for sources with no change feed</td>
 <td>Course Lab 6</td>
 <td>"apply_changes vs a hand-written MERGE"</td>
 </tr>
@@ -684,19 +684,19 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
 | 65 | Orchestration patterns | Backfills, for-each and conditional tasks; <strong>metadata-driven pipelines</strong> (a control table lists sources, a for-each task runs one parameterised notebook per row); run-if, SLAs and alerts; <strong>Airflow basics</strong> (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (<code>DatabricksRunNowOperator</code>, <code>DatabricksWorkflowTaskGroup</code>); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
 | 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
-| 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests | Unit-test Project 1 transformations | "How do you test PySpark?" |
-| 68 | CI/CD | GitHub Actions; promotion; rollback; secrets | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
+| 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests; design patterns that make pipelines testable (pure transform functions, pass the SparkSession in, a factory for sources) | Unit-test Project 1 transformations | "How do you test PySpark?" |
+| 68 | CI/CD | GitHub Actions; promotion; rollback; secrets; Docker and Kubernetes basics (what serverless hides, when a team still needs containers) | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
 | 69 | Lab | Bundle + job + tests + CI for Project 1, end to end | |
 | 70 | Review + mock | | | DevOps round |</p>
 <h2 id="week-11--governance-and-security-unity-catalog">Week 11 — Governance and security (Unity Catalog)<a class="anchor" href="#week-11--governance-and-security-unity-catalog" title="Permanent link">#</a></h2>
 <p>🏗️ <strong>System design SD-11:</strong> <a href="system-design/README.html#catalog">Hospital data platform with patient data</a> (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 71 | Unity Catalog deep dive | Securables, privileges and inheritance, ownership, external locations, storage credentials | Design a catalog layout for dev/prod | "How does UC security work?" |
-| 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification | ☁️ A6: external locations, storage credentials, row filters + masks on real Unity Catalog | "Row-level security" |
+| 71 | Unity Catalog deep dive | Securables, privileges and inheritance, ownership, external locations, storage credentials; migrating Hive metastore tables to Unity Catalog (inventory, SYNC external tables, deep clone managed ones, move in waves) | Design a catalog layout for dev/prod | "How does UC security work?" |
+| 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification; ABAC policies on governed tags (one rule for many tables) | ☁️ A6: external locations, storage credentials, row filters + masks on real Unity Catalog | "Row-level security" |
 | 73 | Lineage, audit, system tables | Lineage; audit logs; billing, job and pipeline system tables | ☁️ A7: dashboard of your own Azure spend from <code>system.billing</code> tables + Cost Management | "Who changed this table?" |
 | 74 | Sharing and federation | OpenSharing (formerly Delta Sharing); Lakehouse Federation (PostgreSQL, Oracle, Snowflake as sources); clean rooms (concept) | Share a table; federate a query against a PostgreSQL source | "Multi-cloud data access" |
-| 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets | Right-to-be-forgotten runbook | "Securing PII" |
+| 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets; backups vs time travel, and why an untested restore isn't a recovery plan (GitLab 2017) | Right-to-be-forgotten runbook | "Securing PII" |
 | 76 | Lab | Governance pack for Project 1 | | |
 | 77 | Review + mock | | | Governance round |</p>
 <h2 id="week-12--data-modelling-and-serving">Week 12 — Data modelling and serving<a class="anchor" href="#week-12--data-modelling-and-serving" title="Permanent link">#</a></h2>
@@ -704,10 +704,10 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#9-the-architecture-landscape">semantic layers, dbt, platform map</a> · <a href="resources/field-notes.html#131-unity-ontology-the-context-layer-for-agents">Unity Ontology</a> · <a href="resources/field-notes.html#132-async-report-queues-zerodhas-throwaway-result-tables">async report queues</a> · <a href="resources/field-notes.html#1312-from-databricks-to-microsoft-fabric">Databricks → Fabric</a>
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 78 | Dimensional modelling | Grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
+| 78 | Dimensional modelling | Kimball's four steps (business process, grain, dimensions, facts); grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
 | 79 | Other models | Data Vault, one-big-table vs star: when each fits a lakehouse | Compare query patterns | "Star vs snowflake vs OBT" |
 | 80 | Databricks SQL | Warehouses; query performance; result caching; materialized views | Tune 3 dashboard queries | "Speed up BI queries" |
-| 81 | Semantic layer | Metric views; consistent KPI definitions; AI/BI dashboards; Genie Agents (formerly Genie spaces); semantic layer vs ontology (Unity Ontology); Fabric equivalents (Direct Lake, semantic models) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
+| 81 | Semantic layer | Metric views; consistent KPI definitions; open-source semantic layers (Cube, dbt MetricFlow) for comparison; AI/BI dashboards; Genie Agents (formerly Genie spaces); semantic layer vs ontology (Unity Ontology); Fabric equivalents (Direct Lake, semantic models) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
 | 82 | Serving patterns | BI, reverse ETL, APIs, Lakebase (OLTP); async report generation (queue + per-request result tables, as at Zerodha); Postgres for lookups vs columnar files for scans | Serve a gold table to an app | "Serving data to applications" |
 | 83 | Lab | Dashboards + metrics for Project 1 | | |
 | 84 | Review + mock | | | Modelling round |</p>
@@ -891,7 +891,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>166</td>
 <td>Preference tuning and serving a tuned model</td>
-<td>RLHF (reward model + PPO) vs DPO vs RL with verifiable rewards (e.g. GRPO); preference data; reward hacking; Foundation Model Fine-tuning on Databricks; registering a tuned model in Unity Catalog and serving it</td>
+<td>RLHF (reward model + PPO) vs DPO vs RL with verifiable rewards (e.g. GRPO); preference data; reward hacking; Foundation Model Fine-tuning on Databricks; registering a tuned model in Unity Catalog and serving it; reproducibility: tie every model to its data snapshot (Delta version), code commit, pinned environment and config with seeds, logged in MLflow; aim for results inside a known variance band, not bit-for-bit</td>
 <td>DPO on a small preference set; log the run and model with MLflow</td>
 <td>"RLHF vs DPO", "How would you fine-tune on Databricks?"</td>
 </tr>

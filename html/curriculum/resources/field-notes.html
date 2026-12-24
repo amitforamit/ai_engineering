@@ -181,6 +181,12 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>1, 3–5, 12, 19–22</td>
 <td>RQ-013, Days 5, 22, 25, 30, 82, 135, 152</td>
 </tr>
+<tr>
+<td>14</td>
+<td>From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck; five production postmortems; interview gaps at 3–7 years; Stanford agent lectures; 15 engineering case studies; on-prem ingestion; DuckDB 2.0; a systems reading list; reproducible models</td>
+<td>1–24</td>
+<td>Days 11, 12, 40, 43, 67, 68, 78, 81; <a href="../interview-question-log.html">question log</a></td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -870,6 +876,403 @@ t = time.perf_counter(); pd.read_parquet(&quot;sales.parquet&quot;, columns=[&qu
 <h3 id="1314-palantir-foundry-beginner-mistakes">13.14 Palantir Foundry beginner mistakes<a class="anchor" href="#1314-palantir-foundry-beginner-mistakes" title="Permanent link">#</a></h3>
 <p><strong>The post</strong> (a Foundry forward-deployed engineer): modelling objects after source tables instead of real business things (Customer, Order, Machine); treating Foundry like a data lake and ignoring the Ontology; rebuilding full datasets when incremental would do; skipping data health checks until a dashboard breaks; building apps before asking what decision they support. "Foundry is a decision platform, not just a data tool."</p>
 <p>Most of this is platform-independent: incremental over full rebuilds (Weeks 5–6), quality checks before dashboards (Day 6, Week 8), and modelling business entities is exactly what Unity Ontology (<a href="#131-unity-ontology-the-context-layer-for-agents">13.1</a>) brings to Databricks. Foundry itself isn't in the course; the FDE angle is in the <a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/TIPS.html#from-posts-you-shared">AI FDE tips</a>.</p>
+<hr />
+<h2 id="14-from-posts-december-2026-batch-4">14. From posts (December 2026, batch 4)<a class="anchor" href="#14-from-posts-december-2026-batch-4" title="Permanent link">#</a></h2>
+<p>Posts you shared on 24 December 2026. A Zepto "We're hiring | Data Engineer" post sat under it in the screenshot, but it was cut off after the title, so there is no JD to log.</p>
+<h3 id="141-fifteen-fundamentals-that-ai-coding-doesnt-replace">14.1 Fifteen fundamentals that AI coding doesn't replace<a class="anchor" href="#141-fifteen-fundamentals-that-ai-coding-doesnt-replace" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Vu Trinh, who writes the free <a href="https://vutr.substack.com/">VuTrinh. newsletter</a> on data engineering internals): <em>"If you're a data engineer drowning in AI coding, learn these in your free time to get back to being human"</em>, followed by a list of one-line reasons, with an extra challenge to learn them without AI.</p>
+<p><strong>What it means:</strong> it's the same point as <a href="#136-what-not-to-hand-over-to-ai">13.6</a>. AI writes the code fastest when you already know <em>why</em> the data sits where it does; the list is a map of the layers underneath your PySpark. Use it as a checklist: for each item, can you explain it in two minutes without notes?</p>
+<table>
+<thead>
+<tr>
+<th>From the post</th>
+<th>Where it is in this course</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parquet: how data is organised on disk</td>
+<td>Day 12 (row groups, statistics, the CSV vs Parquet measurement), <a href="#121-why-parquet-beats-csv-with-real-numbers">12.1</a></td>
+<td>Covered</td>
+</tr>
+<tr>
+<td>Arrow: how data is organised in memory</td>
+<td>Day 11 (Arrow behind pandas UDFs); the Day 12 measurement writes Parquet with PyArrow</td>
+<td>Covered</td>
+</tr>
+<tr>
+<td>Iceberg: how files become tables</td>
+<td>Day 12 (Delta vs Iceberg, UniForm); Day 5 (the transaction log is the same idea)</td>
+<td>Covered</td>
+</tr>
+<tr>
+<td>S3: how data is written, replicated and protected</td>
+<td>Day 12 now adds object storage: on S3 and flat-namespace Azure Blob, objects are immutable, so a "rename" is a copy and delete; ADLS Gen2 with <a href="https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-namespace">hierarchical namespace</a> (what lab A2 uses) renames directories as one atomic metadata operation, which is why Spark job commits are cheaper there; Azure replicates as LRS, ZRS or GRS; <a href="#122-from-hdfs-and-self-managed-spark-to-cloud-storage-and-databricks">12.2</a></td>
+<td>Added</td>
+</tr>
+<tr>
+<td>Spark: distributed processing</td>
+<td>Weeks 1–4</td>
+<td>Covered</td>
+</tr>
+<tr>
+<td>Kafka: absorbing events</td>
+<td>Day 40 (topics, partitions, offsets, consumer groups; ☁️ A3 on Event Hubs' Kafka endpoint)</td>
+<td>Covered</td>
+</tr>
+<tr>
+<td>Flink: how stream processing works</td>
+<td>Day 43 now compares Spark's micro-batches with Flink's record-at-a-time model, and Databricks' <a href="https://docs.databricks.com/aws/en/structured-streaming/real-time">real-time mode</a> for Structured Streaming, the answer to "why not Flink?" for low latency</td>
+<td>Added (concept)</td>
+</tr>
+<tr>
+<td>Airflow: scheduling and backfills</td>
+<td>Day 65 (backfills), <a href="#125-airflow-and-snowflake">12.5</a> (Airflow + Snowflake)</td>
+<td>Covered</td>
+</tr>
+<tr>
+<td>Kimball: a data-modelling mindset</td>
+<td>Day 78 now names Kimball's four steps (business process → grain → dimensions → facts); Days 31 and 60 (SCD2, star schema)</td>
+<td>Covered</td>
+</tr>
+<tr>
+<td>Cube: a semantic layer that helps agents</td>
+<td>Day 81 (metric views, Genie) now compares open-source semantic layers such as Cube and dbt MetricFlow</td>
+<td>Added (comparison)</td>
+</tr>
+<tr>
+<td>GitHub Actions: CI/CD</td>
+<td>Day 68, ☁️ A5</td>
+<td>Covered</td>
+</tr>
+<tr>
+<td>Docker: packaging code</td>
+<td>Day 68 now covers the basics: what serverless compute hides, and when a team still builds images</td>
+<td>Added (concept)</td>
+</tr>
+<tr>
+<td>Kubernetes: orchestrating containers</td>
+<td>Day 68, same: why Databricks users rarely touch it, and what to say if asked</td>
+<td>Added (concept)</td>
+</tr>
+<tr>
+<td>Coding design patterns</td>
+<td>Day 67 now covers patterns that make pipelines testable: pure transform functions, passing the SparkSession in, a factory for sources; Day 65's metadata-driven framework is the same idea at pipeline scale</td>
+<td>Added</td>
+</tr>
+<tr>
+<td>Rust: safer code</td>
+<td>Not in the course. Rust matters to you as the language behind tools you already use (Polars, delta-rs, uv, Ruff), not as something to write</td>
+<td>Left out</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Talking point:</strong> "Our tables are Delta, which is Parquet files plus a transaction log in object storage; Spark reads them into Arrow-like columnar batches, so column pruning and statistics decide most of the cost." One sentence that touches four items on the list shows you see the stack, not just the API.</p>
+<h3 id="142-a-100-question-databricks-interview-deck">14.2 A 100-question Databricks interview deck<a class="anchor" href="#142-a-100-question-databricks-interview-deck" title="Permanent link">#</a></h3>
+<p><strong>The post:</strong> a 20-page deck, <em>Databricks Interview Q&amp;A, Data Engineer Edition 2026</em> (Shrey Gupta, prepnplaced.com): 100 questions over platform and cost, Spark, joins and AQE, Delta internals, MERGE, maintenance, liquid clustering, medallion, Auto Loader, streaming, Lakeflow pipelines, CDC and SCD2, Unity Catalog, Jobs and CI/CD, a coding round, scenarios and a rapid-fire round. The deck is the author's work, so the course maps its questions to days instead of copying the answers: see the seven "Databricks Interview Q&amp;A deck" rows in the <a href="../interview-question-log.html#question-lists-from-interview-reports-december-2026">question log</a>.</p>
+<p><strong>What it means:</strong> the deck is a good self-test for Weeks 1–11. Its answers match the course, and the 2026 names it uses (Lakeflow pipelines and Jobs, Declarative Automation Bundles, AUTO CDC, Git folders) are the ones in <a href="#1-databricks-product-names-in-2026">field note 1</a>. Checking it against the course found eleven topics the syllabus didn't name, now added to the days where they belong:</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account vs workspace vs metastore</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>QUALIFY</code> for the latest row per key</td>
+<td>8</td>
+</tr>
+<tr>
+<td>The disk cache vs <code>cache()</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><a href="https://docs.databricks.com/aws/en/optimizations/predictive-optimization">Predictive optimization</a> and when you still run <code>ANALYZE TABLE</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td>All-purpose vs jobs compute vs SQL warehouse; standard vs dedicated access mode</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Row-level concurrency (deletion vectors + row tracking)</td>
+<td>29</td>
+</tr>
+<tr>
+<td><a href="https://docs.databricks.com/aws/en/delta/vacuum">VACUUM FULL vs LITE</a>, the 0-hour retention trap, <code>UNDROP TABLE</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td>Lakeflow Connect managed connectors vs Auto Loader</td>
+<td>36</td>
+</tr>
+<tr>
+<td><a href="https://docs.databricks.com/aws/en/ldp/cdc">AUTO CDC FROM SNAPSHOT</a> for sources with no change feed</td>
+<td>53</td>
+</tr>
+<tr>
+<td>Migrating Hive metastore tables to Unity Catalog</td>
+<td>71</td>
+</tr>
+<tr>
+<td><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policies">ABAC policies</a> on governed tags</td>
+<td>72</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three answers to sharpen when you practise:</strong></p>
+<ul>
+<li><em>"When should you cache?"</em> On serverless compute (what Free Edition runs) <code>cache()</code> and <code>persist()</code> aren't the tool; the disk cache and Delta's file statistics do that work. Say which compute you mean before answering.</li>
+<li><em>"Default shuffle partitions?"</em> 200 is the open-source default. Add that AQE coalesces them at runtime and that serverless tunes them for you, so the number rarely matters on Databricks.</li>
+<li><em>"Rerun everything after task 7 of 9 failed?"</em> Repair run is the answer, but only because the tasks are idempotent. Lead with that condition, as Day 34's rerun test does.</li>
+</ul>
+<p><strong>How to use it:</strong> the deck's own advice is right: pick five questions, answer them aloud without notes, and the ones you stumble on are tomorrow's review. Do it on each Day 7 review from Week 3 to Week 11.</p>
+<h3 id="143-five-production-failures-worth-reading">14.3 Five production failures worth reading<a class="anchor" href="#143-five-production-failures-worth-reading" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Afaque Ahmad) lists five documented failures, each with a one-line lesson. The original postmortems, which are better reading than the summary:</p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Original</th>
+<th>The lesson</th>
+<th>In the course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hex: an ETL pipeline took down production</td>
+<td><a href="https://hex.tech/blog/we-took-down-production/">We took down production by misconfiguring our ETL</a></td>
+<td>A CDC connector reads the source's write-ahead log. If the sync stalls, the replication slot keeps the WAL from being cleaned up until the source database runs out of disk. Alert on WAL size and sync failures on the <em>source</em>, too</td>
+<td>Day 36 (CDC's load on the source), Day 40</td>
+</tr>
+<tr>
+<td>Cloudflare: about 55% of customer logs lost</td>
+<td><a href="https://blog.cloudflare.com/cloudflare-incident-on-november-14-2024-resulting-in-lost-logs/">Incident on 14 November 2024, resulting in lost logs</a></td>
+<td>A bad config change, then a failsafe that had never been tested at full load made it worse. Test failsafes under load, and switch on the overload protection you already have</td>
+<td>Day 47 (back-pressure, overload)</td>
+</tr>
+<tr>
+<td>PostHog: one metric, three answers</td>
+<td><em>As reported</em>; the original postmortem wasn't found</td>
+<td>A write that succeeded isn't readable on every replica yet. Check before you mark data ready</td>
+<td>Day 61 (reconcile before you publish); "freshness" in Day 128</td>
+</tr>
+<tr>
+<td>GitLab: database recovery gone wrong (2017)</td>
+<td><a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/">Postmortem of database outage of January 31</a></td>
+<td>Several backup methods existed and none restored cleanly. A backup isn't a recovery plan until you've tested the restore</td>
+<td>Day 75 (backups vs time travel)</td>
+</tr>
+<tr>
+<td>Cloudflare: a data center lost power and failover fell short (Nov 2023)</td>
+<td><a href="https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/">Post mortem on the control plane and analytics outage</a></td>
+<td>The backup site only works if everything the service depends on can move there too</td>
+<td>SD case studies: list every dependency in the failure section</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to use it:</strong> when you prepare your "hardest production issue" story (Week 14), write it in the same shape as these: what happened, impact with numbers, root cause, what you changed so it can't happen again.</p>
+<h3 id="144-four-gaps-that-sink-37-year-candidates">14.4 Four gaps that sink 3–7-year candidates<a class="anchor" href="#144-four-gaps-that-sink-37-year-candidates" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (a data engineer now at Google, after loops at TCS, AFour, phData and UsefulBI): strong candidates fail because their answers sound like 10 MB laptop CSVs. The four gaps, and where the course closes each:</p>
+<ol>
+<li><strong>SQL that works but explodes at 500M rows.</strong> Interviewers watch for pruning, clustering keys, fewer shuffles, and why a self-join on a big unclustered fact table is slow and expensive. → Days 24, 26 and RQ-014's last follow-up.</li>
+<li><strong>Treating PySpark like pandas on a bigger machine.</strong> "Add executor memory" isn't an answer; skew, salting, broadcast limits, spill and the Spark UI are. → Days 17–22, <a href="#134-a-learning-order-for-spark-and-the-stuck-last-task">13.4</a>.</li>
+<li><strong>Happy-path ETL with no failure recovery.</strong> Duplicates, schema drift, records two days late: idempotent MERGE and backfills, watermarks, quality checks before downstream refresh. → Days 6, 30, 41, 46, 51, 65.</li>
+<li><strong>Job duties instead of ownership.</strong> "Worked on Airflow DAGs" says nothing; "redesigned an incremental pipeline and automated manual ops, cutting support effort by half" gets callbacks. → Week 14 résumé day, the <a href="jd-coverage-map.html#jd-driven-interview-prep-worksheet">JD-driven prep worksheet</a>.</li>
+</ol>
+<p>A related post from a former BI developer makes gap 4's point from the other side: the tool skill fades, but knowing how the business runs, where the numbers come from and where they break, carries into the next role. Put that in your answers: say what decision your pipeline fed.</p>
+<h3 id="145-count-records-per-key-without-pandas">14.5 Count records per key without pandas<a class="anchor" href="#145-count-records-per-key-without-pandas" title="Permanent link">#</a></h3>
+<p><strong>The post:</strong> a list of customer dicts; return how many belong to each city, without pandas. It's a warm-up, so answer in one line and then show you know the trade-off:</p>
+<pre><code class="language-python">from collections import Counter
+counts = dict(Counter(c[&quot;city&quot;] for c in customers))
+# {'Patna': 2, 'Delhi': 2, 'Mumbai': 1}   (run on the post's five records)
+</code></pre>
+<p>The loop version (<code>counts[city] = counts.get(city, 0) + 1</code>) gives the same result and is what the interviewer may ask for next. Then connect it to the day job: this is <code>GROUP BY city</code>, and <code>Counter.most_common(k)</code> is the top-K question from the Tiger Analytics list in the <a href="../interview-question-log.html#question-lists-from-interview-reports-december-2026">question log</a>.</p>
+<h3 id="146-six-stanford-lectures-on-agents">14.6 Six Stanford lectures on agents<a class="anchor" href="#146-six-stanford-lectures-on-agents" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> recommends six lectures for AI engineer interviews. They come from Stanford's <a href="https://cs329z.stanford.edu/">CS329Z</a> course on AI agents. Two video links were confirmed against the lecture titles; the other four are as the post gave them:</p>
+<table>
+<thead>
+<tr>
+<th>Lecture</th>
+<th>Link</th>
+<th>Course week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG explained: from BM25 to agentic RAG (Diyi Yang)</td>
+<td><a href="https://youtu.be/psLc-46GqY0">youtu.be/psLc-46GqY0</a></td>
+<td>16–17</td>
+</tr>
+<tr>
+<td>How agents use tools: function calling and MCP (Diyi Yang)</td>
+<td><a href="https://youtu.be/s0S38lz6O7M">youtu.be/s0S38lz6O7M</a> <em>(from the post)</em></td>
+<td>19</td>
+</tr>
+<tr>
+<td>Agent design patterns: ReAct, CodeAct and more (Michael Ryan)</td>
+<td><a href="https://youtu.be/JC_pLC5EX_w">youtu.be/JC_pLC5EX_w</a></td>
+<td>19</td>
+</tr>
+<tr>
+<td>Multi-agent systems: when more agents help or hurt (Michael Ryan)</td>
+<td><a href="https://youtu.be/TIX_ft_PQIM">youtu.be/TIX_ft_PQIM</a> <em>(from the post)</em></td>
+<td>20</td>
+</tr>
+<tr>
+<td>LLM-as-a-judge: grading agents (John Yang)</td>
+<td><a href="https://youtu.be/J61-q-mk9y0">youtu.be/J61-q-mk9y0</a> <em>(from the post)</em></td>
+<td>18</td>
+</tr>
+<tr>
+<td>Agent safety: prompt injection and guardrails (Diyi Yang)</td>
+<td><a href="https://youtu.be/svGRZtwuUs4">youtu.be/svGRZtwuUs4</a> <em>(from the post)</em></td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>Watch each one in the week it belongs to, not as a binge: they're listed again in <a href="external-resources.html#weeks-1920-agents">external resources</a>.</p>
+<h3 id="147-fifteen-engineering-case-studies-read-one-a-day">14.7 Fifteen engineering case studies, read one a day<a class="anchor" href="#147-fifteen-engineering-case-studies-read-one-a-day" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (José Siles) lists 15 company engineering write-ups to read one a day. Here are the originals instead of the post's short links, and the course week each one belongs to. Read each in the week shown and ask the system-design question: what was the constraint, what did they choose, what did it cost?</p>
+<table>
+<thead>
+<tr>
+<th>Case study</th>
+<th>Original</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI scales PostgreSQL for ChatGPT</td>
+<td><a href="https://openai.com/index/scaling-postgresql/">openai.com</a></td>
+<td>12 (serving, OLTP vs analytics)</td>
+</tr>
+<tr>
+<td>Discord stores trillions of messages</td>
+<td><a href="https://discord.com/blog/how-discord-stores-trillions-of-messages">discord.com</a></td>
+<td>12, 13</td>
+</tr>
+<tr>
+<td>Netflix orchestrates workflows with Maestro</td>
+<td><a href="https://netflixtechblog.com/maestro-netflixs-workflow-orchestrator-ee13a06f9c78">Netflix Tech Blog</a></td>
+<td>10</td>
+</tr>
+<tr>
+<td>Shopify readies its data platform for Black Friday</td>
+<td><a href="https://shopify.engineering/reliably-scale-data-platform">shopify.engineering</a></td>
+<td>10, 13</td>
+</tr>
+<tr>
+<td>Notion builds its data lake</td>
+<td><a href="https://www.notion.com/blog/building-and-scaling-notions-data-lake">notion.com</a></td>
+<td>5–6 (CDC into a lake)</td>
+</tr>
+<tr>
+<td>Spotify's data platform collects events</td>
+<td><a href="https://engineering.atspotify.com/2024/5/data-platform-explained-part-ii">Spotify Engineering, part II</a></td>
+<td>6–7</td>
+</tr>
+<tr>
+<td>Datadog's Husky queries trillions of events</td>
+<td><a href="https://www.datadoghq.com/blog/engineering/introducing-husky/">datadoghq.com</a></td>
+<td>4 (columnar storage, skipping)</td>
+</tr>
+<tr>
+<td>Uber builds incremental data lakes with Hudi</td>
+<td><a href="https://www.uber.com/blog/ubers-lakehouse-architecture/">uber.com</a></td>
+<td>5–6</td>
+</tr>
+<tr>
+<td>Pinterest ingests databases with CDC</td>
+<td><a href="https://infoq.com/news/2026/02/pinterest-cdc-db-ingestion/">InfoQ summary</a> (the original is on Pinterest's Medium blog)</td>
+<td>6, Day 36</td>
+</tr>
+<tr>
+<td>Stripe builds real-time analytics for Billing</td>
+<td><a href="https://stripe.com/blog/how-we-built-it-real-time-analytics-for-stripe-billing">stripe.com</a></td>
+<td>7</td>
+</tr>
+<tr>
+<td>Cloudflare builds Jetflow</td>
+<td><a href="https://blog.cloudflare.com/building-jetflow-a-framework-for-flexible-performant-data-pipelines-at-cloudflare/">blog.cloudflare.com</a></td>
+<td>3–4 (pipeline performance)</td>
+</tr>
+<tr>
+<td>Slack moves its EMR pipelines off SSH</td>
+<td><a href="https://slack.engineering/from-ssh-to-rest-a-security-driven-modernization-of-slacks-emr-data-pipelines/">slack.engineering</a></td>
+<td>10–11 (orchestration, security)</td>
+</tr>
+<tr>
+<td>Meta migrates its data ingestion systems</td>
+<td><a href="https://engineering.fb.com/2026/05/12/data-infrastructure/migrating-data-ingestion-systems-at-meta-scale/">engineering.fb.com</a> (the closest match found for the post's title)</td>
+<td>26 (migration, SD-26)</td>
+</tr>
+<tr>
+<td>Airbnb upgrades its warehouse to Iceberg</td>
+<td><a href="https://medium.com/airbnb-engineering/upgrading-data-warehouse-infrastructure-at-airbnb-a4e18f09b6d5">Airbnb Engineering</a></td>
+<td>2 (Day 12, table formats)</td>
+</tr>
+<tr>
+<td>DoorDash processes real-time events with Kafka and Flink</td>
+<td><a href="https://careersatdoordash.com/blog/building-scalable-real-time-event-processing-with-kafka-and-flink/">careersatdoordash.com</a></td>
+<td>6–7 (Days 40, 43)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="148-bringing-on-premises-sql-server-or-oracle-into-databricks">14.8 Bringing on-premises SQL Server or Oracle into Databricks<a class="anchor" href="#148-bringing-on-premises-sql-server-or-oracle-into-databricks" title="Permanent link">#</a></h3>
+<p><strong>The post:</strong> three routes, each with a rule of thumb: "ADF for orchestration, JDBC for custom code, Lakeflow Connect for CDC."</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>How it works</th>
+<th>Choose it when</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADF + self-hosted integration runtime</td>
+<td>An agent inside the network pushes data out to ADLS; Databricks picks it up (Auto Loader → bronze)</td>
+<td>The company already runs ADF; many sources driven by a metadata table; no inbound ports allowed</td>
+<td>Two services to run and monitor; the runtime machines are yours to patch</td>
+</tr>
+<tr>
+<td>Spark JDBC over VPN/ExpressRoute</td>
+<td>Databricks reads the database directly</td>
+<td>A few tables, custom logic, network already connected</td>
+<td>Parallel reads need <code>partitionColumn</code>/<code>numPartitions</code>, or one task reads everything; the load lands on the source</td>
+</tr>
+<tr>
+<td>Lakeflow Connect</td>
+<td>Managed connectors with incremental CDC into Unity Catalog tables. Databricks documents <a href="https://docs.databricks.com/gcp/en/ingestion/lakeflow-connect/sql-server-reference">SQL Server</a> and <a href="https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/oracle-reference">Oracle</a> connectors</td>
+<td>You want CDC with little to run, on Unity Catalog</td>
+<td>Check the connector's limits page for your version and edition; CDC still loads the source (<a href="#143-five-production-failures-worth-reading">14.3</a>, Hex)</td>
+</tr>
+</tbody>
+</table>
+<p>In an interview, start from the constraint (network rules, team skills, CDC needed or not), not the tool. This is now part of Day 36.</p>
+<h3 id="149-duckdb-20-and-when-you-dont-need-spark">14.9 DuckDB 2.0 and when you don't need Spark<a class="anchor" href="#149-duckdb-20-and-when-you-dont-need-spark" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> is an infographic on DuckDB 2.0. Checked against DuckDB's <a href="https://duckdb.org/2026/10/21/announcing-duckdb-200">2.0.0 announcement</a> (21 October 2026, an LTS release): the headline changes are a client-server mode and an extensible SQL parser. The other items on the graphic (async I/O, VARIANT, triggers, an agent output mode, NEAREST joins) are <em>as reported</em>; check the release notes before quoting them.</p>
+<p>Its size guide ("up to ~100 GB DuckDB, 100 GB–1 TB test both, over 1 TB usually Spark") is one author's rule of thumb, and the graphic itself says limits depend on hardware, queries and concurrency. The course's own measurement is in <a href="#133-when-not-to-use-spark">13.3</a>: 519.5 MB in 2.6 s on 4 cores. The interview answer stays the same: ask about size, growth, joins and the platform already in use, then choose.</p>
+<h3 id="1410-a-reading-list-the-systems-behind-your-tools">14.10 A reading list: the systems behind your tools<a class="anchor" href="#1410-a-reading-list-the-systems-behind-your-tools" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (a principal data engineer) lists 15 papers and engineering write-ups: LinkedIn's Kafka, Google's MapReduce and Dremel (BigQuery), Berkeley's Spark RDDs, Meta's Presto and Scuba, Snowflake's separation of storage and compute, Amazon's "Redshift re-invented", Netflix's Iceberg and Keystone, Uber's Michelangelo, Flink's stateful streaming, Cloudflare's ClickHouse analytics, dbt's analytics engineering workflow, and Twitter's Storm and the Lambda architecture. The post's links weren't visible.</p>
+<p>Don't read them all at once. One per related week is enough: <strong>Spark RDDs</strong> with Week 3 (it explains lazy evaluation and lineage), <strong>Dremel</strong> with Day 12 (columnar nested storage, the idea behind Parquet), <strong>Kafka</strong> with Day 40, <strong>Flink</strong> with Day 43, <strong>Snowflake</strong> with Day 1 (storage and compute separation, the lakehouse's ancestor), <strong>Lambda architecture</strong> with SD-14. The interview value is one sentence of history: "Spark replaced MapReduce because keeping data in memory between steps avoided writing to disk after each one."</p>
+<h3 id="1411-you-dont-own-a-model-you-cant-rebuild">14.11 You don't own a model you can't rebuild<a class="anchor" href="#1411-you-dont-own-a-model-you-cant-rebuild" title="Permanent link">#</a></h3>
+<p><strong>The post:</strong> a model is the output of four inputs: a data snapshot, a code commit, an exact environment, and a config with its random seeds. Lose one and debugging a bad retrain is guesswork. Record an immutable snapshot ID, pin the environment (lockfile, image digest), register the run (commit, config, seeds, metrics). GPUs aren't bit-for-bit reproducible, so aim for <em>statistical</em> reproducibility: retrain on a few seeds and check the new result falls inside the known variance band.</p>
+<p>On Databricks this is a Delta table version or timestamp for the data, the Git commit and pinned requirements for code and environment, and MLflow for config, seeds and metrics. It's now part of Day 166 (Week 24).</p>
+<h3 id="1412-also-in-this-batch">14.12 Also in this batch<a class="anchor" href="#1412-also-in-this-batch" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Ramu G's 18 Databricks questions</strong> are the same 18 already mapped in the <a href="../interview-question-log.html#question-lists-from-interview-reports-december-2026">question log</a> ("18 Databricks questions" rows), so nothing new was added.</li>
+<li><strong>A BI and Fabric analyst's year in review:</strong> an AI assistant built as a side project ran in a real business for a year, and Claude Code with MCP sped up Power BI work. The lesson matches 14.4: AI speeds up the work, but understanding the question, trusting the numbers and getting people to use the result didn't change.</li>
+</ul>
 <div class="foot">Generated from <a href="../../../curriculum/resources/field-notes.md">curriculum/resources/field-notes.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>
 <script>
