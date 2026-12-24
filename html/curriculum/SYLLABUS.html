@@ -168,7 +168,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h2 id="week-2--spark-sql-semi-structured-data-and-tricky-types">Week 2 — Spark SQL, semi-structured data and tricky types<a class="anchor" href="#week-2--spark-sql-semi-structured-data-and-tricky-types" title="Permanent link">#</a></h2>
 <p><strong>Goal:</strong> be fluent in the transformations that appear in every coding round, and the data types that cause production bugs.</p>
 <p>🏗️ <strong>System design SD-02:</strong> <a href="system-design/README.html#catalog">Food-delivery clickstream, nested JSON</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#4-sql-correctness-traps">SQL correctness traps</a> · drills 1.15–1.17 · <a href="resources/field-notes.html#121-why-parquet-beats-csv-with-real-numbers">Parquet vs CSV, with real numbers</a></p>
+<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#4-sql-correctness-traps">SQL correctness traps</a> · <a href="resources/field-notes.html#141-fifteen-fundamentals-that-ai-coding-doesnt-replace">fundamentals checklist</a> · drills 1.15–1.17 · <a href="resources/field-notes.html#121-why-parquet-beats-csv-with-real-numbers">Parquet vs CSV, with real numbers</a></p>
 <table>
 <thead>
 <tr>
@@ -211,7 +211,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>12</td>
 <td>File formats and writing data</td>
-<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
+<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); object storage underneath (S3/ADLS: immutable objects, replication LRS/ZRS/GRS, why a "rename" is a copy); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
 <td>Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files</td>
 <td>"CSV vs Parquet vs Delta", "Why so many small files?"</td>
 </tr>
@@ -513,7 +513,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>43</td>
 <td>Event time, windows, watermarks</td>
-<td>Event vs processing time; tumbling, sliding and session windows; watermark semantics</td>
+<td>Event vs processing time; tumbling, sliding and session windows; watermark semantics; Spark micro-batch vs Flink record-at-a-time, and Structured Streaming real-time mode</td>
 <td>Windowed aggregation with late events</td>
 <td>"What is a watermark?"</td>
 </tr>
@@ -684,8 +684,8 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
 | 65 | Orchestration patterns | Backfills, for-each and conditional tasks; <strong>metadata-driven pipelines</strong> (a control table lists sources, a for-each task runs one parameterised notebook per row); run-if, SLAs and alerts; <strong>Airflow basics</strong> (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (<code>DatabricksRunNowOperator</code>, <code>DatabricksWorkflowTaskGroup</code>); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
 | 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
-| 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests | Unit-test Project 1 transformations | "How do you test PySpark?" |
-| 68 | CI/CD | GitHub Actions; promotion; rollback; secrets | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
+| 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests; design patterns that make pipelines testable (pure transform functions, pass the SparkSession in, a factory for sources) | Unit-test Project 1 transformations | "How do you test PySpark?" |
+| 68 | CI/CD | GitHub Actions; promotion; rollback; secrets; Docker and Kubernetes basics (what serverless hides, when a team still needs containers) | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
 | 69 | Lab | Bundle + job + tests + CI for Project 1, end to end | |
 | 70 | Review + mock | | | DevOps round |</p>
 <h2 id="week-11--governance-and-security-unity-catalog">Week 11 — Governance and security (Unity Catalog)<a class="anchor" href="#week-11--governance-and-security-unity-catalog" title="Permanent link">#</a></h2>
@@ -704,10 +704,10 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#9-the-architecture-landscape">semantic layers, dbt, platform map</a> · <a href="resources/field-notes.html#131-unity-ontology-the-context-layer-for-agents">Unity Ontology</a> · <a href="resources/field-notes.html#132-async-report-queues-zerodhas-throwaway-result-tables">async report queues</a> · <a href="resources/field-notes.html#1312-from-databricks-to-microsoft-fabric">Databricks → Fabric</a>
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 78 | Dimensional modelling | Grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
+| 78 | Dimensional modelling | Kimball's four steps (business process, grain, dimensions, facts); grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
 | 79 | Other models | Data Vault, one-big-table vs star: when each fits a lakehouse | Compare query patterns | "Star vs snowflake vs OBT" |
 | 80 | Databricks SQL | Warehouses; query performance; result caching; materialized views | Tune 3 dashboard queries | "Speed up BI queries" |
-| 81 | Semantic layer | Metric views; consistent KPI definitions; AI/BI dashboards; Genie Agents (formerly Genie spaces); semantic layer vs ontology (Unity Ontology); Fabric equivalents (Direct Lake, semantic models) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
+| 81 | Semantic layer | Metric views; consistent KPI definitions; open-source semantic layers (Cube, dbt MetricFlow) for comparison; AI/BI dashboards; Genie Agents (formerly Genie spaces); semantic layer vs ontology (Unity Ontology); Fabric equivalents (Direct Lake, semantic models) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
 | 82 | Serving patterns | BI, reverse ETL, APIs, Lakebase (OLTP); async report generation (queue + per-request result tables, as at Zerodha); Postgres for lookups vs columnar files for scans | Serve a gold table to an app | "Serving data to applications" |
 | 83 | Lab | Dashboards + metrics for Project 1 | | |
 | 84 | Review + mock | | | Modelling round |</p>

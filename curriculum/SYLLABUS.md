@@ -38,7 +38,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-02:** [Food-delivery clickstream, nested JSON](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [SQL correctness traps](resources/field-notes.md#4-sql-correctness-traps) · drills 1.15–1.17 · [Parquet vs CSV, with real numbers](resources/field-notes.md#121-why-parquet-beats-csv-with-real-numbers)
+📚 **Extra:** [SQL correctness traps](resources/field-notes.md#4-sql-correctness-traps) · [fundamentals checklist](resources/field-notes.md#141-fifteen-fundamentals-that-ai-coding-doesnt-replace) · drills 1.15–1.17 · [Parquet vs CSV, with real numbers](resources/field-notes.md#121-why-parquet-beats-csv-with-real-numbers)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 9 | Semi-structured data | Structs, arrays, maps; explode vs explode_outer; from_json/schema_of_json; VARIANT type | Flatten nested order JSON with items and payments | "Flatten nested JSON in PySpark" |
 | 10 | Dates, timestamps and time zones | Session time zone; UTC storage; to_utc_timestamp / from_utc_timestamp; DST; date_trunc; ANSI cast errors | Reproduce and fix a midnight timezone bug (the "3,639 rows" bug) | "Why are daily totals off near midnight?" |
 | 11 | UDFs vs built-ins | Python UDF vs pandas UDF vs SQL UDF; Arrow; higher-order functions (transform, filter, aggregate) | Replace a slow UDF with built-ins; measure the difference | "Why are Python UDFs slow?" |
-| 12 | File formats and writing data | Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); `read_files`; save modes; partitionBy; output file count | Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files | "CSV vs Parquet vs Delta", "Why so many small files?" |
+| 12 | File formats and writing data | Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); object storage underneath (S3/ADLS: immutable objects, replication LRS/ZRS/GRS, why a "rename" is a copy); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); `read_files`; save modes; partitionBy; output file count | Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files | "CSV vs Parquet vs Delta", "Why so many small files?" |
 | 13 | Mini-project: messy order feed → clean Silver | Data profiling; quality counts; quarantine | Clean and flatten a nested feed; quarantine bad rows; report quality metrics | "How do you handle bad data?" |
 | 14 | Review + mock (SQL / PySpark coding round) | | 6 timed coding problems | Coding round |
 
@@ -127,7 +127,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 43 | Event time, windows, watermarks | Event vs processing time; tumbling, sliding and session windows; watermark semantics | Windowed aggregation with late events | "What is a watermark?" |
+| 43 | Event time, windows, watermarks | Event vs processing time; tumbling, sliding and session windows; watermark semantics; Spark micro-batch vs Flink record-at-a-time, and Structured Streaming real-time mode | Windowed aggregation with late events | "What is a watermark?" |
 | 44 | Stateful streaming | State store; deduplication within a watermark; state growth; state TTL | Deduplicate a duplicate-heavy stream; watch state size | "Duplicates in streaming" |
 | 45 | Streaming joins | Stream-static vs stream-stream joins; watermark and time-bound requirements | Join orders and payments streams | "Joining two streams" |
 | 46 | Late data in batch | Rolling lookback; restatement policy; bitemporal modelling | Lookback pipeline (extends drill 4); a bitemporal query | "Late data keeps changing yesterday's numbers" |
@@ -177,8 +177,8 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
 | 65 | Orchestration patterns | Backfills, for-each and conditional tasks; **metadata-driven pipelines** (a control table lists sources, a for-each task runs one parameterised notebook per row); run-if, SLAs and alerts; **Airflow basics** (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (`DatabricksRunNowOperator`, `DatabricksWorkflowTaskGroup`); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
 | 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
-| 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests | Unit-test Project 1 transformations | "How do you test PySpark?" |
-| 68 | CI/CD | GitHub Actions; promotion; rollback; secrets | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
+| 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests; design patterns that make pipelines testable (pure transform functions, pass the SparkSession in, a factory for sources) | Unit-test Project 1 transformations | "How do you test PySpark?" |
+| 68 | CI/CD | GitHub Actions; promotion; rollback; secrets; Docker and Kubernetes basics (what serverless hides, when a team still needs containers) | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
 | 69 | Lab | Bundle + job + tests + CI for Project 1, end to end | |
 | 70 | Review + mock | | | DevOps round |
 
@@ -202,10 +202,10 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 📚 **Extra:** [semantic layers, dbt, platform map](resources/field-notes.md#9-the-architecture-landscape) · [Unity Ontology](resources/field-notes.md#131-unity-ontology-the-context-layer-for-agents) · [async report queues](resources/field-notes.md#132-async-report-queues-zerodhas-throwaway-result-tables) · [Databricks → Fabric](resources/field-notes.md#1312-from-databricks-to-microsoft-fabric)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 78 | Dimensional modelling | Grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
+| 78 | Dimensional modelling | Kimball's four steps (business process, grain, dimensions, facts); grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
 | 79 | Other models | Data Vault, one-big-table vs star: when each fits a lakehouse | Compare query patterns | "Star vs snowflake vs OBT" |
 | 80 | Databricks SQL | Warehouses; query performance; result caching; materialized views | Tune 3 dashboard queries | "Speed up BI queries" |
-| 81 | Semantic layer | Metric views; consistent KPI definitions; AI/BI dashboards; Genie Agents (formerly Genie spaces); semantic layer vs ontology (Unity Ontology); Fabric equivalents (Direct Lake, semantic models) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
+| 81 | Semantic layer | Metric views; consistent KPI definitions; open-source semantic layers (Cube, dbt MetricFlow) for comparison; AI/BI dashboards; Genie Agents (formerly Genie spaces); semantic layer vs ontology (Unity Ontology); Fabric equivalents (Direct Lake, semantic models) | Define KPIs once; build a dashboard | "Finance and sales disagree on revenue" |
 | 82 | Serving patterns | BI, reverse ETL, APIs, Lakebase (OLTP); async report generation (queue + per-request result tables, as at Zerodha); Postgres for lookups vs columnar files for scans | Serve a gold table to an app | "Serving data to applications" |
 | 83 | Lab | Dashboards + metrics for Project 1 | | |
 | 84 | Review + mock | | | Modelling round |

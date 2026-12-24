@@ -19,6 +19,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 11 | Startup ideas that fit your skills | — | Optional |
 | 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
 | 13 | From posts (December 2026, batch 3): Unity Ontology, async report queues, when not to use Spark (DuckDB), the stuck last task, replaceWhere, what not to hand to AI, TOON, persistent agents, pricing by tokens, the slow MERGE, Databricks → Fabric, career signals, Palantir Foundry | 1, 3–5, 12, 19–22 | RQ-013, Days 5, 22, 25, 30, 82, 135, 152 |
+| 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course | 1–4, 6, 10, 12 | Days 11, 12, 40, 43, 67, 68, 78, 81 |
 
 ---
 
@@ -481,3 +482,35 @@ Fabric appears in two of your JDs (JD-03, JD-04). Many Azure shops run both: hea
 **The post** (a Foundry forward-deployed engineer): modelling objects after source tables instead of real business things (Customer, Order, Machine); treating Foundry like a data lake and ignoring the Ontology; rebuilding full datasets when incremental would do; skipping data health checks until a dashboard breaks; building apps before asking what decision they support. "Foundry is a decision platform, not just a data tool."
 
 Most of this is platform-independent: incremental over full rebuilds (Weeks 5–6), quality checks before dashboards (Day 6, Week 8), and modelling business entities is exactly what Unity Ontology ([13.1](#131-unity-ontology-the-context-layer-for-agents)) brings to Databricks. Foundry itself isn't in the course; the FDE angle is in the [AI FDE tips](../../ai-fde-forward-deployed-engineer-agentic-ai-architect/TIPS.md#from-posts-you-shared).
+
+---
+
+## 14. From posts (December 2026, batch 4)
+
+One post you shared on 24 December 2026. A Zepto "We're hiring | Data Engineer" post sat under it in the screenshot, but it was cut off after the title, so there is no JD to log.
+
+### 14.1 Fifteen fundamentals that AI coding doesn't replace
+
+**The post** (Vu Trinh, who writes the free [VuTrinh. newsletter](https://vutr.substack.com/) on data engineering internals): *"If you're a data engineer drowning in AI coding, learn these in your free time to get back to being human"*, followed by a list of one-line reasons, with an extra challenge to learn them without AI.
+
+**What it means:** it's the same point as [13.6](#136-what-not-to-hand-over-to-ai). AI writes the code fastest when you already know *why* the data sits where it does; the list is a map of the layers underneath your PySpark. Use it as a checklist: for each item, can you explain it in two minutes without notes?
+
+| From the post | Where it is in this course | Status |
+|---|---|---|
+| Parquet: how data is organised on disk | Day 12 (row groups, statistics, the CSV vs Parquet measurement), [12.1](#121-why-parquet-beats-csv-with-real-numbers) | Covered |
+| Arrow: how data is organised in memory | Day 11 (Arrow behind pandas UDFs); the Day 12 measurement writes Parquet with PyArrow | Covered |
+| Iceberg: how files become tables | Day 12 (Delta vs Iceberg, UniForm); Day 5 (the transaction log is the same idea) | Covered |
+| S3: how data is written, replicated and protected | Day 12 now adds object storage: objects are immutable, so a "rename" is a copy and delete; Azure replicates as LRS, ZRS or GRS; [12.2](#122-from-hdfs-and-self-managed-spark-to-cloud-storage-and-databricks) | Added |
+| Spark: distributed processing | Weeks 1–4 | Covered |
+| Kafka: absorbing events | Day 40 (topics, partitions, offsets, consumer groups; ☁️ A3 on Event Hubs' Kafka endpoint) | Covered |
+| Flink: how stream processing works | Day 43 now compares Spark's micro-batches with Flink's record-at-a-time model, and Databricks' [real-time mode](https://docs.databricks.com/aws/en/structured-streaming/real-time) for Structured Streaming, the answer to "why not Flink?" for low latency | Added (concept) |
+| Airflow: scheduling and backfills | Day 65 (backfills), [12.5](#125-airflow-and-snowflake) (Airflow + Snowflake) | Covered |
+| Kimball: a data-modelling mindset | Day 78 now names Kimball's four steps (business process → grain → dimensions → facts); Days 31 and 60 (SCD2, star schema) | Covered |
+| Cube: a semantic layer that helps agents | Day 81 (metric views, Genie) now compares open-source semantic layers such as Cube and dbt MetricFlow | Added (comparison) |
+| GitHub Actions: CI/CD | Day 68, ☁️ A5 | Covered |
+| Docker: packaging code | Day 68 now covers the basics: what serverless compute hides, and when a team still builds images | Added (concept) |
+| Kubernetes: orchestrating containers | Day 68, same: why Databricks users rarely touch it, and what to say if asked | Added (concept) |
+| Coding design patterns | Day 67 now covers patterns that make pipelines testable: pure transform functions, passing the SparkSession in, a factory for sources; Day 65's metadata-driven framework is the same idea at pipeline scale | Added |
+| Rust: safer code | Not in the course. Rust matters to you as the language behind tools you already use (Polars, delta-rs, uv, Ruff), not as something to write | Left out |
+
+**Talking point:** "Our tables are Delta, which is Parquet files plus a transaction log in object storage; Spark reads them into Arrow-like columnar batches, so column pruning and statistics decide most of the cost." One sentence that touches four items on the list shows you see the stack, not just the API.
