@@ -187,6 +187,12 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>1–24</td>
 <td>Days 11, 12, 40, 43, 67, 68, 78, 81; <a href="../interview-question-log.html">question log</a></td>
 </tr>
+<tr>
+<td>15</td>
+<td>From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites for AI experience; GCCs opening in India (unverified)</td>
+<td>2–4, 19–20, 26</td>
+<td>Days 12, 27, 30, 33, 136, Week 26</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -1273,6 +1279,69 @@ counts = dict(Counter(c[&quot;city&quot;] for c in customers))
 <li><strong>Ramu G's 18 Databricks questions</strong> are the same 18 already mapped in the <a href="../interview-question-log.html#question-lists-from-interview-reports-december-2026">question log</a> ("18 Databricks questions" rows), so nothing new was added.</li>
 <li><strong>A BI and Fabric analyst's year in review:</strong> an AI assistant built as a side project ran in a real business for a year, and Claude Code with MCP sped up Power BI work. The lesson matches 14.4: AI speeds up the work, but understanding the question, trusting the numbers and getting people to use the result didn't change.</li>
 </ul>
+<hr />
+<h2 id="15-from-posts-december-2026-batch-5">15. From posts (December 2026, batch 5)<a class="anchor" href="#15-from-posts-december-2026-batch-5" title="Permanent link">#</a></h2>
+<p>Posts you shared on the evening of 24 December 2026.</p>
+<h3 id="151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much">15.1 Copy-on-write vs merge-on-read: why a small MERGE rewrites so much<a class="anchor" href="#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Pravin Yadav, data engineer): Parquet files can't be edited, so updating one row in Delta or Iceberg can rewrite a whole ~1 GB file. If 500 changed rows sit in 500 files, the MERGE reads and rewrites all 500 files (<em>write amplification</em>). Merge-on-read fixes this: Delta <strong>deletion vectors</strong> or Iceberg <strong>position deletes</strong> record "skip row 42 in file A" in a small side file, readers apply that mask, and a later <code>OPTIMIZE</code> cleans up. Trade-off: copy-on-write gives the fastest reads (append-heavy and BI tables); merge-on-read gives fast MERGE/DELETE with a small read cost until compaction (CDC and frequent updates). The text says such a MERGE takes "several minutes"; the graphic's title says 40.</p>
+<p>This is the same story as <a href="#1310-the-45-minute-merge-that-changed-500-rows">13.10, the 45-minute MERGE</a>. What this post adds is the name for the two strategies and the Iceberg side.</p>
+<p><strong>What holds and what to update:</strong>
+- ✅ The mechanism and the trade-off are right. "Check how many files the MERGE rewrites before scaling the cluster" is the same first step as 13.10: compare <code>numTargetRowsUpdated</code> with <code>numTargetFilesRemoved</code>/<code>numTargetFilesAdded</code> in <code>DESCRIBE HISTORY</code> (Day 30).
+- ⚠️ <strong>"Copy-on-write is the default" is only partly true on Databricks.</strong> Delta tables need deletion vectors turned on (<code>delta.enableDeletionVectors = true</code>), but a workspace setting can turn them on automatically for new tables created from SQL warehouses or Databricks Runtime 14.x and above. Its default varies by region, and Databricks says the default is moving to "all new tables". <strong>Iceberg v3 tables on Databricks have deletion vectors by default</strong> (<a href="https://learn.microsoft.com/azure/databricks/delta/deletion-vectors">deletion vectors</a>, <a href="https://docs.databricks.com/aws/en/admin/workspace-settings/deletion-vectors">workspace setting</a>). So on Databricks, check the table: <code>SHOW TBLPROPERTIES t</code> and <code>DESCRIBE DETAIL t</code> (table features).
+- ⚠️ <strong>Iceberg has two merge-on-read formats.</strong> v2 writes <em>position delete files</em>, which pile up and slow reads. v3 replaces them with one binary <em>deletion vector</em> per data file, stored in a Puffin file. In open-source Spark, Iceberg uses copy-on-write unless you set <code>write.delete.mode</code>, <code>write.update.mode</code> and <code>write.merge.mode</code> to <code>merge-on-read</code> (<a href="https://aws.amazon.com/blogs/big-data/accelerate-data-lake-operations-with-apache-iceberg-v3-deletion-vectors-and-row-lineage">AWS on Iceberg v3 deletion vectors</a>).
+- ➕ <strong>GDPR deletes need one more step.</strong> A deletion vector only <em>hides</em> the row: the old Parquet file still holds it. To remove it physically, run <code>REORG TABLE t APPLY (PURGE)</code>, then <code>VACUUM</code> once the retention period has passed. Databricks also warns that ordinary compaction doesn't guarantee every soft-deleted row gets rewritten (Day 33).
+- ➕ <strong>Merge-on-read doesn't fix a MERGE that has to search everywhere.</strong> If the ON clause can't prune files, the engine still <em>reads</em> the whole table to find the 500 rows. Deletion vectors only make the <em>write</em> smaller. Pruning predicates and clustering (13.10) are still the first fix.
+- ➕ <strong>Client support matters.</strong> Turning deletion vectors on upgrades the table protocol, so older readers can't open the table. On Databricks without Photon, MERGE uses them from Runtime 14.3 LTS.</p>
+<p><strong>Interview angle:</strong> "A MERGE of 500 rows takes 40 minutes. Walk me through it." A good answer goes metrics → pruning → duplicate keys → deletion vectors (and what they cost on reads) → compaction. Practise on <strong>Day 30</strong> (MERGE in depth), <strong>Day 27</strong> (slow-MERGE lab) and <strong>Day 33</strong> (REORG PURGE, VACUUM); Iceberg delete files belong with <strong>Day 12</strong> (table formats).</p>
+<h3 id="152-six-levels-of-working-with-an-ai-coding-agent">15.2 Six levels of working with an AI coding agent<a class="anchor" href="#152-six-levels-of-working-with-an-ai-coding-agent" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (author cut off in the screenshot) describes six levels:
+1. Copy and paste between a chat window and your notebook.
+2. Pair with the agent inside your repo: point it at schemas and models, agree a plan, review every diff.
+3. Give one agent a repeatable workflow: conventions in <code>CLAUDE.md</code>, reusable skills for tasks such as building or reviewing a data model, and hooks that run checks after edits so the agent fixes its own work before opening a PR.
+4. Close the loop across agents: an orchestrator hands implementation, testing and review to sub-agents; a validation agent checks the combined result and sends specific findings back.
+5. Agents decide how to delegate: the lead agent picks skills and starts sub-agents, independent branches run in parallel Git worktrees, then return changes and test results.
+6. A dedicated harness: the ticket queue, repos and CI connect to a persistent runtime that keeps state across runs, scopes tool permissions, runs evals, limits retries, and separates what ships automatically from what needs a person's approval.</p>
+<p>The author puts themselves between levels 4 and 5 and runs several agents at once, each in its own worktree.</p>
+<p><strong>How to use it in this course:</strong>
+- This repo is already a level 3 example: <code>CLAUDE.md</code> holds the conventions, <code>tools/templates/</code> are the reusable task shapes, and <code>tools/build_html.py</code> printing <code>broken: 0</code> is the check that runs before every commit. Say that in an interview: <em>show</em> level 3 before claiming level 5.
+- Levels 4–6 are the multi-agent patterns from <strong>Day 136</strong> (supervisor, router, handoffs) applied to code. Level 6 is the same list as a production agent platform: durable state, scoped permissions, evals, retry limits and human approval gates (Weeks 19–20, Week 18 evals).
+- What interviewers probe: how you <strong>verify</strong> an agent's work (tests, reconciliation, review), how you <strong>limit</strong> what it may touch, and when you'd <em>not</em> add more agents. Higher levels mean more parallel work, but also more cost and more chances for a wrong change to slip through.</p>
+<h3 id="153-five-volunteering-sites-for-real-ai-project-experience">15.3 Five volunteering sites for real AI project experience<a class="anchor" href="#153-five-volunteering-sites-for-real-ai-project-experience" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Jean Lee, describing herself as an ex-Meta hiring manager; slide 7 of 7 wasn't in the screenshots): to break the "no experience, no job" loop, volunteer on real projects:</p>
+<table>
+<thead>
+<tr>
+<th>Site</th>
+<th>What it offers (from the post, checked against each site)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.datakind.org">DataKind</a></td>
+<td>Data science and AI projects for nonprofits, led by DataKind staff</td>
+</tr>
+<tr>
+<td><a href="https://www.idealist.org">Idealist</a></td>
+<td>A volunteer job board: search "AI engineer" or "data engineer" and filter by remote</td>
+</tr>
+<tr>
+<td><a href="https://www.catchafire.org">Catchafire</a></td>
+<td>Short, scoped skills-based projects with nonprofits</td>
+</tr>
+<tr>
+<td><a href="https://app.unv.org">UN Volunteers</a></td>
+<td>Online UN volunteer assignments, including data and tech roles</td>
+</tr>
+<tr>
+<td><a href="https://www.omdena.com">Omdena</a></td>
+<td>Team AI projects for social good, including local chapters</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to use it:</strong> treat a volunteer project as a portfolio project with a real user. It gives you what Week 26 asks for: a README, an architecture diagram, a results table and a story about trade-offs (<a href="#10-market-signals-and-your-portfolio">§10</a>). Pick one that needs a <em>data pipeline</em> plus an AI piece (RAG, classification, extraction), not only a notebook model. Many listings are US-based or ask for a time commitment, so filter for remote and check the hours before you apply.</p>
+<h3 id="154-gccs-opening-in-india-20262027-unverified">15.4 GCCs opening in India, 2026–2027 (unverified)<a class="anchor" href="#154-gccs-opening-in-india-20262027-unverified" title="Permanent link">#</a></h3>
+<p><strong>The post:</strong> an infographic titled "Top 100 companies setting up GCCs in India (2026–2027)", grouped by city, with no source. It shows about 60 logos, not 100, and its "operational / announced / watchlist" colour key isn't applied to the logos. <strong>Treat it as a list of leads, not facts.</strong></p>
+<p>For Pune it shows Generac, Syensqo, QAD, Wacker, SonicWall, Infinite Electronics, ArcelorMittal, Mizuho, Jefferies and Hershey. Before you target any of them, check for the company's own announcement or a news report, and look for data or AI roles on their careers page. Global capability centres often hire for Databricks, Azure and data platform work, so the <a href="jd-coverage-map.html">JD coverage map</a> process fits each JD you find.</p>
 <div class="foot">Generated from <a href="../../../curriculum/resources/field-notes.md">curriculum/resources/field-notes.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>
 <script>

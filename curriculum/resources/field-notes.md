@@ -20,6 +20,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
 | 13 | From posts (December 2026, batch 3): Unity Ontology, async report queues, when not to use Spark (DuckDB), the stuck last task, replaceWhere, what not to hand to AI, TOON, persistent agents, pricing by tokens, the slow MERGE, Databricks → Fabric, career signals, Palantir Foundry | 1, 3–5, 12, 19–22 | RQ-013, Days 5, 22, 25, 30, 82, 135, 152 |
 | 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck; five production postmortems; interview gaps at 3–7 years; Stanford agent lectures; 15 engineering case studies; on-prem ingestion; DuckDB 2.0; a systems reading list; reproducible models | 1–24 | Days 11, 12, 40, 43, 67, 68, 78, 81; [question log](../interview-question-log.md) |
+| 15 | From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites for AI experience; GCCs opening in India (unverified) | 2–4, 19–20, 26 | Days 12, 27, 30, 33, 136, Week 26 |
 
 ---
 
@@ -651,3 +652,62 @@ On Databricks this is a Delta table version or timestamp for the data, the Git c
 
 - **Ramu G's 18 Databricks questions** are the same 18 already mapped in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026) ("18 Databricks questions" rows), so nothing new was added.
 - **A BI and Fabric analyst's year in review:** an AI assistant built as a side project ran in a real business for a year, and Claude Code with MCP sped up Power BI work. The lesson matches 14.4: AI speeds up the work, but understanding the question, trusting the numbers and getting people to use the result didn't change.
+
+---
+
+## 15. From posts (December 2026, batch 5)
+
+Posts you shared on the evening of 24 December 2026.
+
+### 15.1 Copy-on-write vs merge-on-read: why a small MERGE rewrites so much
+
+**The post** (Pravin Yadav, data engineer): Parquet files can't be edited, so updating one row in Delta or Iceberg can rewrite a whole ~1 GB file. If 500 changed rows sit in 500 files, the MERGE reads and rewrites all 500 files (*write amplification*). Merge-on-read fixes this: Delta **deletion vectors** or Iceberg **position deletes** record "skip row 42 in file A" in a small side file, readers apply that mask, and a later `OPTIMIZE` cleans up. Trade-off: copy-on-write gives the fastest reads (append-heavy and BI tables); merge-on-read gives fast MERGE/DELETE with a small read cost until compaction (CDC and frequent updates). The text says such a MERGE takes "several minutes"; the graphic's title says 40.
+
+This is the same story as [13.10, the 45-minute MERGE](#1310-the-45-minute-merge-that-changed-500-rows). What this post adds is the name for the two strategies and the Iceberg side.
+
+**What holds and what to update:**
+- ✅ The mechanism and the trade-off are right. "Check how many files the MERGE rewrites before scaling the cluster" is the same first step as 13.10: compare `numTargetRowsUpdated` with `numTargetFilesRemoved`/`numTargetFilesAdded` in `DESCRIBE HISTORY` (Day 30).
+- ⚠️ **"Copy-on-write is the default" is only partly true on Databricks.** Delta tables need deletion vectors turned on (`delta.enableDeletionVectors = true`), but a workspace setting can turn them on automatically for new tables created from SQL warehouses or Databricks Runtime 14.x and above. Its default varies by region, and Databricks says the default is moving to "all new tables". **Iceberg v3 tables on Databricks have deletion vectors by default** ([deletion vectors](https://learn.microsoft.com/azure/databricks/delta/deletion-vectors), [workspace setting](https://docs.databricks.com/aws/en/admin/workspace-settings/deletion-vectors)). So on Databricks, check the table: `SHOW TBLPROPERTIES t` and `DESCRIBE DETAIL t` (table features).
+- ⚠️ **Iceberg has two merge-on-read formats.** v2 writes *position delete files*, which pile up and slow reads. v3 replaces them with one binary *deletion vector* per data file, stored in a Puffin file. In open-source Spark, Iceberg uses copy-on-write unless you set `write.delete.mode`, `write.update.mode` and `write.merge.mode` to `merge-on-read` ([AWS on Iceberg v3 deletion vectors](https://aws.amazon.com/blogs/big-data/accelerate-data-lake-operations-with-apache-iceberg-v3-deletion-vectors-and-row-lineage)).
+- ➕ **GDPR deletes need one more step.** A deletion vector only *hides* the row: the old Parquet file still holds it. To remove it physically, run `REORG TABLE t APPLY (PURGE)`, then `VACUUM` once the retention period has passed. Databricks also warns that ordinary compaction doesn't guarantee every soft-deleted row gets rewritten (Day 33).
+- ➕ **Merge-on-read doesn't fix a MERGE that has to search everywhere.** If the ON clause can't prune files, the engine still *reads* the whole table to find the 500 rows. Deletion vectors only make the *write* smaller. Pruning predicates and clustering (13.10) are still the first fix.
+- ➕ **Client support matters.** Turning deletion vectors on upgrades the table protocol, so older readers can't open the table. On Databricks without Photon, MERGE uses them from Runtime 14.3 LTS.
+
+**Interview angle:** "A MERGE of 500 rows takes 40 minutes. Walk me through it." A good answer goes metrics → pruning → duplicate keys → deletion vectors (and what they cost on reads) → compaction. Practise on **Day 30** (MERGE in depth), **Day 27** (slow-MERGE lab) and **Day 33** (REORG PURGE, VACUUM); Iceberg delete files belong with **Day 12** (table formats).
+
+### 15.2 Six levels of working with an AI coding agent
+
+**The post** (author cut off in the screenshot) describes six levels:
+1. Copy and paste between a chat window and your notebook.
+2. Pair with the agent inside your repo: point it at schemas and models, agree a plan, review every diff.
+3. Give one agent a repeatable workflow: conventions in `CLAUDE.md`, reusable skills for tasks such as building or reviewing a data model, and hooks that run checks after edits so the agent fixes its own work before opening a PR.
+4. Close the loop across agents: an orchestrator hands implementation, testing and review to sub-agents; a validation agent checks the combined result and sends specific findings back.
+5. Agents decide how to delegate: the lead agent picks skills and starts sub-agents, independent branches run in parallel Git worktrees, then return changes and test results.
+6. A dedicated harness: the ticket queue, repos and CI connect to a persistent runtime that keeps state across runs, scopes tool permissions, runs evals, limits retries, and separates what ships automatically from what needs a person's approval.
+
+The author puts themselves between levels 4 and 5 and runs several agents at once, each in its own worktree.
+
+**How to use it in this course:**
+- This repo is already a level 3 example: `CLAUDE.md` holds the conventions, `tools/templates/` are the reusable task shapes, and `tools/build_html.py` printing `broken: 0` is the check that runs before every commit. Say that in an interview: *show* level 3 before claiming level 5.
+- Levels 4–6 are the multi-agent patterns from **Day 136** (supervisor, router, handoffs) applied to code. Level 6 is the same list as a production agent platform: durable state, scoped permissions, evals, retry limits and human approval gates (Weeks 19–20, Week 18 evals).
+- What interviewers probe: how you **verify** an agent's work (tests, reconciliation, review), how you **limit** what it may touch, and when you'd *not* add more agents. Higher levels mean more parallel work, but also more cost and more chances for a wrong change to slip through.
+
+### 15.3 Five volunteering sites for real AI project experience
+
+**The post** (Jean Lee, describing herself as an ex-Meta hiring manager; slide 7 of 7 wasn't in the screenshots): to break the "no experience, no job" loop, volunteer on real projects:
+
+| Site | What it offers (from the post, checked against each site) |
+|---|---|
+| [DataKind](https://www.datakind.org) | Data science and AI projects for nonprofits, led by DataKind staff |
+| [Idealist](https://www.idealist.org) | A volunteer job board: search "AI engineer" or "data engineer" and filter by remote |
+| [Catchafire](https://www.catchafire.org) | Short, scoped skills-based projects with nonprofits |
+| [UN Volunteers](https://app.unv.org) | Online UN volunteer assignments, including data and tech roles |
+| [Omdena](https://www.omdena.com) | Team AI projects for social good, including local chapters |
+
+**How to use it:** treat a volunteer project as a portfolio project with a real user. It gives you what Week 26 asks for: a README, an architecture diagram, a results table and a story about trade-offs ([§10](#10-market-signals-and-your-portfolio)). Pick one that needs a *data pipeline* plus an AI piece (RAG, classification, extraction), not only a notebook model. Many listings are US-based or ask for a time commitment, so filter for remote and check the hours before you apply.
+
+### 15.4 GCCs opening in India, 2026–2027 (unverified)
+
+**The post:** an infographic titled "Top 100 companies setting up GCCs in India (2026–2027)", grouped by city, with no source. It shows about 60 logos, not 100, and its "operational / announced / watchlist" colour key isn't applied to the logos. **Treat it as a list of leads, not facts.**
+
+For Pune it shows Generac, Syensqo, QAD, Wacker, SonicWall, Infinite Electronics, ArcelorMittal, Mizuho, Jefferies and Hershey. Before you target any of them, check for the company's own announcement or a news report, and look for data or AI roles on their careers page. Global capability centres often hire for Databricks, Azure and data platform work, so the [JD coverage map](jd-coverage-map.md) process fits each JD you find.

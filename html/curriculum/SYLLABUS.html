@@ -211,7 +211,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>12</td>
 <td>File formats and writing data</td>
-<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); object storage underneath (S3 and flat-namespace Blob: immutable objects, a "rename" is a copy; ADLS Gen2 with hierarchical namespace: atomic metadata rename; replication LRS/ZRS/GRS); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
+<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm; how each records row deletes); object storage underneath (S3 and flat-namespace Blob: immutable objects, a "rename" is a copy; ADLS Gen2 with hierarchical namespace: atomic metadata rename; replication LRS/ZRS/GRS); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
 <td>Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files</td>
 <td>"CSV vs Parquet vs Delta", "Why so many small files?"</td>
 </tr>
@@ -388,9 +388,9 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>30</td>
 <td>MERGE in depth</td>
-<td>Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance: <code>operationMetrics</code> (files rewritten vs rows changed), pruning predicates in the ON clause, deletion vectors, liquid clustering (not ZORDER)</td>
+<td>Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance: <code>operationMetrics</code> (files rewritten vs rows changed), pruning predicates in the ON clause, copy-on-write vs merge-on-read (deletion vectors; Iceberg position deletes vs v3 deletion vectors), liquid clustering (not ZORDER)</td>
 <td>Upserts and deletes; trigger and fix the duplicate-key error; read a MERGE's metrics in <code>DESCRIBE HISTORY</code></td>
-<td>"Write an upsert", "MERGE of 500 rows takes 45 minutes" (<a href="resources/field-notes.html#1310-the-45-minute-merge-that-changed-500-rows">field note</a>)</td>
+<td>"Write an upsert", "MERGE of 500 rows takes 45 minutes" (<a href="resources/field-notes.html#1310-the-45-minute-merge-that-changed-500-rows">field note</a>, <a href="resources/field-notes.html#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much">CoW vs MoR</a>)</td>
 </tr>
 <tr>
 <td>31</td>
@@ -798,7 +798,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 133 | Review + mock | | | Agents round |</p>
 <h2 id="week-20--agents-ii">Week 20 — Agents II<a class="anchor" href="#week-20--agents-ii" title="Permanent link">#</a></h2>
 <p>🏗️ <strong>System design SD-20:</strong> <a href="system-design/README.html#catalog">Agent observability pipeline</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-1920-agents">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a> · <a href="resources/field-notes.html#138-persistent-agents">persistent agents</a>
+<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-1920-agents">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a> · <a href="resources/field-notes.html#138-persistent-agents">persistent agents</a> · <a href="resources/field-notes.html#152-six-levels-of-working-with-an-ai-coding-agent">six levels of AI coding agents</a>
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 134 | Planning | Plan-and-execute; reflection; multi-step reasoning | Planning agent | "How do agents plan?" |
@@ -927,7 +927,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h1 id="phase-3--interview-readiness-weeks-2627">Phase 3 — Interview readiness (weeks 26–27)<a class="anchor" href="#phase-3--interview-readiness-weeks-2627" title="Permanent link">#</a></h1>
 <h2 id="week-26--portfolio-and-certifications">Week 26 — Portfolio and certifications<a class="anchor" href="#week-26--portfolio-and-certifications" title="Permanent link">#</a></h2>
 <p>🏗️ <strong>System design SD-26:</strong> <a href="system-design/README.html#catalog">Migrating Hadoop/Informatica and Oracle PL/SQL to Azure Databricks</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-2527-project-4-portfolio-mock-sprint">visual guides and repos</a> · <a href="resources/field-notes.html#10-market-signals-and-your-portfolio">portfolio advice</a> · <a href="resources/jd-coverage-map.html">JD coverage map and prep worksheet</a> · <a href="resources/field-notes.html#124-prepare-to-demonstrate-not-just-to-answer">prepare to demonstrate, not just answer</a> · 🏢 case studies: <a href="case-studies/CS-13-meta-ingestion-migration.html">CS-13</a>
+<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-2527-project-4-portfolio-mock-sprint">visual guides and repos</a> · <a href="resources/field-notes.html#10-market-signals-and-your-portfolio">portfolio advice</a> · <a href="resources/jd-coverage-map.html">JD coverage map and prep worksheet</a> · <a href="resources/field-notes.html#124-prepare-to-demonstrate-not-just-to-answer">prepare to demonstrate, not just answer</a> · <a href="resources/field-notes.html#153-five-volunteering-sites-for-real-ai-project-experience">volunteering sites for real AI projects</a> · <a href="resources/field-notes.html#154-gccs-opening-in-india-20262027-unverified">GCCs opening in India (unverified leads)</a> · 🏢 case studies: <a href="case-studies/CS-13-meta-ingestion-migration.html">CS-13</a>
 | Day | Topic | Hands-on |
 |---|---|---|
 | 176 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |
