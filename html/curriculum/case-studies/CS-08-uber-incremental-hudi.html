@@ -127,7 +127,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <ul>
 <li><strong>Single source:</strong> incremental read → upsert into the target.</li>
 <li><strong>Joins:</strong> incremental read of the main table, joined to other tables using a bounded pull (e.g. the last 24 hours of raw tables) or only the affected partitions of lookup tables.</li>
-<li><strong>Backfills:</strong> snapshot read + <code>insert_overwrite</code>; record keys and a precombine (ordering) key stop a backfill overwriting newer data, and backfills don't move the incremental checkpoint.</li>
+<li><strong>Backfills:</strong> snapshot read + <code>insert_overwrite</code>, which replaces whole partitions and skips Hudi's index and precombine step (<a href="https://hudi.apache.org/docs/write_operations/#insert_overwrite">Hudi write operations</a>). So the ordering key does <strong>not</strong> protect a backfill: it has to be coordinated with live writers (pause them for those partitions, or replay changes made since the snapshot). Backfills also don't move the incremental checkpoint.</li>
 <li><strong>Checkpoints</strong> live in Hudi's commit metadata. Pipelines are a DDL file, a DeltaStreamer YAML config and a SQL or Scala transformation, scheduled by Uber's Piper (Airflow-like).</li>
 <li><strong>Write-audit-publish:</strong> SQL validators run before a commit becomes visible, so bad data doesn't reach production.</li>
 </ul>
@@ -181,7 +181,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h2 id="5-implementation-challenges">5. Implementation challenges<a class="anchor" href="#5-implementation-challenges" title="Permanent link">#</a></h2>
 <ol>
 <li><strong>Joins are hard incrementally.</strong> Only single-stream, multi-table joins are supported; deciding which inputs are incremental vs snapshot needs business knowledge.</li>
-<li><strong>Backfills vs live updates.</strong> Without ordering keys, a backfill can overwrite a newer value.</li>
+<li><strong>Backfills vs live updates.</strong> Ordering keys only protect <em>upserts</em>. A partition-replacing backfill (<code>insert_overwrite</code>) bypasses them, so it can put back an older snapshot over newer rows unless it is coordinated with the incremental writers or followed by a reconciliation pass.</li>
 <li><strong>General incremental SQL</strong> on Spark or Flink is still future work.</li>
 </ol>
 <p><strong>Results reported:</strong> run times down about 50%, the driver table 82% faster and 79% cheaper per run, and Hudi metadata lets replication between data centres copy only changed files.</p>
@@ -196,7 +196,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <p><strong>🟡 2. Why does an incremental upsert need an ordering (precombine/sequence) key?</strong></p>
 <details>
 <summary>Model answer</summary>
-<p>Changes can arrive out of order or be replayed. Without ordering, an older change processed later overwrites the newer value. With it, the MERGE only updates when the incoming record is newer (e.g. <code>WHEN MATCHED AND s.updated_at &gt; t.updated_at</code>), so replays and backfills are safe.</p>
+<p>Changes can arrive out of order or be replayed. Without ordering, an older change processed later overwrites the newer value. With it, the MERGE only updates when the incoming record is newer (e.g. <code>WHEN MATCHED AND s.updated_at &gt; t.updated_at</code>), so replays and late-arriving upserts are safe. This only holds for upserts/MERGE: a partition overwrite (Hudi <code>insert_overwrite</code>, Delta <code>replaceWhere</code>) skips the comparison, so a backfill done that way must be coordinated with live writers.</p>
 </details>
 <p><strong>🟡 3. How do you make a join incremental when one side changes slowly?</strong></p>
 <details>

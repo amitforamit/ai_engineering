@@ -23,7 +23,7 @@ Uber's lake uses **Apache Hudi** (which Uber created and donated to Apache). Eac
 
 - **Single source:** incremental read → upsert into the target.
 - **Joins:** incremental read of the main table, joined to other tables using a bounded pull (e.g. the last 24 hours of raw tables) or only the affected partitions of lookup tables.
-- **Backfills:** snapshot read + `insert_overwrite`; record keys and a precombine (ordering) key stop a backfill overwriting newer data, and backfills don't move the incremental checkpoint.
+- **Backfills:** snapshot read + `insert_overwrite`, which replaces whole partitions and skips Hudi's index and precombine step ([Hudi write operations](https://hudi.apache.org/docs/write_operations/#insert_overwrite)). So the ordering key does **not** protect a backfill: it has to be coordinated with live writers (pause them for those partitions, or replay changes made since the snapshot). Backfills also don't move the incremental checkpoint.
 - **Checkpoints** live in Hudi's commit metadata. Pipelines are a DDL file, a DeltaStreamer YAML config and a SQL or Scala transformation, scheduled by Uber's Piper (Airflow-like).
 - **Write-audit-publish:** SQL validators run before a commit becomes visible, so bad data doesn't reach production.
 
@@ -53,7 +53,7 @@ flowchart LR
 ## 5. Implementation challenges
 
 1. **Joins are hard incrementally.** Only single-stream, multi-table joins are supported; deciding which inputs are incremental vs snapshot needs business knowledge.
-2. **Backfills vs live updates.** Without ordering keys, a backfill can overwrite a newer value.
+2. **Backfills vs live updates.** Ordering keys only protect *upserts*. A partition-replacing backfill (`insert_overwrite`) bypasses them, so it can put back an older snapshot over newer rows unless it is coordinated with the incremental writers or followed by a reconciliation pass.
 3. **General incremental SQL** on Spark or Flink is still future work.
 
 **Results reported:** run times down about 50%, the driver table 82% faster and 79% cheaper per run, and Hudi metadata lets replication between data centres copy only changed files.
@@ -68,7 +68,7 @@ Delta gives the same building blocks: **Change Data Feed** to read only changed 
 <details markdown="1"><summary>Model answer</summary>You recompute N full days every run even if a handful of rows changed (slow, expensive), and anything later than N days is still missed. Incremental processing reads only changed records, however old the partition they belong to.</details>
 
 **🟡 2. Why does an incremental upsert need an ordering (precombine/sequence) key?**
-<details markdown="1"><summary>Model answer</summary>Changes can arrive out of order or be replayed. Without ordering, an older change processed later overwrites the newer value. With it, the MERGE only updates when the incoming record is newer (e.g. `WHEN MATCHED AND s.updated_at > t.updated_at`), so replays and backfills are safe.</details>
+<details markdown="1"><summary>Model answer</summary>Changes can arrive out of order or be replayed. Without ordering, an older change processed later overwrites the newer value. With it, the MERGE only updates when the incoming record is newer (e.g. `WHEN MATCHED AND s.updated_at > t.updated_at`), so replays and late-arriving upserts are safe. This only holds for upserts/MERGE: a partition overwrite (Hudi `insert_overwrite`, Delta `replaceWhere`) skips the comparison, so a backfill done that way must be coordinated with live writers.</details>
 
 **🟡 3. How do you make a join incremental when one side changes slowly?**
 <details markdown="1"><summary>Model answer</summary>Read the fast side incrementally and join to the slow side's current snapshot (or the affected partitions). If the slow side changes too, you also need to reprocess fast-side rows affected by those changes, which is why Uber limits supported patterns and uses bounded windows.</details>
