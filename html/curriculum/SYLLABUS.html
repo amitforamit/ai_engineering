@@ -211,7 +211,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>12</td>
 <td>File formats and writing data</td>
-<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); object storage underneath (S3/ADLS: immutable objects, replication LRS/ZRS/GRS, why a "rename" is a copy); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
+<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); object storage underneath (S3 and flat-namespace Blob: immutable objects, a "rename" is a copy; ADLS Gen2 with hierarchical namespace: atomic metadata rename; replication LRS/ZRS/GRS); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
 <td>Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files</td>
 <td>"CSV vs Parquet vs Delta", "Why so many small files?"</td>
 </tr>

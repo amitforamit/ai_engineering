@@ -908,7 +908,7 @@ t = time.perf_counter(); pd.read_parquet(&quot;sales.parquet&quot;, columns=[&qu
 </tr>
 <tr>
 <td>S3: how data is written, replicated and protected</td>
-<td>Day 12 now adds object storage: objects are immutable, so a "rename" is a copy and delete; Azure replicates as LRS, ZRS or GRS; <a href="#122-from-hdfs-and-self-managed-spark-to-cloud-storage-and-databricks">12.2</a></td>
+<td>Day 12 now adds object storage: on S3 and flat-namespace Azure Blob, objects are immutable, so a "rename" is a copy and delete; ADLS Gen2 with <a href="https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-namespace">hierarchical namespace</a> (what lab A2 uses) renames directories as one atomic metadata operation, which is why Spark job commits are cheaper there; Azure replicates as LRS, ZRS or GRS; <a href="#122-from-hdfs-and-self-managed-spark-to-cloud-storage-and-databricks">12.2</a></td>
 <td>Added</td>
 </tr>
 <tr>
