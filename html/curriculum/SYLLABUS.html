@@ -447,7 +447,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>36</td>
 <td>Ingestion patterns</td>
-<td>Full vs incremental vs CDC; watermark tables; COPY INTO; Lakeflow Connect managed connectors vs Auto Loader; CDC's load on the source (a stalled replication slot keeps WAL growing until the source database fills up, as at Hex); idempotency</td>
+<td>Full vs incremental vs CDC; watermark tables; COPY INTO; Lakeflow Connect managed connectors vs Auto Loader; on-premises SQL Server or Oracle: ADF with a self-hosted integration runtime, Spark JDBC over VPN/ExpressRoute, or Lakeflow Connect's database connectors; CDC's load on the source (a stalled replication slot keeps WAL growing until the source database fills up, as at Hex); idempotency</td>
 <td>Watermark-based incremental load with MERGE</td>
 <td>"Full vs incremental load"</td>
 </tr>
@@ -891,7 +891,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>166</td>
 <td>Preference tuning and serving a tuned model</td>
-<td>RLHF (reward model + PPO) vs DPO vs RL with verifiable rewards (e.g. GRPO); preference data; reward hacking; Foundation Model Fine-tuning on Databricks; registering a tuned model in Unity Catalog and serving it</td>
+<td>RLHF (reward model + PPO) vs DPO vs RL with verifiable rewards (e.g. GRPO); preference data; reward hacking; Foundation Model Fine-tuning on Databricks; registering a tuned model in Unity Catalog and serving it; reproducibility: tie every model to its data snapshot (Delta version), code commit, pinned environment and config with seeds, logged in MLflow; aim for results inside a known variance band, not bit-for-bit</td>
 <td>DPO on a small preference set; log the run and model with MLflow</td>
 <td>"RLHF vs DPO", "How would you fine-tune on Databricks?"</td>
 </tr>
