@@ -110,7 +110,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 36 | Ingestion patterns | Full vs incremental vs CDC; watermark tables; COPY INTO; Lakeflow Connect managed connectors vs Auto Loader; idempotency | Watermark-based incremental load with MERGE | "Full vs incremental load" |
+| 36 | Ingestion patterns | Full vs incremental vs CDC; watermark tables; COPY INTO; Lakeflow Connect managed connectors vs Auto Loader; CDC's load on the source (a stalled replication slot keeps WAL growing until the source database fills up, as at Hex); idempotency | Watermark-based incremental load with MERGE | "Full vs incremental load" |
 | 37 | Auto Loader | cloudFiles; directory listing vs file events; checkpoints; schema inference, hints and evolution modes; rescued data | Ingest arriving files; add a column mid-stream · ☁️ A2: the same from your own ADLS Gen2 via a Unity Catalog external location | "How does Auto Loader avoid reprocessing?" |
 | 38 | Structured Streaming fundamentals | Unbounded-table model; sources/sinks; output modes; triggers (`availableNow` on serverless); checkpoints; exactly-once | First streaming query, file source → Delta | "How does Spark achieve exactly-once?" |
 | 39 | Streaming with Delta | Streaming from a Delta table; foreachBatch + MERGE; CDF as a stream | Upsert stream with foreachBatch | "Streaming upserts" |
@@ -131,7 +131,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 44 | Stateful streaming | State store; deduplication within a watermark; state growth; state TTL | Deduplicate a duplicate-heavy stream; watch state size | "Duplicates in streaming" |
 | 45 | Streaming joins | Stream-static vs stream-stream joins; watermark and time-bound requirements | Join orders and payments streams | "Joining two streams" |
 | 46 | Late data in batch | Rolling lookback; restatement policy; bitemporal modelling | Lookback pipeline (extends drill 4); a bitemporal query | "Late data keeps changing yesterday's numbers" |
-| 47 | Streaming reliability | Restart and recovery; checkpoint problems; reprocessing; monitoring query progress | Kill and restart a stream; verify no loss or duplication | "A stream failed overnight: recovery?" |
+| 47 | Streaming reliability | Restart and recovery; checkpoint problems; reprocessing; monitoring query progress; overload protection and back-pressure (Cloudflare's lost logs) | Kill and restart a stream; verify no loss or duplication | "A stream failed overnight: recovery?" |
 | 48 | Lab: real-time payments aggregation | Correctness checks for streams | Late + duplicate payments → correct per-minute totals | Streaming design |
 | 49 | Review + mock | | | Streaming round |
 
@@ -191,7 +191,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification; ABAC policies on governed tags (one rule for many tables) | ☁️ A6: external locations, storage credentials, row filters + masks on real Unity Catalog | "Row-level security" |
 | 73 | Lineage, audit, system tables | Lineage; audit logs; billing, job and pipeline system tables | ☁️ A7: dashboard of your own Azure spend from `system.billing` tables + Cost Management | "Who changed this table?" |
 | 74 | Sharing and federation | OpenSharing (formerly Delta Sharing); Lakehouse Federation (PostgreSQL, Oracle, Snowflake as sources); clean rooms (concept) | Share a table; federate a query against a PostgreSQL source | "Multi-cloud data access" |
-| 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets | Right-to-be-forgotten runbook | "Securing PII" |
+| 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets; backups vs time travel, and why an untested restore isn't a recovery plan (GitLab 2017) | Right-to-be-forgotten runbook | "Securing PII" |
 | 76 | Lab | Governance pack for Project 1 | | |
 | 77 | Review + mock | | | Governance round |
 

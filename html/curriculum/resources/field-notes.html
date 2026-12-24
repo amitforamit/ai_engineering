@@ -183,8 +183,8 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 </tr>
 <tr>
 <td>14</td>
-<td>From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck</td>
-<td>1–12</td>
+<td>From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck; five production postmortems; interview gaps at 3–7 years; Stanford agent lectures</td>
+<td>1–20</td>
 <td>Days 11, 12, 40, 43, 67, 68, 78, 81; <a href="../interview-question-log.html">question log</a></td>
 </tr>
 </tbody>
@@ -1033,6 +1033,111 @@ t = time.perf_counter(); pd.read_parquet(&quot;sales.parquet&quot;, columns=[&qu
 <li><em>"Rerun everything after task 7 of 9 failed?"</em> Repair run is the answer, but only because the tasks are idempotent. Lead with that condition, as Day 34's rerun test does.</li>
 </ul>
 <p><strong>How to use it:</strong> the deck's own advice is right: pick five questions, answer them aloud without notes, and the ones you stumble on are tomorrow's review. Do it on each Day 7 review from Week 3 to Week 11.</p>
+<h3 id="143-five-production-failures-worth-reading">14.3 Five production failures worth reading<a class="anchor" href="#143-five-production-failures-worth-reading" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Afaque Ahmad) lists five documented failures, each with a one-line lesson. The original postmortems, which are better reading than the summary:</p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Original</th>
+<th>The lesson</th>
+<th>In the course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hex: an ETL pipeline took down production</td>
+<td><a href="https://hex.tech/blog/we-took-down-production/">We took down production by misconfiguring our ETL</a></td>
+<td>A CDC connector reads the source's write-ahead log. If the sync stalls, the replication slot keeps the WAL from being cleaned up until the source database runs out of disk. Alert on WAL size and sync failures on the <em>source</em>, too</td>
+<td>Day 36 (CDC's load on the source), Day 40</td>
+</tr>
+<tr>
+<td>Cloudflare: about 55% of customer logs lost</td>
+<td><a href="https://blog.cloudflare.com/cloudflare-incident-on-november-14-2024-resulting-in-lost-logs/">Incident on 14 November 2024, resulting in lost logs</a></td>
+<td>A bad config change, then a failsafe that had never been tested at full load made it worse. Test failsafes under load, and switch on the overload protection you already have</td>
+<td>Day 47 (back-pressure, overload)</td>
+</tr>
+<tr>
+<td>PostHog: one metric, three answers</td>
+<td><em>As reported</em>; the original postmortem wasn't found</td>
+<td>A write that succeeded isn't readable on every replica yet. Check before you mark data ready</td>
+<td>Day 61 (reconcile before you publish); "freshness" in Day 128</td>
+</tr>
+<tr>
+<td>GitLab: database recovery gone wrong (2017)</td>
+<td><a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/">Postmortem of database outage of January 31</a></td>
+<td>Several backup methods existed and none restored cleanly. A backup isn't a recovery plan until you've tested the restore</td>
+<td>Day 75 (backups vs time travel)</td>
+</tr>
+<tr>
+<td>Cloudflare: a data center lost power and failover fell short (Nov 2023)</td>
+<td><a href="https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/">Post mortem on the control plane and analytics outage</a></td>
+<td>The backup site only works if everything the service depends on can move there too</td>
+<td>SD case studies: list every dependency in the failure section</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to use it:</strong> when you prepare your "hardest production issue" story (Week 14), write it in the same shape as these: what happened, impact with numbers, root cause, what you changed so it can't happen again.</p>
+<h3 id="144-four-gaps-that-sink-37-year-candidates">14.4 Four gaps that sink 3–7-year candidates<a class="anchor" href="#144-four-gaps-that-sink-37-year-candidates" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (a data engineer now at Google, after loops at TCS, AFour, phData and UsefulBI): strong candidates fail because their answers sound like 10 MB laptop CSVs. The four gaps, and where the course closes each:</p>
+<ol>
+<li><strong>SQL that works but explodes at 500M rows.</strong> Interviewers watch for pruning, clustering keys, fewer shuffles, and why a self-join on a big unclustered fact table is slow and expensive. → Days 24, 26 and RQ-014's last follow-up.</li>
+<li><strong>Treating PySpark like pandas on a bigger machine.</strong> "Add executor memory" isn't an answer; skew, salting, broadcast limits, spill and the Spark UI are. → Days 17–22, <a href="#134-a-learning-order-for-spark-and-the-stuck-last-task">13.4</a>.</li>
+<li><strong>Happy-path ETL with no failure recovery.</strong> Duplicates, schema drift, records two days late: idempotent MERGE and backfills, watermarks, quality checks before downstream refresh. → Days 6, 30, 41, 46, 51, 65.</li>
+<li><strong>Job duties instead of ownership.</strong> "Worked on Airflow DAGs" says nothing; "redesigned an incremental pipeline and automated manual ops, cutting support effort by half" gets callbacks. → Week 14 résumé day, the <a href="jd-coverage-map.html#jd-driven-interview-prep-worksheet">JD-driven prep worksheet</a>.</li>
+</ol>
+<p>A related post from a former BI developer makes gap 4's point from the other side: the tool skill fades, but knowing how the business runs, where the numbers come from and where they break, carries into the next role. Put that in your answers: say what decision your pipeline fed.</p>
+<h3 id="145-count-records-per-key-without-pandas">14.5 Count records per key without pandas<a class="anchor" href="#145-count-records-per-key-without-pandas" title="Permanent link">#</a></h3>
+<p><strong>The post:</strong> a list of customer dicts; return how many belong to each city, without pandas. It's a warm-up, so answer in one line and then show you know the trade-off:</p>
+<pre><code class="language-python">from collections import Counter
+counts = dict(Counter(c[&quot;city&quot;] for c in customers))
+# {'Patna': 2, 'Delhi': 2, 'Mumbai': 1}   (run on the post's five records)
+</code></pre>
+<p>The loop version (<code>counts[city] = counts.get(city, 0) + 1</code>) gives the same result and is what the interviewer may ask for next. Then connect it to the day job: this is <code>GROUP BY city</code>, and <code>Counter.most_common(k)</code> is the top-K question from the Tiger Analytics list in the <a href="../interview-question-log.html#question-lists-from-interview-reports-december-2026">question log</a>.</p>
+<h3 id="146-six-stanford-lectures-on-agents">14.6 Six Stanford lectures on agents<a class="anchor" href="#146-six-stanford-lectures-on-agents" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> recommends six lectures for AI engineer interviews. They come from Stanford's <a href="https://cs329z.stanford.edu/">CS329Z</a> course on AI agents. Two video links were confirmed against the lecture titles; the other four are as the post gave them:</p>
+<table>
+<thead>
+<tr>
+<th>Lecture</th>
+<th>Link</th>
+<th>Course week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG explained: from BM25 to agentic RAG (Diyi Yang)</td>
+<td><a href="https://youtu.be/psLc-46GqY0">youtu.be/psLc-46GqY0</a></td>
+<td>16–17</td>
+</tr>
+<tr>
+<td>How agents use tools: function calling and MCP (Diyi Yang)</td>
+<td><a href="https://youtu.be/s0S38lz6O7M">youtu.be/s0S38lz6O7M</a> <em>(from the post)</em></td>
+<td>19</td>
+</tr>
+<tr>
+<td>Agent design patterns: ReAct, CodeAct and more (Michael Ryan)</td>
+<td><a href="https://youtu.be/JC_pLC5EX_w">youtu.be/JC_pLC5EX_w</a></td>
+<td>19</td>
+</tr>
+<tr>
+<td>Multi-agent systems: when more agents help or hurt (Michael Ryan)</td>
+<td><a href="https://youtu.be/TIX_ft_PQIM">youtu.be/TIX_ft_PQIM</a> <em>(from the post)</em></td>
+<td>20</td>
+</tr>
+<tr>
+<td>LLM-as-a-judge: grading agents (John Yang)</td>
+<td><a href="https://youtu.be/J61-q-mk9y0">youtu.be/J61-q-mk9y0</a> <em>(from the post)</em></td>
+<td>18</td>
+</tr>
+<tr>
+<td>Agent safety: prompt injection and guardrails (Diyi Yang)</td>
+<td><a href="https://youtu.be/svGRZtwuUs4">youtu.be/svGRZtwuUs4</a> <em>(from the post)</em></td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p>Watch each one in the week it belongs to, not as a binge: they're listed again in <a href="external-resources.html#weeks-1920-agents">external resources</a>.</p>
 <div class="foot">Generated from <a href="../../../curriculum/resources/field-notes.md">curriculum/resources/field-notes.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>
 <script>

@@ -19,7 +19,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 11 | Startup ideas that fit your skills | — | Optional |
 | 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
 | 13 | From posts (December 2026, batch 3): Unity Ontology, async report queues, when not to use Spark (DuckDB), the stuck last task, replaceWhere, what not to hand to AI, TOON, persistent agents, pricing by tokens, the slow MERGE, Databricks → Fabric, career signals, Palantir Foundry | 1, 3–5, 12, 19–22 | RQ-013, Days 5, 22, 25, 30, 82, 135, 152 |
-| 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck | 1–12 | Days 11, 12, 40, 43, 67, 68, 78, 81; [question log](../interview-question-log.md) |
+| 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck; five production postmortems; interview gaps at 3–7 years; Stanford agent lectures | 1–20 | Days 11, 12, 40, 43, 67, 68, 78, 81; [question log](../interview-question-log.md) |
 
 ---
 
@@ -542,3 +542,55 @@ Posts you shared on 24 December 2026. A Zepto "We're hiring | Data Engineer" pos
 - *"Rerun everything after task 7 of 9 failed?"* Repair run is the answer, but only because the tasks are idempotent. Lead with that condition, as Day 34's rerun test does.
 
 **How to use it:** the deck's own advice is right: pick five questions, answer them aloud without notes, and the ones you stumble on are tomorrow's review. Do it on each Day 7 review from Week 3 to Week 11.
+
+### 14.3 Five production failures worth reading
+
+**The post** (Afaque Ahmad) lists five documented failures, each with a one-line lesson. The original postmortems, which are better reading than the summary:
+
+| Failure | Original | The lesson | In the course |
+|---|---|---|---|
+| Hex: an ETL pipeline took down production | [We took down production by misconfiguring our ETL](https://hex.tech/blog/we-took-down-production/) | A CDC connector reads the source's write-ahead log. If the sync stalls, the replication slot keeps the WAL from being cleaned up until the source database runs out of disk. Alert on WAL size and sync failures on the *source*, too | Day 36 (CDC's load on the source), Day 40 |
+| Cloudflare: about 55% of customer logs lost | [Incident on 14 November 2024, resulting in lost logs](https://blog.cloudflare.com/cloudflare-incident-on-november-14-2024-resulting-in-lost-logs/) | A bad config change, then a failsafe that had never been tested at full load made it worse. Test failsafes under load, and switch on the overload protection you already have | Day 47 (back-pressure, overload) |
+| PostHog: one metric, three answers | *As reported*; the original postmortem wasn't found | A write that succeeded isn't readable on every replica yet. Check before you mark data ready | Day 61 (reconcile before you publish); "freshness" in Day 128 |
+| GitLab: database recovery gone wrong (2017) | [Postmortem of database outage of January 31](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/) | Several backup methods existed and none restored cleanly. A backup isn't a recovery plan until you've tested the restore | Day 75 (backups vs time travel) |
+| Cloudflare: a data center lost power and failover fell short (Nov 2023) | [Post mortem on the control plane and analytics outage](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) | The backup site only works if everything the service depends on can move there too | SD case studies: list every dependency in the failure section |
+
+**How to use it:** when you prepare your "hardest production issue" story (Week 14), write it in the same shape as these: what happened, impact with numbers, root cause, what you changed so it can't happen again.
+
+### 14.4 Four gaps that sink 3–7-year candidates
+
+**The post** (a data engineer now at Google, after loops at TCS, AFour, phData and UsefulBI): strong candidates fail because their answers sound like 10 MB laptop CSVs. The four gaps, and where the course closes each:
+
+1. **SQL that works but explodes at 500M rows.** Interviewers watch for pruning, clustering keys, fewer shuffles, and why a self-join on a big unclustered fact table is slow and expensive. → Days 24, 26 and RQ-014's last follow-up.
+2. **Treating PySpark like pandas on a bigger machine.** "Add executor memory" isn't an answer; skew, salting, broadcast limits, spill and the Spark UI are. → Days 17–22, [13.4](#134-a-learning-order-for-spark-and-the-stuck-last-task).
+3. **Happy-path ETL with no failure recovery.** Duplicates, schema drift, records two days late: idempotent MERGE and backfills, watermarks, quality checks before downstream refresh. → Days 6, 30, 41, 46, 51, 65.
+4. **Job duties instead of ownership.** "Worked on Airflow DAGs" says nothing; "redesigned an incremental pipeline and automated manual ops, cutting support effort by half" gets callbacks. → Week 14 résumé day, the [JD-driven prep worksheet](jd-coverage-map.md#jd-driven-interview-prep-worksheet).
+
+A related post from a former BI developer makes gap 4's point from the other side: the tool skill fades, but knowing how the business runs, where the numbers come from and where they break, carries into the next role. Put that in your answers: say what decision your pipeline fed.
+
+### 14.5 Count records per key without pandas
+
+**The post:** a list of customer dicts; return how many belong to each city, without pandas. It's a warm-up, so answer in one line and then show you know the trade-off:
+
+```python
+from collections import Counter
+counts = dict(Counter(c["city"] for c in customers))
+# {'Patna': 2, 'Delhi': 2, 'Mumbai': 1}   (run on the post's five records)
+```
+
+The loop version (`counts[city] = counts.get(city, 0) + 1`) gives the same result and is what the interviewer may ask for next. Then connect it to the day job: this is `GROUP BY city`, and `Counter.most_common(k)` is the top-K question from the Tiger Analytics list in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026).
+
+### 14.6 Six Stanford lectures on agents
+
+**The post** recommends six lectures for AI engineer interviews. They come from Stanford's [CS329Z](https://cs329z.stanford.edu/) course on AI agents. Two video links were confirmed against the lecture titles; the other four are as the post gave them:
+
+| Lecture | Link | Course week |
+|---|---|---|
+| RAG explained: from BM25 to agentic RAG (Diyi Yang) | [youtu.be/psLc-46GqY0](https://youtu.be/psLc-46GqY0) | 16–17 |
+| How agents use tools: function calling and MCP (Diyi Yang) | [youtu.be/s0S38lz6O7M](https://youtu.be/s0S38lz6O7M) *(from the post)* | 19 |
+| Agent design patterns: ReAct, CodeAct and more (Michael Ryan) | [youtu.be/JC_pLC5EX_w](https://youtu.be/JC_pLC5EX_w) | 19 |
+| Multi-agent systems: when more agents help or hurt (Michael Ryan) | [youtu.be/TIX_ft_PQIM](https://youtu.be/TIX_ft_PQIM) *(from the post)* | 20 |
+| LLM-as-a-judge: grading agents (John Yang) | [youtu.be/J61-q-mk9y0](https://youtu.be/J61-q-mk9y0) *(from the post)* | 18 |
+| Agent safety: prompt injection and guardrails (Diyi Yang) | [youtu.be/svGRZtwuUs4](https://youtu.be/svGRZtwuUs4) *(from the post)* | 20 |
+
+Watch each one in the week it belongs to, not as a binge: they're listed again in [external resources](external-resources.md#weeks-1920-agents).

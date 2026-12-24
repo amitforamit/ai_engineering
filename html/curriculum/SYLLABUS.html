@@ -447,7 +447,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>36</td>
 <td>Ingestion patterns</td>
-<td>Full vs incremental vs CDC; watermark tables; COPY INTO; Lakeflow Connect managed connectors vs Auto Loader; idempotency</td>
+<td>Full vs incremental vs CDC; watermark tables; COPY INTO; Lakeflow Connect managed connectors vs Auto Loader; CDC's load on the source (a stalled replication slot keeps WAL growing until the source database fills up, as at Hex); idempotency</td>
 <td>Watermark-based incremental load with MERGE</td>
 <td>"Full vs incremental load"</td>
 </tr>
@@ -541,7 +541,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>47</td>
 <td>Streaming reliability</td>
-<td>Restart and recovery; checkpoint problems; reprocessing; monitoring query progress</td>
+<td>Restart and recovery; checkpoint problems; reprocessing; monitoring query progress; overload protection and back-pressure (Cloudflare's lost logs)</td>
 <td>Kill and restart a stream; verify no loss or duplication</td>
 <td>"A stream failed overnight: recovery?"</td>
 </tr>
@@ -696,7 +696,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification; ABAC policies on governed tags (one rule for many tables) | ☁️ A6: external locations, storage credentials, row filters + masks on real Unity Catalog | "Row-level security" |
 | 73 | Lineage, audit, system tables | Lineage; audit logs; billing, job and pipeline system tables | ☁️ A7: dashboard of your own Azure spend from <code>system.billing</code> tables + Cost Management | "Who changed this table?" |
 | 74 | Sharing and federation | OpenSharing (formerly Delta Sharing); Lakehouse Federation (PostgreSQL, Oracle, Snowflake as sources); clean rooms (concept) | Share a table; federate a query against a PostgreSQL source | "Multi-cloud data access" |
-| 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets | Right-to-be-forgotten runbook | "Securing PII" |
+| 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets; backups vs time travel, and why an untested restore isn't a recovery plan (GitLab 2017) | Right-to-be-forgotten runbook | "Securing PII" |
 | 76 | Lab | Governance pack for Project 1 | | |
 | 77 | Review + mock | | | Governance round |</p>
 <h2 id="week-12--data-modelling-and-serving">Week 12 — Data modelling and serving<a class="anchor" href="#week-12--data-modelling-and-serving" title="Permanent link">#</a></h2>
