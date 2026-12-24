@@ -20,7 +20,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
 | 13 | From posts (December 2026, batch 3): Unity Ontology, async report queues, when not to use Spark (DuckDB), the stuck last task, replaceWhere, what not to hand to AI, TOON, persistent agents, pricing by tokens, the slow MERGE, Databricks → Fabric, career signals, Palantir Foundry | 1, 3–5, 12, 19–22 | RQ-013, Days 5, 22, 25, 30, 82, 135, 152 |
 | 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck; five production postmortems; interview gaps at 3–7 years; Stanford agent lectures; 15 engineering case studies; on-prem ingestion; DuckDB 2.0; a systems reading list; reproducible models | 1–24 | Days 11, 12, 40, 43, 67, 68, 78, 81; [question log](../interview-question-log.md) |
-| 15 | From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites for AI experience; GCCs opening in India (unverified) | 2–4, 19–20, 26 | Days 12, 27, 30, 33, 136, Week 26 |
+| 15 | From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites; GCCs in India (unverified); two interview reports (incl. Mastercard); DuckDB on Athena; ClickHouse real-time pipeline; tables to ontology and Databricks' funding; who validates what agents build | 2–7, 12, 17–20, 26 | Days 8, 12, 27, 30, 33, 81, 115, 136, Week 26; [question log](../interview-question-log.md) |
 
 ---
 
@@ -711,3 +711,46 @@ The author puts themselves between levels 4 and 5 and runs several agents at onc
 **The post:** an infographic titled "Top 100 companies setting up GCCs in India (2026–2027)", grouped by city, with no source. It shows about 60 logos, not 100, and its "operational / announced / watchlist" colour key isn't applied to the logos. **Treat it as a list of leads, not facts.**
 
 For Pune it shows Generac, Syensqo, QAD, Wacker, SonicWall, Infinite Electronics, ArcelorMittal, Mizuho, Jefferies and Hershey. Before you target any of them, check for the company's own announcement or a news report, and look for data or AI roles on their careers page. Global capability centres often hire for Databricks, Azure and data platform work, so the [JD coverage map](jd-coverage-map.md) process fits each JD you find.
+
+### 15.5 Two more interview reports
+
+Both lists are mapped question by question in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026). What stands out:
+
+- **A 15-question data engineer round** (company and author cut off in the screenshot): the Spark questions are all *scenarios with numbers*: one of 200 partitions takes 35 minutes, 100 GB in and 2 GB out, 600 GB in 4 hours. Practise answering with the same method each time: measure (task time distribution, input and shuffle sizes), name the cause, change one thing, re-measure (Day 20). It also asks about **Amazon Redshift**: COPY vs INSERT, and sort keys. The course doesn't teach Redshift, but the ideas carry over: bulk-load many similar-sized compressed files in parallel rather than inserting rows (Databricks `COPY INTO`, Day 36), and sort keys do the job that data skipping and liquid clustering do on Delta (Day 24).
+- **Mastercard Data Engineer II / Senior** (33 questions "reported by candidates"; the post's salary figures are the author's claim, and its paid kit is left out): heavily Azure (ADLS, ADF, Synapse, RBAC vs SAS), plus Spark, SQL coding and system design. Two to prepare specially: **pivot with dynamic columns** (now on Day 8) and **"ADF copies 100 files, 50 fail: retry only the failed ones"** (lab A4: log each file's status in a control table and rerun from it; in Lakeflow Jobs, *repair run* reruns only the failed tasks). "ADLS Gen1 vs Gen2" is now history: Gen1 was retired in 2024, so say that and explain Gen2 (Blob storage with a hierarchical namespace).
+
+### 15.6 DuckDB on AWS: Athena preview and the EMR/Redshift plan
+
+**The post** (Vinit Jain): stop starting a Spark cluster for a 50 GB dataset. The graphic says DuckDB handles "up to a few 100 GBs", "50M rows in 0.1 s", reads S3/Parquet/Iceberg/Delta directly, and is "now distributed on AWS Athena (preview)", with EMR and Redshift in 2027. Rule of thumb: DuckDB when one machine is enough, Spark when it isn't.
+
+This is a different post from [14.9](#149-duckdb-20-and-when-you-dont-need-spark). What checks out:
+- ✅ **Athena powered by DuckDB is in preview**, and Athena can spread one DuckDB query over many serverless workers when it's too big for one ([AWS docs](https://docs.aws.amazon.com/athena/latest/ug/use-duckdb.html)). AWS calls the distributed plugin *DuckDB Scales* and says it will be open-sourced in 2027. AWS plans to bring DuckDB to **EMR and Redshift "through 2027"** ([The New Stack](https://thenewstack.io/aws-duckdb-athena-redshift-emr/)).
+- ⚠️ "50M rows in 0.1 s" depends entirely on the query, the hardware and whether the data is already in memory: treat it as marketing. The course's own measurement is in [13.3](#133-when-not-to-use-spark).
+- ➕ Interview angle: "single-node vs distributed" is no longer one engine versus another. The same engine (DuckDB) now comes in both forms, and on Databricks, serverless compute already removes the "wait 5 minutes for nodes" part. So the honest answer is about data size, concurrency, and where the data and governance already live.
+
+### 15.7 Real-time analytics with ClickHouse
+
+**The post** (Muhammad Jawwad): ClickHouse, an open-source columnar OLAP database, in a Source → Kafka → Flink → Kafka → ClickHouse pipeline for event and observability data. A commenter (a Cloudera field CTO) asks: why not write Flink's output straight to ClickHouse?
+
+**The design question is worth practising:**
+- **Writing back to Kafka first** lets many consumers read the processed stream (ClickHouse, alerting, a lakehouse table, another team), lets ClickHouse ingest at its own pace through its Kafka table engine, and lets you replay into ClickHouse after an outage or schema change without rerunning Flink. It's the streaming version of keeping a Silver layer.
+- **Writing directly** removes a hop, a copy of the data and some latency. That's fine when ClickHouse is the only consumer and you can rebuild from the raw topic.
+- Either way, watch **duplicates** (Flink restarts replay events; use idempotent inserts or ReplacingMergeTree-style dedup) and **small inserts** (ClickHouse wants batched writes).
+
+On Databricks the same shape is Kafka → Structured Streaming / Lakeflow pipeline → Delta, served by a SQL warehouse; a dedicated real-time OLAP store (ClickHouse, Pinot, Druid) earns its place when you need sub-second queries for many concurrent users. See [CS-07 (Datadog)](../case-studies/CS-07-datadog-husky.md) and [CS-15 (DoorDash)](../case-studies/CS-15-doordash-iguazu.md), and Week 7.
+
+### 15.8 From tables to ontology, and Databricks' bet on the context layer
+
+**Two posts on the same theme:**
+- **"From tables to ontology"** (head of engineering at BigHammer.ai; name partly cut off): a `customer_id` column doesn't tell a platform what a customer *is*, how customers relate to orders, accounts or claims, or which business rules apply. An ontology models those concepts and relationships separately from the physical tables, the way object-oriented programming models entities. Unity Ontology is a step that way; schema-to-ontology mapping is the start, and the value comes from capturing and refining business knowledge.
+- **"Databricks' biggest bet isn't on LLMs"** (author not visible): the 16 December funding goes into Genie and Unity Ontology. Models are interchangeable, context (definitions, permissions, relationships, decision history) isn't: Data → Context → Models → Actions.
+
+**What checks out:** Databricks raised **$4 billion at a $236 billion valuation** on 16 December 2026 (TPG led), with annualised revenue over **$8 billion** and **more than 70%** year-on-year growth in Q3; the money goes partly into Genie and Unity Ontology, which launched the same day ([SiliconANGLE](https://siliconangle.com/2026/12/16/databricks-raises-4b-following-latest-revenue-growth-milestone/)). The Ali Ghodsi quote ("your data and how your business runs are now your most valuable IP") is *as quoted in the post*; the coverage checked here quotes him on building "a horizontal context layer" instead. "Genie could become a spinoff" is the author's prediction, nothing more.
+
+**For the course:** this is the same idea as [13.1](#131-unity-ontology-the-context-layer-for-agents) and the semantic layer on Day 81. In an interview, connect it to work you can show: table and column comments, governed tags, metric views and certified KPIs are the context an agent (Genie, or your own via MCP) needs before it can be trusted to act.
+
+### 15.9 "Data engineering is dead": who validates what agents build?
+
+**The post** (author not visible): picture development, testing, deployment and monitoring agents running the whole data stack. Someone still has to check that the design meets the business need, that integrity, partitioning, performance and security are right, that the right data flows, and that quality, lineage and governance hold. Generating something that *runs* isn't the same as it being *correct*. The author expects smaller teams with higher expectations, less hand-coding, more weight on architecture, governance and quality, and engineers acting as orchestrators and reviewers of AI work.
+
+This matches [14.1](#141-fifteen-fundamentals-that-ai-coding-doesnt-replace), [14.4](#144-four-gaps-that-sink-37-year-candidates) and the agent levels in [15.2](#152-six-levels-of-working-with-an-ai-coding-agent). The practical takeaway for interviews: describe **how you verify** generated work: reconciliation counts and sums (Day 180), data tests and expectations (Days 67, 51), reviewing the query plan, and checking access rules. That's the skill that becomes more valuable as more code is generated.

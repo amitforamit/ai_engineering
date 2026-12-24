@@ -253,6 +253,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>🧩</td>
 <td><a href="SYLLABUS.html#week-3--spark-internals-how-your-code-actually-runs">W3</a> · Day 16</td>
 </tr>
+<tr>
+<td>RQ-016</td>
+<td>A chat reaches message 200 and every reply gets slower and costlier: how do you manage conversation history?</td>
+<td>HCLTech GenAI Engineer (LinkedIn post)</td>
+<td>Context management / LLM cost</td>
+<td>🟡</td>
+<td><a href="SYLLABUS.html#week-17--rag-applications">W17</a> · Days 115, 135, 152</td>
+</tr>
 </tbody>
 </table>
 <p>Earlier questions from your LinkedIn screenshots (80+) are already answered in the <a href="../01-data-engineering/interview-prep/02-question-bank.html">question bank</a>, and each lesson links the relevant ones.</p>
@@ -439,6 +447,26 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td><strong>HSBC follow-ups:</strong> a key with 80% of rows · the same CDC event processed twice · more partitions, slower job (RQ-015) · late records in SCD2 · slow MERGE on a big table · retries, backfills and recovery</td>
 <td>Day 22; Days 30, 53 (sequence key + MERGE condition); Day 16; Days 31, 46; Day 30 + <a href="resources/field-notes.html#1310-the-45-minute-merge-that-changed-500-rows">slow MERGE</a>; Days 64–65</td>
 </tr>
+<tr>
+<td><strong>Data engineer interview, 15 Qs (Dec 2026 post; company not visible), Spark:</strong> one of 200 partitions takes 35 min (find, confirm and fix skew) · 100 GB in, 2 GB out: control file count, repartition vs coalesce · 600 GB job in 4 h → 50–90 min: which configs · join vs partition optimisation · duplicates from your own project · workers idle, CPU low</td>
+<td>Days 16, 18, 22, 23, 25 (<a href="SYLLABUS.html#week-3--spark-internals-how-your-code-actually-runs">W3</a>, <a href="SYLLABUS.html#week-4--performance-tuning-and-data-layout">W4</a>), RQ-015</td>
+</tr>
+<tr>
+<td><strong>Same post, Databricks, quality, SQL, Redshift:</strong> Databricks architecture · broadcast joins · Unity Catalog access control · validating data quality · five-table join takes 20 min (read the plan, cut scans) · Redshift: COPY vs INSERT for 100M rows a day, S3 file layout, sort keys · RANK vs DENSE_RANK, and DENSE_RANK vs ROW_NUMBER</td>
+<td>Days 1, 17, 71, 6, 20, 8; Redshift has no lesson: COPY ≈ bulk loading many similar-sized files in parallel (<code>COPY INTO</code>, Day 36), sort keys ≈ data skipping and clustering (Day 24) (<a href="resources/field-notes.html#155-two-more-interview-reports">field note 15.5</a>)</td>
+</tr>
+<tr>
+<td><strong>Mastercard Data Engineer II / Senior (Dec 2026 post, "reported by candidates"), project and Azure, Q1–12:</strong> end-to-end project · design an Azure pipeline · batch vs real time · ADLS Gen1 vs Gen2 · Synapse with ADF, ADLS and Power BI · RBAC vs SAS vs access keys · monitoring ADF · Azure cost · small files · Delta ACID · lakehouse vs warehouse · schema evolution</td>
+<td>Projects 1–2, labs A2/A4, Days 5, 23, 29; Gen1 is retired, so the answer is "Gen2 = Blob storage + hierarchical namespace"; Synapse: Day 1 platform comparison</td>
+</tr>
+<tr>
+<td><strong>Mastercard, Spark, coding and pipelines, Q13–24:</strong> driver, executors, DAG · tuning · broadcast joins · skew · 2nd-highest salary per department · first purchase date per user · two large datasets · customers who bought the same product (self-join) · <strong>pivot with dynamic columns</strong> · ADF copies 100 files, 50 fail: retry only those · CDC from SQL Server to ADLS · filter CSVs among millions of files</td>
+<td>Days 2, 15–22, 8, drills 1.1–1.4; dynamic pivot: Day 8 (collect the distinct values first, then <code>pivot(col, values)</code>); retry failed files: lab A4 and Lakeflow Jobs repair run; CDC: Week 6, <a href="resources/field-notes.html#148-bringing-on-premises-sql-server-or-oracle-into-databricks">field note 14.8</a>; file filters: <code>pathGlobFilter</code> / Auto Loader (Day 36)</td>
+</tr>
+<tr>
+<td><strong>Mastercard, scale, design and testing, Q25–33:</strong> size a cluster for 1 TB / 500M rows · partitioning Parquet output · caching · multi-region transaction ingestion · GDPR in a data platform · lineage with Purview or Collibra · quality before writing targets · testing PySpark jobs · schema drift in JSON</td>
+<td>Days 25, 12, 19, SD-07/SD-14, Day 75 (and <a href="resources/field-notes.html#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much">15.1</a> on REORG PURGE), Day 73 (Unity Catalog lineage), Days 6, 51, 67, 9</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -455,6 +483,20 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 **Follow-ups they may ask:** <list>
 -->
 
+<h3 id="rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history">RQ-016 · A chat reaches message 200: how do you manage conversation history?<a class="anchor" href="#rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Source:</strong> LinkedIn post about an HCLTech GenAI Engineer interview (Dec 2026)</li>
+<li><strong>Level / topic / day:</strong> 🟡 Intermediate · Context management and LLM cost · Day 115 (also Days 135, 152)</li>
+<li><strong>Question:</strong> "A chat reaches message 200. Every new reply is slower and costlier than the last. How do you manage conversation history?"</li>
+</ul>
+<p><strong>Model answer:</strong> the model is stateless, so most chat apps resend the whole history every turn. Input tokens per call grow with the conversation, and the <em>total</em> cost of the chat grows roughly with the square of its length. The fix is to send a budget, not the history:
+1. Keep the last few turns word for word (what the user is reacting to now).
+2. Replace older turns with a running summary, updated every N turns rather than rebuilt each time.
+3. Store durable facts, decisions and constraints separately (user preferences, IDs, "never do X") and always include them; retrieve older details by search only when the new message needs them (Day 135 memory, Day 110 retrieval).
+4. Set a token budget per request and drop large tool outputs once they have been used.
+5. Keep the system prompt, tools and summary at the start and stable, so prompt caching can reuse that prefix (Day 152).
+6. Test it: build eval cases where an early constraint matters at turn 150, and check the summary didn't lose it (Week 18).</p>
+<p><strong>Follow-ups:</strong> "What goes wrong with summaries?" (they drop exact numbers and negative constraints; keep those as structured facts) · "When do you start a new conversation?" (when the topic changes; carry over only the facts) · "How do you measure it?" (tokens and latency per turn, cost per conversation, and the eval pass rate on long-chat cases).</p>
 <h3 id="rq-015--why-can-more-spark-partitions-make-a-job-slower">RQ-015 · Why can more Spark partitions make a job slower?<a class="anchor" href="#rq-015--why-can-more-spark-partitions-make-a-job-slower" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>Source:</strong> follow-up list in a LinkedIn post about an HSBC data engineer interview (Dec 2026)</li>

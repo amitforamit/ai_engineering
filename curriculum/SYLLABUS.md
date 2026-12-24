@@ -42,7 +42,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 8 | Window functions in Spark | Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key | Top-N per group, latest record per key, running revenue, in SQL and PySpark | Top-N, dedupe, "second-highest salary" (RQ-001) |
+| 8 | Window functions in Spark | Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; PIVOT (including dynamic columns); running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key | Top-N per group, latest record per key, running revenue, in SQL and PySpark | Top-N, dedupe, "second-highest salary" (RQ-001) |
 | 9 | Semi-structured data | Structs, arrays, maps; explode vs explode_outer; from_json/schema_of_json; VARIANT type | Flatten nested order JSON with items and payments | "Flatten nested JSON in PySpark" |
 | 10 | Dates, timestamps and time zones | Session time zone; UTC storage; to_utc_timestamp / from_utc_timestamp; DST; date_trunc; ANSI cast errors | Reproduce and fix a midnight timezone bug (the "3,639 rows" bug) | "Why are daily totals off near midnight?" |
 | 11 | UDFs vs built-ins | Python UDF vs pandas UDF vs SQL UDF; Arrow; higher-order functions (transform, filter, aggregate) | Replace a slow UDF with built-ins; measure the difference | "Why are Python UDFs slow?" |
@@ -123,7 +123,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-07:** [Ride-hailing surge pricing in real time](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [late data](resources/field-notes.md#3-late-data-three-techniques-three-problems) · 🏢 case studies: [CS-10](case-studies/CS-10-stripe-billing-analytics.md)
+📚 **Extra:** [late data](resources/field-notes.md#3-late-data-three-techniques-three-problems) · 🏢 case studies: [CS-10](case-studies/CS-10-stripe-billing-analytics.md) · [ClickHouse real-time pipeline: why Kafka twice?](resources/field-notes.md#157-real-time-analytics-with-clickhouse)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -281,7 +281,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 |---|---|---|---|---|
 | 113 | RAG architecture | Prompt assembly; grounding; citations; context budgeting | Diagram + minimal RAG | "Design a RAG system" |
 | 114 | Building a RAG chain | LangChain/LangGraph vs plain Python; Databricks LLM + retriever | RAG chain v1 | Coding RAG |
-| 115 | Multi-turn RAG | Conversation memory; follow-up rewriting | Chat RAG | "Follow-up questions in RAG" |
+| 115 | Multi-turn RAG | Conversation memory; follow-up rewriting; long chats: recent turns + running summary + stored facts within a token budget ([RQ-016](interview-question-log.md#rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history)) | Chat RAG | "Follow-up questions in RAG" |
 | 116 | Failure modes | Hallucination; stale index; conflicting docs; PII leakage; lost-in-the-middle | Reproduce and fix 3 failures | Tricky RAG scenarios |
 | 117 | Tracing | MLflow tracing; spans; debugging retrieval vs generation | Trace and debug RAG v1 | "How do you debug an LLM app?" |
 | 118 | Lab: "Ask my learning repo" v1 | With citations | | |

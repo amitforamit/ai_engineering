@@ -183,7 +183,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>8</td>
 <td>Window functions in Spark</td>
-<td>Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key</td>
+<td>Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; PIVOT (including dynamic columns); running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key</td>
 <td>Top-N per group, latest record per key, running revenue, in SQL and PySpark</td>
 <td>Top-N, dedupe, "second-highest salary" (RQ-001)</td>
 </tr>
@@ -498,7 +498,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h2 id="week-7--streaming-deep-dive">Week 7 — Streaming deep dive<a class="anchor" href="#week-7--streaming-deep-dive" title="Permanent link">#</a></h2>
 <p><strong>Goal:</strong> handle event time, late data and state correctly.</p>
 <p>🏗️ <strong>System design SD-07:</strong> <a href="system-design/README.html#catalog">Ride-hailing surge pricing in real time</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#3-late-data-three-techniques-three-problems">late data</a> · 🏢 case studies: <a href="case-studies/CS-10-stripe-billing-analytics.html">CS-10</a></p>
+<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#3-late-data-three-techniques-three-problems">late data</a> · 🏢 case studies: <a href="case-studies/CS-10-stripe-billing-analytics.html">CS-10</a> · <a href="resources/field-notes.html#157-real-time-analytics-with-clickhouse">ClickHouse real-time pipeline: why Kafka twice?</a></p>
 <table>
 <thead>
 <tr>
@@ -767,7 +767,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 |---|---|---|---|---|
 | 113 | RAG architecture | Prompt assembly; grounding; citations; context budgeting | Diagram + minimal RAG | "Design a RAG system" |
 | 114 | Building a RAG chain | LangChain/LangGraph vs plain Python; Databricks LLM + retriever | RAG chain v1 | Coding RAG |
-| 115 | Multi-turn RAG | Conversation memory; follow-up rewriting | Chat RAG | "Follow-up questions in RAG" |
+| 115 | Multi-turn RAG | Conversation memory; follow-up rewriting; long chats: recent turns + running summary + stored facts within a token budget (<a href="interview-question-log.html#rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history">RQ-016</a>) | Chat RAG | "Follow-up questions in RAG" |
 | 116 | Failure modes | Hallucination; stale index; conflicting docs; PII leakage; lost-in-the-middle | Reproduce and fix 3 failures | Tricky RAG scenarios |
 | 117 | Tracing | MLflow tracing; spans; debugging retrieval vs generation | Trace and debug RAG v1 | "How do you debug an LLM app?" |
 | 118 | Lab: "Ask my learning repo" v1 | With citations | | |
