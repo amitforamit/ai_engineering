@@ -6,7 +6,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 **🏗️ = weekly system design.** Each week has one end-to-end pipeline case study read in ~10-minute parts (Mon why · Tue what · Wed how · Thu nuances · Fri failure & trade-offs · Sat build a slice · Sun defend). [All case studies](system-design/README.md).
 
-**📚 = extra resources** for that week: [field notes from real posts](resources/field-notes.md), [visual guides and repos](resources/external-resources.md), [production AI concepts](resources/ai-engineering-production-concepts.md). Job descriptions you share are mapped in the [JD coverage map](resources/jd-coverage-map.md); rows changed because of a JD say so there.
+**📚 = extra resources** for that week: [field notes from real posts](resources/field-notes.md), [🏢 company case studies](case-studies/README.md), [visual guides and repos](resources/external-resources.md), [production AI concepts](resources/ai-engineering-production-concepts.md). Job descriptions you share are mapped in the [JD coverage map](resources/jd-coverage-map.md); rows changed because of a JD say so there.
 
 **☁️ = Azure lab day.** About ten short labs use your paid Azure Databricks workspace ($10/month budget) for things Free Edition can't do: Spark UI, ADLS + Unity Catalog, Event Hubs, ADF + Key Vault, CI/CD, governance, cost, Unity Gateway (formerly AI Gateway). Each one replaces part of that day's hands-on. Schedule, budget and cost log: [azure-labs/README.md](azure-labs/README.md).
 
@@ -38,7 +38,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-02:** [Food-delivery clickstream, nested JSON](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [SQL correctness traps](resources/field-notes.md#4-sql-correctness-traps) · [fundamentals checklist](resources/field-notes.md#141-fifteen-fundamentals-that-ai-coding-doesnt-replace) · drills 1.15–1.17 · [Parquet vs CSV, with real numbers](resources/field-notes.md#121-why-parquet-beats-csv-with-real-numbers)
+📚 **Extra:** [SQL correctness traps](resources/field-notes.md#4-sql-correctness-traps) · [fundamentals checklist](resources/field-notes.md#141-fifteen-fundamentals-that-ai-coding-doesnt-replace) · drills 1.15–1.17 · [Parquet vs CSV, with real numbers](resources/field-notes.md#121-why-parquet-beats-csv-with-real-numbers) · 🏢 case studies: [CS-14](case-studies/CS-14-airbnb-iceberg.md)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-03:** [Telecom call records, 2B rows/day](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [production debugging](resources/field-notes.md#6-production-debugging-and-operations) · [Spark UI diagnosis guides](resources/external-resources.md#weeks-34-spark-internals-and-performance) · [the stuck last task](resources/field-notes.md#134-a-learning-order-for-spark-and-the-stuck-last-task)
+📚 **Extra:** [production debugging](resources/field-notes.md#6-production-debugging-and-operations) · [Spark UI diagnosis guides](resources/external-resources.md#weeks-34-spark-internals-and-performance) · [the stuck last task](resources/field-notes.md#134-a-learning-order-for-spark-and-the-stuck-last-task) · 🏢 case studies: [CS-11](case-studies/CS-11-cloudflare-jetflow.md)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -72,7 +72,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-04:** [Ad-impressions table for 200 analysts](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [layout before compute](resources/field-notes.md#5-performance-fix-the-layout-before-the-compute) · [when not to use Spark](resources/field-notes.md#133-when-not-to-use-spark)
+📚 **Extra:** [layout before compute](resources/field-notes.md#5-performance-fix-the-layout-before-the-compute) · [when not to use Spark](resources/field-notes.md#133-when-not-to-use-spark) · 🏢 case studies: [CS-07](case-studies/CS-07-datadog-husky.md), [CS-02](case-studies/CS-02-discord-messages.md)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -89,7 +89,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-05:** [Bank customer master, SCD2 from CDC](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [incremental loads](resources/field-notes.md#2-incremental-loads-done-right) · drill 2.5 · [the 45-minute MERGE](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows)
+📚 **Extra:** [incremental loads](resources/field-notes.md#2-incremental-loads-done-right) · drill 2.5 · [the 45-minute MERGE](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows) · 🏢 case studies: [CS-05](case-studies/CS-05-notion-data-lake.md), [CS-08](case-studies/CS-08-uber-incremental-hudi.md)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-06:** [Insurance claims files from 30 partners](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [incremental loads](resources/field-notes.md#2-incremental-loads-done-right) · [late data](resources/field-notes.md#3-late-data-three-techniques-three-problems)
+📚 **Extra:** [incremental loads](resources/field-notes.md#2-incremental-loads-done-right) · [late data](resources/field-notes.md#3-late-data-three-techniques-three-problems) · 🏢 case studies: [CS-09](case-studies/CS-09-pinterest-cdc.md), [CS-06](case-studies/CS-06-spotify-events.md), [CS-15](case-studies/CS-15-doordash-iguazu.md)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-07:** [Ride-hailing surge pricing in real time](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [late data](resources/field-notes.md#3-late-data-three-techniques-three-problems)
+📚 **Extra:** [late data](resources/field-notes.md#3-late-data-three-techniques-three-problems) · 🏢 case studies: [CS-10](case-studies/CS-10-stripe-billing-analytics.md)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -171,7 +171,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-10:** [Month-end finance close across 6 systems](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [production debugging](resources/field-notes.md#6-production-debugging-and-operations) · [Airflow + Snowflake](resources/field-notes.md#125-airflow-and-snowflake)
+📚 **Extra:** [production debugging](resources/field-notes.md#6-production-debugging-and-operations) · [Airflow + Snowflake](resources/field-notes.md#125-airflow-and-snowflake) · 🏢 case studies: [CS-03](case-studies/CS-03-netflix-maestro.md), [CS-04](case-studies/CS-04-shopify-bfcm.md), [CS-12](case-studies/CS-12-slack-emr-ssh-to-rest.md)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
@@ -199,7 +199,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-12:** [Retail BI semantic layer for Power BI](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [semantic layers, dbt, platform map](resources/field-notes.md#9-the-architecture-landscape) · [Unity Ontology](resources/field-notes.md#131-unity-ontology-the-context-layer-for-agents) · [async report queues](resources/field-notes.md#132-async-report-queues-zerodhas-throwaway-result-tables) · [Databricks → Fabric](resources/field-notes.md#1312-from-databricks-to-microsoft-fabric)
+📚 **Extra:** [semantic layers, dbt, platform map](resources/field-notes.md#9-the-architecture-landscape) · [Unity Ontology](resources/field-notes.md#131-unity-ontology-the-context-layer-for-agents) · [async report queues](resources/field-notes.md#132-async-report-queues-zerodhas-throwaway-result-tables) · [Databricks → Fabric](resources/field-notes.md#1312-from-databricks-to-microsoft-fabric) · 🏢 case studies: [CS-01](case-studies/CS-01-openai-postgres.md)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 78 | Dimensional modelling | Kimball's four steps (business process, grain, dimensions, facts); grain; transaction / snapshot / accumulating facts; conformed dimensions; surrogate keys; unknown members | Model a new subject area | "Design a sales fact table" |
@@ -419,7 +419,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-26:** [Migrating Hadoop/Informatica and Oracle PL/SQL to Azure Databricks](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2527-project-4-portfolio-mock-sprint) · [portfolio advice](resources/field-notes.md#10-market-signals-and-your-portfolio) · [JD coverage map and prep worksheet](resources/jd-coverage-map.md) · [prepare to demonstrate, not just answer](resources/field-notes.md#124-prepare-to-demonstrate-not-just-to-answer)
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2527-project-4-portfolio-mock-sprint) · [portfolio advice](resources/field-notes.md#10-market-signals-and-your-portfolio) · [JD coverage map and prep worksheet](resources/jd-coverage-map.md) · [prepare to demonstrate, not just answer](resources/field-notes.md#124-prepare-to-demonstrate-not-just-to-answer) · 🏢 case studies: [CS-13](case-studies/CS-13-meta-ingestion-migration.md)
 | Day | Topic | Hands-on |
 |---|---|---|
 | 176 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |

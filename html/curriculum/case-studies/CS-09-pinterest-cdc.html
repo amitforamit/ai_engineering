@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏢 CS-09 — Pinterest: database ingestion with CDC into Iceberg</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+<style>
+:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--side:#f6f8fa;--link:#0969da;--code:#f6f8fa;--accent:#e8f0fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#30363d;--side:#161b22;--link:#4493f8;--code:#161b22;--accent:#1f2a3a}}
+*{box-sizing:border-box}body{margin:0;font:18px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+nav.side{width:320px;flex-shrink:0;background:var(--side);border-right:1px solid var(--border);padding:16px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;font-size:15.5px}
+nav.side .brand{font-weight:700;font-size:15px;margin-bottom:10px;display:block;color:var(--fg)}
+nav.side h4{margin:16px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+nav.side ul{list-style:none;margin:0;padding:0}nav.side li a{display:block;padding:3px 8px;border-radius:6px;color:var(--fg)}
+nav.side li a.current{background:var(--accent);font-weight:600}
+nav.side input{width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg)}
+main{flex:1;min-width:0;padding:32px 40px 80px;max-width:none}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+h1,h2,h3{line-height:1.25;margin-top:1.6em}h1{margin-top:0;font-size:2em;border-bottom:1px solid var(--border);padding-bottom:.3em}
+h2{font-size:1.5em;border-bottom:1px solid var(--border);padding-bottom:.3em}h3{font-size:1.2em}
+.anchor{opacity:0;margin-left:6px;font-size:.8em}h2:hover .anchor,h3:hover .anchor{opacity:1}
+table{border-collapse:collapse;margin:1em 0;display:block;overflow-x:auto;max-width:100%;font-size:17px}
+th,td{border:1px solid var(--border);padding:6px 12px;vertical-align:top}th{background:var(--side)}
+code{background:var(--code);padding:.15em .35em;border-radius:5px;font-size:88%;font-family:ui-monospace,Consolas,monospace}
+pre{background:var(--code);padding:14px;border-radius:8px;overflow-x:auto;border:1px solid var(--border)}pre code{background:none;padding:0;font-size:15.5px}
+pre.mermaid{background:var(--bg);text-align:center}
+blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--link);background:var(--side);color:var(--fg)}
+details{border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--side)}
+details summary{cursor:pointer;font-weight:600;color:var(--link)}details[open] summary{margin-bottom:8px}
+.foot{margin-top:48px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+nav.side details.navsec{border:0;padding:0;margin:2px 0;background:none;border-radius:0}
+nav.side details.navsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+nav.side details.navsec>summary::-webkit-details-marker{display:none}
+nav.side details.navsec>summary::before{content:"";flex-shrink:0;width:0;height:0;border-style:solid;border-width:4px 0 4px 6px;border-color:transparent transparent transparent currentColor;transition:transform .15s}
+nav.side details.navsec[open]>summary::before{transform:rotate(90deg)}
+nav.side details.navsec>summary:hover{background:var(--accent);color:var(--fg)}
+nav.side details.navsec.has-current>summary{color:var(--link)}
+nav.side details.navsec>summary .count{margin-left:auto;font-weight:400;font-size:11px;opacity:.7}
+nav.side details.navsec ul{padding-left:12px;margin:2px 0 8px}
+nav.side details.navsec ul.scroll{max-height:196px;overflow-y:auto;border-left:2px solid var(--border);padding-right:4px;scrollbar-width:thin}
+nav.side .navtools{display:flex;gap:6px;margin:8px 0 6px}
+nav.side .navtools button{flex:1;font-size:12px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer}
+#navtoggle{position:fixed;top:10px;left:10px;z-index:20;width:34px;height:34px;border:1px solid var(--border);border-radius:8px;background:var(--side);color:var(--fg);font-size:18px;cursor:pointer;line-height:1}
+nav.side{padding-top:52px}
+body.navhidden nav.side{display:none}
+body.navhidden main{padding-left:64px}
+nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6px;background:var(--accent);color:var(--fg);font-weight:600;font-size:13px}
+.session-tracker{border:1px solid var(--border);border-radius:10px;background:var(--side);padding:10px 14px;margin:0 0 22px;font-size:15.5px}
+.st-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+.st-badge{padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid var(--border)}
+.st-not_started{color:var(--muted)}.st-started{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.st-partial{background:#fef3c7;color:#78350f;border-color:#fcd34d}.st-completed{background:#dcfce7;color:#14532d;border-color:#86efac}
+.st-dates{color:var(--muted);font-size:13px}
+.st-btn{padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:13px}
+.st-btn:hover{border-color:var(--link)}.st-btn.st-active{outline:2px solid var(--link);font-weight:600}
+.st-date,.st-note,.pg-filters select,.pg-filters input,.pg-table select{padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font-size:13px}
+.st-note{flex:1;min-width:220px}
+.st-mode{font-size:12px;color:var(--muted);margin-top:4px}.st-mode.st-local{color:#b45309}
+.pg-cards{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.pg-card{flex:1;min-width:180px;border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--side)}
+.pg-k{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}.pg-v{font-size:24px;font-weight:700}
+.pg-bar{height:6px;background:var(--border);border-radius:3px;margin:6px 0;overflow:hidden}.pg-bar span{display:block;height:100%;background:#16a34a}
+.pg-s{font-size:12px;color:var(--muted)}.pg-next{font-size:15px}
+.pg-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pg-table{font-size:13.5px}.pg-d,.pg-n{color:var(--muted);font-size:12.5px}
+@media (prefers-color-scheme:dark){.st-started{background:#1e3a8a;color:#dbeafe}.st-partial{background:#78350f;color:#fef3c7}.st-completed{background:#14532d;color:#dcfce7}}
+.dg-wrap{border:1px solid var(--border);border-radius:10px;margin:1em 0;background:var(--bg);overflow:hidden}
+.dg-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--border);background:var(--side);font-size:12px}
+.dg-btn{min-width:30px;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:15px;line-height:1}
+.dg-btn:hover{border-color:var(--link)}
+.dg-pct{min-width:44px;text-align:center;color:var(--muted)}
+.dg-hint{margin-left:auto;color:var(--muted)}
+.dg-view{position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.dg-view.dg-dragging{cursor:grabbing}
+.dg-stage{transform-origin:0 0;display:block;will-change:transform}
+.dg-stage pre.mermaid{margin:0;border:0;padding:16px}
+.dg-wrap.dg-full{display:flex;flex-direction:column;border-radius:0;border:0;margin:0}
+.dg-wrap.dg-full .dg-view{flex:1;height:auto}
+.dg-wrap.dg-full .dg-stage{display:inline-block}
+.dg-wrap.dg-full .dg-stage svg{max-width:none!important}
+.dg-wrap.dg-max{position:fixed;inset:0;z-index:1000}
+.dg-wrap:fullscreen{width:100vw;height:100vh;background:var(--bg)}
+@media (max-width:600px){.dg-hint{display:none}}
+@media (max-width:900px){.layout{display:block}nav.side{position:static;width:auto;height:auto}main{padding:20px}}
+</style></head>
+<body><button id="navtoggle" title="Show / hide navigation" aria-label="Toggle navigation">&#9776;</button><div class="layout">
+<nav class="side"><a class="brand" href="../../index.html">AI &amp; Data Engineering</a><a class="myprog" href="../MY-PROGRESS.html">📊 My progress</a>
+<input id="q" placeholder="Filter pages…">
+<div class="navtools"><button type="button" id="expandall">Expand all</button><button type="button" id="collapseall">Collapse all</button></div>
+<details class="navsec" data-sec="Start here"><summary>Start here<span class="count">4</span></summary><ul><li><a href="../../index.html">AI &amp; Data Engineering Learning</a></li><li><a href="../../ROADMAP.html">Roadmap: about 6 Months on One Page</a></li><li><a href="../../PROGRESS.html">Progress Dashboard</a></li><li><a href="../../CLAUDE.html">Project memory: ai_engineering (Amit&#x27;s learning repo)</a></li></ul></details><details class="navsec" data-sec="Curriculum"><summary>Curriculum<span class="count">5</span></summary><ul><li><a href="../MY-PROGRESS.html">📊 My progress</a></li><li><a href="../README.html">6-Month Daily Curriculum: Databricks Data Engineering + AI Engineering</a></li><li><a href="../SYLLABUS.html">Syllabus: 189 Days, Day by Day</a></li><li><a href="../interview-question-log.html">Real Interview Question Log</a></li><li><a href="../AUTHORING_GUIDE.html">✍️ Authoring guide: how every piece of study material is made</a></li></ul></details><details class="navsec" data-sec="🏗️ Weekly system design"><summary>🏗️ Weekly system design<span class="count">2</span></summary><ul><li><a href="../system-design/README.html">🏗️ Weekly System Design: end-to-end data pipelines</a></li><li><a href="../system-design/SD-01-retail-pos-nightly-batch.html">🏗️ SD-01 — Retail chain: nightly sales from 400 stores into a lakehouse</a></li></ul></details><details class="navsec" data-sec="📚 Resources and field notes"><summary>📚 Resources and field notes<span class="count">4</span></summary><ul><li><a href="../resources/ai-engineering-production-concepts.html">🏭 Production AI engineering: 7 concepts every interview probes</a></li><li><a href="../resources/external-resources.html">📚 External resources, mapped to the curriculum</a></li><li><a href="../resources/field-notes.html">📰 Field notes: lessons from real-world posts and interview reports</a></li><li><a href="../resources/jd-coverage-map.html">🧭 Job-description coverage map</a></li></ul></details><details class="navsec has-current" data-sec="🏢 Company case studies"><summary>🏢 Company case studies<span class="count">16</span></summary><ul class="scroll"><li><a href="CS-01-openai-postgres.html">🏢 CS-01 — OpenAI: one PostgreSQL primary behind ChatGPT</a></li><li><a href="CS-02-discord-messages.html">🏢 CS-02 — Discord: storing trillions of messages</a></li><li><a href="CS-03-netflix-maestro.html">🏢 CS-03 — Netflix: orchestrating workflows with Maestro</a></li><li><a href="CS-04-shopify-bfcm.html">🏢 CS-04 — Shopify: getting the data platform ready for Black Friday</a></li><li><a href="CS-05-notion-data-lake.html">🏢 CS-05 — Notion: building a data lake for 200 billion blocks</a></li><li><a href="CS-06-spotify-events.html">🏢 CS-06 — Spotify: collecting a trillion events a day</a></li><li><a href="CS-07-datadog-husky.html">🏢 CS-07 — Datadog: Husky, an event store on object storage</a></li><li><a href="CS-08-uber-incremental-hudi.html">🏢 CS-08 — Uber: incremental ETL on a transactional data lake</a></li><li><a class="current" href="CS-09-pinterest-cdc.html">🏢 CS-09 — Pinterest: database ingestion with CDC into Iceberg</a></li><li><a href="CS-10-stripe-billing-analytics.html">🏢 CS-10 — Stripe: real-time analytics for Billing</a></li><li><a href="CS-11-cloudflare-jetflow.html">🏢 CS-11 — Cloudflare: Jetflow, a faster ingestion framework</a></li><li><a href="CS-12-slack-emr-ssh-to-rest.html">🏢 CS-12 — Slack: moving 700+ EMR jobs off SSH</a></li><li><a href="CS-13-meta-ingestion-migration.html">🏢 CS-13 — Meta: migrating data ingestion at Meta scale</a></li><li><a href="CS-14-airbnb-iceberg.html">🏢 CS-14 — Airbnb: moving the warehouse ingestion to Iceberg and Spark 3</a></li><li><a href="CS-15-doordash-iguazu.html">🏢 CS-15 — DoorDash: real-time events with Kafka and Flink (Iguazu)</a></li><li><a href="README.html">🏢 Company case studies: how real teams built their data systems</a></li></ul></details><details class="navsec" data-sec="☁️ Azure labs ($10/month)"><summary>☁️ Azure labs ($10/month)<span class="count">2</span></summary><ul><li><a href="../azure-labs/A0-azure-setup-and-budget-guardrails.html">☁️ Azure Lab A0 — Workspace setup and budget guardrails</a></li><li><a href="../azure-labs/README.html">☁️ Azure Labs ($10 / month)</a></li></ul></details><details class="navsec" data-sec="Week 1 · Foundations"><summary>Week 1 · Foundations<span class="count">7</span></summary><ul><li><a href="../phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">Day 1 — The lakehouse and the Databricks platform</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-002-how-spark-works.html">Day 2 — How Spark works</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-003-dataframes-reading-and-transforming.html">Day 3 — DataFrames I: reading and transforming data</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-004-aggregations-joins-spark-sql.html">Day 4 — DataFrames II: aggregations, joins and Spark SQL</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-005-delta-lake-fundamentals.html">Day 5 — Delta Lake fundamentals</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-006-mini-project-medallion-v0.html">Day 6 — Mini-project: medallion pipeline v0</a></li><li><a href="../phase-1-data-engineering/week-01-foundations/day-007-week-1-review-and-mock.html">Day 7 — Week 1 review + mock interview</a></li></ul></details><details class="navsec" data-sec="🚀 AI FDE sub-project"><summary>🚀 AI FDE sub-project<span class="count">5</span></summary><ul><li><a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/README.html">🚀 AI FDE: Forward Deployed Engineer &amp; Agentic AI Architect</a></li><li><a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/COURSE-PLAN.html">🗺️ Course plan: 3 weeks, 15 days</a></li><li><a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/RESOURCES.html">📚 Resources: AI FDE course</a></li><li><a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/TIPS.html">💡 Tips and corrections: AI FDE course</a></li><li><a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/PROGRESS.html">✅ Progress: AI FDE course</a></li></ul></details><details class="navsec" data-sec="Reference: interview prep"><summary>Reference: interview prep<span class="count">12</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/interview-prep/README.html">Interview Prep Track</a></li><li><a href="../../01-data-engineering/interview-prep/01-concepts-cheatsheet.html">Data Engineering Concepts, Explained</a></li><li><a href="../../01-data-engineering/interview-prep/02-question-bank.html">Question Bank</a></li><li><a href="../../01-data-engineering/interview-prep/03-sql-patterns.html">The 12 SQL Patterns (with worked examples)</a></li><li><a href="../../01-data-engineering/interview-prep/04-spark-delta-performance.html">Spark and Delta Performance (explained with examples)</a></li><li><a href="../../01-data-engineering/interview-prep/05-scenarios.html">Scenario Questions (worked investigations)</a></li><li><a href="../../01-data-engineering/interview-prep/06-system-design.html">Data System Design (worked designs)</a></li><li><a href="../../01-data-engineering/interview-prep/07-behavioral.html">Behavioral / Managerial Round (with full example answers)</a></li><li><a href="../../01-data-engineering/interview-prep/08-platform-map.html">Platform Map (explained)</a></li><li><a href="../../01-data-engineering/interview-prep/09-my-resources.html">My Resources Map</a></li><li><a href="../../01-data-engineering/interview-prep/drills/README.html">Drills</a></li><li><a href="../../01-data-engineering/interview-prep/projects/portfolio-project.html">Portfolio Project: E-commerce Data Platform (Olist)</a></li></ul></details><details class="navsec" data-sec="Reference: question bank answers"><summary>Reference: question bank answers<span class="count">15</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/interview-prep/questions/A-sql.html">A. SQL ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/B-python.html">B. Python ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/C-pipeline-design.html">C. Pipeline design and load patterns ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/D-modelling.html">D. Data modelling ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/E-spark.html">E. Spark and performance ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/F-delta.html">F. Delta Lake / lakehouse ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/G-schema-evolution.html">G. Schema evolution ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/H-streaming.html">H. Streaming and late data ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/I-data-quality.html">I. Data quality ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/J-orchestration.html">J. Orchestration and reliability ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/K-azure.html">K. Azure ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/L-governance.html">L. Governance and security ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/M-system-design.html">M. System design ★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/N-behavioral.html">N. Behavioral ★★★</a></li><li><a href="../../01-data-engineering/interview-prep/questions/O-rapid-fire.html">O. Rapid-fire (30 seconds each)</a></li></ul></details><details class="navsec" data-sec="Reference: Databricks course"><summary>Reference: Databricks course<span class="count">10</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/databricks-course/README.html">Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/docs/outline.html">Data Engineering with Databricks — Course Outline</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-1.html">Lab 1: DLT Foundations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-2.html">Lab 2: Data Quality with Expectations</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-3.html">Lab 3: Streaming with DLT</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-4.html">Lab 4: Bronze Layer Fundamentals</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-5.html">Lab 5: Silver and Gold Layers</a></li><li><a href="../../01-data-engineering/databricks-course/labs/lab-6.html">Lab 6: End-to-End Application</a></li><li><a href="../../01-data-engineering/databricks-course/docs/capstone-project.html">Capstone Project: Build Your Own Data Pipeline</a></li><li><a href="../../01-data-engineering/databricks-course/examples/README.html">Examples</a></li></ul></details><details class="navsec" data-sec="Reference: other"><summary>Reference: other<span class="count">4</span></summary><ul><li><a href="../../MENTORING_GUIDE.html">Mentoring Guide (shared by all tracks)</a></li><li><a href="../../01-data-engineering/README.html">01 · Data Engineering</a></li><li><a href="../../01-data-engineering/LEARNING-PLAN.html">Learning Plan v2: Data Engineering with Databricks + Interview Prep</a></li><li><a href="../../02-ai-engineering/README.html">02 · AI Engineering</a></li></ul></details><details class="navsec" data-sec="Reference: original tracks"><summary>Reference: original tracks<span class="count">14</span></summary><ul class="scroll"><li><a href="../../01-data-engineering/tracks/architecture/INTERVIEW_FRAMEWORK.html">A reusable system design interview framework</a></li><li><a href="../../01-data-engineering/tracks/architecture/PROGRESS.html">Architecture learning progress</a></li><li><a href="../../01-data-engineering/tracks/architecture/README.html">Data engineering architecture and system design mentorship</a></li><li><a href="../../01-data-engineering/tracks/architecture/ROADMAP.html">30-session architecture and system design roadmap</a></li><li><a href="../../01-data-engineering/tracks/architecture/exercises/day_01_design.html">Day 1 design worksheet: daily sales reporting</a></li><li><a href="../../01-data-engineering/tracks/architecture/lessons/day_01.html">Day 1: clarify requirements before choosing tools</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/PROGRESS.html">Databricks PySpark learning progress</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/README.html">Databricks and PySpark interview mentorship</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/ROADMAP.html">30-session learning roadmap</a></li><li><a href="../../01-data-engineering/tracks/pyspark-databricks/lessons/day_01.html">Day 1: DataFrames and lazy evaluation</a></li><li><a href="../../01-data-engineering/tracks/python/PROGRESS.html">Learning progress</a></li><li><a href="../../01-data-engineering/tracks/python/README.html">Python interview mentorship — senior data engineer</a></li><li><a href="../../01-data-engineering/tracks/python/ROADMAP.html">30-session roadmap</a></li><li><a href="../../01-data-engineering/tracks/python/lessons/day_01.html">Day 1 — references, mutation, and safe deduplication</a></li></ul></details><details class="navsec" data-sec="Other pages"><summary>Other pages<span class="count">4</span></summary><ul><li><a href="../../01-data-engineering/databricks-course/CHANGELOG.html">Changelog</a></li><li><a href="../../01-data-engineering/databricks-course/CLAUDE.html">databricks-data-engineering</a></li><li><a href="../../01-data-engineering/databricks-course/CONTRIBUTING.html">Contributing to Data Engineering with Databricks</a></li><li><a href="../../01-data-engineering/databricks-course/SECURITY.html">Security Policy</a></li></ul></details></nav>
+<main><div class="crumb">curriculum/case-studies/CS-09-pinterest-cdc.md</div>
+<h1 id="-cs-09--pinterest-database-ingestion-with-cdc-into-iceberg">🏢 CS-09 — Pinterest: database ingestion with CDC into Iceberg<a class="anchor" href="#-cs-09--pinterest-database-ingestion-with-cdc-into-iceberg" title="Permanent link">#</a></h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source</strong></td>
+<td><a href="https://medium.com/pinterest-engineering/next-generation-db-ingestion-at-pinterest-66844b7153b7">Next generation DB ingestion at Pinterest</a> (Pinterest Engineering) · summary used for the facts below: <a href="https://infoq.com/news/2026/02/pinterest-cdc-db-ingestion/">InfoQ, Feb 2026</a></td>
+</tr>
+<tr>
+<td><strong>Scale (as published)</strong></td>
+<td>Petabyte scale · thousands of pipelines · latency from 24+ hours to as low as 15 minutes · under 5% of rows change per day for many tables</td>
+</tr>
+<tr>
+<td><strong>Read it with</strong></td>
+<td>Week 6 (Day 36 ingestion patterns), Week 5 (MERGE, Day 30; deletion vectors, Day 33), SD-05</td>
+</tr>
+<tr>
+<td><strong>The lesson in one line</strong></td>
+<td>Keep an append-only change ledger and a merged base table; process only the ~5% that changed.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="README.html">← Case studies home</a> · <a href="../README.html">Curriculum home</a></p>
+<hr />
+<h2 id="1-the-problem">1. The problem<a class="anchor" href="#1-the-problem" title="Permanent link">#</a></h2>
+<p>Pinterest's old ingestion ran <strong>full-table batch jobs</strong> through several separately maintained pipelines. Data often arrived more than <strong>24 hours</strong> late, which delayed analytics and ML. For many tables less than 5% of rows changed per day, yet every job re-read and rewrote everything. Row-level deletes weren't supported natively, and the fragmented pipelines gave inconsistent quality and high maintenance.</p>
+<h2 id="2-how-they-built-it">2. How they built it<a class="anchor" href="#2-how-they-built-it" title="Permanent link">#</a></h2>
+<p>One generic, configuration-driven framework for MySQL, TiDB and their key-value store:</p>
+<ol>
+<li><strong>CDC</strong> (Debezium or TiCDC) publishes changes to <strong>Kafka</strong>.</li>
+<li><strong>Flink</strong> writes an append-only <strong>CDC table</strong> (a ledger of every change) in <strong>Iceberg</strong> on S3, typically under five minutes behind.</li>
+<li><strong>Spark</strong> periodically (every 15 minutes to an hour) deduplicates to the latest change per key and runs <strong><code>MERGE INTO</code></strong> on the <strong>base table</strong>, applying updates and deletes.</li>
+<li><strong>Merge-on-read</strong> was chosen over copy-on-write: at petabyte scale, rewriting files for every update cost more than reading delete files at query time.</li>
+<li><strong>Bucketing</strong> the base table by a hash of the primary key lets Spark parallelise upserts; writes are distributed by partition to limit small files.</li>
+<li>A <strong>bootstrap</strong> pipeline loads history once; maintenance jobs compact files and expire old snapshots. Delivery is at-least-once.</li>
+</ol>
+<h2 id="3-diagram">3. Diagram<a class="anchor" href="#3-diagram" title="Permanent link">#</a></h2>
+<pre class="mermaid">flowchart LR
+  DB[(MySQL / TiDB / KV store)] --&gt; CDC[Debezium / TiCDC]
+  CDC --&gt; K[(Kafka)]
+  K --&gt; FL[Flink]
+  FL --&gt; LED[(Iceberg CDC table&lt;br/&gt;append-only ledger&lt;br/&gt;~5 min behind)]
+  LED --&gt; SP[Spark every 15-60 min&lt;br/&gt;dedupe latest per key&lt;br/&gt;MERGE INTO]
+  SP --&gt; BASE[(Iceberg base table&lt;br/&gt;merge-on-read&lt;br/&gt;bucketed by PK hash)]
+  BOOT[Bootstrap: one-off&lt;br/&gt;historical load] --&gt; BASE
+  MAINT[Compaction and&lt;br/&gt;snapshot expiry] --&gt; BASE
+</pre>
+<h2 id="4-design-decisions-and-trade-offs">4. Design decisions and trade-offs<a class="anchor" href="#4-design-decisions-and-trade-offs" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Why</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two tables: ledger + base</td>
+<td>Ledger is fresh and replayable; base is easy to query</td>
+<td>Two tables to store and explain</td>
+</tr>
+<tr>
+<td>Periodic MERGE, not per-event</td>
+<td>Batching changes makes merges efficient</td>
+<td>Base table 15–60 min behind the ledger</td>
+</tr>
+<tr>
+<td>Merge-on-read</td>
+<td>Cheaper writes at PB scale</td>
+<td>Reads do extra work until compaction</td>
+</tr>
+<tr>
+<td>Bucket by PK hash</td>
+<td>Parallel upserts, predictable file layout</td>
+<td>Bucket count is hard to change later</td>
+</tr>
+<tr>
+<td>At-least-once delivery</td>
+<td>Simpler and robust</td>
+<td>Duplicates must be removed (dedupe before MERGE)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-implementation-challenges">5. Implementation challenges<a class="anchor" href="#5-implementation-challenges" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Duplicates and ordering.</strong> At-least-once means the same change can arrive twice; Spark keeps only the latest per key before merging.</li>
+<li><strong>Small files and delete files</strong> grow with merge-on-read; compaction and snapshot expiry must run continuously.</li>
+<li><strong>Schema evolution</strong> upstream: automated handling is listed as future work.</li>
+</ol>
+<p><strong>Results reported:</strong> latency from 24+ hours to as low as 15 minutes; only changed rows processed; lower infrastructure cost.</p>
+<h2 id="6-on-databricks">6. On Databricks<a class="anchor" href="#6-on-databricks" title="Permanent link">#</a></h2>
+<p>Same shape with Delta: land CDC into a bronze append-only table, then <strong>AUTO CDC</strong> or <code>foreachBatch</code> + MERGE into silver (Days 39, 53). Delta's <strong>deletion vectors</strong> are its merge-on-read: updates mark rows deleted instead of rewriting whole files, and <code>OPTIMIZE</code> / <code>REORG … APPLY (PURGE)</code> clean up (Day 33). Liquid clustering on the primary key plays the role of bucketing (Day 24).</p>
+<h2 id="7-interview-questions">7. Interview questions<a class="anchor" href="#7-interview-questions" title="Permanent link">#</a></h2>
+<p><strong>🟢 1. Copy-on-write vs merge-on-read: what's the difference?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Copy-on-write rewrites the whole data file containing a changed row at write time: slower writes, fastest reads. Merge-on-read writes a small delete/update marker and combines it with the data at read time: fast writes, reads do a bit more work until compaction. Delta's deletion vectors are a merge-on-read approach.</p>
+</details>
+<p><strong>🟡 2. Why keep an append-only CDC table as well as the merged base table?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>The ledger is cheap to write, near real time, and a full history you can replay to rebuild the base table after a bug or to answer "what did this row look like at time T". The base table is what most users query. Separating them keeps ingestion fast and merges efficient.</p>
+</details>
+<p><strong>🟡 3. Your MERGE fails with "multiple source rows matched the same target row". Why, here?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>The batch contains several changes for the same key (normal for CDC). Deduplicate first: keep the latest per key by commit position or timestamp (<code>ROW_NUMBER()</code> or <code>QUALIFY</code>), then merge. Pinterest's Spark step does exactly this.</p>
+</details>
+<p><strong>🔴 4. Design ingestion of 2,000 MySQL tables into a lakehouse with 15-minute freshness and deletes.</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>CDC per database into Kafka; one config entry per table (key, sequence column, target) driving a generic job; bronze ledger per table; a scheduled merge every 15 minutes that dedupes and applies upserts and deletes; clustering on the key; continuous compaction; bootstrap from snapshots; freshness and row-count reconciliation per table; schema-change detection that alerts or evolves safely.</p>
+</details>
+<p><strong>🧩 5. The base table's queries get slower every day, though data volume barely grows. Why?</strong></p>
+<details>
+<summary>Model answer</summary>
+<p>Merge-on-read debt: delete files or deletion vectors pile up, plus small files from frequent merges, so every read combines more pieces. Run compaction (OPTIMIZE / rewrite data files), purge deleted rows, expire old snapshots, and schedule this maintenance (or rely on predictive optimization for managed Delta tables).</p>
+</details>
+<div class="foot">Generated from <a href="../../../curriculum/case-studies/CS-09-pinterest-cdc.md">curriculum/case-studies/CS-09-pinterest-cdc.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
+</main></div>
+<script>
+(function(){
+  const KEY='navOpen', HKEY='navHidden';
+  const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+  const lstore={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const secs=[...document.querySelectorAll('nav.side details.navsec')];
+  // Collapsed by default; sections you open stay open while you browse in this tab.
+  let open=[]; try{open=JSON.parse(store.get(KEY)||'[]')}catch(e){}
+  secs.forEach(d=>{ if(open.includes(d.dataset.sec)) d.open=true;
+    d.addEventListener('toggle',()=>{ if(q.value) return;
+      store.set(KEY,JSON.stringify(secs.filter(x=>x.open).map(x=>x.dataset.sec))); }); });
+  document.getElementById('expandall').onclick=()=>secs.forEach(d=>d.open=true);
+  document.getElementById('collapseall').onclick=()=>secs.forEach(d=>d.open=false);
+  // Filter: show matching pages and open their sections; clearing restores the previous state.
+  const q=document.getElementById('q'); let saved=null;
+  q.addEventListener('input',()=>{
+    const v=q.value.toLowerCase().trim();
+    if(v && !saved) saved=secs.map(d=>d.open);
+    secs.forEach((d,i)=>{ let hit=0;
+      d.querySelectorAll('li').forEach(li=>{const m=!v||li.textContent.toLowerCase().includes(v)||d.dataset.sec.toLowerCase().includes(v); li.style.display=m?'':'none'; if(m)hit++;});
+      d.style.display=(!v||hit)?'':'none';
+      if(v) d.open=hit>0; else if(saved) d.open=saved[i]; });
+    if(!v) saved=null; });
+  document.querySelectorAll('nav.side ul.scroll a.current').forEach(a=>{const u=a.closest('ul');u.scrollTop=a.offsetTop-u.offsetTop-60;});
+  // Hide / show the whole panel (remembered across pages).
+  if(lstore.get(HKEY)==='1') document.body.classList.add('navhidden');
+  document.getElementById('navtoggle').onclick=()=>{
+    const h=document.body.classList.toggle('navhidden'); lstore.set(HKEY,h?'1':'0'); };
+})();
+</script>
+<script src="../../assets/sessions.js"></script><script src="../../assets/tracker.js"></script><script src="../../assets/diagram.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.querySelectorAll('pre code').forEach(el=>{if(!el.closest('pre.mermaid'))window.hljs&&hljs.highlightElement(el)});</script>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+mermaid.initialize({startOnLoad:false,theme:window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'default'});
+await mermaid.run({querySelector:'pre.mermaid'}).catch(e=>console.error(e));
+if (window.enhanceDiagrams) window.enhanceDiagrams();</script>
+</body></html>
