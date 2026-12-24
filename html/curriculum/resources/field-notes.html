@@ -183,9 +183,9 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 </tr>
 <tr>
 <td>14</td>
-<td>From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course</td>
-<td>1–4, 6, 10, 12</td>
-<td>Days 11, 12, 40, 43, 67, 68, 78, 81</td>
+<td>From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck</td>
+<td>1–12</td>
+<td>Days 11, 12, 40, 43, 67, 68, 78, 81; <a href="../interview-question-log.html">question log</a></td>
 </tr>
 </tbody>
 </table>
@@ -878,7 +878,7 @@ t = time.perf_counter(); pd.read_parquet(&quot;sales.parquet&quot;, columns=[&qu
 <p>Most of this is platform-independent: incremental over full rebuilds (Weeks 5–6), quality checks before dashboards (Day 6, Week 8), and modelling business entities is exactly what Unity Ontology (<a href="#131-unity-ontology-the-context-layer-for-agents">13.1</a>) brings to Databricks. Foundry itself isn't in the course; the FDE angle is in the <a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/TIPS.html#from-posts-you-shared">AI FDE tips</a>.</p>
 <hr />
 <h2 id="14-from-posts-december-2026-batch-4">14. From posts (December 2026, batch 4)<a class="anchor" href="#14-from-posts-december-2026-batch-4" title="Permanent link">#</a></h2>
-<p>One post you shared on 24 December 2026. A Zepto "We're hiring | Data Engineer" post sat under it in the screenshot, but it was cut off after the title, so there is no JD to log.</p>
+<p>Posts you shared on 24 December 2026. A Zepto "We're hiring | Data Engineer" post sat under it in the screenshot, but it was cut off after the title, so there is no JD to log.</p>
 <h3 id="141-fifteen-fundamentals-that-ai-coding-doesnt-replace">14.1 Fifteen fundamentals that AI coding doesn't replace<a class="anchor" href="#141-fifteen-fundamentals-that-ai-coding-doesnt-replace" title="Permanent link">#</a></h3>
 <p><strong>The post</strong> (Vu Trinh, who writes the free <a href="https://vutr.substack.com/">VuTrinh. newsletter</a> on data engineering internals): <em>"If you're a data engineer drowning in AI coding, learn these in your free time to get back to being human"</em>, followed by a list of one-line reasons, with an extra challenge to learn them without AI.</p>
 <p><strong>What it means:</strong> it's the same point as <a href="#136-what-not-to-hand-over-to-ai">13.6</a>. AI writes the code fastest when you already know <em>why</em> the data sits where it does; the list is a map of the layers underneath your PySpark. Use it as a checklist: for each item, can you explain it in two minutes without notes?</p>
@@ -969,6 +969,70 @@ t = time.perf_counter(); pd.read_parquet(&quot;sales.parquet&quot;, columns=[&qu
 </tbody>
 </table>
 <p><strong>Talking point:</strong> "Our tables are Delta, which is Parquet files plus a transaction log in object storage; Spark reads them into Arrow-like columnar batches, so column pruning and statistics decide most of the cost." One sentence that touches four items on the list shows you see the stack, not just the API.</p>
+<h3 id="142-a-100-question-databricks-interview-deck">14.2 A 100-question Databricks interview deck<a class="anchor" href="#142-a-100-question-databricks-interview-deck" title="Permanent link">#</a></h3>
+<p><strong>The post:</strong> a 20-page deck, <em>Databricks Interview Q&amp;A, Data Engineer Edition 2026</em> (Shrey Gupta, prepnplaced.com): 100 questions over platform and cost, Spark, joins and AQE, Delta internals, MERGE, maintenance, liquid clustering, medallion, Auto Loader, streaming, Lakeflow pipelines, CDC and SCD2, Unity Catalog, Jobs and CI/CD, a coding round, scenarios and a rapid-fire round. The deck is the author's work, so the course maps its questions to days instead of copying the answers: see the seven "Databricks Interview Q&amp;A deck" rows in the <a href="../interview-question-log.html#question-lists-from-interview-reports-december-2026">question log</a>.</p>
+<p><strong>What it means:</strong> the deck is a good self-test for Weeks 1–11. Its answers match the course, and the 2026 names it uses (Lakeflow pipelines and Jobs, Declarative Automation Bundles, AUTO CDC, Git folders) are the ones in <a href="#1-databricks-product-names-in-2026">field note 1</a>. Checking it against the course found eleven topics the syllabus didn't name, now added to the days where they belong:</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Account vs workspace vs metastore</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>QUALIFY</code> for the latest row per key</td>
+<td>8</td>
+</tr>
+<tr>
+<td>The disk cache vs <code>cache()</code></td>
+<td>19</td>
+</tr>
+<tr>
+<td><a href="https://docs.databricks.com/aws/en/optimizations/predictive-optimization">Predictive optimization</a> and when you still run <code>ANALYZE TABLE</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td>All-purpose vs jobs compute vs SQL warehouse; standard vs dedicated access mode</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Row-level concurrency (deletion vectors + row tracking)</td>
+<td>29</td>
+</tr>
+<tr>
+<td><a href="https://docs.databricks.com/aws/en/delta/vacuum">VACUUM FULL vs LITE</a>, the 0-hour retention trap, <code>UNDROP TABLE</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td>Lakeflow Connect managed connectors vs Auto Loader</td>
+<td>36</td>
+</tr>
+<tr>
+<td><a href="https://docs.databricks.com/aws/en/ldp/cdc">AUTO CDC FROM SNAPSHOT</a> for sources with no change feed</td>
+<td>53</td>
+</tr>
+<tr>
+<td>Migrating Hive metastore tables to Unity Catalog</td>
+<td>71</td>
+</tr>
+<tr>
+<td><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policies">ABAC policies</a> on governed tags</td>
+<td>72</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Three answers to sharpen when you practise:</strong></p>
+<ul>
+<li><em>"When should you cache?"</em> On serverless compute (what Free Edition runs) <code>cache()</code> and <code>persist()</code> aren't the tool; the disk cache and Delta's file statistics do that work. Say which compute you mean before answering.</li>
+<li><em>"Default shuffle partitions?"</em> 200 is the open-source default. Add that AQE coalesces them at runtime and that serverless tunes them for you, so the number rarely matters on Databricks.</li>
+<li><em>"Rerun everything after task 7 of 9 failed?"</em> Repair run is the answer, but only because the tasks are idempotent. Lead with that condition, as Day 34's rerun test does.</li>
+</ul>
+<p><strong>How to use it:</strong> the deck's own advice is right: pick five questions, answer them aloud without notes, and the ones you stumble on are tomorrow's review. Do it on each Day 7 review from Week 3 to Week 11.</p>
 <div class="foot">Generated from <a href="../../../curriculum/resources/field-notes.md">curriculum/resources/field-notes.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>
 <script>

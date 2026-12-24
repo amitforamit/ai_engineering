@@ -117,7 +117,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td><a href="phase-1-data-engineering/week-01-foundations/day-001-lakehouse-and-databricks.html">1</a></td>
 <td>The lakehouse and the Databricks platform</td>
-<td>Warehouse vs lake vs lakehouse; control vs compute plane; serverless; Unity Catalog's catalog.schema.table; volumes; managed vs external</td>
+<td>Warehouse vs lake vs lakehouse; control vs compute plane; account vs workspace vs metastore; serverless; Unity Catalog's catalog.schema.table; volumes; managed vs external</td>
 <td>Set up Free Edition; create schema + volume; upload a CSV; query it with SQL; create your first table</td>
 <td>"What is a lakehouse?", "Where does my data physically live?"</td>
 </tr>
@@ -183,7 +183,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>8</td>
 <td>Window functions in Spark</td>
-<td>Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE)</td>
+<td>Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key</td>
 <td>Top-N per group, latest record per key, running revenue, in SQL and PySpark</td>
 <td>Top-N, dedupe, "second-highest salary" (RQ-001)</td>
 </tr>
@@ -277,7 +277,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>19</td>
 <td>Memory, spill and caching</td>
-<td>Executor memory regions; spill; cache/persist (classic vs serverless); lineage and checkpointing</td>
+<td>Executor memory regions; spill; cache/persist (classic vs serverless); the disk cache, which already keeps remote Parquet on local SSD; lineage and checkpointing</td>
 <td>Cause and fix a spill locally; cache vs no cache</td>
 <td>"Your job spills to disk: what now?"</td>
 </tr>
@@ -322,7 +322,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>23</td>
 <td>Small files and OPTIMIZE</td>
-<td>Why small files hurt; OPTIMIZE; optimized writes; auto-compaction; target file size</td>
+<td>Why small files hurt; OPTIMIZE; optimized writes; auto-compaction; target file size; predictive optimization (OPTIMIZE, VACUUM and ANALYZE run for you on Unity Catalog managed tables); when you still run ANALYZE TABLE</td>
 <td>Generate 5,000 tiny files; compact; compare query times</td>
 <td>"Too many small files: impact and fix"</td>
 </tr>
@@ -336,7 +336,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>25</td>
 <td>Compute and cost</td>
-<td>Serverless vs classic; Photon; DBUs; autoscaling; spot instances; cost attribution; <strong>when not to use Spark</strong> (DuckDB, Polars, warehouse SQL for data that fits one machine)</td>
+<td>Serverless vs classic; all-purpose vs jobs compute vs SQL warehouse; standard vs dedicated access mode; Photon; DBUs; autoscaling; spot instances; cost attribution; <strong>when not to use Spark</strong> (DuckDB, Polars, warehouse SQL for data that fits one machine)</td>
 <td>Read billing system tables; estimate a job's cost; process a 500 MB CSV with DuckDB and compare with a serverless Spark job</td>
 <td>"How do you reduce Databricks cost?", "500 MB CSV every morning" (<a href="interview-question-log.html#rq-013--process-a-500-mb-csv-every-morning-with-pyspark">RQ-013</a>)</td>
 </tr>
@@ -381,7 +381,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>29</td>
 <td>Transaction log internals</td>
-<td>Commits, checkpoints, optimistic concurrency, isolation levels, conflict exceptions</td>
+<td>Commits, checkpoints, optimistic concurrency, isolation levels, conflict exceptions; row-level concurrency (deletion vectors + row tracking)</td>
 <td>Read <code>_delta_log</code> JSON; cause a write conflict</td>
 <td>"How does Delta guarantee ACID?"</td>
 </tr>
@@ -409,7 +409,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>33</td>
 <td>Time travel, VACUUM, clones, Change Data Feed</td>
-<td>Retention; RESTORE; deletion vectors; shallow vs deep clone; CDF</td>
+<td>Retention; RESTORE; deletion vectors (and <code>REORG TABLE … APPLY (PURGE)</code>); VACUUM FULL vs LITE and why 0-hour retention is dangerous; UNDROP TABLE; shallow vs deep clone; CDF</td>
 <td>Recover from a bad write; feed a downstream table from CDF</td>
 <td>"Recover from a bad write", "What is CDF?"</td>
 </tr>
@@ -447,7 +447,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>36</td>
 <td>Ingestion patterns</td>
-<td>Full vs incremental vs CDC; watermark tables; COPY INTO; idempotency</td>
+<td>Full vs incremental vs CDC; watermark tables; COPY INTO; Lakeflow Connect managed connectors vs Auto Loader; idempotency</td>
 <td>Watermark-based incremental load with MERGE</td>
 <td>"Full vs incremental load"</td>
 </tr>
@@ -600,7 +600,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>53</td>
 <td>Auto CDC (apply_changes)</td>
-<td>SCD1/SCD2; <code>sequence_by</code>; deletes; out-of-order events</td>
+<td>SCD1/SCD2; <code>sequence_by</code>; deletes; out-of-order events; AUTO CDC FROM SNAPSHOT for sources with no change feed</td>
 <td>Course Lab 6</td>
 <td>"apply_changes vs a hand-written MERGE"</td>
 </tr>
@@ -692,8 +692,8 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <p>🏗️ <strong>System design SD-11:</strong> <a href="system-design/README.html#catalog">Hospital data platform with patient data</a> (~10 min/day, Mon–Sun)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 71 | Unity Catalog deep dive | Securables, privileges and inheritance, ownership, external locations, storage credentials | Design a catalog layout for dev/prod | "How does UC security work?" |
-| 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification | ☁️ A6: external locations, storage credentials, row filters + masks on real Unity Catalog | "Row-level security" |
+| 71 | Unity Catalog deep dive | Securables, privileges and inheritance, ownership, external locations, storage credentials; migrating Hive metastore tables to Unity Catalog (inventory, SYNC external tables, deep clone managed ones, move in waves) | Design a catalog layout for dev/prod | "How does UC security work?" |
+| 72 | Fine-grained access | Row filters, column masks, dynamic views, tags, PII classification; ABAC policies on governed tags (one rule for many tables) | ☁️ A6: external locations, storage credentials, row filters + masks on real Unity Catalog | "Row-level security" |
 | 73 | Lineage, audit, system tables | Lineage; audit logs; billing, job and pipeline system tables | ☁️ A7: dashboard of your own Azure spend from <code>system.billing</code> tables + Cost Management | "Who changed this table?" |
 | 74 | Sharing and federation | OpenSharing (formerly Delta Sharing); Lakehouse Federation (PostgreSQL, Oracle, Snowflake as sources); clean rooms (concept) | Share a table; federate a query against a PostgreSQL source | "Multi-cloud data access" |
 | 75 | Compliance | GDPR deletes (DELETE + VACUUM); retention; encryption; secrets | Right-to-be-forgotten runbook | "Securing PII" |

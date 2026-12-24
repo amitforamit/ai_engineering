@@ -19,7 +19,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 11 | Startup ideas that fit your skills | — | Optional |
 | 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
 | 13 | From posts (December 2026, batch 3): Unity Ontology, async report queues, when not to use Spark (DuckDB), the stuck last task, replaceWhere, what not to hand to AI, TOON, persistent agents, pricing by tokens, the slow MERGE, Databricks → Fabric, career signals, Palantir Foundry | 1, 3–5, 12, 19–22 | RQ-013, Days 5, 22, 25, 30, 82, 135, 152 |
-| 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course | 1–4, 6, 10, 12 | Days 11, 12, 40, 43, 67, 68, 78, 81 |
+| 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck | 1–12 | Days 11, 12, 40, 43, 67, 68, 78, 81; [question log](../interview-question-log.md) |
 
 ---
 
@@ -487,7 +487,7 @@ Most of this is platform-independent: incremental over full rebuilds (Weeks 5–
 
 ## 14. From posts (December 2026, batch 4)
 
-One post you shared on 24 December 2026. A Zepto "We're hiring | Data Engineer" post sat under it in the screenshot, but it was cut off after the title, so there is no JD to log.
+Posts you shared on 24 December 2026. A Zepto "We're hiring | Data Engineer" post sat under it in the screenshot, but it was cut off after the title, so there is no JD to log.
 
 ### 14.1 Fifteen fundamentals that AI coding doesn't replace
 
@@ -514,3 +514,31 @@ One post you shared on 24 December 2026. A Zepto "We're hiring | Data Engineer" 
 | Rust: safer code | Not in the course. Rust matters to you as the language behind tools you already use (Polars, delta-rs, uv, Ruff), not as something to write | Left out |
 
 **Talking point:** "Our tables are Delta, which is Parquet files plus a transaction log in object storage; Spark reads them into Arrow-like columnar batches, so column pruning and statistics decide most of the cost." One sentence that touches four items on the list shows you see the stack, not just the API.
+
+### 14.2 A 100-question Databricks interview deck
+
+**The post:** a 20-page deck, *Databricks Interview Q&A, Data Engineer Edition 2026* (Shrey Gupta, prepnplaced.com): 100 questions over platform and cost, Spark, joins and AQE, Delta internals, MERGE, maintenance, liquid clustering, medallion, Auto Loader, streaming, Lakeflow pipelines, CDC and SCD2, Unity Catalog, Jobs and CI/CD, a coding round, scenarios and a rapid-fire round. The deck is the author's work, so the course maps its questions to days instead of copying the answers: see the seven "Databricks Interview Q&A deck" rows in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026).
+
+**What it means:** the deck is a good self-test for Weeks 1–11. Its answers match the course, and the 2026 names it uses (Lakeflow pipelines and Jobs, Declarative Automation Bundles, AUTO CDC, Git folders) are the ones in [field note 1](#1-databricks-product-names-in-2026). Checking it against the course found eleven topics the syllabus didn't name, now added to the days where they belong:
+
+| Topic | Day |
+|---|---|
+| Account vs workspace vs metastore | 1 |
+| `QUALIFY` for the latest row per key | 8 |
+| The disk cache vs `cache()` | 19 |
+| [Predictive optimization](https://docs.databricks.com/aws/en/optimizations/predictive-optimization) and when you still run `ANALYZE TABLE` | 23 |
+| All-purpose vs jobs compute vs SQL warehouse; standard vs dedicated access mode | 25 |
+| Row-level concurrency (deletion vectors + row tracking) | 29 |
+| [VACUUM FULL vs LITE](https://docs.databricks.com/aws/en/delta/vacuum), the 0-hour retention trap, `UNDROP TABLE` | 33 |
+| Lakeflow Connect managed connectors vs Auto Loader | 36 |
+| [AUTO CDC FROM SNAPSHOT](https://docs.databricks.com/aws/en/ldp/cdc) for sources with no change feed | 53 |
+| Migrating Hive metastore tables to Unity Catalog | 71 |
+| [ABAC policies](https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policies) on governed tags | 72 |
+
+**Three answers to sharpen when you practise:**
+
+- *"When should you cache?"* On serverless compute (what Free Edition runs) `cache()` and `persist()` aren't the tool; the disk cache and Delta's file statistics do that work. Say which compute you mean before answering.
+- *"Default shuffle partitions?"* 200 is the open-source default. Add that AQE coalesces them at runtime and that serverless tunes them for you, so the number rarely matters on Databricks.
+- *"Rerun everything after task 7 of 9 failed?"* Repair run is the answer, but only because the tasks are idempotent. Lead with that condition, as Day 34's rerun test does.
+
+**How to use it:** the deck's own advice is right: pick five questions, answer them aloud without notes, and the ones you stumble on are tomorrow's review. Do it on each Day 7 review from Week 3 to Week 11.
