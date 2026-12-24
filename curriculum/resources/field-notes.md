@@ -597,7 +597,7 @@ Watch each one in the week it belongs to, not as a binge: they're listed again i
 
 ### 14.7 Fifteen engineering case studies, read one a day
 
-**The post** (José Siles) lists 15 company engineering write-ups to read one a day. Here are the originals instead of the post's short links, and the course week each one belongs to. Read each in the week shown and ask the system-design question: what was the constraint, what did they choose, what did it cost?
+**The post** (José Siles) lists 15 company engineering write-ups to read one a day. Here are the originals instead of the post's short links, and the course week each one belongs to. Read each in the week shown and ask the system-design question: what was the constraint, what did they choose, what did it cost? Each one is now a full study page (explanation, diagram, trade-offs, challenges, interview questions) in [🏢 company case studies](../case-studies/README.md).
 
 | Case study | Original | Week |
 |---|---|---|
