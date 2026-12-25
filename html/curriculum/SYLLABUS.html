@@ -329,7 +329,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>24</td>
 <td>Data skipping and clustering</td>
-<td>File statistics; partitioning vs Z-order vs liquid clustering; sargable filters; stats on the first 32 columns</td>
+<td>File statistics; partitioning vs Z-order vs liquid clustering; search optimization for needle-in-a-haystack text lookups (<code>search_substring</code>, <code>search_word</code>; <a href="resources/field-notes.html#1510-search-optimization-text-lookups-without-elasticsearch">field note</a>); sargable filters; stats on the first 32 columns</td>
 <td>Cluster a table; compare files pruned in the query profile</td>
 <td>"Billion-row table, 10 rows, slow" (RQ-003)</td>
 </tr>
@@ -683,7 +683,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 |---|---|---|---|---|
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
 | 65 | Orchestration patterns | Backfills, for-each and conditional tasks; <strong>metadata-driven pipelines</strong> (a control table lists sources, a for-each task runs one parameterised notebook per row); run-if, SLAs and alerts; <strong>Airflow basics</strong> (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (<code>DatabricksRunNowOperator</code>, <code>DatabricksWorkflowTaskGroup</code>); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
-| 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
+| 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy; local development from VS Code (Databricks extension + CLI); what Terraform owns vs what bundles own (<a href="resources/jd-coverage-map.html#jd-05--suvinix-tech-forward-deployed-engineer-recruiter-post">JD-05 Q13</a>) | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
 | 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests; design patterns that make pipelines testable (pure transform functions, pass the SparkSession in, a factory for sources) | Unit-test Project 1 transformations | "How do you test PySpark?" |
 | 68 | CI/CD | GitHub Actions; promotion; rollback; secrets; Docker and Kubernetes basics (what serverless hides, when a team still needs containers) | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
 | 69 | Lab | Bundle + job + tests + CI for Project 1, end to end | |
@@ -789,7 +789,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-1920-agents">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a> · <a href="resources/field-notes.html#123-trusted-data-for-ai-agents">trusted data for agents</a>
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 127 | What is an agent? | Tool calling; ReAct loop; workflows vs agents (when <em>not</em> to use agents) | Minimal tool-calling loop | "Agent vs workflow" |
+| 127 | What is an agent? | Tool calling; ReAct loop; workflows vs agents (when <em>not</em> to use agents); stopping conditions (step and token budgets, so it can't loop all night: <a href="interview-question-log.html#rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails">RQ-017</a>) | Minimal tool-calling loop | "Agent vs workflow" |
 | 128 | Tools | Unity Catalog functions as tools; tool design (descriptions, schemas, idempotency, safety); trusted data for agents (freshness and quality status in tool results, metric views for business definitions, table/column comments) | Three UC tools, one returning a data-freshness flag | "Designing tools for agents" |
 | 129 | Agent Framework | Authoring interfaces; LangGraph agents; logging with MLflow | First Databricks agent | "Building agents on Databricks" |
 | 130 | LangGraph deep dive | State, nodes, edges, conditional routing, checkpoints | Graph agent (uses your bootcamp folder) | LangGraph questions |

@@ -261,6 +261,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>🟡</td>
 <td><a href="SYLLABUS.html#week-17--rag-applications">W17</a> · Days 115, 135, 152</td>
 </tr>
+<tr>
+<td>RQ-017</td>
+<td>Your agent is in production: what happens when a tool call fails, how does it recover midway, how do you stop it looping, who finds out when it's wrong?</td>
+<td>LinkedIn post on agent interview follow-ups</td>
+<td>Production agents</td>
+<td>🔴</td>
+<td><a href="SYLLABUS.html#week-19--agents-i">W19</a> · Days 127, 128, 130, 137, 124</td>
+</tr>
 </tbody>
 </table>
 <p>Earlier questions from your LinkedIn screenshots (80+) are already answered in the <a href="../01-data-engineering/interview-prep/02-question-bank.html">question bank</a>, and each lesson links the relevant ones.</p>
@@ -483,6 +491,18 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 **Follow-ups they may ask:** <list>
 -->
 
+<h3 id="rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails">RQ-017 · Your agent is in production: what happens when a tool call fails?<a class="anchor" href="#rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Source:</strong> LinkedIn post on agent interview follow-ups (Dec 2026): a candidate who'd built three agent demos couldn't answer them</li>
+<li><strong>Level / topic / day:</strong> 🔴 Advanced · Production agents · Days 127, 128, 130, 137 (monitoring: Day 124)</li>
+<li><strong>Question:</strong> "How many of your agents are in production? What happens when a tool call fails? How does the agent recover midway? How do you stop it looping all night? Who finds out when it gives a wrong answer?"</li>
+</ul>
+<p><strong>Model answer:</strong> treat the agent as a distributed system with a model in the loop.
+1. <strong>Tool fails:</strong> tools return structured errors instead of raising (<code>{"error": "timeout", "retryable": true}</code>), so the model can choose to retry, use another tool or tell the user. The <em>code</em> retries transient errors with backoff a fixed number of times; the model never decides to retry forever. Tools that change things are idempotent (a request ID, or MERGE rather than INSERT), so a retry can't apply a change twice (Day 128).
+2. <strong>Recover midway:</strong> keep state in a checkpoint after every step (LangGraph checkpointer, or a Delta / Lakebase table), so a crashed or restarted run resumes from the last completed step instead of starting again. Steps that touched the outside world are recorded, so they aren't repeated (Day 130).
+3. <strong>Stop loops:</strong> hard limits outside the model: maximum steps, maximum tokens or cost per run, a wall-clock timeout, and detection of the same tool call with the same arguments repeating. When a limit is hit, the run stops, saves its state and hands over to a person (Days 127, 137).
+4. <strong>Wrong answers:</strong> trace every run (MLflow tracing), run online evaluation with judges and rules on a sample of production traffic, collect user feedback, and alert on drops. Risky actions need human approval before they happen, not after (Days 124, 137).</p>
+<p><strong>Follow-ups:</strong> "What do you log?" (inputs, every tool call and result, tokens, latency, the final answer, the version of prompt and model) · "How do you test it before release?" (an eval set of real tasks including failure cases, rerun on every prompt or model change; Week 18) · "What's your answer if none are in production?" (say so, then explain what you <em>would</em> need before shipping: limits, checkpoints, tracing, evals and an approval step).</p>
 <h3 id="rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history">RQ-016 · A chat reaches message 200: how do you manage conversation history?<a class="anchor" href="#rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>Source:</strong> LinkedIn post about an HCLTech GenAI Engineer interview (Dec 2026)</li>

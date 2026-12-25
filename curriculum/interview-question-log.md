@@ -33,6 +33,7 @@ Real questions from interviews you or your network attend go here. Each one gets
 | RQ-014 | Top 3 customers by monthly transaction value | HSBC DE, 4 yrs, round 1 (LinkedIn post) | Window functions | 🟡 | [W2](SYLLABUS.md#week-2--spark-sql-semi-structured-data-and-tricky-types) · Day 8 |
 | RQ-015 | Why can increasing Spark partitions sometimes make a job slower? | HSBC DE follow-up (LinkedIn post) | Partition sizing | 🧩 | [W3](SYLLABUS.md#week-3--spark-internals-how-your-code-actually-runs) · Day 16 |
 | RQ-016 | A chat reaches message 200 and every reply gets slower and costlier: how do you manage conversation history? | HCLTech GenAI Engineer (LinkedIn post) | Context management / LLM cost | 🟡 | [W17](SYLLABUS.md#week-17--rag-applications) · Days 115, 135, 152 |
+| RQ-017 | Your agent is in production: what happens when a tool call fails, how does it recover midway, how do you stop it looping, who finds out when it's wrong? | LinkedIn post on agent interview follow-ups | Production agents | 🔴 | [W19](SYLLABUS.md#week-19--agents-i) · Days 127, 128, 130, 137, 124 |
 
 Earlier questions from your LinkedIn screenshots (80+) are already answered in the [question bank](../01-data-engineering/interview-prep/02-question-bank.md), and each lesson links the relevant ones.
 
@@ -108,6 +109,19 @@ Full question lists shared in posts (NTT DATA rounds, "Microsoft keeps asking", 
 
 **Follow-ups they may ask:** <list>
 -->
+
+### RQ-017 · Your agent is in production: what happens when a tool call fails?
+- **Source:** LinkedIn post on agent interview follow-ups (Dec 2026): a candidate who'd built three agent demos couldn't answer them
+- **Level / topic / day:** 🔴 Advanced · Production agents · Days 127, 128, 130, 137 (monitoring: Day 124)
+- **Question:** "How many of your agents are in production? What happens when a tool call fails? How does the agent recover midway? How do you stop it looping all night? Who finds out when it gives a wrong answer?"
+
+**Model answer:** treat the agent as a distributed system with a model in the loop.
+1. **Tool fails:** tools return structured errors instead of raising (`{"error": "timeout", "retryable": true}`), so the model can choose to retry, use another tool or tell the user. The *code* retries transient errors with backoff a fixed number of times; the model never decides to retry forever. Tools that change things are idempotent (a request ID, or MERGE rather than INSERT), so a retry can't apply a change twice (Day 128).
+2. **Recover midway:** keep state in a checkpoint after every step (LangGraph checkpointer, or a Delta / Lakebase table), so a crashed or restarted run resumes from the last completed step instead of starting again. Steps that touched the outside world are recorded, so they aren't repeated (Day 130).
+3. **Stop loops:** hard limits outside the model: maximum steps, maximum tokens or cost per run, a wall-clock timeout, and detection of the same tool call with the same arguments repeating. When a limit is hit, the run stops, saves its state and hands over to a person (Days 127, 137).
+4. **Wrong answers:** trace every run (MLflow tracing), run online evaluation with judges and rules on a sample of production traffic, collect user feedback, and alert on drops. Risky actions need human approval before they happen, not after (Days 124, 137).
+
+**Follow-ups:** "What do you log?" (inputs, every tool call and result, tokens, latency, the final answer, the version of prompt and model) · "How do you test it before release?" (an eval set of real tasks including failure cases, rerun on every prompt or model change; Week 18) · "What's your answer if none are in production?" (say so, then explain what you *would* need before shipping: limits, checkpoints, tracing, evals and an approval step).
 
 ### RQ-016 · A chat reaches message 200: how do you manage conversation history?
 - **Source:** LinkedIn post about an HCLTech GenAI Engineer interview (Dec 2026)

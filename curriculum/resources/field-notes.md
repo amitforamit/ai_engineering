@@ -20,7 +20,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
 | 13 | From posts (December 2026, batch 3): Unity Ontology, async report queues, when not to use Spark (DuckDB), the stuck last task, replaceWhere, what not to hand to AI, TOON, persistent agents, pricing by tokens, the slow MERGE, Databricks → Fabric, career signals, Palantir Foundry | 1, 3–5, 12, 19–22 | RQ-013, Days 5, 22, 25, 30, 82, 135, 152 |
 | 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck; five production postmortems; interview gaps at 3–7 years; Stanford agent lectures; 15 engineering case studies; on-prem ingestion; DuckDB 2.0; a systems reading list; reproducible models | 1–24 | Days 11, 12, 40, 43, 67, 68, 78, 81; [question log](../interview-question-log.md) |
-| 15 | From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites; GCCs in India (unverified); two interview reports (incl. Mastercard); DuckDB on Athena; ClickHouse real-time pipeline; tables to ontology and Databricks' funding; who validates what agents build | 2–7, 12, 17–20, 26 | Days 8, 12, 27, 30, 33, 81, 115, 136, Week 26; [question log](../interview-question-log.md) |
+| 15 | From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites; GCCs in India (unverified); two interview reports (incl. Mastercard); DuckDB on Athena; ClickHouse real-time pipeline; tables to ontology and Databricks' funding; who validates what agents build; search optimization; agents in production; Polars CLI; VS Code to a scheduled job; an FDE JD (JD-05) | 2–7, 12, 17–20, 26 | Days 8, 12, 24, 64, 66, 127, 27, 30, 33, 81, 115, 136, Week 26; [question log](../interview-question-log.md) |
 
 ---
 
@@ -754,3 +754,39 @@ On Databricks the same shape is Kafka → Structured Streaming / Lakeflow pipeli
 **The post** (author not visible): picture development, testing, deployment and monitoring agents running the whole data stack. Someone still has to check that the design meets the business need, that integrity, partitioning, performance and security are right, that the right data flows, and that quality, lineage and governance hold. Generating something that *runs* isn't the same as it being *correct*. The author expects smaller teams with higher expectations, less hand-coding, more weight on architecture, governance and quality, and engineers acting as orchestrators and reviewers of AI work.
 
 This matches [14.1](#141-fifteen-fundamentals-that-ai-coding-doesnt-replace), [14.4](#144-four-gaps-that-sink-37-year-candidates) and the agent levels in [15.2](#152-six-levels-of-working-with-an-ai-coding-agent). The practical takeaway for interviews: describe **how you verify** generated work: reconciliation counts and sums (Day 180), data tests and expectations (Days 67, 51), reviewing the query plan, and checking access rules. That's the skill that becomes more valuable as more code is generated.
+
+### 15.10 Search optimization: text lookups without Elasticsearch
+
+**The post** (Ali Ghodsi, Databricks CEO): Databricks "will be able to" run very fast needle-in-a-haystack queries (find one IP address in security logs, or one span in a trace) on lakehouse data, a job that used to need OpenSearch or Elasticsearch. You enable search on a column and call `search_substring()` or `search_word()`.
+
+**What checks out** ([docs](https://docs.databricks.com/aws/en/optimizations/search-optimization), [Databricks blog](https://databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization)): the feature is **generally available** (the blog is dated 17 December 2026), so "will be able to" undersells it.
+- Enable it per column: `ALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION;` (`SUBSTRING` mode is the default; add `WORD` for whole words and phrases).
+- `SUBSTRING` mode speeds up `search_substring`, `contains`, `startswith`, `endswith`, `LIKE` and `ILIKE` for literal patterns of at least 5 characters. `WORD` mode speeds up `search_word` for words of at least 3 characters.
+- Requirements: Databricks Runtime 19 or above; a Unity Catalog **managed** Delta or Iceberg table with row tracking and predictive optimization on, and partitioned or clustered (a table that isn't partitioned or clustered by a date or timestamp must be 1 TB or less). Not for streaming tables, materialized views, or tables with row filters or column masks.
+- Predictive optimization builds the index in the background on serverless compute, billed to you. The "up to 95% lower latency" figure is Databricks' own.
+
+**How it works, in the course's terms:** it's data skipping for text. File statistics (min/max) can't tell you which files contain `ERR-2471`; a search index maps tokens to the files and rows that contain them, so the query reads only those files and then checks the matches. Learn it on **Day 24** next to liquid clustering. Interview angle: "Would you keep Elasticsearch for log search?" Answer with the trade-off: search optimization avoids copying logs into a second system and keeps Unity Catalog governance, but a dedicated search engine still wins for relevance ranking, fuzzy matching and sub-second interactive search for many users.
+
+### 15.11 Agents in production: the follow-up questions
+
+**The post** (Anita Kumari, ending with a free workshop promotion): a candidate says he has built three AI agents. "How many are in production?" Silence. Then: what happens when a tool call fails, how does it recover midway, how do you stop it looping all night, who finds out when it's wrong?
+
+These four questions are now [RQ-017](../interview-question-log.md#rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails) with a model answer, and stopping conditions are on Day 127. The lesson is the one in [15.2](#152-six-levels-of-working-with-an-ai-coding-agent): a demo shows the happy path; an interview for an agent role tests retries, checkpoints, limits, tracing and evaluation. Project 3 (Week 21) is where you build an agent you can answer these questions about.
+
+### 15.12 Polars from the command line
+
+**The post** (Khuyen Tran, CodeCut): `polars -c "SELECT * FROM 'foods.csv' WHERE cal > 200"` runs SQL on a CSV, Parquet or NDJSON file with no Python, so teammates who know SQL but not Python can use Polars.
+
+**What checks out:** Polars released a new CLI on 1 December 2026, a compiled Rust binary installed with `uv tool install polars-cli` (or downloaded from GitHub), with `-c` for the query and `--format csv` for output ([Polars announcement](https://polars.io/posts/announcing-agentic-polars-cli/)). It was designed partly for AI agents: exit codes, error messages with hints, and examples in `--help`. Delta Lake and Iceberg are planned, not there yet. (An older `polars-cli` repository was archived in 2025, so use the new one.)
+
+**For the course:** it sits with DuckDB in the single-machine toolbox ([13.3](#133-when-not-to-use-spark), [15.6](#156-duckdb-on-aws-athena-preview-and-the-emrredshift-plan)). Use either to check a file before it reaches the lakehouse (count rows, find bad values), and keep Spark for data that doesn't fit one machine.
+
+### 15.13 From VS Code to a scheduled Databricks job
+
+**The post** (author cut off; only slides 5 and 6 of 8 were in the screenshots): turn a laptop script into a daily Databricks job from VS Code: create a free account, install the Databricks extension and CLI, log in, check the connection, write the script (`requests.get(url).json()` → `spark.createDataFrame(rows)` → save a table), put it in a job defined in a small YAML file (task 1 runs the script, task 2 runs a pipeline that removes duplicates), deploy with one command, run it, then switch on the schedule. The point beginners miss: the laptop only sends the code. Databricks runs the job, calls the API and saves the data, so it still runs with the laptop closed.
+
+This is **Day 66** (Declarative Automation Bundles, deployed with `databricks bundle deploy`) and **Day 64** (Lakeflow Jobs: task dependencies, schedules). Two things to add when you build it: keep the API key in a secret scope, not in the script, and make the load idempotent (MERGE on a key, or overwrite the day's slice), so a rerun doesn't duplicate rows and the dedup step isn't hiding a bug.
+
+### 15.14 A Forward Deployed Engineer JD that is really a senior Databricks role
+
+A recruiter post for **Suvinix Tech** (5 FDE positions, 9+ years, Pan India) is logged as [JD-05](jd-coverage-map.md#jd-05--suvinix-tech-forward-deployed-engineer-recruiter-post). Despite the title, it asks for no agent or LLM work: Spark internals and Spark UI debugging, Databricks with Unity Catalog and Lakeflow Jobs, SQL and SCDs, streaming, cloud, Kafka, CI/CD with Terraform or bundles, and client-facing consulting. The title "FDE" now covers two different jobs: a customer-facing senior data engineer (this one), and an engineer who builds agentic AI for customers (the [AI FDE course](../../ai-fde-forward-deployed-engineer-agentic-ai-architect/COURSE-PLAN.md)). Read the skills, not the title. The recruiter's contact details are left out.
