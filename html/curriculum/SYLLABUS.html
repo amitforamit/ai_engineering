@@ -402,7 +402,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>32</td>
 <td>Schema enforcement and evolution</td>
-<td>mergeSchema; column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints</td>
+<td>mergeSchema (and what it won't fix: <a href="resources/field-notes.html#1517-a-new-column-breaks-the-delta-write">field note</a>); column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints</td>
 <td>Evolve a table safely; block bad data with constraints</td>
 <td>"A producer added a column"</td>
 </tr>
@@ -662,7 +662,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>61</td>
 <td>Reliability</td>
-<td>Idempotent reruns; inject late data; independent reconciliation job in levels (schema → counts → aggregates → row hashes), results stored per run</td>
+<td>Idempotent reruns; inject late data; independent reconciliation job in levels (schema → counts → aggregates → row hashes), results stored per run; the source behaviour tests don't know about (reversed transactions: <a href="resources/field-notes.html#1519-a-textbook-scd2-merge-that-was-still-wrong">field note</a>)</td>
 </tr>
 <tr>
 <td>62</td>
@@ -927,7 +927,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h1 id="phase-3--interview-readiness-weeks-2627">Phase 3 — Interview readiness (weeks 26–27)<a class="anchor" href="#phase-3--interview-readiness-weeks-2627" title="Permanent link">#</a></h1>
 <h2 id="week-26--portfolio-and-certifications">Week 26 — Portfolio and certifications<a class="anchor" href="#week-26--portfolio-and-certifications" title="Permanent link">#</a></h2>
 <p>🏗️ <strong>System design SD-26:</strong> <a href="system-design/README.html#catalog">Migrating Hadoop/Informatica and Oracle PL/SQL to Azure Databricks</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-2527-project-4-portfolio-mock-sprint">visual guides and repos</a> · <a href="resources/field-notes.html#10-market-signals-and-your-portfolio">portfolio advice</a> · <a href="resources/jd-coverage-map.html">JD coverage map and prep worksheet</a> · <a href="resources/field-notes.html#124-prepare-to-demonstrate-not-just-to-answer">prepare to demonstrate, not just answer</a> · <a href="resources/field-notes.html#153-five-volunteering-sites-for-real-ai-project-experience">volunteering sites for real AI projects</a> · <a href="resources/field-notes.html#154-gccs-opening-in-india-20262027-unverified">GCCs opening in India (unverified leads)</a> · 🏢 case studies: <a href="case-studies/CS-13-meta-ingestion-migration.html">CS-13</a>
+<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-2527-project-4-portfolio-mock-sprint">visual guides and repos</a> · <a href="resources/field-notes.html#10-market-signals-and-your-portfolio">portfolio advice</a> · <a href="resources/jd-coverage-map.html">JD coverage map and prep worksheet</a> · <a href="resources/field-notes.html#124-prepare-to-demonstrate-not-just-to-answer">prepare to demonstrate, not just answer</a> · <a href="resources/field-notes.html#153-five-volunteering-sites-for-real-ai-project-experience">volunteering sites for real AI projects</a> · <a href="resources/field-notes.html#154-gccs-opening-in-india-20262027-unverified">GCCs opening in India (unverified leads)</a> · <a href="resources/field-notes.html#1520-thirty-five-tips-for-junior-engineers-in-the-ai-era">35 tips for the AI era</a> · 🏢 case studies: <a href="case-studies/CS-13-meta-ingestion-migration.html">CS-13</a>
 | Day | Topic | Hands-on |
 |---|---|---|
 | 176 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |

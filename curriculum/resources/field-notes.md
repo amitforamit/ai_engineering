@@ -20,7 +20,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
 | 13 | From posts (December 2026, batch 3): Unity Ontology, async report queues, when not to use Spark (DuckDB), the stuck last task, replaceWhere, what not to hand to AI, TOON, persistent agents, pricing by tokens, the slow MERGE, Databricks → Fabric, career signals, Palantir Foundry | 1, 3–5, 12, 19–22 | RQ-013, Days 5, 22, 25, 30, 82, 135, 152 |
 | 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck; five production postmortems; interview gaps at 3–7 years; Stanford agent lectures; 15 engineering case studies; on-prem ingestion; DuckDB 2.0; a systems reading list; reproducible models | 1–24 | Days 11, 12, 40, 43, 67, 68, 78, 81; [question log](../interview-question-log.md) |
-| 15 | From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites; GCCs in India (unverified); two interview reports (incl. Mastercard); DuckDB on Athena; ClickHouse real-time pipeline; tables to ontology and Databricks' funding; who validates what agents build; search optimization; agents in production; Polars CLI; VS Code to a scheduled job; an FDE JD (JD-05) | 2–7, 12, 17–20, 26 | Days 8, 12, 24, 64, 66, 127, 27, 30, 33, 81, 115, 136, Week 26; [question log](../interview-question-log.md) |
+| 15 | From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites; GCCs in India (unverified); two interview reports (incl. Mastercard); DuckDB on Athena; ClickHouse real-time pipeline; tables to ontology and Databricks' funding; who validates what agents build; search optimization; agents in production; Polars CLI; VS Code to a scheduled job; an FDE JD (JD-05); 18 repeated questions with Python solutions; context layer vs semantic layer (Cube's test); mergeSchema; Delta layout; an SCD2 merge broken by source reversals; 35 tips for juniors | 2–7, 12, 17–20, 26 | Days 8, 12, 23, 24, 32, 61, 64, 66, 127, 27, 30, 33, 81, 115, 136, Week 26; [question log](../interview-question-log.md) |
 
 ---
 
@@ -790,3 +790,97 @@ This is **Day 66** (Declarative Automation Bundles, deployed with `databricks bu
 ### 15.14 A Forward Deployed Engineer JD that is really a senior Databricks role
 
 A recruiter post for **Suvinix Tech** (5 FDE positions, 9+ years, Pan India) is logged as [JD-05](jd-coverage-map.md#jd-05--suvinix-tech-forward-deployed-engineer-recruiter-post). Despite the title, it asks for no agent or LLM work: Spark internals and Spark UI debugging, Databricks with Unity Catalog and Lakeflow Jobs, SQL and SCDs, streaming, cloud, Kafka, CI/CD with Terraform or bundles, and client-facing consulting. The title "FDE" now covers two different jobs: a customer-facing senior data engineer (this one), and an engineer who builds agentic AI for customers (the [AI FDE course](../../ai-fde-forward-deployed-engineer-agentic-ai-architect/COURSE-PLAN.md)). Read the skills, not the title. The recruiter's contact details are left out.
+
+### 15.15 Eighteen questions that keep coming back
+
+**The post** (Shubham D.; it ends by selling a "DE kit", left out): a friend's technical rounds at 15 companies, including Deloitte, KPMG, PwC, EY and TCS, repeated the same three skills: SQL, Python and PySpark, with "70–80%" of questions repeating (*as reported*). The 18 are mapped in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026). The SQL and PySpark ones are already practised in Weeks 1–3 and drills 1.1–1.4. The six Python puzzles weren't in the course, so here are tested solutions (output checked with `python3`):
+
+```python
+from collections import Counter, OrderedDict
+
+def is_anagram(a, b):                      # "Listen", "Silent" -> True
+    return Counter(a.replace(" ", "").lower()) == Counter(b.replace(" ", "").lower())
+
+def reverse(s):                            # no slicing: "spark" -> "kraps"
+    out = []
+    for i in range(len(s) - 1, -1, -1):
+        out.append(s[i])
+    return "".join(out)
+
+def first_non_repeating(s):                # "swiss" -> "w"
+    counts = Counter(s)
+    return next((ch for ch in s if counts[ch] == 1), None)
+
+def flatten(items):                        # [1, [2, [3, 4]], [], 5] -> [1, 2, 3, 4, 5]
+    for x in items:
+        if isinstance(x, list):
+            yield from flatten(x)
+        else:
+            yield x
+
+class LRUCache:                            # capacity 2: put a, put b, get a, put c -> keeps a, c
+    def __init__(self, capacity):
+        self.capacity, self.data = capacity, OrderedDict()
+    def get(self, key):
+        if key not in self.data:
+            return None
+        self.data.move_to_end(key)
+        return self.data[key]
+    def put(self, key, value):
+        self.data[key] = value
+        self.data.move_to_end(key)
+        if len(self.data) > self.capacity:
+            self.data.popitem(last=False)
+
+def duplicates(nums):                      # [3, 1, 3, 2, 1, 5] -> {1, 3}
+    seen, dups = set(), set()
+    for n in nums:
+        (dups if n in seen else seen).add(n)
+    return dups
+```
+
+Say the complexity out loud: anagram, first non-repeating and duplicates are O(n) time with O(k) extra memory for k distinct values; the LRU cache is O(1) per operation. On "minimal memory": if the list can be changed and the values are 1..n, you can mark seen values by negating `nums[abs(v) - 1]` for O(1) extra memory; otherwise sorting first gives O(1) extra memory at O(n log n) time. Run them with `course python file.py`.
+
+### 15.16 Ontology or context layer: what's actually new?
+
+**The post** (Julien Gagnet, distinguished engineer at Michelin, on a 10-minute *Small Data FM* episode): in seven weeks Snowflake, AWS, Starburst and Databricks all announced an ontology or context layer for AI agents. Compared with a semantic layer, "not that much" is new. The part worth keeping is a test by Cube: an agent given a 4 KB text file of business rules got 17–23 points more accurate. Cube sells a semantic layer, so allow for that; but it's a text file anyone can write. Advice: keep your definitions in your own repo and treat the vendor's copy as a copy. The episode also mentions a vector type coming to Iceberg v4.
+
+**What checks out:**
+- ✅ Cube's [benchmark](https://cube.dev/blog/why-semantic-layers-make-llm-analytics-reliable-a-paired-benchmark-across-three-frontier-models): its "semantic layer" condition was a **4 KB hand-written markdown file** of measures, conventions and disambiguation rules pasted into the prompt. Accuracy rose from 45–51% to 68–69% across three models (+17.2 to +23.2 points). Vendor-run, one dataset.
+- ⚠️ **Iceberg vector type:** proposed, not accepted. The spec version it lands in isn't settled, and it waits on Parquet deciding its own `VECTOR` logical type ([summary of the dev-list discussion](https://datalakehousehub.com/blog/iceberg-native-vector-type/), a single author's account). Don't say "Iceberg v4 has vectors" in an interview.
+
+**For the course:** this sharpens [13.1](#131-unity-ontology-the-context-layer-for-agents) and [15.8](#158-from-tables-to-ontology-and-databricks-bet-on-the-context-layer). The cheapest context layer is a version-controlled file of metric definitions and rules, the same content as Day 81's metric views and Unity Catalog comments. Write it once in the repo, then publish it to whichever tool needs it (metric views, Genie instructions, an MCP server). Measure before and after with an eval set (Week 18).
+
+### 15.17 A new column breaks the Delta write
+
+**The post** (Prerna Vashisht): the source added a column, and the Delta append now fails because Delta enforces the table schema. Fix: `.option("mergeSchema", "true")` on the write adds the new column. It won't fix incompatible type changes.
+
+**What holds and what to add (Day 32):**
+- ✅ Correct, and failing is the *right* default: it stops an upstream change from silently reshaping a table.
+- ➕ Decide on purpose rather than leaving `mergeSchema` on everywhere: a typo'd column name would also be added. In Auto Loader, `cloudFiles.schemaEvolutionMode` (`addNewColumns` by default, or `rescue`, `failOnNewColumns`, `none`) and the `_rescued_data` column make the choice explicit (Day 36).
+- ➕ Type changes: Delta **type widening** handles safe changes such as INT → BIGINT when the table feature is enabled; anything else (STRING → INT) needs a cast in your code or a rewrite.
+- ➕ Renames and drops need **column mapping**, not `mergeSchema`. For a MERGE, schema evolution is `MERGE WITH SCHEMA EVOLUTION`.
+- Interview angle: "A producer added a column" is the Day 32 question; a good answer covers enforcement, the evolution options, and who gets alerted.
+
+### 15.18 Delta layout in three stages
+
+**The post** (Jakub Lasak), as a joke: stage 1, partition by `user_id` and own 4 million folders with one tiny file each; stage 2, partition by date and defend it in a 40-message Slack thread; stage 3, write `CLUSTER BY`, ship it, and stop having opinions about folders.
+
+It's the Day 24 lesson in three lines. Partitioning on a high-cardinality column creates the small-file problem (Day 23); date partitions help only when queries filter on date and each partition holds about a gigabyte or more; liquid clustering (or `CLUSTER BY AUTO` with predictive optimization) is Databricks' current recommendation for new tables. Keep the nuance for interviews: partitioning still has uses, such as dropping or overwriting whole date ranges and very large append-only tables.
+
+### 15.19 A textbook SCD2 merge that was still wrong
+
+**The post** (Quais Raza Zaidi): a senior DE job listed PySpark, Delta, SCD Type 2 and "hands-on Claude Code, strongly preferred". An agent can write a decent SCD2 merge and its tests in a minute. But in the author's old job, a textbook SCD2 merge (history kept, `is_current` flags right) still gave the business wrong values, because the **source system reversed transactions after they'd been loaded** and the logic didn't know. An agent would have written the same merge and passed the same tests, because nobody had told it either. It was found when **reconciliation** started failing and was traced back layer by layer.
+
+**For the course:** this is why Day 61 reconciles against the source independently of the pipeline (counts, then sums, then row hashes, stored per run), and why "learn the source system" is a real skill. In a design answer, ask the source questions: can records be updated or reversed after the fact? Is there a change feed, or only snapshots (then AUTO CDC FROM SNAPSHOT, Day 53)? How late can corrections arrive? Pair it with [15.9](#159-data-engineering-is-dead-who-validates-what-agents-build): agents write the SQL; you need to know when it's wrong.
+
+### 15.20 Thirty-five tips for junior engineers in the AI era
+
+**The post** (a senior engineering manager at Atlassian with 13 years' experience; it ends with a paid 1:1 link, left out). The ones that map straight onto this course:
+- **Fundamentals:** learn one language well; get strong at SQL; know what happens between a button click and a database write; keep data structures and algorithms warm (Weeks 1–4, the Python track).
+- **Working with AI:** write code without AI for a few hours a week; read every line AI writes before the PR; if you can't explain it, it isn't ready; ask "why does this work?" more than "fix this"; keep a list of where AI gets things wrong; decide the test cases yourself (15.2, 15.9).
+- **Production:** debug with logs and traces before asking AI; learn how your service fails; join incident calls; read old postmortems ([14.3](#143-five-production-failures-worth-reading), the case studies).
+- **Design and communication:** start system design early (the weekly SD case studies); ask what a design costs per month; write one-page design docs (Day 95); explain your work in two minutes (every Day 7 mock).
+- **Career:** finish one project before starting the next; keep one side project running for six months; volunteer for the migration nobody wants (Day 180); write down wins monthly; after a failed interview, write down every question you missed. That last one is what the [question log](../interview-question-log.md) is for.
+
+Closing line worth keeping: *AI will keep getting better at writing code; your job is to get better at knowing whether that code is right.*

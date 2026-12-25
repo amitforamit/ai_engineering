@@ -96,7 +96,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 29 | Transaction log internals | Commits, checkpoints, optimistic concurrency, isolation levels, conflict exceptions; row-level concurrency (deletion vectors + row tracking) | Read `_delta_log` JSON; cause a write conflict | "How does Delta guarantee ACID?" |
 | 30 | MERGE in depth | Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance: `operationMetrics` (files rewritten vs rows changed), pruning predicates in the ON clause, copy-on-write vs merge-on-read (deletion vectors; Iceberg position deletes vs v3 deletion vectors), liquid clustering (not ZORDER) | Upserts and deletes; trigger and fix the duplicate-key error; read a MERGE's metrics in `DESCRIBE HISTORY` | "Write an upsert", "MERGE of 500 rows takes 45 minutes" ([field note](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows), [CoW vs MoR](resources/field-notes.md#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much)) |
 | 31 | SCD Type 1 and 2 by hand | Hash-based change detection; the union trick; point-in-time joins | Build an SCD2 customer dimension; verify a rerun adds nothing | "SCD2 at scale" (RQ-004) |
-| 32 | Schema enforcement and evolution | mergeSchema; column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints | Evolve a table safely; block bad data with constraints | "A producer added a column" |
+| 32 | Schema enforcement and evolution | mergeSchema (and what it won't fix: [field note](resources/field-notes.md#1517-a-new-column-breaks-the-delta-write)); column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints | Evolve a table safely; block bad data with constraints | "A producer added a column" |
 | 33 | Time travel, VACUUM, clones, Change Data Feed | Retention; RESTORE; deletion vectors (and `REORG TABLE … APPLY (PURGE)`); VACUUM FULL vs LITE and why 0-hour retention is dangerous; UNDROP TABLE; shallow vs deep clone; CDF | Recover from a bad write; feed a downstream table from CDF | "Recover from a bad write", "What is CDF?" |
 | 34 | Mini-project: SCD2 + CDF pipeline | Idempotency testing | Customer SCD2 → CDF → downstream mart; rerun test | Pipeline walkthrough |
 | 35 | Review + mock | | | Delta round |
@@ -163,7 +163,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 58 | Bronze | Ingest 9 CSVs with Auto Loader; metadata columns |
 | 59 | Silver | Types, dedupe, timezone handling done once, quality rules, quarantine |
 | 60 | Gold | Star schema (fct_orders, dim_customer SCD2, dim_product), KPIs |
-| 61 | Reliability | Idempotent reruns; inject late data; independent reconciliation job in levels (schema → counts → aggregates → row hashes), results stored per run |
+| 61 | Reliability | Idempotent reruns; inject late data; independent reconciliation job in levels (schema → counts → aggregates → row hashes), results stored per run; the source behaviour tests don't know about (reversed transactions: [field note](resources/field-notes.md#1519-a-textbook-scd2-merge-that-was-still-wrong)) |
 | 62 | Documentation | README, diagram, results, LinkedIn post draft |
 | 63 | Review + project defence | Explain it in 5 and in 20 minutes; answer probing questions |
 
@@ -419,7 +419,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-26:** [Migrating Hadoop/Informatica and Oracle PL/SQL to Azure Databricks](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2527-project-4-portfolio-mock-sprint) · [portfolio advice](resources/field-notes.md#10-market-signals-and-your-portfolio) · [JD coverage map and prep worksheet](resources/jd-coverage-map.md) · [prepare to demonstrate, not just answer](resources/field-notes.md#124-prepare-to-demonstrate-not-just-to-answer) · [volunteering sites for real AI projects](resources/field-notes.md#153-five-volunteering-sites-for-real-ai-project-experience) · [GCCs opening in India (unverified leads)](resources/field-notes.md#154-gccs-opening-in-india-20262027-unverified) · 🏢 case studies: [CS-13](case-studies/CS-13-meta-ingestion-migration.md)
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2527-project-4-portfolio-mock-sprint) · [portfolio advice](resources/field-notes.md#10-market-signals-and-your-portfolio) · [JD coverage map and prep worksheet](resources/jd-coverage-map.md) · [prepare to demonstrate, not just answer](resources/field-notes.md#124-prepare-to-demonstrate-not-just-to-answer) · [volunteering sites for real AI projects](resources/field-notes.md#153-five-volunteering-sites-for-real-ai-project-experience) · [GCCs opening in India (unverified leads)](resources/field-notes.md#154-gccs-opening-in-india-20262027-unverified) · [35 tips for the AI era](resources/field-notes.md#1520-thirty-five-tips-for-junior-engineers-in-the-ai-era) · 🏢 case studies: [CS-13](case-studies/CS-13-meta-ingestion-migration.md)
 | Day | Topic | Hands-on |
 |---|---|---|
 | 176 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |

@@ -189,9 +189,9 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 </tr>
 <tr>
 <td>15</td>
-<td>From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites; GCCs in India (unverified); two interview reports (incl. Mastercard); DuckDB on Athena; ClickHouse real-time pipeline; tables to ontology and Databricks' funding; who validates what agents build; search optimization; agents in production; Polars CLI; VS Code to a scheduled job; an FDE JD (JD-05)</td>
+<td>From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites; GCCs in India (unverified); two interview reports (incl. Mastercard); DuckDB on Athena; ClickHouse real-time pipeline; tables to ontology and Databricks' funding; who validates what agents build; search optimization; agents in production; Polars CLI; VS Code to a scheduled job; an FDE JD (JD-05); 18 repeated questions with Python solutions; context layer vs semantic layer (Cube's test); mergeSchema; Delta layout; an SCD2 merge broken by source reversals; 35 tips for juniors</td>
 <td>2–7, 12, 17–20, 26</td>
-<td>Days 8, 12, 24, 64, 66, 127, 27, 30, 33, 81, 115, 136, Week 26; <a href="../interview-question-log.html">question log</a></td>
+<td>Days 8, 12, 23, 24, 32, 61, 64, 66, 127, 27, 30, 33, 81, 115, 136, Week 26; <a href="../interview-question-log.html">question log</a></td>
 </tr>
 </tbody>
 </table>
@@ -1390,6 +1390,79 @@ counts = dict(Counter(c[&quot;city&quot;] for c in customers))
 <p>This is <strong>Day 66</strong> (Declarative Automation Bundles, deployed with <code>databricks bundle deploy</code>) and <strong>Day 64</strong> (Lakeflow Jobs: task dependencies, schedules). Two things to add when you build it: keep the API key in a secret scope, not in the script, and make the load idempotent (MERGE on a key, or overwrite the day's slice), so a rerun doesn't duplicate rows and the dedup step isn't hiding a bug.</p>
 <h3 id="1514-a-forward-deployed-engineer-jd-that-is-really-a-senior-databricks-role">15.14 A Forward Deployed Engineer JD that is really a senior Databricks role<a class="anchor" href="#1514-a-forward-deployed-engineer-jd-that-is-really-a-senior-databricks-role" title="Permanent link">#</a></h3>
 <p>A recruiter post for <strong>Suvinix Tech</strong> (5 FDE positions, 9+ years, Pan India) is logged as <a href="jd-coverage-map.html#jd-05--suvinix-tech-forward-deployed-engineer-recruiter-post">JD-05</a>. Despite the title, it asks for no agent or LLM work: Spark internals and Spark UI debugging, Databricks with Unity Catalog and Lakeflow Jobs, SQL and SCDs, streaming, cloud, Kafka, CI/CD with Terraform or bundles, and client-facing consulting. The title "FDE" now covers two different jobs: a customer-facing senior data engineer (this one), and an engineer who builds agentic AI for customers (the <a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/COURSE-PLAN.html">AI FDE course</a>). Read the skills, not the title. The recruiter's contact details are left out.</p>
+<h3 id="1515-eighteen-questions-that-keep-coming-back">15.15 Eighteen questions that keep coming back<a class="anchor" href="#1515-eighteen-questions-that-keep-coming-back" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Shubham D.; it ends by selling a "DE kit", left out): a friend's technical rounds at 15 companies, including Deloitte, KPMG, PwC, EY and TCS, repeated the same three skills: SQL, Python and PySpark, with "70–80%" of questions repeating (<em>as reported</em>). The 18 are mapped in the <a href="../interview-question-log.html#question-lists-from-interview-reports-december-2026">question log</a>. The SQL and PySpark ones are already practised in Weeks 1–3 and drills 1.1–1.4. The six Python puzzles weren't in the course, so here are tested solutions (output checked with <code>python3</code>):</p>
+<pre><code class="language-python">from collections import Counter, OrderedDict
+
+def is_anagram(a, b):                      # &quot;Listen&quot;, &quot;Silent&quot; -&gt; True
+    return Counter(a.replace(&quot; &quot;, &quot;&quot;).lower()) == Counter(b.replace(&quot; &quot;, &quot;&quot;).lower())
+
+def reverse(s):                            # no slicing: &quot;spark&quot; -&gt; &quot;kraps&quot;
+    out = []
+    for i in range(len(s) - 1, -1, -1):
+        out.append(s[i])
+    return &quot;&quot;.join(out)
+
+def first_non_repeating(s):                # &quot;swiss&quot; -&gt; &quot;w&quot;
+    counts = Counter(s)
+    return next((ch for ch in s if counts[ch] == 1), None)
+
+def flatten(items):                        # [1, [2, [3, 4]], [], 5] -&gt; [1, 2, 3, 4, 5]
+    for x in items:
+        if isinstance(x, list):
+            yield from flatten(x)
+        else:
+            yield x
+
+class LRUCache:                            # capacity 2: put a, put b, get a, put c -&gt; keeps a, c
+    def __init__(self, capacity):
+        self.capacity, self.data = capacity, OrderedDict()
+    def get(self, key):
+        if key not in self.data:
+            return None
+        self.data.move_to_end(key)
+        return self.data[key]
+    def put(self, key, value):
+        self.data[key] = value
+        self.data.move_to_end(key)
+        if len(self.data) &gt; self.capacity:
+            self.data.popitem(last=False)
+
+def duplicates(nums):                      # [3, 1, 3, 2, 1, 5] -&gt; {1, 3}
+    seen, dups = set(), set()
+    for n in nums:
+        (dups if n in seen else seen).add(n)
+    return dups
+</code></pre>
+<p>Say the complexity out loud: anagram, first non-repeating and duplicates are O(n) time with O(k) extra memory for k distinct values; the LRU cache is O(1) per operation. On "minimal memory": if the list can be changed and the values are 1..n, you can mark seen values by negating <code>nums[abs(v) - 1]</code> for O(1) extra memory; otherwise sorting first gives O(1) extra memory at O(n log n) time. Run them with <code>course python file.py</code>.</p>
+<h3 id="1516-ontology-or-context-layer-whats-actually-new">15.16 Ontology or context layer: what's actually new?<a class="anchor" href="#1516-ontology-or-context-layer-whats-actually-new" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Julien Gagnet, distinguished engineer at Michelin, on a 10-minute <em>Small Data FM</em> episode): in seven weeks Snowflake, AWS, Starburst and Databricks all announced an ontology or context layer for AI agents. Compared with a semantic layer, "not that much" is new. The part worth keeping is a test by Cube: an agent given a 4 KB text file of business rules got 17–23 points more accurate. Cube sells a semantic layer, so allow for that; but it's a text file anyone can write. Advice: keep your definitions in your own repo and treat the vendor's copy as a copy. The episode also mentions a vector type coming to Iceberg v4.</p>
+<p><strong>What checks out:</strong>
+- ✅ Cube's <a href="https://cube.dev/blog/why-semantic-layers-make-llm-analytics-reliable-a-paired-benchmark-across-three-frontier-models">benchmark</a>: its "semantic layer" condition was a <strong>4 KB hand-written markdown file</strong> of measures, conventions and disambiguation rules pasted into the prompt. Accuracy rose from 45–51% to 68–69% across three models (+17.2 to +23.2 points). Vendor-run, one dataset.
+- ⚠️ <strong>Iceberg vector type:</strong> proposed, not accepted. The spec version it lands in isn't settled, and it waits on Parquet deciding its own <code>VECTOR</code> logical type (<a href="https://datalakehousehub.com/blog/iceberg-native-vector-type/">summary of the dev-list discussion</a>, a single author's account). Don't say "Iceberg v4 has vectors" in an interview.</p>
+<p><strong>For the course:</strong> this sharpens <a href="#131-unity-ontology-the-context-layer-for-agents">13.1</a> and <a href="#158-from-tables-to-ontology-and-databricks-bet-on-the-context-layer">15.8</a>. The cheapest context layer is a version-controlled file of metric definitions and rules, the same content as Day 81's metric views and Unity Catalog comments. Write it once in the repo, then publish it to whichever tool needs it (metric views, Genie instructions, an MCP server). Measure before and after with an eval set (Week 18).</p>
+<h3 id="1517-a-new-column-breaks-the-delta-write">15.17 A new column breaks the Delta write<a class="anchor" href="#1517-a-new-column-breaks-the-delta-write" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Prerna Vashisht): the source added a column, and the Delta append now fails because Delta enforces the table schema. Fix: <code>.option("mergeSchema", "true")</code> on the write adds the new column. It won't fix incompatible type changes.</p>
+<p><strong>What holds and what to add (Day 32):</strong>
+- ✅ Correct, and failing is the <em>right</em> default: it stops an upstream change from silently reshaping a table.
+- ➕ Decide on purpose rather than leaving <code>mergeSchema</code> on everywhere: a typo'd column name would also be added. In Auto Loader, <code>cloudFiles.schemaEvolutionMode</code> (<code>addNewColumns</code> by default, or <code>rescue</code>, <code>failOnNewColumns</code>, <code>none</code>) and the <code>_rescued_data</code> column make the choice explicit (Day 36).
+- ➕ Type changes: Delta <strong>type widening</strong> handles safe changes such as INT → BIGINT when the table feature is enabled; anything else (STRING → INT) needs a cast in your code or a rewrite.
+- ➕ Renames and drops need <strong>column mapping</strong>, not <code>mergeSchema</code>. For a MERGE, schema evolution is <code>MERGE WITH SCHEMA EVOLUTION</code>.
+- Interview angle: "A producer added a column" is the Day 32 question; a good answer covers enforcement, the evolution options, and who gets alerted.</p>
+<h3 id="1518-delta-layout-in-three-stages">15.18 Delta layout in three stages<a class="anchor" href="#1518-delta-layout-in-three-stages" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Jakub Lasak), as a joke: stage 1, partition by <code>user_id</code> and own 4 million folders with one tiny file each; stage 2, partition by date and defend it in a 40-message Slack thread; stage 3, write <code>CLUSTER BY</code>, ship it, and stop having opinions about folders.</p>
+<p>It's the Day 24 lesson in three lines. Partitioning on a high-cardinality column creates the small-file problem (Day 23); date partitions help only when queries filter on date and each partition holds about a gigabyte or more; liquid clustering (or <code>CLUSTER BY AUTO</code> with predictive optimization) is Databricks' current recommendation for new tables. Keep the nuance for interviews: partitioning still has uses, such as dropping or overwriting whole date ranges and very large append-only tables.</p>
+<h3 id="1519-a-textbook-scd2-merge-that-was-still-wrong">15.19 A textbook SCD2 merge that was still wrong<a class="anchor" href="#1519-a-textbook-scd2-merge-that-was-still-wrong" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (Quais Raza Zaidi): a senior DE job listed PySpark, Delta, SCD Type 2 and "hands-on Claude Code, strongly preferred". An agent can write a decent SCD2 merge and its tests in a minute. But in the author's old job, a textbook SCD2 merge (history kept, <code>is_current</code> flags right) still gave the business wrong values, because the <strong>source system reversed transactions after they'd been loaded</strong> and the logic didn't know. An agent would have written the same merge and passed the same tests, because nobody had told it either. It was found when <strong>reconciliation</strong> started failing and was traced back layer by layer.</p>
+<p><strong>For the course:</strong> this is why Day 61 reconciles against the source independently of the pipeline (counts, then sums, then row hashes, stored per run), and why "learn the source system" is a real skill. In a design answer, ask the source questions: can records be updated or reversed after the fact? Is there a change feed, or only snapshots (then AUTO CDC FROM SNAPSHOT, Day 53)? How late can corrections arrive? Pair it with <a href="#159-data-engineering-is-dead-who-validates-what-agents-build">15.9</a>: agents write the SQL; you need to know when it's wrong.</p>
+<h3 id="1520-thirty-five-tips-for-junior-engineers-in-the-ai-era">15.20 Thirty-five tips for junior engineers in the AI era<a class="anchor" href="#1520-thirty-five-tips-for-junior-engineers-in-the-ai-era" title="Permanent link">#</a></h3>
+<p><strong>The post</strong> (a senior engineering manager at Atlassian with 13 years' experience; it ends with a paid 1:1 link, left out). The ones that map straight onto this course:
+- <strong>Fundamentals:</strong> learn one language well; get strong at SQL; know what happens between a button click and a database write; keep data structures and algorithms warm (Weeks 1–4, the Python track).
+- <strong>Working with AI:</strong> write code without AI for a few hours a week; read every line AI writes before the PR; if you can't explain it, it isn't ready; ask "why does this work?" more than "fix this"; keep a list of where AI gets things wrong; decide the test cases yourself (15.2, 15.9).
+- <strong>Production:</strong> debug with logs and traces before asking AI; learn how your service fails; join incident calls; read old postmortems (<a href="#143-five-production-failures-worth-reading">14.3</a>, the case studies).
+- <strong>Design and communication:</strong> start system design early (the weekly SD case studies); ask what a design costs per month; write one-page design docs (Day 95); explain your work in two minutes (every Day 7 mock).
+- <strong>Career:</strong> finish one project before starting the next; keep one side project running for six months; volunteer for the migration nobody wants (Day 180); write down wins monthly; after a failed interview, write down every question you missed. That last one is what the <a href="../interview-question-log.html">question log</a> is for.</p>
+<p>Closing line worth keeping: <em>AI will keep getting better at writing code; your job is to get better at knowing whether that code is right.</em></p>
 <div class="foot">Generated from <a href="../../../curriculum/resources/field-notes.md">curriculum/resources/field-notes.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>
 <script>

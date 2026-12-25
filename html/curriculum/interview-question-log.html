@@ -269,6 +269,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>🔴</td>
 <td><a href="SYLLABUS.html#week-19--agents-i">W19</a> · Days 127, 128, 130, 137, 124</td>
 </tr>
+<tr>
+<td>RQ-018</td>
+<td>Visitors with at least one page impression on every day of the 7 days ending yesterday</td>
+<td>LinkedIn post (question attributed to Airbnb)</td>
+<td>Aggregation / duplicates trap</td>
+<td>🟡</td>
+<td><a href="SYLLABUS.html#week-2--spark-sql-semi-structured-data-and-tricky-types">W2</a> · Day 8</td>
+</tr>
 </tbody>
 </table>
 <p>Earlier questions from your LinkedIn screenshots (80+) are already answered in the <a href="../01-data-engineering/interview-prep/02-question-bank.html">question bank</a>, and each lesson links the relevant ones.</p>
@@ -475,6 +483,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td><strong>Mastercard, scale, design and testing, Q25–33:</strong> size a cluster for 1 TB / 500M rows · partitioning Parquet output · caching · multi-region transaction ingestion · GDPR in a data platform · lineage with Purview or Collibra · quality before writing targets · testing PySpark jobs · schema drift in JSON</td>
 <td>Days 25, 12, 19, SD-07/SD-14, Day 75 (and <a href="resources/field-notes.html#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much">15.1</a> on REORG PURGE), Day 73 (Unity Catalog lineage), Days 6, 51, 67, 9</td>
 </tr>
+<tr>
+<td><strong>"18 questions that repeat" (Dec 2026 post: one person's technical rounds at 15 companies incl. Deloitte, KPMG, PwC, EY, TCS), SQL:</strong> top 3 earners per department · joined in the last 6 months · running salary total · departments with more than 5 employees · delete duplicates without DISTINCT · earns more than the department average</td>
+<td>Drills 1.1–1.4, Day 8 (windows, running totals), Day 3 (GROUP BY / HAVING); on Delta, "delete duplicates" means rewriting with <code>ROW_NUMBER() … = 1</code> (<code>INSERT OVERWRITE</code> or <code>CREATE OR REPLACE … AS</code>), since you can't delete one of two identical rows by key</td>
+</tr>
+<tr>
+<td><strong>Same post, Python and PySpark:</strong> anagram check · reverse a string without slicing · first non-repeating character · flatten a nested list · a basic LRU cache · duplicates with minimal memory · narrow vs wide · partitioning · missing values · window functions · cache vs persist · repartition vs coalesce</td>
+<td>Python: tested solutions in <a href="resources/field-notes.html#1515-eighteen-questions-that-keep-coming-back">field note 15.15</a> and the Python track; PySpark: Days 2, 15, 16, 19, 8, drill 1.15</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -491,6 +507,21 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 **Follow-ups they may ask:** <list>
 -->
 
+<h3 id="rq-018--visitors-active-on-every-day-of-the-last-7-days">RQ-018 · Visitors active on every day of the last 7 days<a class="anchor" href="#rq-018--visitors-active-on-every-day-of-the-last-7-days" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Source:</strong> LinkedIn post, question attributed to Airbnb (Dec 2026)</li>
+<li><strong>Level / topic / day:</strong> 🟡 Intermediate · Aggregation, duplicates · Day 8 (drills 1.1–1.4)</li>
+<li><strong>Question:</strong> "Identify visitors who generated at least one page impression on every calendar day during the 7-day period ending yesterday." Sample: yesterday = 2026-12-07; visitor 101 has one row a day for 1–7 Dec; 102 misses 5 Dec; 103 misses 7 Dec but has <strong>two</strong> rows on 6 Dec. Expected: 101.</li>
+</ul>
+<p><strong>Model answer:</strong> count <em>distinct days</em>, not rows. Visitor 103 has 7 rows in the window but only 6 different dates.</p>
+<pre><code class="language-sql">SELECT visitor_id
+FROM page_impressions
+WHERE impression_date BETWEEN date '2026-12-07' - INTERVAL 6 DAY AND date '2026-12-07'
+GROUP BY visitor_id
+HAVING COUNT(DISTINCT impression_date) = 7;
+</code></pre>
+<p>Checked in DuckDB on the post's sample: <code>HAVING COUNT(*) = 7</code> returns <strong>101 and 103</strong> (wrong); <code>COUNT(DISTINCT impression_date) = 7</code> returns <strong>101</strong> only. In production, write the window as <code>current_date() - 1</code> back to <code>current_date() - 7</code>, and if the column is a timestamp, cast it to a date first (and agree which time zone defines a "day"; Day 10).</p>
+<p><strong>Follow-ups:</strong> "What if there are a billion rows?" (filter to the 7 days first so partition or clustering pruning applies, then aggregate; Day 24) · "Longest streak of consecutive days per visitor?" (gaps and islands: <code>date - ROW_NUMBER() OVER (PARTITION BY visitor ORDER BY date)</code> is constant within a streak, after de-duplicating dates) · "Why did the sample test pass?" (a sample without duplicate days can't tell the two queries apart: add a duplicate row to your own test data).</p>
 <h3 id="rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails">RQ-017 · Your agent is in production: what happens when a tool call fails?<a class="anchor" href="#rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>Source:</strong> LinkedIn post on agent interview follow-ups (Dec 2026): a candidate who'd built three agent demos couldn't answer them</li>

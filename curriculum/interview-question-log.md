@@ -34,6 +34,7 @@ Real questions from interviews you or your network attend go here. Each one gets
 | RQ-015 | Why can increasing Spark partitions sometimes make a job slower? | HSBC DE follow-up (LinkedIn post) | Partition sizing | 🧩 | [W3](SYLLABUS.md#week-3--spark-internals-how-your-code-actually-runs) · Day 16 |
 | RQ-016 | A chat reaches message 200 and every reply gets slower and costlier: how do you manage conversation history? | HCLTech GenAI Engineer (LinkedIn post) | Context management / LLM cost | 🟡 | [W17](SYLLABUS.md#week-17--rag-applications) · Days 115, 135, 152 |
 | RQ-017 | Your agent is in production: what happens when a tool call fails, how does it recover midway, how do you stop it looping, who finds out when it's wrong? | LinkedIn post on agent interview follow-ups | Production agents | 🔴 | [W19](SYLLABUS.md#week-19--agents-i) · Days 127, 128, 130, 137, 124 |
+| RQ-018 | Visitors with at least one page impression on every day of the 7 days ending yesterday | LinkedIn post (question attributed to Airbnb) | Aggregation / duplicates trap | 🟡 | [W2](SYLLABUS.md#week-2--spark-sql-semi-structured-data-and-tricky-types) · Day 8 |
 
 Earlier questions from your LinkedIn screenshots (80+) are already answered in the [question bank](../01-data-engineering/interview-prep/02-question-bank.md), and each lesson links the relevant ones.
 
@@ -93,6 +94,8 @@ Full question lists shared in posts (NTT DATA rounds, "Microsoft keeps asking", 
 | **Mastercard Data Engineer II / Senior (Dec 2026 post, "reported by candidates"), project and Azure, Q1–12:** end-to-end project · design an Azure pipeline · batch vs real time · ADLS Gen1 vs Gen2 · Synapse with ADF, ADLS and Power BI · RBAC vs SAS vs access keys · monitoring ADF · Azure cost · small files · Delta ACID · lakehouse vs warehouse · schema evolution | Projects 1–2, labs A2/A4, Days 5, 23, 29; Gen1 is retired, so the answer is "Gen2 = Blob storage + hierarchical namespace"; Synapse: Day 1 platform comparison |
 | **Mastercard, Spark, coding and pipelines, Q13–24:** driver, executors, DAG · tuning · broadcast joins · skew · 2nd-highest salary per department · first purchase date per user · two large datasets · customers who bought the same product (self-join) · **pivot with dynamic columns** · ADF copies 100 files, 50 fail: retry only those · CDC from SQL Server to ADLS · filter CSVs among millions of files | Days 2, 15–22, 8, drills 1.1–1.4; dynamic pivot: Day 8 (collect the distinct values first, then `pivot(col, values)`); retry failed files: lab A4 and Lakeflow Jobs repair run; CDC: Week 6, [field note 14.8](resources/field-notes.md#148-bringing-on-premises-sql-server-or-oracle-into-databricks); file filters: `pathGlobFilter` / Auto Loader (Day 36) |
 | **Mastercard, scale, design and testing, Q25–33:** size a cluster for 1 TB / 500M rows · partitioning Parquet output · caching · multi-region transaction ingestion · GDPR in a data platform · lineage with Purview or Collibra · quality before writing targets · testing PySpark jobs · schema drift in JSON | Days 25, 12, 19, SD-07/SD-14, Day 75 (and [15.1](resources/field-notes.md#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much) on REORG PURGE), Day 73 (Unity Catalog lineage), Days 6, 51, 67, 9 |
+| **"18 questions that repeat" (Dec 2026 post: one person's technical rounds at 15 companies incl. Deloitte, KPMG, PwC, EY, TCS), SQL:** top 3 earners per department · joined in the last 6 months · running salary total · departments with more than 5 employees · delete duplicates without DISTINCT · earns more than the department average | Drills 1.1–1.4, Day 8 (windows, running totals), Day 3 (GROUP BY / HAVING); on Delta, "delete duplicates" means rewriting with `ROW_NUMBER() … = 1` (`INSERT OVERWRITE` or `CREATE OR REPLACE … AS`), since you can't delete one of two identical rows by key |
+| **Same post, Python and PySpark:** anagram check · reverse a string without slicing · first non-repeating character · flatten a nested list · a basic LRU cache · duplicates with minimal memory · narrow vs wide · partitioning · missing values · window functions · cache vs persist · repartition vs coalesce | Python: tested solutions in [field note 15.15](resources/field-notes.md#1515-eighteen-questions-that-keep-coming-back) and the Python track; PySpark: Days 2, 15, 16, 19, 8, drill 1.15 |
 
 ---
 
@@ -109,6 +112,23 @@ Full question lists shared in posts (NTT DATA rounds, "Microsoft keeps asking", 
 
 **Follow-ups they may ask:** <list>
 -->
+
+### RQ-018 · Visitors active on every day of the last 7 days
+- **Source:** LinkedIn post, question attributed to Airbnb (Dec 2026)
+- **Level / topic / day:** 🟡 Intermediate · Aggregation, duplicates · Day 8 (drills 1.1–1.4)
+- **Question:** "Identify visitors who generated at least one page impression on every calendar day during the 7-day period ending yesterday." Sample: yesterday = 2026-12-07; visitor 101 has one row a day for 1–7 Dec; 102 misses 5 Dec; 103 misses 7 Dec but has **two** rows on 6 Dec. Expected: 101.
+
+**Model answer:** count *distinct days*, not rows. Visitor 103 has 7 rows in the window but only 6 different dates.
+```sql
+SELECT visitor_id
+FROM page_impressions
+WHERE impression_date BETWEEN date '2026-12-07' - INTERVAL 6 DAY AND date '2026-12-07'
+GROUP BY visitor_id
+HAVING COUNT(DISTINCT impression_date) = 7;
+```
+Checked in DuckDB on the post's sample: `HAVING COUNT(*) = 7` returns **101 and 103** (wrong); `COUNT(DISTINCT impression_date) = 7` returns **101** only. In production, write the window as `current_date() - 1` back to `current_date() - 7`, and if the column is a timestamp, cast it to a date first (and agree which time zone defines a "day"; Day 10).
+
+**Follow-ups:** "What if there are a billion rows?" (filter to the 7 days first so partition or clustering pruning applies, then aggregate; Day 24) · "Longest streak of consecutive days per visitor?" (gaps and islands: `date - ROW_NUMBER() OVER (PARTITION BY visitor ORDER BY date)` is constant within a streak, after de-duplicating dates) · "Why did the sample test pass?" (a sample without duplicate days can't tell the two queries apart: add a duplicate row to your own test data).
 
 ### RQ-017 · Your agent is in production: what happens when a tool call fails?
 - **Source:** LinkedIn post on agent interview follow-ups (Dec 2026): a candidate who'd built three agent demos couldn't answer them
