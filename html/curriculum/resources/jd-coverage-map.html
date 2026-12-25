@@ -118,19 +118,19 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tbody>
 <tr>
 <td>Spark, PySpark, Spark SQL, performance tuning</td>
-<td>JD-01, JD-03, JD-04, M</td>
+<td>JD-01, JD-03, JD-04, JD-05, M</td>
 <td>Weeks 1–4</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>Delta Lake, Auto Loader, CDC</td>
-<td>JD-01, JD-04, M</td>
+<td>JD-01, JD-04, JD-05, M</td>
 <td>Weeks 5–6, AUTO CDC in Week 8</td>
 <td>✅</td>
 </tr>
 <tr>
 <td>Medallion architecture, Lakeflow Spark Declarative Pipelines (formerly DLT)</td>
-<td>JD-01, JD-04</td>
+<td>JD-01, JD-04, JD-05</td>
 <td>Day 6, Week 8, Project 1</td>
 <td>✅</td>
 </tr>
@@ -142,14 +142,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 </tr>
 <tr>
 <td>Unity Catalog, governance</td>
-<td>JD-01, M</td>
+<td>JD-01, JD-05, M</td>
 <td>Week 11, labs A2 and A6</td>
 <td>✅</td>
 </tr>
 <tr>
-<td>Performance tuning and troubleshooting</td>
-<td>JD-01, M</td>
-<td>Weeks 3–4, lab A1, RQ-010</td>
+<td>Performance tuning and troubleshooting (incl. Spark UI debugging)</td>
+<td>JD-01, JD-05, M</td>
+<td>Weeks 3–4, lab A1 (the Spark UI is only on classic compute, so practise it in the Azure lab), RQ-010</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -202,7 +202,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 </tr>
 <tr>
 <td>Cloudera / Snowflake / EMR / Glue / Dataproc / Fabric / BigQuery / Synapse</td>
-<td>JD-03, JD-04, M</td>
+<td>JD-03, JD-04, JD-05, M</td>
 <td><a href="field-notes.html#9-the-architecture-landscape">Platform map</a>, SD-26 (Hadoop exit)</td>
 <td>🟡 Databricks is the deep platform; others at "same layer, different name" level</td>
 </tr>
@@ -226,13 +226,19 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 </tr>
 <tr>
 <td>CI/CD, automated testing, production deployments</td>
-<td>JD-04, M</td>
+<td>JD-04, JD-05, M</td>
 <td>Week 10, labs A4–A5</td>
 <td>✅</td>
 </tr>
 <tr>
+<td>Terraform (infrastructure as code) next to Declarative Automation Bundles</td>
+<td>JD-05, M</td>
+<td><strong>Day 66</strong> (what Terraform owns vs what bundles own), Q13</td>
+<td>➕ concept + a small example; hands-on Terraform stays optional</td>
+</tr>
+<tr>
 <td>Data modelling, data quality, lineage</td>
-<td>JD-03, JD-04</td>
+<td>JD-03, JD-04, JD-05</td>
 <td>Week 12, Day 6, Week 8, Day 73</td>
 <td>✅</td>
 </tr>
@@ -243,8 +249,14 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>🟡 behavioural practice only</td>
 </tr>
 <tr>
-<td>Kafka</td>
-<td>JD-04, M</td>
+<td>Client-facing consulting: architecture trade-offs, stakeholder management (Forward Deployed Engineer roles)</td>
+<td>JD-05</td>
+<td>Day 95 (design docs), Day 96, every SD case study's trade-off table, <a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/COURSE-PLAN.html">AI FDE course</a></td>
+<td>🟡 practised through design docs and mock client conversations</td>
+</tr>
+<tr>
+<td>Kafka / Event Hubs</td>
+<td>JD-04, JD-05, M</td>
 <td>Weeks 6–7, 13, lab A3</td>
 <td>✅ (Kafka internals optional)</td>
 </tr>
@@ -324,6 +336,12 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <li><strong>Good to have:</strong> Snowflake, BigQuery, Synapse, Kafka, CDC.</li>
 <li><strong>Verdict:</strong> the technical core is Weeks 1–12. Two gaps closed: <strong>metadata-driven pipelines</strong> (added to Day 65) and <strong>portability across platforms</strong> (Q12 below, Day 180). Leadership and client delivery are practised through STAR stories and design docs; they can't be taught by labs.</li>
 </ul>
+<h3 id="jd-05--suvinix-tech-forward-deployed-engineer-recruiter-post">JD-05 · Suvinix Tech, Forward Deployed Engineer (recruiter post)<a class="anchor" href="#jd-05--suvinix-tech-forward-deployed-engineer-recruiter-post" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Shared:</strong> 25 Dec 2026 · 9+ years · Pan India · 5 positions, immediate joiners preferred</li>
+<li><strong>Must have:</strong> Spark and PySpark internals, tuning, skew / shuffle / partitioning, <strong>Spark UI debugging</strong> · Databricks and Delta: medallion, Unity Catalog, Lakeflow Jobs (Databricks mandatory at L5; Iceberg / Hudi / Snowflake / BigQuery accepted at L4) · strong SQL: window functions, SCD Type 1 and 2 · batch and streaming pipelines, governance, security, lineage · Azure / AWS / GCP, Kafka / Event Hubs, CI/CD, <strong>Terraform</strong> / bundles · <strong>client-facing consulting</strong>: architecture design, trade-offs, stakeholder management.</li>
+<li><strong>Verdict:</strong> in data-engineering terms this "FDE" is a senior Databricks consultant; it has no agent or LLM skills, unlike the <a href="../../ai-fde-forward-deployed-engineer-agentic-ai-architect/COURSE-PLAN.html">AI FDE course</a>. The technical core is Weeks 1–12. Two gaps: <strong>Spark UI debugging</strong> (Free Edition has no Spark UI, so lab A1 on classic compute is where you practise it) and <strong>Terraform</strong>, now in Day 66 (Q13). Consulting skill is practised by explaining every SD case study's trade-off table out loud, as if to a client.</li>
+</ul>
 <hr />
 <h2 id="changes-made-to-the-course-from-these-jds">Changes made to the course from these JDs<a class="anchor" href="#changes-made-to-the-course-from-these-jds" title="Permanent link">#</a></h2>
 <table>
@@ -397,6 +415,10 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>Day 95</td>
 <td>Write a one-page design doc (Senior → Staff skill)</td>
+</tr>
+<tr>
+<td>Day 66 (JD-05)</td>
+<td>Terraform vs Declarative Automation Bundles: Terraform for workspaces, catalogs, permissions and storage; bundles for jobs, pipelines and code</td>
 </tr>
 </tbody>
 </table>
@@ -574,6 +596,11 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <details>
 <summary>Model answer</summary>
 <p>Keep business logic in <strong>plain PySpark functions</strong> (DataFrame in, DataFrame out) with unit tests, and push platform specifics to thin edges: reading and writing tables, secrets (<code>dbutils.secrets</code> vs AWS Secrets Manager vs Key Vault), widgets/parameters, file paths and catalog names (three-level Unity Catalog names vs Glue Data Catalog vs OneLake). Put those behind a small config or adapter layer. Avoid platform-only APIs in the core (Databricks <code>dbutils</code>, Glue <code>DynamicFrame</code>, Fabric <code>mssparkutils</code>), and check engine differences: Spark version and ANSI mode, Delta vs Iceberg support, Photon-only behaviour, and features like Auto Loader or AUTO CDC that have no direct equivalent (you rewrite those as plain Structured Streaming or MERGE). Then prove the move like any migration: run old and new side by side on the same input and reconcile the outputs (Q3).</p>
+</details>
+<p><strong>🟡 Q13. Terraform or Declarative Automation Bundles: which manages what?</strong> <em>(JD-05, Day 66)</em></p>
+<details>
+<summary>Model answer</summary>
+<p>They work at different layers and most teams use both. <strong>Terraform</strong> (the Databricks and cloud providers) owns long-lived <em>infrastructure</em>: workspaces, networking, storage accounts, Unity Catalog metastores, catalogs, external locations, groups and grants, cluster policies. It is changed rarely, by a platform team, with a reviewed plan. <strong>Declarative Automation Bundles</strong> (formerly Asset Bundles) own the <em>project</em>: jobs, Lakeflow pipelines, notebooks and Python code, with dev / staging / prod targets, deployed by the data team from CI on every merge (<code>databricks bundle deploy -t prod</code>). Splitting them keeps a pipeline change from needing infrastructure rights, and an infrastructure change from redeploying every job. Bundles were built on the Databricks Terraform provider (a direct deployment engine is replacing it), so the plan-and-apply model will feel familiar. Interview follow-ups: where state lives (remote backend for Terraform; the bundle keeps its own deployment state in the workspace), how secrets get in (a secret scope or key vault created by Terraform, referenced by the bundle), and what happens if someone edits a job in the UI (the next deploy overwrites it: that drift is the reason to deploy only from CI).</p>
 </details>
 <div class="foot">Generated from <a href="../../../curriculum/resources/jd-coverage-map.md">curriculum/resources/jd-coverage-map.md</a>. Edit the .md file, then re-run <code>python tools/build_html.py</code>.</div>
 </main></div>

@@ -42,11 +42,11 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 8 | Window functions in Spark | Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key | Top-N per group, latest record per key, running revenue, in SQL and PySpark | Top-N, dedupe, "second-highest salary" (RQ-001) |
+| 8 | Window functions in Spark | Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; PIVOT (including dynamic columns); running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key | Top-N per group, latest record per key, running revenue, in SQL and PySpark | Top-N, dedupe, "second-highest salary" (RQ-001) |
 | 9 | Semi-structured data | Structs, arrays, maps; explode vs explode_outer; from_json/schema_of_json; VARIANT type | Flatten nested order JSON with items and payments | "Flatten nested JSON in PySpark" |
 | 10 | Dates, timestamps and time zones | Session time zone; UTC storage; to_utc_timestamp / from_utc_timestamp; DST; date_trunc; ANSI cast errors | Reproduce and fix a midnight timezone bug (the "3,639 rows" bug) | "Why are daily totals off near midnight?" |
 | 11 | UDFs vs built-ins | Python UDF vs pandas UDF vs SQL UDF; Arrow; higher-order functions (transform, filter, aggregate) | Replace a slow UDF with built-ins; measure the difference | "Why are Python UDFs slow?" |
-| 12 | File formats and writing data | Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); object storage underneath (S3 and flat-namespace Blob: immutable objects, a "rename" is a copy; ADLS Gen2 with hierarchical namespace: atomic metadata rename; replication LRS/ZRS/GRS); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); `read_files`; save modes; partitionBy; output file count | Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files | "CSV vs Parquet vs Delta", "Why so many small files?" |
+| 12 | File formats and writing data | Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm; how each records row deletes); object storage underneath (S3 and flat-namespace Blob: immutable objects, a "rename" is a copy; ADLS Gen2 with hierarchical namespace: atomic metadata rename; replication LRS/ZRS/GRS); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); `read_files`; save modes; partitionBy; output file count | Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files | "CSV vs Parquet vs Delta", "Why so many small files?" |
 | 13 | Mini-project: messy order feed → clean Silver | Data profiling; quality counts; quarantine | Clean and flatten a nested feed; quarantine bad rows; report quality metrics | "How do you handle bad data?" |
 | 14 | Review + mock (SQL / PySpark coding round) | | 6 timed coding problems | Coding round |
 
@@ -78,7 +78,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 |---|---|---|---|---|
 | 22 | Data skew | Detecting skew; AQE skew join; NULL keys; salting; two-stage aggregation; why `repartition(n)` alone doesn't fix a hot key | Create a skewed join; fix it three ways | "What is skew and how did you handle it?", "Job stuck at 199/200 tasks" |
 | 23 | Small files and OPTIMIZE | Why small files hurt; OPTIMIZE; optimized writes; auto-compaction; target file size; predictive optimization (OPTIMIZE, VACUUM and ANALYZE run for you on Unity Catalog managed tables); when you still run ANALYZE TABLE | Generate 5,000 tiny files; compact; compare query times | "Too many small files: impact and fix" |
-| 24 | Data skipping and clustering | File statistics; partitioning vs Z-order vs liquid clustering; sargable filters; stats on the first 32 columns | Cluster a table; compare files pruned in the query profile | "Billion-row table, 10 rows, slow" (RQ-003) |
+| 24 | Data skipping and clustering | File statistics; partitioning vs Z-order vs liquid clustering; search optimization for needle-in-a-haystack text lookups (`search_substring`, `search_word`; [field note](resources/field-notes.md#1510-search-optimization-text-lookups-without-elasticsearch)); sargable filters; stats on the first 32 columns | Cluster a table; compare files pruned in the query profile | "Billion-row table, 10 rows, slow" (RQ-003) |
 | 25 | Compute and cost | Serverless vs classic; all-purpose vs jobs compute vs SQL warehouse; standard vs dedicated access mode; Photon; DBUs; autoscaling; spot instances; cost attribution; **when not to use Spark** (DuckDB, Polars, warehouse SQL for data that fits one machine) | Read billing system tables; estimate a job's cost; process a 500 MB CSV with DuckDB and compare with a serverless Spark job | "How do you reduce Databricks cost?", "500 MB CSV every morning" ([RQ-013](interview-question-log.md#rq-013--process-a-500-mb-csv-every-morning-with-pyspark)) |
 | 26 | Writing efficient Spark | Column pruning; predicate pushdown; avoiding collect; loops of withColumn; broadcast variables (concept) | Refactor an inefficient notebook; measure | Code-review style questions |
 | 27 | Tricky scenario lab | Runtime regression, slow MERGE, OOM on collect | Three hands-on investigations with write-ups | Scenario round |
@@ -94,9 +94,9 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 29 | Transaction log internals | Commits, checkpoints, optimistic concurrency, isolation levels, conflict exceptions; row-level concurrency (deletion vectors + row tracking) | Read `_delta_log` JSON; cause a write conflict | "How does Delta guarantee ACID?" |
-| 30 | MERGE in depth | Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance: `operationMetrics` (files rewritten vs rows changed), pruning predicates in the ON clause, deletion vectors, liquid clustering (not ZORDER) | Upserts and deletes; trigger and fix the duplicate-key error; read a MERGE's metrics in `DESCRIBE HISTORY` | "Write an upsert", "MERGE of 500 rows takes 45 minutes" ([field note](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows)) |
+| 30 | MERGE in depth | Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance: `operationMetrics` (files rewritten vs rows changed), pruning predicates in the ON clause, copy-on-write vs merge-on-read (deletion vectors; Iceberg position deletes vs v3 deletion vectors), liquid clustering (not ZORDER) | Upserts and deletes; trigger and fix the duplicate-key error; read a MERGE's metrics in `DESCRIBE HISTORY` | "Write an upsert", "MERGE of 500 rows takes 45 minutes" ([field note](resources/field-notes.md#1310-the-45-minute-merge-that-changed-500-rows), [CoW vs MoR](resources/field-notes.md#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much)) |
 | 31 | SCD Type 1 and 2 by hand | Hash-based change detection; the union trick; point-in-time joins | Build an SCD2 customer dimension; verify a rerun adds nothing | "SCD2 at scale" (RQ-004) |
-| 32 | Schema enforcement and evolution | mergeSchema; column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints | Evolve a table safely; block bad data with constraints | "A producer added a column" |
+| 32 | Schema enforcement and evolution | mergeSchema (and what it won't fix: [field note](resources/field-notes.md#1517-a-new-column-breaks-the-delta-write)); column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints | Evolve a table safely; block bad data with constraints | "A producer added a column" |
 | 33 | Time travel, VACUUM, clones, Change Data Feed | Retention; RESTORE; deletion vectors (and `REORG TABLE … APPLY (PURGE)`); VACUUM FULL vs LITE and why 0-hour retention is dangerous; UNDROP TABLE; shallow vs deep clone; CDF | Recover from a bad write; feed a downstream table from CDF | "Recover from a bad write", "What is CDF?" |
 | 34 | Mini-project: SCD2 + CDF pipeline | Idempotency testing | Customer SCD2 → CDF → downstream mart; rerun test | Pipeline walkthrough |
 | 35 | Review + mock | | | Delta round |
@@ -123,7 +123,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-07:** [Ride-hailing surge pricing in real time](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [late data](resources/field-notes.md#3-late-data-three-techniques-three-problems) · 🏢 case studies: [CS-10](case-studies/CS-10-stripe-billing-analytics.md)
+📚 **Extra:** [late data](resources/field-notes.md#3-late-data-three-techniques-three-problems) · 🏢 case studies: [CS-10](case-studies/CS-10-stripe-billing-analytics.md) · [ClickHouse real-time pipeline: why Kafka twice?](resources/field-notes.md#157-real-time-analytics-with-clickhouse)
 
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
@@ -163,7 +163,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 58 | Bronze | Ingest 9 CSVs with Auto Loader; metadata columns |
 | 59 | Silver | Types, dedupe, timezone handling done once, quality rules, quarantine |
 | 60 | Gold | Star schema (fct_orders, dim_customer SCD2, dim_product), KPIs |
-| 61 | Reliability | Idempotent reruns; inject late data; independent reconciliation job in levels (schema → counts → aggregates → row hashes), results stored per run |
+| 61 | Reliability | Idempotent reruns; inject late data; independent reconciliation job in levels (schema → counts → aggregates → row hashes), results stored per run; the source behaviour tests don't know about (reversed transactions: [field note](resources/field-notes.md#1519-a-textbook-scd2-merge-that-was-still-wrong)) |
 | 62 | Documentation | README, diagram, results, LinkedIn post draft |
 | 63 | Review + project defence | Explain it in 5 and in 20 minutes; answer probing questions |
 
@@ -176,7 +176,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 |---|---|---|---|---|
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
 | 65 | Orchestration patterns | Backfills, for-each and conditional tasks; **metadata-driven pipelines** (a control table lists sources, a for-each task runs one parameterised notebook per row); run-if, SLAs and alerts; **Airflow basics** (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (`DatabricksRunNowOperator`, `DatabricksWorkflowTaskGroup`); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
-| 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
+| 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy; local development from VS Code (Databricks extension + CLI); what Terraform owns vs what bundles own ([JD-05 Q13](resources/jd-coverage-map.md#jd-05--suvinix-tech-forward-deployed-engineer-recruiter-post)) | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
 | 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests; design patterns that make pipelines testable (pure transform functions, pass the SparkSession in, a factory for sources) | Unit-test Project 1 transformations | "How do you test PySpark?" |
 | 68 | CI/CD | GitHub Actions; promotion; rollback; secrets; Docker and Kubernetes basics (what serverless hides, when a team still needs containers) | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
 | 69 | Lab | Bundle + job + tests + CI for Project 1, end to end | |
@@ -235,7 +235,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 94 | Internals | Spark/Delta/Databricks rapid-fire + scenarios |
 | 95 | System design | Batch design + streaming design, full mocks; write a one-page design doc for one SD case study |
 | 96 | Behavioral | 6 STAR stories from your real work; fill the [JD-driven prep worksheet](resources/jd-coverage-map.md#jd-driven-interview-prep-worksheet) for one real JD |
-| 97 | Certification | Databricks Data Engineer Associate practice; close gaps |
+| 97 | Certification | Databricks Data Engineer Associate practice; close gaps; which other certifications are worth it ([field note](resources/field-notes.md#1528-a-pyramid-of-ai-certifications)) |
 | 98 | Full mock loop | Phase 1 retrospective; draw the end-to-end platform (sources → Bronze → quality/quarantine → Silver → PII masking → Gold, classic vs serverless) from memory |
 
 ---
@@ -281,7 +281,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 |---|---|---|---|---|
 | 113 | RAG architecture | Prompt assembly; grounding; citations; context budgeting | Diagram + minimal RAG | "Design a RAG system" |
 | 114 | Building a RAG chain | LangChain/LangGraph vs plain Python; Databricks LLM + retriever | RAG chain v1 | Coding RAG |
-| 115 | Multi-turn RAG | Conversation memory; follow-up rewriting | Chat RAG | "Follow-up questions in RAG" |
+| 115 | Multi-turn RAG | Conversation memory; follow-up rewriting; long chats: recent turns + running summary + stored facts within a token budget ([RQ-016](interview-question-log.md#rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history)) | Chat RAG | "Follow-up questions in RAG" |
 | 116 | Failure modes | Hallucination; stale index; conflicting docs; PII leakage; lost-in-the-middle | Reproduce and fix 3 failures | Tricky RAG scenarios |
 | 117 | Tracing | MLflow tracing; spans; debugging retrieval vs generation | Trace and debug RAG v1 | "How do you debug an LLM app?" |
 | 118 | Lab: "Ask my learning repo" v1 | With citations | | |
@@ -309,7 +309,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-1920-agents) · [production AI concepts](resources/ai-engineering-production-concepts.md) · [trusted data for agents](resources/field-notes.md#123-trusted-data-for-ai-agents)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 127 | What is an agent? | Tool calling; ReAct loop; workflows vs agents (when *not* to use agents) | Minimal tool-calling loop | "Agent vs workflow" |
+| 127 | What is an agent? | Tool calling; ReAct loop; workflows vs agents (when *not* to use agents); stopping conditions (step and token budgets, so it can't loop all night: [RQ-017](interview-question-log.md#rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails)) | Minimal tool-calling loop | "Agent vs workflow" |
 | 128 | Tools | Unity Catalog functions as tools; tool design (descriptions, schemas, idempotency, safety); trusted data for agents (freshness and quality status in tool results, metric views for business definitions, table/column comments) | Three UC tools, one returning a data-freshness flag | "Designing tools for agents" |
 | 129 | Agent Framework | Authoring interfaces; LangGraph agents; logging with MLflow | First Databricks agent | "Building agents on Databricks" |
 | 130 | LangGraph deep dive | State, nodes, edges, conditional routing, checkpoints | Graph agent (uses your bootcamp folder) | LangGraph questions |
@@ -321,7 +321,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-20:** [Agent observability pipeline](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-1920-agents) · [production AI concepts](resources/ai-engineering-production-concepts.md) · [persistent agents](resources/field-notes.md#138-persistent-agents)
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-1920-agents) · [production AI concepts](resources/ai-engineering-production-concepts.md) · [persistent agents](resources/field-notes.md#138-persistent-agents) · [six levels of AI coding agents](resources/field-notes.md#152-six-levels-of-working-with-an-ai-coding-agent)
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 134 | Planning | Plan-and-execute; reflection; multi-step reasoning | Planning agent | "How do agents plan?" |
@@ -419,7 +419,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 
 🏗️ **System design SD-26:** [Migrating Hadoop/Informatica and Oracle PL/SQL to Azure Databricks](system-design/README.md#catalog) (~10 min/day, Mon–Sun)
 
-📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2527-project-4-portfolio-mock-sprint) · [portfolio advice](resources/field-notes.md#10-market-signals-and-your-portfolio) · [JD coverage map and prep worksheet](resources/jd-coverage-map.md) · [prepare to demonstrate, not just answer](resources/field-notes.md#124-prepare-to-demonstrate-not-just-to-answer) · 🏢 case studies: [CS-13](case-studies/CS-13-meta-ingestion-migration.md)
+📚 **Extra:** [visual guides and repos](resources/external-resources.md#weeks-2527-project-4-portfolio-mock-sprint) · [portfolio advice](resources/field-notes.md#10-market-signals-and-your-portfolio) · [JD coverage map and prep worksheet](resources/jd-coverage-map.md) · [prepare to demonstrate, not just answer](resources/field-notes.md#124-prepare-to-demonstrate-not-just-to-answer) · [volunteering sites for real AI projects](resources/field-notes.md#153-five-volunteering-sites-for-real-ai-project-experience) · [GCCs opening in India (unverified leads)](resources/field-notes.md#154-gccs-opening-in-india-20262027-unverified) · [35 tips for the AI era](resources/field-notes.md#1520-thirty-five-tips-for-junior-engineers-in-the-ai-era) · 🏢 case studies: [CS-13](case-studies/CS-13-meta-ingestion-migration.md)
 | Day | Topic | Hands-on |
 |---|---|---|
 | 176 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |

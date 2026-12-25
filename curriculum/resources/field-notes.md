@@ -20,6 +20,7 @@ Distilled from the LinkedIn and Instagram posts you shared (December 2026): prac
 | 12 | From JDs and posts (December 2026, batch 2): Parquet vs CSV, HDFS → cloud, trusted data for agents, demonstrate don't recite, Airflow + Snowflake | 1–2, 10, 14, 19, 26 | Day 12 benchmark, [JD coverage map](jd-coverage-map.md) |
 | 13 | From posts (December 2026, batch 3): Unity Ontology, async report queues, when not to use Spark (DuckDB), the stuck last task, replaceWhere, what not to hand to AI, TOON, persistent agents, pricing by tokens, the slow MERGE, Databricks → Fabric, career signals, Palantir Foundry | 1, 3–5, 12, 19–22 | RQ-013, Days 5, 22, 25, 30, 82, 135, 152 |
 | 14 | From posts (December 2026, batch 4): a fundamentals checklist (Parquet to Rust) mapped to the course; a 100-question Databricks interview deck; five production postmortems; interview gaps at 3–7 years; Stanford agent lectures; 15 engineering case studies; on-prem ingestion; DuckDB 2.0; a systems reading list; reproducible models | 1–24 | Days 11, 12, 40, 43, 67, 68, 78, 81; [question log](../interview-question-log.md) |
+| 15 | From posts (December 2026, batch 5): copy-on-write vs merge-on-read (deletion vectors, Iceberg delete files); six levels of AI coding agents; volunteering sites; GCCs in India (unverified); two interview reports (incl. Mastercard); DuckDB on Athena; ClickHouse real-time pipeline; tables to ontology and Databricks' funding; who validates what agents build; search optimization; agents in production; Polars CLI; VS Code to a scheduled job; an FDE JD (JD-05); 18 repeated questions with Python solutions; context layer vs semantic layer (Cube's test); mergeSchema; Delta layout; an SCD2 merge broken by source reversals; 35 tips for juniors; the slow MERGE again and SCD2's NULL trap; Barclays, Big Four and AI system-design question lists; LangChain/LangGraph/LangSmith; Agent Bricks + Unity Gateway; ontology wars; database fundamentals; AI certifications; a recruiter on the 2026 market | 2–7, 12, 17–20, 26 | Days 8, 12, 17, 23, 24, 32, 61, 64, 66, 127, 27, 30, 33, 81, 115, 136, Week 26; [question log](../interview-question-log.md) |
 
 ---
 
@@ -651,3 +652,298 @@ On Databricks this is a Delta table version or timestamp for the data, the Git c
 
 - **Ramu G's 18 Databricks questions** are the same 18 already mapped in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026) ("18 Databricks questions" rows), so nothing new was added.
 - **A BI and Fabric analyst's year in review:** an AI assistant built as a side project ran in a real business for a year, and Claude Code with MCP sped up Power BI work. The lesson matches 14.4: AI speeds up the work, but understanding the question, trusting the numbers and getting people to use the result didn't change.
+
+---
+
+## 15. From posts (December 2026, batch 5)
+
+Posts you shared on the evening of 24 December 2026.
+
+### 15.1 Copy-on-write vs merge-on-read: why a small MERGE rewrites so much
+
+**The post** (Pravin Yadav, data engineer): Parquet files can't be edited, so updating one row in Delta or Iceberg can rewrite a whole ~1 GB file. If 500 changed rows sit in 500 files, the MERGE reads and rewrites all 500 files (*write amplification*). Merge-on-read fixes this: Delta **deletion vectors** or Iceberg **position deletes** record "skip row 42 in file A" in a small side file, readers apply that mask, and a later `OPTIMIZE` cleans up. Trade-off: copy-on-write gives the fastest reads (append-heavy and BI tables); merge-on-read gives fast MERGE/DELETE with a small read cost until compaction (CDC and frequent updates). The text says such a MERGE takes "several minutes"; the graphic's title says 40.
+
+This is the same story as [13.10, the 45-minute MERGE](#1310-the-45-minute-merge-that-changed-500-rows). What this post adds is the name for the two strategies and the Iceberg side.
+
+**What holds and what to update:**
+- ✅ The mechanism and the trade-off are right. "Check how many files the MERGE rewrites before scaling the cluster" is the same first step as 13.10: compare `numTargetRowsUpdated` with `numTargetFilesRemoved`/`numTargetFilesAdded` in `DESCRIBE HISTORY` (Day 30).
+- ⚠️ **"Copy-on-write is the default" is only partly true on Databricks.** Delta tables need deletion vectors turned on (`delta.enableDeletionVectors = true`), but a workspace setting can turn them on automatically for new tables created from SQL warehouses or Databricks Runtime 14.x and above. Its default varies by region, and Databricks says the default is moving to "all new tables". **Iceberg v3 tables on Databricks have deletion vectors by default** ([deletion vectors](https://learn.microsoft.com/azure/databricks/delta/deletion-vectors), [workspace setting](https://docs.databricks.com/aws/en/admin/workspace-settings/deletion-vectors)). So on Databricks, check the table: `SHOW TBLPROPERTIES t` and `DESCRIBE DETAIL t` (table features).
+- ⚠️ **Iceberg has two merge-on-read formats.** v2 writes *position delete files*, which pile up and slow reads. v3 replaces them with one binary *deletion vector* per data file, stored in a Puffin file. In open-source Spark, Iceberg uses copy-on-write unless you set `write.delete.mode`, `write.update.mode` and `write.merge.mode` to `merge-on-read` ([AWS on Iceberg v3 deletion vectors](https://aws.amazon.com/blogs/big-data/accelerate-data-lake-operations-with-apache-iceberg-v3-deletion-vectors-and-row-lineage)).
+- ➕ **GDPR deletes need one more step.** A deletion vector only *hides* the row: the old Parquet file still holds it. To remove it physically, run `REORG TABLE t APPLY (PURGE)`, then `VACUUM` once the retention period has passed. Databricks also warns that ordinary compaction doesn't guarantee every soft-deleted row gets rewritten (Day 33).
+- ➕ **Merge-on-read doesn't fix a MERGE that has to search everywhere.** If the ON clause can't prune files, the engine still *reads* the whole table to find the 500 rows. Deletion vectors only make the *write* smaller. Pruning predicates and clustering (13.10) are still the first fix.
+- ➕ **Client support matters.** Turning deletion vectors on upgrades the table protocol, so older readers can't open the table. On Databricks without Photon, MERGE uses them from Runtime 14.3 LTS.
+
+**Interview angle:** "A MERGE of 500 rows takes 40 minutes. Walk me through it." A good answer goes metrics → pruning → duplicate keys → deletion vectors (and what they cost on reads) → compaction. Practise on **Day 30** (MERGE in depth), **Day 27** (slow-MERGE lab) and **Day 33** (REORG PURGE, VACUUM); Iceberg delete files belong with **Day 12** (table formats).
+
+### 15.2 Six levels of working with an AI coding agent
+
+**The post** (author cut off in the screenshot) describes six levels:
+1. Copy and paste between a chat window and your notebook.
+2. Pair with the agent inside your repo: point it at schemas and models, agree a plan, review every diff.
+3. Give one agent a repeatable workflow: conventions in `CLAUDE.md`, reusable skills for tasks such as building or reviewing a data model, and hooks that run checks after edits so the agent fixes its own work before opening a PR.
+4. Close the loop across agents: an orchestrator hands implementation, testing and review to sub-agents; a validation agent checks the combined result and sends specific findings back.
+5. Agents decide how to delegate: the lead agent picks skills and starts sub-agents, independent branches run in parallel Git worktrees, then return changes and test results.
+6. A dedicated harness: the ticket queue, repos and CI connect to a persistent runtime that keeps state across runs, scopes tool permissions, runs evals, limits retries, and separates what ships automatically from what needs a person's approval.
+
+The author puts themselves between levels 4 and 5 and runs several agents at once, each in its own worktree.
+
+**How to use it in this course:**
+- This repo is already a level 3 example: `CLAUDE.md` holds the conventions, `tools/templates/` are the reusable task shapes, and `tools/build_html.py` printing `broken: 0` is the check that runs before every commit. Say that in an interview: *show* level 3 before claiming level 5.
+- Levels 4–6 are the multi-agent patterns from **Day 136** (supervisor, router, handoffs) applied to code. Level 6 is the same list as a production agent platform: durable state, scoped permissions, evals, retry limits and human approval gates (Weeks 19–20, Week 18 evals).
+- What interviewers probe: how you **verify** an agent's work (tests, reconciliation, review), how you **limit** what it may touch, and when you'd *not* add more agents. Higher levels mean more parallel work, but also more cost and more chances for a wrong change to slip through.
+
+### 15.3 Five volunteering sites for real AI project experience
+
+**The post** (Jean Lee, describing herself as an ex-Meta hiring manager; slide 7 of 7 wasn't in the screenshots): to break the "no experience, no job" loop, volunteer on real projects:
+
+| Site | What it offers (from the post, checked against each site) |
+|---|---|
+| [DataKind](https://www.datakind.org) | Data science and AI projects for nonprofits, led by DataKind staff |
+| [Idealist](https://www.idealist.org) | A volunteer job board: search "AI engineer" or "data engineer" and filter by remote |
+| [Catchafire](https://www.catchafire.org) | Short, scoped skills-based projects with nonprofits |
+| [UN Volunteers](https://app.unv.org) | Online UN volunteer assignments, including data and tech roles |
+| [Omdena](https://www.omdena.com) | Team AI projects for social good, including local chapters |
+
+**How to use it:** treat a volunteer project as a portfolio project with a real user. It gives you what Week 26 asks for: a README, an architecture diagram, a results table and a story about trade-offs ([§10](#10-market-signals-and-your-portfolio)). Pick one that needs a *data pipeline* plus an AI piece (RAG, classification, extraction), not only a notebook model. Many listings are US-based or ask for a time commitment, so filter for remote and check the hours before you apply.
+
+### 15.4 GCCs opening in India, 2026–2027 (unverified)
+
+**The post:** an infographic titled "Top 100 companies setting up GCCs in India (2026–2027)", grouped by city, with no source. It shows about 60 logos, not 100, and its "operational / announced / watchlist" colour key isn't applied to the logos. **Treat it as a list of leads, not facts.**
+
+For Pune it shows Generac, Syensqo, QAD, Wacker, SonicWall, Infinite Electronics, ArcelorMittal, Mizuho, Jefferies and Hershey. Before you target any of them, check for the company's own announcement or a news report, and look for data or AI roles on their careers page. Global capability centres often hire for Databricks, Azure and data platform work, so the [JD coverage map](jd-coverage-map.md) process fits each JD you find.
+
+### 15.5 Two more interview reports
+
+Both lists are mapped question by question in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026). What stands out:
+
+- **A 15-question data engineer round** (company and author cut off in the screenshot): the Spark questions are all *scenarios with numbers*: one of 200 partitions takes 35 minutes, 100 GB in and 2 GB out, 600 GB in 4 hours. Practise answering with the same method each time: measure (task time distribution, input and shuffle sizes), name the cause, change one thing, re-measure (Day 20). It also asks about **Amazon Redshift**: COPY vs INSERT, and sort keys. The course doesn't teach Redshift, but the ideas carry over: bulk-load many similar-sized compressed files in parallel rather than inserting rows (Databricks `COPY INTO`, Day 36), and sort keys do the job that data skipping and liquid clustering do on Delta (Day 24).
+- **Mastercard Data Engineer II / Senior** (33 questions "reported by candidates"; the post's salary figures are the author's claim, and its paid kit is left out): heavily Azure (ADLS, ADF, Synapse, RBAC vs SAS), plus Spark, SQL coding and system design. Two to prepare specially: **pivot with dynamic columns** (now on Day 8) and **"ADF copies 100 files, 50 fail: retry only the failed ones"** (lab A4: log each file's status in a control table and rerun from it; in Lakeflow Jobs, *repair run* reruns only the failed tasks). "ADLS Gen1 vs Gen2" is now history: Gen1 was retired in 2024, so say that and explain Gen2 (Blob storage with a hierarchical namespace).
+
+### 15.6 DuckDB on AWS: Athena preview and the EMR/Redshift plan
+
+**The post** (Vinit Jain): stop starting a Spark cluster for a 50 GB dataset. The graphic says DuckDB handles "up to a few 100 GBs", "50M rows in 0.1 s", reads S3/Parquet/Iceberg/Delta directly, and is "now distributed on AWS Athena (preview)", with EMR and Redshift in 2027. Rule of thumb: DuckDB when one machine is enough, Spark when it isn't.
+
+This is a different post from [14.9](#149-duckdb-20-and-when-you-dont-need-spark). What checks out:
+- ✅ **Athena powered by DuckDB is in preview**, and Athena can spread one DuckDB query over many serverless workers when it's too big for one ([AWS docs](https://docs.aws.amazon.com/athena/latest/ug/use-duckdb.html)). AWS calls the distributed plugin *DuckDB Scales* and says it will be open-sourced in 2027. AWS plans to bring DuckDB to **EMR and Redshift "through 2027"** ([The New Stack](https://thenewstack.io/aws-duckdb-athena-redshift-emr/)).
+- ⚠️ "50M rows in 0.1 s" depends entirely on the query, the hardware and whether the data is already in memory: treat it as marketing. The course's own measurement is in [13.3](#133-when-not-to-use-spark).
+- ➕ Interview angle: "single-node vs distributed" is no longer one engine versus another. The same engine (DuckDB) now comes in both forms, and on Databricks, serverless compute already removes the "wait 5 minutes for nodes" part. So the honest answer is about data size, concurrency, and where the data and governance already live.
+
+### 15.7 Real-time analytics with ClickHouse
+
+**The post** (Muhammad Jawwad): ClickHouse, an open-source columnar OLAP database, in a Source → Kafka → Flink → Kafka → ClickHouse pipeline for event and observability data. A commenter (a Cloudera field CTO) asks: why not write Flink's output straight to ClickHouse?
+
+**The design question is worth practising:**
+- **Writing back to Kafka first** lets many consumers read the processed stream (ClickHouse, alerting, a lakehouse table, another team), lets ClickHouse ingest at its own pace through its Kafka table engine, and lets you replay into ClickHouse after an outage or schema change without rerunning Flink. It's the streaming version of keeping a Silver layer.
+- **Writing directly** removes a hop, a copy of the data and some latency. That's fine when ClickHouse is the only consumer and you can rebuild from the raw topic.
+- Either way, watch **duplicates** (Flink restarts replay events; use idempotent inserts or ReplacingMergeTree-style dedup) and **small inserts** (ClickHouse wants batched writes).
+
+On Databricks the same shape is Kafka → Structured Streaming / Lakeflow pipeline → Delta, served by a SQL warehouse; a dedicated real-time OLAP store (ClickHouse, Pinot, Druid) earns its place when you need sub-second queries for many concurrent users. See [CS-07 (Datadog)](../case-studies/CS-07-datadog-husky.md) and [CS-15 (DoorDash)](../case-studies/CS-15-doordash-iguazu.md), and Week 7.
+
+### 15.8 From tables to ontology, and Databricks' bet on the context layer
+
+**Two posts on the same theme:**
+- **"From tables to ontology"** (head of engineering at BigHammer.ai; name partly cut off): a `customer_id` column doesn't tell a platform what a customer *is*, how customers relate to orders, accounts or claims, or which business rules apply. An ontology models those concepts and relationships separately from the physical tables, the way object-oriented programming models entities. Unity Ontology is a step that way; schema-to-ontology mapping is the start, and the value comes from capturing and refining business knowledge.
+- **"Databricks' biggest bet isn't on LLMs"** (author not visible): the 16 December funding goes into Genie and Unity Ontology. Models are interchangeable, context (definitions, permissions, relationships, decision history) isn't: Data → Context → Models → Actions.
+
+**What checks out:** Databricks raised **$4 billion at a $236 billion valuation** on 16 December 2026 (TPG led), with annualised revenue over **$8 billion** and **more than 70%** year-on-year growth in Q3; the money goes partly into Genie and Unity Ontology, which launched the same day ([SiliconANGLE](https://siliconangle.com/2026/12/16/databricks-raises-4b-following-latest-revenue-growth-milestone/)). The Ali Ghodsi quote ("your data and how your business runs are now your most valuable IP") is *as quoted in the post*; the coverage checked here quotes him on building "a horizontal context layer" instead. "Genie could become a spinoff" is the author's prediction, nothing more.
+
+**For the course:** this is the same idea as [13.1](#131-unity-ontology-the-context-layer-for-agents) and the semantic layer on Day 81. In an interview, connect it to work you can show: table and column comments, governed tags, metric views and certified KPIs are the context an agent (Genie, or your own via MCP) needs before it can be trusted to act.
+
+### 15.9 "Data engineering is dead": who validates what agents build?
+
+**The post** (author not visible): picture development, testing, deployment and monitoring agents running the whole data stack. Someone still has to check that the design meets the business need, that integrity, partitioning, performance and security are right, that the right data flows, and that quality, lineage and governance hold. Generating something that *runs* isn't the same as it being *correct*. The author expects smaller teams with higher expectations, less hand-coding, more weight on architecture, governance and quality, and engineers acting as orchestrators and reviewers of AI work.
+
+This matches [14.1](#141-fifteen-fundamentals-that-ai-coding-doesnt-replace), [14.4](#144-four-gaps-that-sink-37-year-candidates) and the agent levels in [15.2](#152-six-levels-of-working-with-an-ai-coding-agent). The practical takeaway for interviews: describe **how you verify** generated work: reconciliation counts and sums (Day 180), data tests and expectations (Days 67, 51), reviewing the query plan, and checking access rules. That's the skill that becomes more valuable as more code is generated.
+
+### 15.10 Search optimization: text lookups without Elasticsearch
+
+**The post** (Ali Ghodsi, Databricks CEO): Databricks "will be able to" run very fast needle-in-a-haystack queries (find one IP address in security logs, or one span in a trace) on lakehouse data, a job that used to need OpenSearch or Elasticsearch. You enable search on a column and call `search_substring()` or `search_word()`.
+
+**What checks out** ([docs](https://docs.databricks.com/aws/en/optimizations/search-optimization), [Databricks blog](https://databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization)): the feature is **generally available** (the blog is dated 17 December 2026), so "will be able to" undersells it.
+- Enable it per column: `ALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION;` (`SUBSTRING` mode is the default; add `WORD` for whole words and phrases).
+- `SUBSTRING` mode speeds up `search_substring`, `contains`, `startswith`, `endswith`, `LIKE` and `ILIKE` for literal patterns of at least 5 characters. `WORD` mode speeds up `search_word` for words of at least 3 characters.
+- Requirements: Databricks Runtime 19 or above; a Unity Catalog **managed** Delta or Iceberg table with row tracking and predictive optimization on, and partitioned or clustered (a table that isn't partitioned or clustered by a date or timestamp must be 1 TB or less). Not for streaming tables, materialized views, or tables with row filters or column masks.
+- Predictive optimization builds the index in the background on serverless compute, billed to you. The "up to 95% lower latency" figure is Databricks' own.
+
+**How it works, in the course's terms:** it's data skipping for text. File statistics (min/max) can't tell you which files contain `ERR-2471`; a search index maps tokens to the files and rows that contain them, so the query reads only those files and then checks the matches. Learn it on **Day 24** next to liquid clustering. Interview angle: "Would you keep Elasticsearch for log search?" Answer with the trade-off: search optimization avoids copying logs into a second system and keeps Unity Catalog governance, but a dedicated search engine still wins for relevance ranking, fuzzy matching and sub-second interactive search for many users.
+
+### 15.11 Agents in production: the follow-up questions
+
+**The post** (Anita Kumari, ending with a free workshop promotion): a candidate says he has built three AI agents. "How many are in production?" Silence. Then: what happens when a tool call fails, how does it recover midway, how do you stop it looping all night, who finds out when it's wrong?
+
+These four questions are now [RQ-017](../interview-question-log.md#rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails) with a model answer, and stopping conditions are on Day 127. The lesson is the one in [15.2](#152-six-levels-of-working-with-an-ai-coding-agent): a demo shows the happy path; an interview for an agent role tests retries, checkpoints, limits, tracing and evaluation. Project 3 (Week 21) is where you build an agent you can answer these questions about.
+
+### 15.12 Polars from the command line
+
+**The post** (Khuyen Tran, CodeCut): `polars -c "SELECT * FROM 'foods.csv' WHERE cal > 200"` runs SQL on a CSV, Parquet or NDJSON file with no Python, so teammates who know SQL but not Python can use Polars.
+
+**What checks out:** Polars released a new CLI on 1 December 2026, a compiled Rust binary installed with `uv tool install polars-cli` (or downloaded from GitHub), with `-c` for the query and `--format csv` for output ([Polars announcement](https://polars.io/posts/announcing-agentic-polars-cli/)). It was designed partly for AI agents: exit codes, error messages with hints, and examples in `--help`. Delta Lake and Iceberg are planned, not there yet. (An older `polars-cli` repository was archived in 2025, so use the new one.)
+
+**For the course:** it sits with DuckDB in the single-machine toolbox ([13.3](#133-when-not-to-use-spark), [15.6](#156-duckdb-on-aws-athena-preview-and-the-emrredshift-plan)). Use either to check a file before it reaches the lakehouse (count rows, find bad values), and keep Spark for data that doesn't fit one machine.
+
+### 15.13 From VS Code to a scheduled Databricks job
+
+**The post** (author cut off; only slides 5 and 6 of 8 were in the screenshots): turn a laptop script into a daily Databricks job from VS Code: create a free account, install the Databricks extension and CLI, log in, check the connection, write the script (`requests.get(url).json()` → `spark.createDataFrame(rows)` → save a table), put it in a job defined in a small YAML file (task 1 runs the script, task 2 runs a pipeline that removes duplicates), deploy with one command, run it, then switch on the schedule. The point beginners miss: the laptop only sends the code. Databricks runs the job, calls the API and saves the data, so it still runs with the laptop closed.
+
+This is **Day 66** (Declarative Automation Bundles, deployed with `databricks bundle deploy`) and **Day 64** (Lakeflow Jobs: task dependencies, schedules). Two things to add when you build it: keep the API key in a secret scope, not in the script, and make the load idempotent (MERGE on a key, or overwrite the day's slice), so a rerun doesn't duplicate rows and the dedup step isn't hiding a bug.
+
+### 15.14 A Forward Deployed Engineer JD that is really a senior Databricks role
+
+A recruiter post for **Suvinix Tech** (5 FDE positions, 9+ years, Pan India) is logged as [JD-05](jd-coverage-map.md#jd-05--suvinix-tech-forward-deployed-engineer-recruiter-post). Despite the title, it asks for no agent or LLM work: Spark internals and Spark UI debugging, Databricks with Unity Catalog and Lakeflow Jobs, SQL and SCDs, streaming, cloud, Kafka, CI/CD with Terraform or bundles, and client-facing consulting. The title "FDE" now covers two different jobs: a customer-facing senior data engineer (this one), and an engineer who builds agentic AI for customers (the [AI FDE course](../../ai-fde-forward-deployed-engineer-agentic-ai-architect/COURSE-PLAN.md)). Read the skills, not the title. The recruiter's contact details are left out.
+
+### 15.15 Eighteen questions that keep coming back
+
+**The post** (Shubham D.; it ends by selling a "DE kit", left out): a friend's technical rounds at 15 companies, including Deloitte, KPMG, PwC, EY and TCS, repeated the same three skills: SQL, Python and PySpark, with "70–80%" of questions repeating (*as reported*). The 18 are mapped in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026). The SQL and PySpark ones are already practised in Weeks 1–3 and drills 1.1–1.4. The six Python puzzles weren't in the course, so here are tested solutions (output checked with `python3`):
+
+```python
+from collections import Counter, OrderedDict
+
+def is_anagram(a, b):                      # "Listen", "Silent" -> True
+    return Counter(a.replace(" ", "").lower()) == Counter(b.replace(" ", "").lower())
+
+def reverse(s):                            # no slicing: "spark" -> "kraps"
+    out = []
+    for i in range(len(s) - 1, -1, -1):
+        out.append(s[i])
+    return "".join(out)
+
+def first_non_repeating(s):                # "swiss" -> "w"
+    counts = Counter(s)
+    return next((ch for ch in s if counts[ch] == 1), None)
+
+def flatten(items):                        # [1, [2, [3, 4]], [], 5] -> [1, 2, 3, 4, 5]
+    for x in items:
+        if isinstance(x, list):
+            yield from flatten(x)
+        else:
+            yield x
+
+class LRUCache:                            # capacity 2: put a, put b, get a, put c -> keeps a, c
+    def __init__(self, capacity):
+        self.capacity, self.data = capacity, OrderedDict()
+    def get(self, key):
+        if key not in self.data:
+            return None
+        self.data.move_to_end(key)
+        return self.data[key]
+    def put(self, key, value):
+        self.data[key] = value
+        self.data.move_to_end(key)
+        if len(self.data) > self.capacity:
+            self.data.popitem(last=False)
+
+def duplicates(nums):                      # [3, 1, 3, 2, 1, 5] -> {1, 3}
+    seen, dups = set(), set()
+    for n in nums:
+        (dups if n in seen else seen).add(n)
+    return dups
+```
+
+Say the complexity out loud: anagram, first non-repeating and duplicates are O(n) time with O(k) extra memory for k distinct values; the LRU cache is O(1) per operation. On "minimal memory": if the list can be changed and the values are 1..n, you can mark seen values by negating `nums[abs(v) - 1]` for O(1) extra memory; otherwise sorting first gives O(1) extra memory at O(n log n) time. Run them with `course python file.py`.
+
+### 15.16 Ontology or context layer: what's actually new?
+
+**The post** (Julien Gagnet, distinguished engineer at Michelin, on a 10-minute *Small Data FM* episode): in seven weeks Snowflake, AWS, Starburst and Databricks all announced an ontology or context layer for AI agents. Compared with a semantic layer, "not that much" is new. The part worth keeping is a test by Cube: an agent given a 4 KB text file of business rules got 17–23 points more accurate. Cube sells a semantic layer, so allow for that; but it's a text file anyone can write. Advice: keep your definitions in your own repo and treat the vendor's copy as a copy. The episode also mentions a vector type coming to Iceberg v4.
+
+**What checks out:**
+- ✅ Cube's [benchmark](https://cube.dev/blog/why-semantic-layers-make-llm-analytics-reliable-a-paired-benchmark-across-three-frontier-models): its "semantic layer" condition was a **4 KB hand-written markdown file** of measures, conventions and disambiguation rules pasted into the prompt. Accuracy rose from 45–51% to 68–69% across three models (+17.2 to +23.2 points). Vendor-run, one dataset.
+- ⚠️ **Iceberg vector type:** proposed, not accepted. The spec version it lands in isn't settled, and it waits on Parquet deciding its own `VECTOR` logical type ([summary of the dev-list discussion](https://datalakehousehub.com/blog/iceberg-native-vector-type/), a single author's account). Don't say "Iceberg v4 has vectors" in an interview.
+
+**For the course:** this sharpens [13.1](#131-unity-ontology-the-context-layer-for-agents) and [15.8](#158-from-tables-to-ontology-and-databricks-bet-on-the-context-layer). The cheapest context layer is a version-controlled file of metric definitions and rules, the same content as Day 81's metric views and Unity Catalog comments. Write it once in the repo, then publish it to whichever tool needs it (metric views, Genie instructions, an MCP server). Measure before and after with an eval set (Week 18).
+
+### 15.17 A new column breaks the Delta write
+
+**The post** (Prerna Vashisht): the source added a column, and the Delta append now fails because Delta enforces the table schema. Fix: `.option("mergeSchema", "true")` on the write adds the new column. It won't fix incompatible type changes.
+
+**What holds and what to add (Day 32):**
+- ✅ Correct, and failing is the *right* default: it stops an upstream change from silently reshaping a table.
+- ➕ Decide on purpose rather than leaving `mergeSchema` on everywhere: a typo'd column name would also be added. In Auto Loader, `cloudFiles.schemaEvolutionMode` (`addNewColumns` by default, or `rescue`, `failOnNewColumns`, `none`) and the `_rescued_data` column make the choice explicit (Day 36).
+- ➕ Type changes: Delta **type widening** handles safe changes such as INT → BIGINT when the table feature is enabled; anything else (STRING → INT) needs a cast in your code or a rewrite.
+- ➕ Renames and drops need **column mapping**, not `mergeSchema`. For a MERGE, schema evolution is `MERGE WITH SCHEMA EVOLUTION`.
+- Interview angle: "A producer added a column" is the Day 32 question; a good answer covers enforcement, the evolution options, and who gets alerted.
+
+### 15.18 Delta layout in three stages
+
+**The post** (Jakub Lasak), as a joke: stage 1, partition by `user_id` and own 4 million folders with one tiny file each; stage 2, partition by date and defend it in a 40-message Slack thread; stage 3, write `CLUSTER BY`, ship it, and stop having opinions about folders.
+
+It's the Day 24 lesson in three lines. Partitioning on a high-cardinality column creates the small-file problem (Day 23); date partitions help only when queries filter on date and each partition holds about a gigabyte or more; liquid clustering (or `CLUSTER BY AUTO` with predictive optimization) is Databricks' current recommendation for new tables. Keep the nuance for interviews: partitioning still has uses, such as dropping or overwriting whole date ranges and very large append-only tables.
+
+### 15.19 A textbook SCD2 merge that was still wrong
+
+**The post** (Quais Raza Zaidi): a senior DE job listed PySpark, Delta, SCD Type 2 and "hands-on Claude Code, strongly preferred". An agent can write a decent SCD2 merge and its tests in a minute. But in the author's old job, a textbook SCD2 merge (history kept, `is_current` flags right) still gave the business wrong values, because the **source system reversed transactions after they'd been loaded** and the logic didn't know. An agent would have written the same merge and passed the same tests, because nobody had told it either. It was found when **reconciliation** started failing and was traced back layer by layer.
+
+**For the course:** this is why Day 61 reconciles against the source independently of the pipeline (counts, then sums, then row hashes, stored per run), and why "learn the source system" is a real skill. In a design answer, ask the source questions: can records be updated or reversed after the fact? Is there a change feed, or only snapshots (then AUTO CDC FROM SNAPSHOT, Day 53)? How late can corrections arrive? Pair it with [15.9](#159-data-engineering-is-dead-who-validates-what-agents-build): agents write the SQL; you need to know when it's wrong.
+
+### 15.20 Thirty-five tips for junior engineers in the AI era
+
+**The post** (a senior engineering manager at Atlassian with 13 years' experience; it ends with a paid 1:1 link, left out). The ones that map straight onto this course:
+- **Fundamentals:** learn one language well; get strong at SQL; know what happens between a button click and a database write; keep data structures and algorithms warm (Weeks 1–4, the Python track).
+- **Working with AI:** write code without AI for a few hours a week; read every line AI writes before the PR; if you can't explain it, it isn't ready; ask "why does this work?" more than "fix this"; keep a list of where AI gets things wrong; decide the test cases yourself (15.2, 15.9).
+- **Production:** debug with logs and traces before asking AI; learn how your service fails; join incident calls; read old postmortems ([14.3](#143-five-production-failures-worth-reading), the case studies).
+- **Design and communication:** start system design early (the weekly SD case studies); ask what a design costs per month; write one-page design docs (Day 95); explain your work in two minutes (every Day 7 mock).
+- **Career:** finish one project before starting the next; keep one side project running for six months; volunteer for the migration nobody wants (Day 180); write down wins monthly; after a failed interview, write down every question you missed. That last one is what the [question log](../interview-question-log.md) is for.
+
+Closing line worth keeping: *AI will keep getting better at writing code; your job is to get better at knowing whether that code is right.*
+
+### 15.21 The 45-minute MERGE again, and SCD2 in one MERGE
+
+**The slow MERGE post** (Azure Databricks, 800 million rows, 500 changed rows an hour, 45 minutes) is the same scenario as [13.10](#1310-the-45-minute-merge-that-changed-500-rows), with the same numbers (500 rows updated, ~1,280 files removed and added). Two of its claims need the corrections already in 13.10 and [15.1](#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much):
+- ⚠️ "Duplicate source records… can produce unexpected MERGE behaviour": not unexpected. When several source rows match one target row for an UPDATE or DELETE, Delta **fails** the MERGE with a "multiple source rows matched" error. Deduplicate the source first (latest row per key).
+- ⚠️ `OPTIMIZE … ZORDER BY (transaction_id)` is the older advice: use liquid clustering for new tables, add a pruning predicate (e.g. recent dates) to the ON clause, and use deletion vectors so the 500 rows don't rewrite 1,280 files.
+
+**The SCD2 post** (Sachin Dhotre) shows the classic one-MERGE trick: the source is the staged rows (keyed by `customer_id`, which close the current row) `UNION ALL` the changed rows again with a `NULL` merge key (which can never match, so they're inserted as the new current row). It works, with one bug worth knowing for interviews: the change test `s.state <> d.state` is never true when either side is NULL, so a change **to or from NULL is silently missed**. Checked in DuckDB: `'NJ' <> NULL` is NULL, while `'NJ' IS DISTINCT FROM NULL` is true. Use `NOT (s.state <=> d.state)` in Spark SQL (or `IS DISTINCT FROM`), or compare a hash of all tracked columns. Also add a sequence or timestamp guard so an older change arriving late doesn't close a newer row, which is why Day 53 teaches AUTO CDC with `sequence_by`. Practise on **Day 30** and in **SD-05**.
+
+### 15.22 Barclays: twelve questions on payments, Kafka and Java
+
+**The post** (salary range and paid kits left out) lists scenario questions; they're mapped in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026). The system-design six are all about **correctness under retries and late changes**, which is what the course's MERGE, idempotency and reconciliation days train. Short answers to practise from:
+
+1. **Trade amendments and cancels hours later:** key every event by trade ID with a version or sequence number; keep the latest version per trade (MERGE with `WHEN MATCHED AND s.version > t.version`, or AUTO CDC with `sequence_by`); cancels are deletes or a status. Reports read the "latest version" table, so a replay re-applies the same versions and changes nothing.
+2. **10× balance checks on salary day:** serve reads from a cache or read replica that the ledger feeds, never from the ledger's write path; show "available balance" from the ledger's committed state with a clear timestamp, and rate-limit or queue rather than overload the core. Never compute balances from a stale, partial view.
+3. **50,000 payments, job dies at 31,000:** give each payment an idempotency key (client batch ID + line number), record each send in a status table in the same transaction as the decision, and on rerun send only keys not marked sent. The receiving side also rejects duplicate keys, so "exactly once" is really "at least once + idempotent".
+4. **Card hold of £500, bill £320, settlement in 3 days:** model holds (authorisations) separately from postings: available = ledger balance − active holds. At settlement, post £320 and release the £500 hold in one transaction; expire holds that never settle.
+5. **8 hops × 30 ms token checks:** validate the user's token once at the edge, then pass a short-lived signed token (e.g. a JWT checked locally with a cached public key) or use mutual TLS between services, so each hop verifies without a network call. Authentication stays as strong; only the round trips go.
+6. **37 breaks between ledger and settlement file:** a reconciliation job that matches on a stable key, classifies each break (missing on one side, amount differs, timing), writes breaks to a table with status and owner, and is idempotent so a rerun doesn't create or fix anything twice (Day 61, SD-09).
+7. **Kafka consumer identity:** the broker authenticates clients with SASL (SCRAM, Kerberos or OAuth) or mutual TLS, and authorises with ACLs per principal on topics and consumer groups (on Azure Event Hubs: Entra ID with RBAC roles, lab A3).
+8. **Ordering broken despite the same key:** ordering holds only within a partition and per producer. It breaks if the producer retries without idempotence (`enable.idempotence`), if the partition count changed (the key now maps elsewhere), if events came from different producers or topics, or if the consumer processes in parallel threads.
+9. **HMAC on top of TLS:** TLS protects the connection in transit; an HMAC proves *this message* came from the partner and wasn't altered, even after it leaves the TLS session (stored, queued, forwarded), and with a timestamp or nonce it blocks replays.
+10. **`count++` on a volatile int:** `volatile` gives visibility, not atomicity, so increments are lost (use `AtomicInteger` or a lock); and `main` prints before the threads finish (call `join()` first).
+11. **Kafka event sent, then the DB commit fails:** downstream believes a debit that never happened. Fix with the **transactional outbox**: write the event to an outbox table in the same DB transaction, and a relay (or CDC such as Debezium) publishes it after commit.
+12. **Static HashMap rewritten every second while 200 threads read:** `HashMap` isn't thread-safe; readers can see half-updated or inconsistent data. Build a new immutable map and swap the reference atomically (`volatile` or `AtomicReference`), or use `ConcurrentHashMap` for per-key updates.
+
+Java isn't taught in this course; questions 10–12 are here so you aren't surprised if a bank's DE loop includes a backend round.
+
+### 15.23 Ten AI system design questions
+
+**The post** (Naresh Edagotti; it sells an interview kit, left out): an interviewer said only "design an AI system for me" and probed where documents live, how retrieval works, latency, what happens if the model provider goes down, and how to evaluate after deployment. The ten questions are mapped in the [question log](../interview-question-log.md#question-lists-from-interview-reports-december-2026); the course answers them across Weeks 16–18 and 22. Two that are easy to miss: **provider outage** (a gateway with fallback models and timeouts, Day 150; cached answers for common questions; degrade to retrieval-only results with a clear message) and **caching** (three layers: exact-match response cache, semantic cache keyed by query embedding with a similarity threshold, and provider prompt caching for the stable prompt prefix, Day 152; invalidate when documents change). Practise by drawing the whole path from query to answer in **SD-17** and **SD-25**.
+
+### 15.24 LangChain vs LangGraph vs LangSmith
+
+**The post** (Eshwar Srinivasan, from interviewing candidates): LangChain builds LLM applications (models, prompts, tools, data sources); LangGraph orchestrates stateful, multi-step agents with branching, cycles and human-in-the-loop; LangSmith traces, debugs, evaluates and monitors them. That's accurate. On Databricks the same three jobs are your agent code (often LangGraph, Day 130), **Agent Framework** for packaging and serving (Day 129), and **MLflow tracing and evaluation** in place of LangSmith (Days 117, 121). Interview tip: say which layer a tool sits in, then why you'd pick it.
+
+### 15.25 Agent Bricks with Unity Gateway
+
+**The post** (a data engineer; it links to a write-up): in a demo, an agent answers in seconds; in production the questions are whose data it used, which model and tools it called, what it cost, and whether you can trace it. Agent Bricks builds the agents (Knowledge Assistant with citations, Information Extraction into Delta tables, a Supervisor Agent that routes to specialists); the gateway governs them (budgets, guardrails, rate limits, MCP tool governance, tracing). The post calls it "Unity AI Gateway"; the course uses the current name **Unity Gateway** (formerly AI Gateway, [§1](#1-databricks-product-names-in-2026)). Its seven-step approach is a good checklist for Project 3 and Day 150: ground in governed data, validate extracted structure, compose specialists behind a supervisor, route every model call through the gateway, govern tools and budgets, trace and evaluate with MLflow, and review traces, citations and cost before calling it production-ready. Same theme as [RQ-017](../interview-question-log.md#rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails).
+
+### 15.26 "Ontology wars": model first or let it emerge?
+
+**The post** (author cut off): Palantir, Collibra, Snowflake Semantic Views, NVIDIA's Auto Ontology and Databricks Unity Ontology all sell "ontology", with very different bets. **Model first** means clean, governed models built up front (good governance, slow to change); **let it emerge** means inferring the context layer from databases, queries and usage (agile, but governance can be sidelined). The author's view: they have to meet. Assume there aren't enough data owners, so AI drafts the context layer and a steward approves it; data changes fast, so changes must be detected; business units carry data debt, so score them; and consumption is many-shaped (reports, feeds, agents), so use open specs and tool-agnostic design with central governance and federated ownership.
+
+This adds a framework to [15.8](#158-from-tables-to-ontology-and-databricks-bet-on-the-context-layer) and [15.16](#1516-ontology-or-context-layer-whats-actually-new): in an interview, "how much do you model up front, and where does that meaning live so every agent can reuse it?" is the question to answer. The course's answer: model the core KPIs and entities first (metric views, Day 81), let AI draft comments and tags for the rest, and require an owner's approval before agents use them.
+
+### 15.27 Database fundamentals worth knowing
+
+**The post** (Phuong Le, VictoriaMetrics): fundamentals matter more in the AI era, because you can't instruct AI or judge its trade-offs without them. Using databases as the example: storage (pages, heap files, row vs columnar, compression, encoding), storage engines (B-tree, LSM tree, memtable, SSTable, compaction), indexes (clustered, secondary, covering, inverted, bloom filter), durability (WAL, fsync, checkpoints, crash recovery), memory (buffer pool, page cache, mmap, eviction), transactions (ACID, isolation levels, MVCC, snapshot isolation, write skew, deadlock), queries (planner, cost-based optimiser, cardinality estimation, predicate pushdown, vectorised execution), joins (nested loop, hash, merge), distribution (replication, sharding, partitioning, quorum, consensus, leader election), consistency (linearisability, eventual consistency, replication lag, CAP) and performance (write, read and space amplification, throughput, tail latency).
+
+Most of these already appear in the course with a lakehouse twist: columnar storage and encoding (Day 12), Delta's log as a WAL plus checkpoints and optimistic concurrency (Day 29), predicate pushdown and joins (Days 17, 20), write amplification ([15.1](#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much)), bloom-style and inverted indexes ([15.10](#1510-search-optimization-text-lookups-without-elasticsearch)). For the rest (B-trees vs LSM trees, MVCC, replication and consensus), the reading list in [14.10](#1410-a-reading-list-the-systems-behind-your-tools) covers them.
+
+### 15.28 A pyramid of AI certifications
+
+**The post** (an infographic by Prasad Rao) ranks AI certifications from free badges up to expert level and says AWS ML Specialty, AI-900, AI-102 and DP-100 were retired in 2026. **Checked against the vendors' announcements:** AWS's last date for the Machine Learning – Specialty exam was 31 March 2026, and it added a Generative AI Developer – Professional ([AWS](https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification)). Microsoft retired DP-100 (1 June 2026) and AI-900 and AI-102 (30 June 2026), replaced by AI-901, AI-103 (AI App and Agent Developer) and AI-300 (MLOps), alongside the AB-100, AB-730 and AB-731 business and architect exams ([summary of Microsoft's changes](https://vladtalkstech.com/microsoft-learning-and-credential-news/microsoft-certification-retirements-2026/)). Exam codes and beta labels move quickly, so check each vendor's page before booking. The graphic also has small errors: the NVIDIA Gen AI LLMs Professional (NCP-GENL) shows an Associate badge, and a Google ML Engineer badge appears twice.
+
+**For this course:** the certifications that match the target roles are Databricks' own (Data Engineer Associate on Day 97, then Professional, and the Generative AI Engineer Associate), plus one cloud credential if a JD asks for it (for Azure jobs, the new AI-103). The pyramid's "start at the base, move up when your job needs it" is the right rule; a certification supports a portfolio, it doesn't replace one.
+
+### 15.29 A recruiter on the 2026 data engineering market
+
+**The post** (a data engineering recruiter; name cut off): tooling mattered less than expected: they placed engineers with no GCP experience into GCP teams and Databricks engineers into Snowflake shops, and companies that hire for engineering ability fill roles faster. Briefs split into two camps: data engineering moving toward **platform engineering** (owning infrastructure and tooling for others) and toward **product engineering** (owning the full lifecycle, building data products for external customers). For 2027 they expect more AI-adoption work to land on data engineers (making data reliable, accessible and meaningful enough for AI), more systems that directly power products (where a broken pipeline hits a customer, not a dashboard), and seniority judged more on architectural judgement, handling ambiguity, trade-offs and translating business problems.
+
+This matches the market signals in [§10](#10-market-signals-and-your-portfolio) and JD-05. For interviews, describe your projects in **transferable** terms (incremental loads, idempotency, data quality, cost) rather than tool names, and have one story about a pipeline whose failure would hurt a customer, and how you designed for that.

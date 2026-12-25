@@ -253,6 +253,30 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td>🧩</td>
 <td><a href="SYLLABUS.html#week-3--spark-internals-how-your-code-actually-runs">W3</a> · Day 16</td>
 </tr>
+<tr>
+<td>RQ-016</td>
+<td>A chat reaches message 200 and every reply gets slower and costlier: how do you manage conversation history?</td>
+<td>HCLTech GenAI Engineer (LinkedIn post)</td>
+<td>Context management / LLM cost</td>
+<td>🟡</td>
+<td><a href="SYLLABUS.html#week-17--rag-applications">W17</a> · Days 115, 135, 152</td>
+</tr>
+<tr>
+<td>RQ-017</td>
+<td>Your agent is in production: what happens when a tool call fails, how does it recover midway, how do you stop it looping, who finds out when it's wrong?</td>
+<td>LinkedIn post on agent interview follow-ups</td>
+<td>Production agents</td>
+<td>🔴</td>
+<td><a href="SYLLABUS.html#week-19--agents-i">W19</a> · Days 127, 128, 130, 137, 124</td>
+</tr>
+<tr>
+<td>RQ-018</td>
+<td>Visitors with at least one page impression on every day of the 7 days ending yesterday</td>
+<td>LinkedIn post (question attributed to Airbnb)</td>
+<td>Aggregation / duplicates trap</td>
+<td>🟡</td>
+<td><a href="SYLLABUS.html#week-2--spark-sql-semi-structured-data-and-tricky-types">W2</a> · Day 8</td>
+</tr>
 </tbody>
 </table>
 <p>Earlier questions from your LinkedIn screenshots (80+) are already answered in the <a href="../01-data-engineering/interview-prep/02-question-bank.html">question bank</a>, and each lesson links the relevant ones.</p>
@@ -439,6 +463,54 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <td><strong>HSBC follow-ups:</strong> a key with 80% of rows · the same CDC event processed twice · more partitions, slower job (RQ-015) · late records in SCD2 · slow MERGE on a big table · retries, backfills and recovery</td>
 <td>Day 22; Days 30, 53 (sequence key + MERGE condition); Day 16; Days 31, 46; Day 30 + <a href="resources/field-notes.html#1310-the-45-minute-merge-that-changed-500-rows">slow MERGE</a>; Days 64–65</td>
 </tr>
+<tr>
+<td><strong>Data engineer interview, 15 Qs (Dec 2026 post; company not visible), Spark:</strong> one of 200 partitions takes 35 min (find, confirm and fix skew) · 100 GB in, 2 GB out: control file count, repartition vs coalesce · 600 GB job in 4 h → 50–90 min: which configs · join vs partition optimisation · duplicates from your own project · workers idle, CPU low</td>
+<td>Days 16, 18, 22, 23, 25 (<a href="SYLLABUS.html#week-3--spark-internals-how-your-code-actually-runs">W3</a>, <a href="SYLLABUS.html#week-4--performance-tuning-and-data-layout">W4</a>), RQ-015</td>
+</tr>
+<tr>
+<td><strong>Same post, Databricks, quality, SQL, Redshift:</strong> Databricks architecture · broadcast joins · Unity Catalog access control · validating data quality · five-table join takes 20 min (read the plan, cut scans) · Redshift: COPY vs INSERT for 100M rows a day, S3 file layout, sort keys · RANK vs DENSE_RANK, and DENSE_RANK vs ROW_NUMBER</td>
+<td>Days 1, 17, 71, 6, 20, 8; Redshift has no lesson: COPY ≈ bulk loading many similar-sized files in parallel (<code>COPY INTO</code>, Day 36), sort keys ≈ data skipping and clustering (Day 24) (<a href="resources/field-notes.html#155-two-more-interview-reports">field note 15.5</a>)</td>
+</tr>
+<tr>
+<td><strong>Mastercard Data Engineer II / Senior (Dec 2026 post, "reported by candidates"), project and Azure, Q1–12:</strong> end-to-end project · design an Azure pipeline · batch vs real time · ADLS Gen1 vs Gen2 · Synapse with ADF, ADLS and Power BI · RBAC vs SAS vs access keys · monitoring ADF · Azure cost · small files · Delta ACID · lakehouse vs warehouse · schema evolution</td>
+<td>Projects 1–2, labs A2/A4, Days 5, 23, 29; Gen1 is retired, so the answer is "Gen2 = Blob storage + hierarchical namespace"; Synapse: Day 1 platform comparison</td>
+</tr>
+<tr>
+<td><strong>Mastercard, Spark, coding and pipelines, Q13–24:</strong> driver, executors, DAG · tuning · broadcast joins · skew · 2nd-highest salary per department · first purchase date per user · two large datasets · customers who bought the same product (self-join) · <strong>pivot with dynamic columns</strong> · ADF copies 100 files, 50 fail: retry only those · CDC from SQL Server to ADLS · filter CSVs among millions of files</td>
+<td>Days 2, 15–22, 8, drills 1.1–1.4; dynamic pivot: Day 8 (collect the distinct values first, then <code>pivot(col, values)</code>); retry failed files: lab A4 and Lakeflow Jobs repair run; CDC: Week 6, <a href="resources/field-notes.html#148-bringing-on-premises-sql-server-or-oracle-into-databricks">field note 14.8</a>; file filters: <code>pathGlobFilter</code> / Auto Loader (Day 36)</td>
+</tr>
+<tr>
+<td><strong>Mastercard, scale, design and testing, Q25–33:</strong> size a cluster for 1 TB / 500M rows · partitioning Parquet output · caching · multi-region transaction ingestion · GDPR in a data platform · lineage with Purview or Collibra · quality before writing targets · testing PySpark jobs · schema drift in JSON</td>
+<td>Days 25, 12, 19, SD-07/SD-14, Day 75 (and <a href="resources/field-notes.html#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much">15.1</a> on REORG PURGE), Day 73 (Unity Catalog lineage), Days 6, 51, 67, 9</td>
+</tr>
+<tr>
+<td><strong>"18 questions that repeat" (Dec 2026 post: one person's technical rounds at 15 companies incl. Deloitte, KPMG, PwC, EY, TCS), SQL:</strong> top 3 earners per department · joined in the last 6 months · running salary total · departments with more than 5 employees · delete duplicates without DISTINCT · earns more than the department average</td>
+<td>Drills 1.1–1.4, Day 8 (windows, running totals), Day 3 (GROUP BY / HAVING); on Delta, "delete duplicates" means rewriting with <code>ROW_NUMBER() … = 1</code> (<code>INSERT OVERWRITE</code> or <code>CREATE OR REPLACE … AS</code>), since you can't delete one of two identical rows by key</td>
+</tr>
+<tr>
+<td><strong>Same post, Python and PySpark:</strong> anagram check · reverse a string without slicing · first non-repeating character · flatten a nested list · a basic LRU cache · duplicates with minimal memory · narrow vs wide · partitioning · missing values · window functions · cache vs persist · repartition vs coalesce</td>
+<td>Python: tested solutions in <a href="resources/field-notes.html#1515-eighteen-questions-that-keep-coming-back">field note 15.15</a> and the Python track; PySpark: Days 2, 15, 16, 19, 8, drill 1.15</td>
+</tr>
+<tr>
+<td><strong>Big Four Azure DE rounds (Dec 2026 post, "reported by candidates"), Deloitte and PwC:</strong> metadata-driven ingestion in ADF · watermark incremental loads · skew in Azure Databricks · Delta MERGE use cases · repartition vs coalesce · broadcast vs sort-merge · remove duplicates in PySpark · 2nd-highest salary · SCD1 vs SCD2 · incremental pipeline with failure recovery</td>
+<td>Day 65 and <a href="resources/jd-coverage-map.html#likely-interview-questions-from-these-jds">JD Q11</a>, lab A4, Days 22, 30, 16, 17, drills 1.1–1.4, Week 5, RQ-002</td>
+</tr>
+<tr>
+<td><strong>Same post, EY and KPMG:</strong> large datasets in PySpark · ADF vs Databricks · NULLs in PySpark · Delta vs Parquet · medallion · slow Spark job · find duplicates in SQL · ADF debugging scenario · Lookup vs Get Metadata · parameterised ADF pipelines · failed activities and retries · Auto Loader</td>
+<td>Weeks 3–4, lab A4 (ADF: Lookup returns rows from a query or file; Get Metadata returns file/folder properties such as child items or last-modified, typically feeding a ForEach), Days 3, 5, 6, 36; drill 1.15</td>
+</tr>
+<tr>
+<td><strong>Barclays (Dec 2026 post), system design:</strong> latest version of each trade with amendments/cancels and replay-safe reports · salary-day read spike on balances · resume a 50,000-payment batch exactly once after dying at 31,000 · card holds vs settlement in a ledger · 8 hops × 30 ms auth proxy · end-of-day reconciliation with 37 breaks</td>
+<td><a href="resources/field-notes.html#1522-barclays-twelve-questions-on-payments-kafka-and-java">field note 15.22</a>, SD-09 (payouts and reconciliation), SD-14, Day 53 (sequence keys), Day 61, RQ-002</td>
+</tr>
+<tr>
+<td><strong>Barclays, Kafka, security, Java:</strong> how a broker authenticates and authorises a consumer · per-key ordering still broken · HMAC on top of TLS · <code>count++</code> on a volatile int · DB commit fails after the Kafka event was sent · static HashMap rewritten while 200 threads read</td>
+<td><a href="resources/field-notes.html#1522-barclays-twelve-questions-on-payments-kafka-and-java">field note 15.22</a>; Kafka: Weeks 6–7, lab A3; Java is outside this course (short answers in the note)</td>
+</tr>
+<tr>
+<td><strong>10 AI system design questions (Dec 2026 post; paid kit left out):</strong> production RAG · RAG vs fine-tuning · cut latency without hurting quality · LLM provider down · evaluate an AI system · where to cache · prevent hallucinations · what to monitor · millions of documents · draw query → response</td>
+<td>Weeks 16–18 (Days 107–118), Day 155, Day 152 (cost, caching), Day 150 (Unity Gateway fallbacks), Days 116, 124, SD-17, SD-25</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -455,6 +527,47 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 **Follow-ups they may ask:** <list>
 -->
 
+<h3 id="rq-018--visitors-active-on-every-day-of-the-last-7-days">RQ-018 · Visitors active on every day of the last 7 days<a class="anchor" href="#rq-018--visitors-active-on-every-day-of-the-last-7-days" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Source:</strong> LinkedIn post, question attributed to Airbnb (Dec 2026)</li>
+<li><strong>Level / topic / day:</strong> 🟡 Intermediate · Aggregation, duplicates · Day 8 (drills 1.1–1.4)</li>
+<li><strong>Question:</strong> "Identify visitors who generated at least one page impression on every calendar day during the 7-day period ending yesterday." Sample: yesterday = 2026-12-07; visitor 101 has one row a day for 1–7 Dec; 102 misses 5 Dec; 103 misses 7 Dec but has <strong>two</strong> rows on 6 Dec. Expected: 101.</li>
+</ul>
+<p><strong>Model answer:</strong> count <em>distinct days</em>, not rows. Visitor 103 has 7 rows in the window but only 6 different dates.</p>
+<pre><code class="language-sql">SELECT visitor_id
+FROM page_impressions
+WHERE impression_date BETWEEN date '2026-12-07' - INTERVAL 6 DAY AND date '2026-12-07'
+GROUP BY visitor_id
+HAVING COUNT(DISTINCT impression_date) = 7;
+</code></pre>
+<p>Checked in DuckDB on the post's sample: <code>HAVING COUNT(*) = 7</code> returns <strong>101 and 103</strong> (wrong); <code>COUNT(DISTINCT impression_date) = 7</code> returns <strong>101</strong> only. In production, write the window as <code>current_date() - 1</code> back to <code>current_date() - 7</code>, and if the column is a timestamp, cast it to a date first (and agree which time zone defines a "day"; Day 10).</p>
+<p><strong>Follow-ups:</strong> "What if there are a billion rows?" (filter to the 7 days first so partition or clustering pruning applies, then aggregate; Day 24) · "Longest streak of consecutive days per visitor?" (gaps and islands: <code>date - ROW_NUMBER() OVER (PARTITION BY visitor ORDER BY date)</code> is constant within a streak, after de-duplicating dates) · "Why did the sample test pass?" (a sample without duplicate days can't tell the two queries apart: add a duplicate row to your own test data).</p>
+<h3 id="rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails">RQ-017 · Your agent is in production: what happens when a tool call fails?<a class="anchor" href="#rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Source:</strong> LinkedIn post on agent interview follow-ups (Dec 2026): a candidate who'd built three agent demos couldn't answer them</li>
+<li><strong>Level / topic / day:</strong> 🔴 Advanced · Production agents · Days 127, 128, 130, 137 (monitoring: Day 124)</li>
+<li><strong>Question:</strong> "How many of your agents are in production? What happens when a tool call fails? How does the agent recover midway? How do you stop it looping all night? Who finds out when it gives a wrong answer?"</li>
+</ul>
+<p><strong>Model answer:</strong> treat the agent as a distributed system with a model in the loop.
+1. <strong>Tool fails:</strong> tools return structured errors instead of raising (<code>{"error": "timeout", "retryable": true}</code>), so the model can choose to retry, use another tool or tell the user. The <em>code</em> retries transient errors with backoff a fixed number of times; the model never decides to retry forever. Tools that change things are idempotent (a request ID, or MERGE rather than INSERT), so a retry can't apply a change twice (Day 128).
+2. <strong>Recover midway:</strong> keep state in a checkpoint after every step (LangGraph checkpointer, or a Delta / Lakebase table), so a crashed or restarted run resumes from the last completed step instead of starting again. Steps that touched the outside world are recorded, so they aren't repeated (Day 130).
+3. <strong>Stop loops:</strong> hard limits outside the model: maximum steps, maximum tokens or cost per run, a wall-clock timeout, and detection of the same tool call with the same arguments repeating. When a limit is hit, the run stops, saves its state and hands over to a person (Days 127, 137).
+4. <strong>Wrong answers:</strong> trace every run (MLflow tracing), run online evaluation with judges and rules on a sample of production traffic, collect user feedback, and alert on drops. Risky actions need human approval before they happen, not after (Days 124, 137).</p>
+<p><strong>Follow-ups:</strong> "What do you log?" (inputs, every tool call and result, tokens, latency, the final answer, the version of prompt and model) · "How do you test it before release?" (an eval set of real tasks including failure cases, rerun on every prompt or model change; Week 18) · "What's your answer if none are in production?" (say so, then explain what you <em>would</em> need before shipping: limits, checkpoints, tracing, evals and an approval step).</p>
+<h3 id="rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history">RQ-016 · A chat reaches message 200: how do you manage conversation history?<a class="anchor" href="#rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Source:</strong> LinkedIn post about an HCLTech GenAI Engineer interview (Dec 2026)</li>
+<li><strong>Level / topic / day:</strong> 🟡 Intermediate · Context management and LLM cost · Day 115 (also Days 135, 152)</li>
+<li><strong>Question:</strong> "A chat reaches message 200. Every new reply is slower and costlier than the last. How do you manage conversation history?"</li>
+</ul>
+<p><strong>Model answer:</strong> the model is stateless, so most chat apps resend the whole history every turn. Input tokens per call grow with the conversation, and the <em>total</em> cost of the chat grows roughly with the square of its length. The fix is to send a budget, not the history:
+1. Keep the last few turns word for word (what the user is reacting to now).
+2. Replace older turns with a running summary, updated every N turns rather than rebuilt each time.
+3. Store durable facts, decisions and constraints separately (user preferences, IDs, "never do X") and always include them; retrieve older details by search only when the new message needs them (Day 135 memory, Day 110 retrieval).
+4. Set a token budget per request and drop large tool outputs once they have been used.
+5. Keep the system prompt, tools and summary at the start and stable, so prompt caching can reuse that prefix (Day 152).
+6. Test it: build eval cases where an early constraint matters at turn 150, and check the summary didn't lose it (Week 18).</p>
+<p><strong>Follow-ups:</strong> "What goes wrong with summaries?" (they drop exact numbers and negative constraints; keep those as structured facts) · "When do you start a new conversation?" (when the topic changes; carry over only the facts) · "How do you measure it?" (tokens and latency per turn, cost per conversation, and the eval pass rate on long-chat cases).</p>
 <h3 id="rq-015--why-can-more-spark-partitions-make-a-job-slower">RQ-015 · Why can more Spark partitions make a job slower?<a class="anchor" href="#rq-015--why-can-more-spark-partitions-make-a-job-slower" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>Source:</strong> follow-up list in a LinkedIn post about an HSBC data engineer interview (Dec 2026)</li>

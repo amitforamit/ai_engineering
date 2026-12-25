@@ -24,12 +24,12 @@ The more JDs ask for a skill, the more practice it deserves. *Asked by* also cou
 
 | Skill area | Asked by | Where the course covers it | Status |
 |---|---|---|---|
-| Spark, PySpark, Spark SQL, performance tuning | JD-01, JD-03, JD-04, M | Weeks 1–4 | ✅ |
-| Delta Lake, Auto Loader, CDC | JD-01, JD-04, M | Weeks 5–6, AUTO CDC in Week 8 | ✅ |
-| Medallion architecture, Lakeflow Spark Declarative Pipelines (formerly DLT) | JD-01, JD-04 | Day 6, Week 8, Project 1 | ✅ |
+| Spark, PySpark, Spark SQL, performance tuning | JD-01, JD-03, JD-04, JD-05, M | Weeks 1–4 | ✅ |
+| Delta Lake, Auto Loader, CDC | JD-01, JD-04, JD-05, M | Weeks 5–6, AUTO CDC in Week 8 | ✅ |
+| Medallion architecture, Lakeflow Spark Declarative Pipelines (formerly DLT) | JD-01, JD-04, JD-05 | Day 6, Week 8, Project 1 | ✅ |
 | Lakehouse architecture and system design | JD-01, M | Weekly SD case studies, Weeks 14, 23, 26 | ✅ |
-| Unity Catalog, governance | JD-01, M | Week 11, labs A2 and A6 | ✅ |
-| Performance tuning and troubleshooting | JD-01, M | Weeks 3–4, lab A1, RQ-010 | ✅ |
+| Unity Catalog, governance | JD-01, JD-05, M | Week 11, labs A2 and A6 | ✅ |
+| Performance tuning and troubleshooting (incl. Spark UI debugging) | JD-01, JD-05, M | Weeks 3–4, lab A1 (the Spark UI is only on classic compute, so practise it in the Azure lab), RQ-010 | ✅ |
 | MLflow, LLMs, RAG, Databricks AI Search (formerly Vector Search) | JD-01, M | Weeks 15–18, 22, Project 4 | ✅ |
 | Columnar file formats (Parquet vs CSV) | post | Day 12, [field notes §12.1](field-notes.md#121-why-parquet-beats-csv-with-real-numbers) | ➕ numbers and a lab step added |
 | Legacy warehouse migration (Oracle, PL/SQL, stored procedures → Databricks) | JD-03 | SD-26, **Day 180 migration lab** | ➕ |
@@ -38,14 +38,16 @@ The more JDs ask for a skill, the more practice it deserves. *Asked by* also cou
 | Oracle / PostgreSQL as sources | JD-03 | Day 74 (Lakehouse Federation), Day 180 | ➕ |
 | Informatica / Pentaho ETL | JD-03 | SD-26 (mapping inventory and conversion waves) | 🟡 concepts only: the tools themselves aren't available to practise |
 | Power BI / Qlik | JD-03 | Week 12, SD-12 (Power BI) | 🟡 Qlik ⛔: same ideas as Power BI, no extra lesson |
-| Cloudera / Snowflake / EMR / Glue / Dataproc / Fabric / BigQuery / Synapse | JD-03, JD-04, M | [Platform map](field-notes.md#9-the-architecture-landscape), SD-26 (Hadoop exit) | 🟡 Databricks is the deep platform; others at "same layer, different name" level |
+| Cloudera / Snowflake / EMR / Glue / Dataproc / Fabric / BigQuery / Synapse | JD-03, JD-04, JD-05, M | [Platform map](field-notes.md#9-the-architecture-landscape), SD-26 (Hadoop exit) | 🟡 Databricks is the deep platform; others at "same layer, different name" level |
 | Airflow orchestration (incl. Airflow + Snowflake) | post, M | **Day 65** (Airflow basics + triggering Databricks) | ➕ |
 | Metadata-driven, reusable, cloud-agnostic pipelines | JD-04 | **Day 65** (control table + for-each task), Day 66 (bundles) | ➕ |
 | Moving PySpark workloads between platforms | JD-04 | Day 180, SD-26, [platform map](field-notes.md#9-the-architecture-landscape), [Databricks → Fabric](field-notes.md#1312-from-databricks-to-microsoft-fabric) | ➕ portability rules in Q12 |
-| CI/CD, automated testing, production deployments | JD-04, M | Week 10, labs A4–A5 | ✅ |
-| Data modelling, data quality, lineage | JD-03, JD-04 | Week 12, Day 6, Week 8, Day 73 | ✅ |
+| CI/CD, automated testing, production deployments | JD-04, JD-05, M | Week 10, labs A4–A5 | ✅ |
+| Terraform (infrastructure as code) next to Declarative Automation Bundles | JD-05, M | **Day 66** (what Terraform owns vs what bundles own), Q13 | ➕ concept + a small example; hands-on Terraform stays optional |
+| Data modelling, data quality, lineage | JD-03, JD-04, JD-05 | Week 12, Day 6, Week 8, Day 73 | ✅ |
 | Leading teams and owning client delivery | JD-04 | Day 96, Day 181 (STAR stories), Day 95 (design docs) | 🟡 behavioural practice only |
-| Kafka | JD-04, M | Weeks 6–7, 13, lab A3 | ✅ (Kafka internals optional) |
+| Client-facing consulting: architecture trade-offs, stakeholder management (Forward Deployed Engineer roles) | JD-05 | Day 95 (design docs), Day 96, every SD case study's trade-off table, [AI FDE course](../../ai-fde-forward-deployed-engineer-agentic-ai-architect/COURSE-PLAN.md) | 🟡 practised through design docs and mock client conversations |
+| Kafka / Event Hubs | JD-04, JD-05, M | Weeks 6–7, 13, lab A3 | ✅ (Kafka internals optional) |
 | Trusted data for AI agents (quality, lineage, business context) | post | Day 128, SD-19, Week 21 | ➕ |
 | Cloud AI platforms (Bedrock, Vertex AI) | JD-03 | [Platform map](field-notes.md#9-the-architecture-landscape), Day 100 | 🟡 |
 | Continued pre-training (CPT), post-training (SFT, preference tuning), LoRA / QLoRA | JD-02 | Day 155 (decision), **new Week 24** (Days 162–166, hands-on on small models) | ➕ |
@@ -84,6 +86,11 @@ The more JDs ask for a skill, the more practice it deserves. *Asked by* also cou
 - **Good to have:** Snowflake, BigQuery, Synapse, Kafka, CDC.
 - **Verdict:** the technical core is Weeks 1–12. Two gaps closed: **metadata-driven pipelines** (added to Day 65) and **portability across platforms** (Q12 below, Day 180). Leadership and client delivery are practised through STAR stories and design docs; they can't be taught by labs.
 
+### JD-05 · Suvinix Tech, Forward Deployed Engineer (recruiter post)
+- **Shared:** 25 Dec 2026 · 9+ years · Pan India · 5 positions, immediate joiners preferred
+- **Must have:** Spark and PySpark internals, tuning, skew / shuffle / partitioning, **Spark UI debugging** · Databricks and Delta: medallion, Unity Catalog, Lakeflow Jobs (Databricks mandatory at L5; Iceberg / Hudi / Snowflake / BigQuery accepted at L4) · strong SQL: window functions, SCD Type 1 and 2 · batch and streaming pipelines, governance, security, lineage · Azure / AWS / GCP, Kafka / Event Hubs, CI/CD, **Terraform** / bundles · **client-facing consulting**: architecture design, trade-offs, stakeholder management.
+- **Verdict:** in data-engineering terms this "FDE" is a senior Databricks consultant; it has no agent or LLM skills, unlike the [AI FDE course](../../ai-fde-forward-deployed-engineer-agentic-ai-architect/COURSE-PLAN.md). The technical core is Weeks 1–12. Two gaps: **Spark UI debugging** (Free Edition has no Spark UI, so lab A1 on classic compute is where you practise it) and **Terraform**, now in Day 66 (Q13). Consulting skill is practised by explaining every SD case study's trade-off table out loud, as if to a client.
+
 ---
 
 ## Changes made to the course from these JDs
@@ -106,6 +113,7 @@ The more JDs ask for a skill, the more practice it deserves. *Asked by* also cou
 | [Field notes §12](field-notes.md#12-from-jds-and-posts-december-2026-batch-2) | Parquet vs CSV with real numbers, HDFS → cloud, trusted data for agents, JD-driven prep, Airflow + Snowflake |
 | Day 65 (JD-04) | Metadata-driven pipelines: a control table drives a for-each task |
 | Day 95 | Write a one-page design doc (Senior → Staff skill) |
+| Day 66 (JD-05) | Terraform vs Declarative Automation Bundles: Terraform for workspaces, catalogs, permissions and storage; bundles for jobs, pipelines and code |
 
 ---
 
@@ -231,4 +239,10 @@ Design points interviewers probe: idempotency (MERGE on the key or replace the s
 <details markdown="1"><summary>Model answer</summary>
 
 Keep business logic in **plain PySpark functions** (DataFrame in, DataFrame out) with unit tests, and push platform specifics to thin edges: reading and writing tables, secrets (`dbutils.secrets` vs AWS Secrets Manager vs Key Vault), widgets/parameters, file paths and catalog names (three-level Unity Catalog names vs Glue Data Catalog vs OneLake). Put those behind a small config or adapter layer. Avoid platform-only APIs in the core (Databricks `dbutils`, Glue `DynamicFrame`, Fabric `mssparkutils`), and check engine differences: Spark version and ANSI mode, Delta vs Iceberg support, Photon-only behaviour, and features like Auto Loader or AUTO CDC that have no direct equivalent (you rewrite those as plain Structured Streaming or MERGE). Then prove the move like any migration: run old and new side by side on the same input and reconcile the outputs (Q3).
+</details>
+
+**🟡 Q13. Terraform or Declarative Automation Bundles: which manages what?** *(JD-05, Day 66)*
+<details markdown="1"><summary>Model answer</summary>
+
+They work at different layers and most teams use both. **Terraform** (the Databricks and cloud providers) owns long-lived *infrastructure*: workspaces, networking, storage accounts, Unity Catalog metastores, catalogs, external locations, groups and grants, cluster policies. It is changed rarely, by a platform team, with a reviewed plan. **Declarative Automation Bundles** (formerly Asset Bundles) own the *project*: jobs, Lakeflow pipelines, notebooks and Python code, with dev / staging / prod targets, deployed by the data team from CI on every merge (`databricks bundle deploy -t prod`). Splitting them keeps a pipeline change from needing infrastructure rights, and an infrastructure change from redeploying every job. Bundles were built on the Databricks Terraform provider (a direct deployment engine is replacing it), so the plan-and-apply model will feel familiar. Interview follow-ups: where state lives (remote backend for Terraform; the bundle keeps its own deployment state in the workspace), how secrets get in (a secret scope or key vault created by Terraform, referenced by the bundle), and what happens if someone edits a job in the UI (the next deploy overwrites it: that drift is the reason to deploy only from CI).
 </details>

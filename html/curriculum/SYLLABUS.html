@@ -183,7 +183,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>8</td>
 <td>Window functions in Spark</td>
-<td>Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key</td>
+<td>Window spec; ROW_NUMBER/RANK/DENSE_RANK; LAG/LEAD; PIVOT (including dynamic columns); running totals; frames (ROWS vs RANGE); QUALIFY for latest-row-per-key</td>
 <td>Top-N per group, latest record per key, running revenue, in SQL and PySpark</td>
 <td>Top-N, dedupe, "second-highest salary" (RQ-001)</td>
 </tr>
@@ -211,7 +211,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>12</td>
 <td>File formats and writing data</td>
-<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm); object storage underneath (S3 and flat-namespace Blob: immutable objects, a "rename" is a copy; ADLS Gen2 with hierarchical namespace: atomic metadata rename; replication LRS/ZRS/GRS); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
+<td>Row vs columnar storage (why Parquet beats CSV: column pruning, compression, statistics); table formats: Delta vs Iceberg (and UniForm; how each records row deletes); object storage underneath (S3 and flat-namespace Blob: immutable objects, a "rename" is a copy; ADLS Gen2 with hierarchical namespace: atomic metadata rename; replication LRS/ZRS/GRS); CSV pitfalls; multiline JSON; Parquet internals (row groups, stats); <code>read_files</code>; save modes; partitionBy; output file count</td>
 <td>Measure the same data as CSV vs Parquet (size, one-column read time); read messy files; write partitioned output; inspect the files</td>
 <td>"CSV vs Parquet vs Delta", "Why so many small files?"</td>
 </tr>
@@ -329,7 +329,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>24</td>
 <td>Data skipping and clustering</td>
-<td>File statistics; partitioning vs Z-order vs liquid clustering; sargable filters; stats on the first 32 columns</td>
+<td>File statistics; partitioning vs Z-order vs liquid clustering; search optimization for needle-in-a-haystack text lookups (<code>search_substring</code>, <code>search_word</code>; <a href="resources/field-notes.html#1510-search-optimization-text-lookups-without-elasticsearch">field note</a>); sargable filters; stats on the first 32 columns</td>
 <td>Cluster a table; compare files pruned in the query profile</td>
 <td>"Billion-row table, 10 rows, slow" (RQ-003)</td>
 </tr>
@@ -388,9 +388,9 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>30</td>
 <td>MERGE in depth</td>
-<td>Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance: <code>operationMetrics</code> (files rewritten vs rows changed), pruning predicates in the ON clause, deletion vectors, liquid clustering (not ZORDER)</td>
+<td>Matched / not matched / not matched by source; conditions; duplicate-source-key error; performance: <code>operationMetrics</code> (files rewritten vs rows changed), pruning predicates in the ON clause, copy-on-write vs merge-on-read (deletion vectors; Iceberg position deletes vs v3 deletion vectors), liquid clustering (not ZORDER)</td>
 <td>Upserts and deletes; trigger and fix the duplicate-key error; read a MERGE's metrics in <code>DESCRIBE HISTORY</code></td>
-<td>"Write an upsert", "MERGE of 500 rows takes 45 minutes" (<a href="resources/field-notes.html#1310-the-45-minute-merge-that-changed-500-rows">field note</a>)</td>
+<td>"Write an upsert", "MERGE of 500 rows takes 45 minutes" (<a href="resources/field-notes.html#1310-the-45-minute-merge-that-changed-500-rows">field note</a>, <a href="resources/field-notes.html#151-copy-on-write-vs-merge-on-read-why-a-small-merge-rewrites-so-much">CoW vs MoR</a>)</td>
 </tr>
 <tr>
 <td>31</td>
@@ -402,7 +402,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>32</td>
 <td>Schema enforcement and evolution</td>
-<td>mergeSchema; column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints</td>
+<td>mergeSchema (and what it won't fix: <a href="resources/field-notes.html#1517-a-new-column-breaks-the-delta-write">field note</a>); column mapping (rename/drop); type widening; generated and identity columns; CHECK constraints</td>
 <td>Evolve a table safely; block bad data with constraints</td>
 <td>"A producer added a column"</td>
 </tr>
@@ -498,7 +498,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h2 id="week-7--streaming-deep-dive">Week 7 — Streaming deep dive<a class="anchor" href="#week-7--streaming-deep-dive" title="Permanent link">#</a></h2>
 <p><strong>Goal:</strong> handle event time, late data and state correctly.</p>
 <p>🏗️ <strong>System design SD-07:</strong> <a href="system-design/README.html#catalog">Ride-hailing surge pricing in real time</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#3-late-data-three-techniques-three-problems">late data</a> · 🏢 case studies: <a href="case-studies/CS-10-stripe-billing-analytics.html">CS-10</a></p>
+<p>📚 <strong>Extra:</strong> <a href="resources/field-notes.html#3-late-data-three-techniques-three-problems">late data</a> · 🏢 case studies: <a href="case-studies/CS-10-stripe-billing-analytics.html">CS-10</a> · <a href="resources/field-notes.html#157-real-time-analytics-with-clickhouse">ClickHouse real-time pipeline: why Kafka twice?</a></p>
 <table>
 <thead>
 <tr>
@@ -662,7 +662,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <tr>
 <td>61</td>
 <td>Reliability</td>
-<td>Idempotent reruns; inject late data; independent reconciliation job in levels (schema → counts → aggregates → row hashes), results stored per run</td>
+<td>Idempotent reruns; inject late data; independent reconciliation job in levels (schema → counts → aggregates → row hashes), results stored per run; the source behaviour tests don't know about (reversed transactions: <a href="resources/field-notes.html#1519-a-textbook-scd2-merge-that-was-still-wrong">field note</a>)</td>
 </tr>
 <tr>
 <td>62</td>
@@ -683,7 +683,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 |---|---|---|---|---|
 | 64 | Lakeflow Jobs | Tasks, dependencies, task values, parameters, retries, timeouts, concurrency, triggers (schedule, file arrival, table update) | Orchestrate Project 1 | "Design a DAG with retries" |
 | 65 | Orchestration patterns | Backfills, for-each and conditional tasks; <strong>metadata-driven pipelines</strong> (a control table lists sources, a for-each task runs one parameterised notebook per row); run-if, SLAs and alerts; <strong>Airflow basics</strong> (DAG, operator, sensor, XCom, schedule and catchup) and triggering Databricks from Airflow (<code>DatabricksRunNowOperator</code>, <code>DatabricksWorkflowTaskGroup</code>); Airflow vs Lakeflow Jobs | Backfill 30 days safely; read a small Airflow DAG that runs Snowflake + Databricks steps and spot its retry bug · ☁️ A4: trigger a Databricks job from Azure Data Factory; secrets in Key Vault | "Backfill without hurting production", "Airflow or Lakeflow Jobs?" |
-| 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
+| 66 | Git folders and Declarative Automation Bundles (formerly Asset Bundles) | Bundle layout; dev/prod targets; deploy; local development from VS Code (Databricks extension + CLI); what Terraform owns vs what bundles own (<a href="resources/jd-coverage-map.html#jd-05--suvinix-tech-forward-deployed-engineer-recruiter-post">JD-05 Q13</a>) | Put Project 1 in a bundle | "How do you deploy Databricks code?" |
 | 67 | Testing pipelines | pytest with a local SparkSession; DataFrame equality; fixtures; data tests; design patterns that make pipelines testable (pure transform functions, pass the SparkSession in, a factory for sources) | Unit-test Project 1 transformations | "How do you test PySpark?" |
 | 68 | CI/CD | GitHub Actions; promotion; rollback; secrets; Docker and Kubernetes basics (what serverless hides, when a team still needs containers) | ☁️ A5: GitHub Actions tests and deploys the bundle to your Azure workspace with a service principal | "Describe your CI/CD" |
 | 69 | Lab | Bundle + job + tests + CI for Project 1, end to end | |
@@ -732,7 +732,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 94 | Internals | Spark/Delta/Databricks rapid-fire + scenarios |
 | 95 | System design | Batch design + streaming design, full mocks; write a one-page design doc for one SD case study |
 | 96 | Behavioral | 6 STAR stories from your real work; fill the <a href="resources/jd-coverage-map.html#jd-driven-interview-prep-worksheet">JD-driven prep worksheet</a> for one real JD |
-| 97 | Certification | Databricks Data Engineer Associate practice; close gaps |
+| 97 | Certification | Databricks Data Engineer Associate practice; close gaps; which other certifications are worth it (<a href="resources/field-notes.html#1528-a-pyramid-of-ai-certifications">field note</a>) |
 | 98 | Full mock loop | Phase 1 retrospective; draw the end-to-end platform (sources → Bronze → quality/quarantine → Silver → PII masking → Gold, classic vs serverless) from memory |</p>
 <hr />
 <h1 id="phase-2--ai-engineering-on-databricks-weeks-1525">Phase 2 — AI engineering on Databricks (weeks 15–25)<a class="anchor" href="#phase-2--ai-engineering-on-databricks-weeks-1525" title="Permanent link">#</a></h1>
@@ -767,7 +767,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 |---|---|---|---|---|
 | 113 | RAG architecture | Prompt assembly; grounding; citations; context budgeting | Diagram + minimal RAG | "Design a RAG system" |
 | 114 | Building a RAG chain | LangChain/LangGraph vs plain Python; Databricks LLM + retriever | RAG chain v1 | Coding RAG |
-| 115 | Multi-turn RAG | Conversation memory; follow-up rewriting | Chat RAG | "Follow-up questions in RAG" |
+| 115 | Multi-turn RAG | Conversation memory; follow-up rewriting; long chats: recent turns + running summary + stored facts within a token budget (<a href="interview-question-log.html#rq-016--a-chat-reaches-message-200-how-do-you-manage-conversation-history">RQ-016</a>) | Chat RAG | "Follow-up questions in RAG" |
 | 116 | Failure modes | Hallucination; stale index; conflicting docs; PII leakage; lost-in-the-middle | Reproduce and fix 3 failures | Tricky RAG scenarios |
 | 117 | Tracing | MLflow tracing; spans; debugging retrieval vs generation | Trace and debug RAG v1 | "How do you debug an LLM app?" |
 | 118 | Lab: "Ask my learning repo" v1 | With citations | | |
@@ -789,7 +789,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-1920-agents">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a> · <a href="resources/field-notes.html#123-trusted-data-for-ai-agents">trusted data for agents</a>
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
-| 127 | What is an agent? | Tool calling; ReAct loop; workflows vs agents (when <em>not</em> to use agents) | Minimal tool-calling loop | "Agent vs workflow" |
+| 127 | What is an agent? | Tool calling; ReAct loop; workflows vs agents (when <em>not</em> to use agents); stopping conditions (step and token budgets, so it can't loop all night: <a href="interview-question-log.html#rq-017--your-agent-is-in-production-what-happens-when-a-tool-call-fails">RQ-017</a>) | Minimal tool-calling loop | "Agent vs workflow" |
 | 128 | Tools | Unity Catalog functions as tools; tool design (descriptions, schemas, idempotency, safety); trusted data for agents (freshness and quality status in tool results, metric views for business definitions, table/column comments) | Three UC tools, one returning a data-freshness flag | "Designing tools for agents" |
 | 129 | Agent Framework | Authoring interfaces; LangGraph agents; logging with MLflow | First Databricks agent | "Building agents on Databricks" |
 | 130 | LangGraph deep dive | State, nodes, edges, conditional routing, checkpoints | Graph agent (uses your bootcamp folder) | LangGraph questions |
@@ -798,7 +798,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 | 133 | Review + mock | | | Agents round |</p>
 <h2 id="week-20--agents-ii">Week 20 — Agents II<a class="anchor" href="#week-20--agents-ii" title="Permanent link">#</a></h2>
 <p>🏗️ <strong>System design SD-20:</strong> <a href="system-design/README.html#catalog">Agent observability pipeline</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-1920-agents">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a> · <a href="resources/field-notes.html#138-persistent-agents">persistent agents</a>
+<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-1920-agents">visual guides and repos</a> · <a href="resources/ai-engineering-production-concepts.html">production AI concepts</a> · <a href="resources/field-notes.html#138-persistent-agents">persistent agents</a> · <a href="resources/field-notes.html#152-six-levels-of-working-with-an-ai-coding-agent">six levels of AI coding agents</a>
 | Day | Topic | Concepts | Hands-on | Interview focus |
 |---|---|---|---|---|
 | 134 | Planning | Plan-and-execute; reflection; multi-step reasoning | Planning agent | "How do agents plan?" |
@@ -927,7 +927,7 @@ nav.side a.myprog{display:block;margin:0 0 10px;padding:5px 8px;border-radius:6p
 <h1 id="phase-3--interview-readiness-weeks-2627">Phase 3 — Interview readiness (weeks 26–27)<a class="anchor" href="#phase-3--interview-readiness-weeks-2627" title="Permanent link">#</a></h1>
 <h2 id="week-26--portfolio-and-certifications">Week 26 — Portfolio and certifications<a class="anchor" href="#week-26--portfolio-and-certifications" title="Permanent link">#</a></h2>
 <p>🏗️ <strong>System design SD-26:</strong> <a href="system-design/README.html#catalog">Migrating Hadoop/Informatica and Oracle PL/SQL to Azure Databricks</a> (~10 min/day, Mon–Sun)</p>
-<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-2527-project-4-portfolio-mock-sprint">visual guides and repos</a> · <a href="resources/field-notes.html#10-market-signals-and-your-portfolio">portfolio advice</a> · <a href="resources/jd-coverage-map.html">JD coverage map and prep worksheet</a> · <a href="resources/field-notes.html#124-prepare-to-demonstrate-not-just-to-answer">prepare to demonstrate, not just answer</a> · 🏢 case studies: <a href="case-studies/CS-13-meta-ingestion-migration.html">CS-13</a>
+<p>📚 <strong>Extra:</strong> <a href="resources/external-resources.html#weeks-2527-project-4-portfolio-mock-sprint">visual guides and repos</a> · <a href="resources/field-notes.html#10-market-signals-and-your-portfolio">portfolio advice</a> · <a href="resources/jd-coverage-map.html">JD coverage map and prep worksheet</a> · <a href="resources/field-notes.html#124-prepare-to-demonstrate-not-just-to-answer">prepare to demonstrate, not just answer</a> · <a href="resources/field-notes.html#153-five-volunteering-sites-for-real-ai-project-experience">volunteering sites for real AI projects</a> · <a href="resources/field-notes.html#154-gccs-opening-in-india-20262027-unverified">GCCs opening in India (unverified leads)</a> · <a href="resources/field-notes.html#1520-thirty-five-tips-for-junior-engineers-in-the-ai-era">35 tips for the AI era</a> · 🏢 case studies: <a href="case-studies/CS-13-meta-ingestion-migration.html">CS-13</a>
 | Day | Topic | Hands-on |
 |---|---|---|
 | 176 | Portfolio | Four projects with READMEs, diagrams, results tables · ☁️ A9: a production-style run of Project 1 on Azure jobs compute, for screenshots |
