@@ -235,7 +235,7 @@ One hour a day. Days 1–6 of each week are lessons; day 7 is review + mock inte
 | 94 | Internals | Spark/Delta/Databricks rapid-fire + scenarios |
 | 95 | System design | Batch design + streaming design, full mocks; write a one-page design doc for one SD case study |
 | 96 | Behavioral | 6 STAR stories from your real work; fill the [JD-driven prep worksheet](resources/jd-coverage-map.md#jd-driven-interview-prep-worksheet) for one real JD |
-| 97 | Certification | Databricks Data Engineer Associate practice; close gaps |
+| 97 | Certification | Databricks Data Engineer Associate practice; close gaps; which other certifications are worth it ([field note](resources/field-notes.md#1528-a-pyramid-of-ai-certifications)) |
 | 98 | Full mock loop | Phase 1 retrospective; draw the end-to-end platform (sources → Bronze → quality/quarantine → Silver → PII masking → Gold, classic vs serverless) from memory |
 
 ---
